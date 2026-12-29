@@ -261,8 +261,8 @@ def under_deck():
 
 def spray_hose():
     """The coiled hose from the riser on the pinhole wall to the top of the spray bar's pole, with a slack loop in front of the pinhole. It carries either water."""
-    pts = [(t.BV05_X, t.TRUNK_WALL_YD + 2 * HALF, water_routes.SPRAY_TOP_Z), *pw.SPRAY_HOSE_PTS]
-    return coil("Spray-bar supply hose (BV-06 -> spray bar, coiled)", pts, 7, "spray-braided-hose", BLUE, BROWN)
+    return coil("Spray-bar supply hose (BV-06 -> spray bar, coiled)", t.SPRAY_HOSE_PTS, t.SPRAY_FEED_HOSE_OD / 2, "spray-braided-hose", BLUE, BROWN,
+                (t.SPRAY_HOSE_TURN_R, t.SPRAY_HOSE_TURN_PITCH, t.SPRAY_HOSE_STRAIGHT))
 
 
 def build(halves=False):

@@ -86,6 +86,8 @@ Redesign basis (2026-08-11 — film-plane LEFT edge pulled inboard of the pivot 
 import math
 import os
 
+from coil_path import coil_path, path_length
+
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.normpath(os.path.join(_THIS_DIR, "..", ".."))
 
@@ -4203,7 +4205,6 @@ SPRAY_BAR_Z_BOT      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE  # = 35.3
 SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 73.45mm beam top @ low corner
 SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
 SPRAY_BAR_NOZZLE_PITCH = 104       # jet center-to-center pitch along the beam (mm) — the 40 jets' fans span the muslin edge to edge (SPRAY_NOZZLE_EDGE_*) with the end jets clear of the fold-back tails
-SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
 SPRAY_BAR_FEED_Z     = RWK_PIPE_Z_WALL - PVC40_EL90_PAIR   # = 36.75mm — the blue trunk along the pinhole wall, one elbow pair below its lane under the right walkway
 SPRAY_BAR_SLIT_W     = 48          # slit in both decks for the arm: 11.3mm each side of the tube, the bar's side play between the rims is 11 to 12mm; under 2in
 # Spray-arm joint — igus igubal GFSM-10-AG-ES 4-hole flange bearing with a stainless M10 ball stud
@@ -4347,11 +4348,12 @@ assert SPRAY_BAR_N_NOZZLES % 2 == 0, "odd jet count puts a jet on the center fee
 assert SPRAY_NOZZLE_END_INSET >= SPRAY_NOZZLE_END_MIN
 assert max(SPRAY_NOZZLE_IN_L, SPRAY_NOZZLE_IN_R) <= SPRAY_BAR_NOZZLE_PITCH / 2, "end jets no longer cover the muslin edges"
 # Manifold ties (Sheets 2, 4, 9): UV-black nylon cable ties round the beam + manifold, each at a mid-gap between two jets.
-# The first pair sits one jet pitch either side of the CL (clear of the feed tee + ball-joint flange), then every
-# SPRAY_MANIFOLD_TIE_PITCH out to the end jets, and one more at each end, between the fold-back tail and the end jet. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
+# The first pair sits two jet pitches either side of the CL, so the pipe can bow out round the feed tee (SPRAY_FEED_TEE_OFF); the rest sit on
+# the SPRAY_MANIFOLD_TIE_PITCH grid out to the end jets, and one more at each end, between the fold-back tail and the end jet. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
 SPRAY_MANIFOLD_TIE_PITCH = 3 * SPRAY_BAR_NOZZLE_PITCH        # = 312mm — every third mid-gap
-SPRAY_MANIFOLD_TIE_X0    = SPRAY_BAR_NOZZLE_PITCH                    # = 104mm — first tie off the beam CL
-SPRAY_MANIFOLD_TIES_SIDE = int(((SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - SPRAY_MANIFOLD_TIE_X0 - SPRAY_NOZZLE_X_L)
+SPRAY_MANIFOLD_TIE_X0    = 2 * SPRAY_BAR_NOZZLE_PITCH                # = 208mm — first tie off the beam CL
+SPRAY_MANIFOLD_TIE_GRID0 = SPRAY_BAR_NOZZLE_PITCH                    # = 104mm — origin of the pitch grid the other ties sit on
+SPRAY_MANIFOLD_TIES_SIDE = int(((SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - SPRAY_MANIFOLD_TIE_GRID0 - SPRAY_NOZZLE_X_L)
                                // SPRAY_MANIFOLD_TIE_PITCH) + 1     # = 7 per side
 SPRAY_MANIFOLD_TIE_END   = round((SPRAY_MANIFOLD_TAIL + SPRAY_NOZZLE_END_INSET - SPRAY_JET_HEAD_D / 2) / 2)   # = 45mm — fold apex → end tie
 SPRAY_MANIFOLD_TIES      = 2 * (SPRAY_MANIFOLD_TIES_SIDE + 1)        # = 16
@@ -4363,17 +4365,23 @@ assert SPRAY_MANIFOLD_TIE_PITCH % SPRAY_BAR_NOZZLE_PITCH == 0, "ties must land m
 def spray_manifold_tie_xs():
     """X of every manifold tie, left to right (symmetric about the beam CL)."""
     cl = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2
-    side = [SPRAY_MANIFOLD_TIE_X0 + k * SPRAY_MANIFOLD_TIE_PITCH for k in range(SPRAY_MANIFOLD_TIES_SIDE)]
+    side = [SPRAY_MANIFOLD_TIE_X0] + [SPRAY_MANIFOLD_TIE_GRID0 + k * SPRAY_MANIFOLD_TIE_PITCH for k in range(1, SPRAY_MANIFOLD_TIES_SIDE)]
     return sorted([cl - d for d in side] + [cl + d for d in side] + [SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_TIE_END, SPRAY_MANIFOLD_X_R - SPRAY_MANIFOLD_TIE_END])
 
 
 SPRAY_MANIFOLD_BOW = (37, 104)                                       # fold apex → where the pipe starts back to the beam, and where it lies on its face (mm, est.)
 
 
+SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D = 64, 30                          # center feed tee: run length × body Ø (est.)
+SPRAY_FEED_TEE_OFF = max(0, (SPRAY_FEED_TEE_D - SPRAY_BAR_POLY_OD) / 2)   # = 3.05mm — the tee body is fatter than the pipe, so the manifold bows this far off the beam at the CL
+SPRAY_FEED_TEE_BOW = (SPRAY_FEED_TEE_L / 2, SPRAY_MANIFOLD_TIE_X0 - SPRAY_MANIFOLD_TIE_W / 2)   # off the CL: where the pipe leaves the tee, and where it lies on the beam again
+
+
 def spray_manifold_bow(x):
-    """How far the manifold stands off the beam's face at x: at each end the clamp's wall is between them."""
+    """How far the manifold stands off the beam's face at x: at each end the clamp's wall is between them, at the center the feed tee's body."""
     q, (a, b) = min(x - SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_X_R - x), SPRAY_MANIFOLD_BOW
-    return SPRAY_MANIFOLD_CLIP_WALL * min(1, max(0, (b - q) / (b - a)))
+    c, (d, e) = abs(x - (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) / 2), SPRAY_FEED_TEE_BOW
+    return SPRAY_MANIFOLD_CLIP_WALL * min(1, max(0, (b - q) / (b - a))) + SPRAY_FEED_TEE_OFF * min(1, max(0, (e - c) / (e - d)))
 
 
 def spray_tie_loop(cy_beam, z_beam_bot, t=0.0, bow=0.0):
@@ -4399,7 +4407,6 @@ assert SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 - SPRAY_MANIFOLD_TAIL >
 # spliced in, its 1/2in branch pointing up; the 1/2in braided supply hose pushes straight down onto it.
 # No drawing is on file for the tee — the body sizes below are estimates (confirm at fit-up).
 SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID = 19.05, 12.7                 # 1/2in ID × 3/4in OD braided PVC (spray-braided-hose, UDP T12006003)
-SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D = 64, 30                          # tee run length × body Ø (est.)
 SPRAY_FEED_TEE_BRANCH  = 36                                          # manifold CL → 1/2in branch barb tip (est.)
 SPRAY_FEED_BARB_IN     = 18                                          # hose pushed over each 1/2in barb
 SPRAY_FEED_STUB_L      = 40                                          # 1/2in hose stub, tee branch → elbow (cut from spray-braided-hose)
@@ -4514,6 +4521,19 @@ SPRAY_ARM_ADAPTER_BODY_L = SPRAY_ARM_TAP_L + 4                           # = 18m
 SPRAY_ARM_ADAPTER_SPIGOT_D = 22     # nominal; turned to a slip fit (−0.05/−0.15) on the MEASURED tube bore
 SPRAY_ARM_ADAPTER_SPIGOT_L = 22     # carries the collar (12.7) with lead-in either side; the tube butts the shoulder
 SPRAY_ARM_ADAPTER_CHAMFER  = 0.5
+# Supply hose (spray-braided-hose), one length: coiled from the BV-06 riser's top elbow forward and low, a long droop for slack, up beside the pole
+# and over to its back; then down behind pole and arm to the center tee.
+SPRAY_HOSE_TOP_Z       = 1000       # the riser's top elbow, where the hose starts
+SPRAY_HOSE_PTS         = [(BV05_X, TRUNK_WALL_YD + 2 * PUMP_PIPE_OD, SPRAY_HOSE_TOP_Z), (2380, 480, 720), (2330, 690, 440), (2330, 640, 1370), (2380, 625, 1430), (2438, 634, 1382), (2454, 672, 1291)]
+SPRAY_HOSE_TURN_R, SPRAY_HOSE_TURN_PITCH, SPRAY_HOSE_STRAIGHT = 39.2, 126, 21     # its turns, and the least straight at each end of a leg (as drawn: a slack hose finds its own)
+SPRAY_HOSE_SHORT       = 21.6       # the length on the arm ends this far short of the hand, where the coil begins
+SPRAY_HOSE_COIL_L      = path_length(coil_path(SPRAY_HOSE_PTS, SPRAY_HOSE_TURN_R, SPRAY_HOSE_TURN_PITCH, SPRAY_HOSE_STRAIGHT))
+SPRAY_HOSE_ARM_L       = (math.hypot(SPRAY_POLE_HAND_YD - SPRAY_PARK_YD, SPRAY_POLE_HAND_Z - SPRAY_PARK_FLOOR_Z - SPRAY_BAR_BEAM_TOP_RISE - SPRAY_JOINT_BALL_Z)
+                          - SPRAY_HOSE_SHORT - SPRAY_FEED_HOSE_TIE_S + SPRAY_FEED_HOSE_LOOP_L + SPRAY_FEED_BARB_IN)      # tee → the coil
+SPRAY_BAR_HOSE_L       = SPRAY_HOSE_COIL_L + SPRAY_HOSE_ARM_L        # = 5138mm, BV-06 → center tee, as drawn
+SPRAY_BAR_HOSE_M       = f"{SPRAY_BAR_HOSE_L / 1000:.1f}"            # as the reports state it
+SPRAY_BAR_HOSE_ROLL_L  = 20 * 304.8                                  # one 20ft roll
+assert SPRAY_BAR_HOSE_L < SPRAY_BAR_HOSE_ROLL_L - 300, "the supply hose no longer comes out of one 20ft roll"
 assert SPRAY_ARM_SLIT_L > SPRAY_ARM_ADAPTER_SPIGOT_L > SPRAY_ARM_COLLAR_W, "slit must run past the spigot, spigot carry the collar"
 
 # ── External fill/drain ports — far end wall bulkhead fittings (rev 5) ───────

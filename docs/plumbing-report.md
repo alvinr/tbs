@@ -351,7 +351,7 @@ procedure is in the [Operating Manual §4.2](operating-manual.md).
 | Filter inter-stage | Sch 40 | 1" | 33.4 | PVC Sch 40 | F-01 → F-02 → F-03 only, matching the Big Blue 1" NPT ports |
 | IBC fill/draw (internal) | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | Tote cap lines, dip-tube draws, Blue valve station, X1 fill |
 | IBC fill/drain (external bulkhead) | Sch 40 | 2" | — | PP (EPDM gaskets) | Bulkhead unions with camlock |
-| Spray bar flex hose | — | 1/2" | — | Reinforced braided PVC | ~4m coiled, BV-06 to beam center feed |
+| Spray bar flex hose | — | 1/2" | — | Reinforced braided PVC | <!-- BEGIN fact:spray_bar_hose_m -->5.1<!-- END fact:spray_bar_hose_m -->m, coiled, BV-06 to beam center feed |
 
 Every internal run is 1/2" pipe, matching the Shurflo 2088 pump ports (1/2"-14 male
 parallel thread), except the filter-skid inter-stage, which stays 1" between the Big Blue

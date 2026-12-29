@@ -228,7 +228,7 @@ manifold with their slots down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->
 | Spring pin | Slotted spring pin 5 × 24mm, 18-8 stainless, inside the tube's outside | 1 | Holds the arm tube on the adapter spigot |
 | Push pole | Telescoping aluminum pool pole, 1.2–2.4 m, with its own grip; sizes assumed until it is measured | 1 | Operator controls bar position from walkway |
 | Pole spring clip | Double-button spring clip, stainless; sized once the pole is in hand | 1 | Holds the arm tube in the pole's lower end; pressed in to take the pole off |
-| Flexible hose | 1/2" ID × 3/4" OD reinforced braided PVC, one continuous ~4 m run (bought as a 20 ft coil) | 1 | Connects BV-06 to the manifold center inlet |
+| Flexible hose | 1/2" ID × 3/4" OD reinforced braided PVC, one continuous <!-- BEGIN fact:spray_bar_hose_m -->5.1<!-- END fact:spray_bar_hose_m --> m run (bought as a 20 ft coil) | 1 | Connects BV-06 to the manifold center inlet |
 | Cable ties | UV-black nylon, 200mm | 2 | Hold the hose to the arm tube |
 | Hose straps | Hook-and-loop, 1/2 × 8in, reusable | 3 | Hold the hose to the pole; undone to take the pole off |
 
@@ -264,7 +264,7 @@ carriages' outboard edges, 10.5mm and 11.5mm off the tray rims.
 | Nozzle spacing | <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm center-to-center, symmetric about the beam center; the end jets <!-- BEGIN fact:spray_nozzle_end_inset_mm -->60<!-- END fact:spray_nozzle_end_inset_mm -->mm in from each manifold end (X=<!-- BEGIN fact:spray_nozzle_x_l_mm -->426<!-- END fact:spray_nozzle_x_l_mm --> and X=<!-- BEGIN fact:spray_nozzle_x_r_mm -->4,482<!-- END fact:spray_nozzle_x_r_mm -->), clear of the fold-back tails |
 | Spray pattern | A flat half circle, slot straight down: a thin line of water along the bar |
 | Manifold OD / ID | <!-- BEGIN fact:spray_manifold_od_mm -->23.9<!-- END fact:spray_manifold_od_mm -->mm / <!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm, wall <!-- BEGIN fact:spray_manifold_wall_mm -->1.55<!-- END fact:spray_manifold_wall_mm -->mm (3/4" LDPE, DripDepot 3552) |
-| Manifold mounting | <!-- BEGIN fact:spray_manifold_ties -->16<!-- END fact:spray_manifold_ties --> nylon cable ties round the beam and the manifold: 14 at <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm, each midway between two jets, and 2 end ties, one between each end jet and its clamp |
+| Manifold mounting | <!-- BEGIN fact:spray_manifold_ties -->16<!-- END fact:spray_manifold_ties --> nylon cable ties round the beam and the manifold: 12 at <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm; one <!-- BEGIN fact:spray_manifold_tie_x0_mm -->208<!-- END fact:spray_manifold_tie_x0_mm -->mm each side of the beam's center, which leaves the pipe free to bow 3mm off the beam round the thicker feed tee; and 2 end ties, one between each end jet and its clamp. All but the end ties sit midway between two jets |
 
 The <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> jets and the single center feed tee go directly into the side
 manifold. Each jet's threaded tail goes in at 3 o'clock until its collar meets the pipe. Its slot then sits <!-- BEGIN fact:spray_jet_tip_rise_mm -->34.4<!-- END fact:spray_jet_tip_rise_mm -->mm above the tray floor and faces straight down (Sheet 7).

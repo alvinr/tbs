@@ -34,7 +34,6 @@ JET_BORE, TEE_BORE, FEED_BORE = 2, 15, 9                  # passages of the jet,
 JET_POINT, JET_SLIT = 3, 1                                                  # length of the jet tail's point, width of the opening the water leaves by
 TIE_HEAD = (8, 5, 8)                                      # X × Yd × Z
 GRIP_D, GRIP_L = 36, 130                                  # the pole's own grip
-HOSE_TOP = 21.6                                           # end of the arm's hose, short of the hand
 BLACK, TIE, NOZZLE, FITTING, DELRIN, JOINT = "#4B4F54", "#1E1E1E", "#3B7A3B", "#9A9AA2", "#4A4B52", "#3A3A40"
 
 P.CATALOG.setdefault("90415A129", dict(kind="flange_hex", d=t.SPRAY_JOINT_SCREW_D, L=t.SPRAY_JOINT_SCREW_L, head_d=t.SPRAY_JOINT_SCREW_HEAD_D, head_h=t.SPRAY_JOINT_SCREW_HEAD_H))
@@ -59,13 +58,14 @@ def barb(p, d, length, r=t.SPRAY_FEED_HOSE_ID / 2):
 
 def manifold():
     """3/4in poly pipe with both ends folded back level, away from the beam; → (pipe, water in the straight run)."""
+    d0, d1 = t.SPRAY_FEED_TEE_BOW
     x0, x1, y = t.SPRAY_MANIFOLD_X_L + OD, t.SPRAY_MANIFOLD_X_R - OD, GY + PY
     off, (b0, b1) = t.SPRAY_MANIFOLD_CLIP_WALL, (q - OD for q in t.SPRAY_MANIFOLD_BOW)
     tail = t.SPRAY_MANIFOLD_TAIL - OD
     c = lambda r: [(OD / 2 + 0.05 + r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in range(0, 360, 10)]
 
     def run(r):
-        path = [(x0, y + off), (x0 + b0, y + off), (x0 + b1, y), (x1 - b1, y), (x1 - b0, y + off), (x1, y + off)]
+        path = [(x0, y + off), (x0 + b0, y + off), (x0 + b1, y), *((CX + d, y + bow(CX + d)) for d in (-d1, -d0, d0, d1)), (x1 - b1, y), (x1 - b0, y + off), (x1, y + off)]
         out = [K.hose([(a, b, PZ) for a, b in path], r, 60)]
         for x, a, s in ((x0, 90, 1), (x1, -90, -1)):
             out.append(K.shift(K.turned(c(r), a, a + 180), (x, y + off + OD / 2, PZ)))
@@ -257,7 +257,7 @@ TIES = (t.SPRAY_FEED_HOSE_TIE_S, S_POLE - 55)                                   
 STRAPS = tuple(round(S_TOP + (i + 0.5) * REST / 3) for i in range(3))             # hook-and-loop straps, on the pole
 
 
-def feed_tee(y=GY + PY):
+def feed_tee(y=GY + PY + t.SPRAY_FEED_TEE_OFF):
     n, L = t.SPRAY_FEED_BARB_IN, t.SPRAY_FEED_TEE_L
     core, up = L / 2 - n, t.SPRAY_FEED_TEE_BRANCH
     tee = K.join(K.rod((CX - core, y, PZ), (1, 0, 0), t.SPRAY_FEED_TEE_D / 2, 2 * core), K.rod((CX - L / 2, y, PZ), (1, 0, 0), ID / 2, L),
@@ -269,7 +269,7 @@ def feed_path(lean=LEAN):
     """The hose from the tee to its end short of the hand, as runs of (point, direction), and its least bend radius."""
     a, ball = math.radians(lean), BALL
     u, v = (0.0, math.sin(a), math.cos(a)), (0.0, math.cos(a), -math.sin(a))
-    start = (PY, round(PZ + t.SPRAY_FEED_TEE_BRANCH - BALL_Z, 2))
+    start = (PY + t.SPRAY_FEED_TEE_OFF, round(PZ + t.SPRAY_FEED_TEE_BRANCH - BALL_Z, 2))
     pts, r = spray_hose.curve(start, t.SPRAY_FEED_HOSE_TIE_S, ON_ARM, t.SPRAY_FEED_HOSE_LOOP_L, lean)
     foot = [((CX, GY + start[0], PZ + t.SPRAY_FEED_TEE_BRANCH - t.SPRAY_FEED_BARB_IN), (0.0, 0.0, 1.0))]
     loop = [((CX, ball[1] + y, ball[2] + z), (0.0, math.sin(q), math.cos(q))) for (y, z), q in pts[::2]]
@@ -277,14 +277,14 @@ def feed_path(lean=LEAN):
     loop[0], loop[-1] = (loop[0][0], foot[0][1]), beside(t.SPRAY_FEED_HOSE_TIE_S, ON_ARM)
     foot.append(((*foot[0][0][:2], loop[0][0][2]), foot[0][1]))
     loop[0] = foot[1]
-    q = [beside(S_POLE - 45, ON_ARM), beside(S_POLE - 2, ON_POLE), beside(S_TOP + REST - HOSE_TOP, ON_POLE)]
+    q = [beside(S_POLE - 45, ON_ARM), beside(S_POLE - 2, ON_POLE), beside(S_TOP + REST - t.SPRAY_HOSE_SHORT, ON_POLE)]
     return [foot, loop, [loop[-1], q[0]], q[:2], q[1:]], r
 
 
 def feed_line(lean=LEAN):
     """The hose's center line as close points, (point, direction): the free loop at every point worked out, then its straights."""
     ball, (foot, _, *rest) = BALL, feed_path(lean)[0]
-    pts, _ = spray_hose.curve((PY, round(PZ + t.SPRAY_FEED_TEE_BRANCH - BALL_Z, 2)), t.SPRAY_FEED_HOSE_TIE_S, ON_ARM, t.SPRAY_FEED_HOSE_LOOP_L, lean)
+    pts, _ = spray_hose.curve((PY + t.SPRAY_FEED_TEE_OFF, round(PZ + t.SPRAY_FEED_TEE_BRANCH - BALL_Z, 2)), t.SPRAY_FEED_HOSE_TIE_S, ON_ARM, t.SPRAY_FEED_HOSE_LOOP_L, lean)
     return foot[:1] + [((CX, ball[1] + y, ball[2] + z), (0.0, math.sin(q), math.cos(q))) for (y, z), q in pts] + [run[-1] for run in rest]
 
 

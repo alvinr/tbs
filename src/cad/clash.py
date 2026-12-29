@@ -9,7 +9,7 @@
 
 Intended contacts and clashes waiting for a decision are the lists of contact_rules.py; CONTACTS and WAITING
 add what only the defined parts show. Boxes shortlist the pairs, the common solid decides. Bolts, screws, nuts, washers and rivets are
-tested against the container's corner castings only.
+tested against the container's corner castings only. A coiled hose or cord is also tested against itself.
 """
 import argparse
 import math
@@ -22,7 +22,11 @@ import numpy as np
 
 import container_all as A
 import kernel as K
+import route
 import contact_rules as I
+import electrical_wires_def
+import water_lines_def
+from coil_path import self_gap
 
 BITE = I._PART_BITE_MM                                        # mm: both lists were made at this depth
 CONTACTS = [                                                  # (part, part, why it is meant)
@@ -82,7 +86,6 @@ WAITING = [                                                   # (part, part, dec
     (r"^Solar Panel", r"^Tilt Frame", "decision 104: what the solar panels stand on"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^Arm spring pin", r"^Arm (tube|adapter)", "pressed into its hole through both"),
-    (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
     (r"^(Channel-support strip|H-mullion|Opening-edge channel|Channel → shell)", r"^(Cage rail|H-mullion|Housing arc|Sill band|Header band|Rim angle|Brush holder|Strip brush [14]\b)", MERGE),
     (r"^Brush holder → shell", r"^Opening-edge channel", MERGE),
 ]
@@ -216,6 +219,13 @@ def main():
         show(new, "meant")
     for e in errors:
         print("  not measured:", *e)
+    tangled = False
+    for make in (water_lines_def.spray_hose, electrical_wires_def.circuits, electrical_wires_def.cooler_cord):
+        make()
+    for name, (path, r) in route.COILS.items():
+        gap, p = self_gap(path, r)
+        tangled |= gap < 0
+        print(f"  {name}: {'INTO ITSELF by' if gap < 0 else 'clears itself by'} {abs(gap):.1f}mm at ({', '.join(f'{q:.0f}' for q in p)})")
     if a.both:
         n, pairs, old, e = find(True, a.only, a.jobs)
         print(f"from the old scripts: {n} parts, {pairs} close pairs, {count(old, 'meant')} intended contacts, {count(old, 'waiting')} waiting, {count(old, 'NEW')} new, {len(e)} not measured")
@@ -223,7 +233,7 @@ def main():
         show(old, "waiting")
         if a.all:
             show(old, "meant")
-    raise SystemExit(bool(count(new, "NEW") or errors))
+    raise SystemExit(bool(count(new, "NEW") or errors or tangled))
 
 
 if __name__ == "__main__":

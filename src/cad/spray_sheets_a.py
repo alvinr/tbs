@@ -129,8 +129,8 @@ def sheet2():
     b = s.view(x, y, 124, 178, 1, GY - 62, 10, "B — STEPPED SECTION AT MID-BEAM: BALL JOINT + ARM ON THE\nBEAM CENTER, MANIFOLD AT A JET (1:1)", look="left")
     b.see(["feed-hose", "feed-stripe"], past=CX + 60, fasteners=False, faint=True)
     b.cut(CX, ["joint", "arm"], pull=14, leave=["Ball-joint screw"])
-    jet = "jet-21"
-    b.cut(D.JETS[20], ["beam", "manifold", "water", jet], fasteners=False)
+    jet = "jet-24"
+    b.cut(D.JETS[23], ["beam", "manifold", "water", jet], fasteners=False)
     b.see(["tie-09"], fasteners=False)
     b.cut(CX, ["panel-m", "ground"], fasteners=False)
     b.cut(t.PROC_TRAY_SHIM_XS[2] + 5, ["shim-slope-3"], fasteners=False)
@@ -213,7 +213,7 @@ def sheet1():
     v.lead(op - 60, 1100, x + 238, y + 214, "1780mm\noperator\n(shoes)", color=WATER)
     v.lead(CX + 12, 1450, x + 6, y + 240, "ARM + POLE\n(THROUGH WALKWAY SLIT)", color="#8A6A00", ha="left")
     v.lead(t.BV05_X, t.BV06_Z + 20, x + 108, y + 196, f"BV-06 @ Z={t.BV06_Z}mm\n(1/2\" BALL VALVE)\nWAIST HEIGHT", color=WATER)
-    v.lead(CX - 124, 475, x + 121, y + 104, "1/2\" FLEX HOSE\n→ CENTER FEED\n(4m COILED)", color=HOSE)
+    v.lead(CX - 124, 475, x + 121, y + 104, f"1/2\" FLEX HOSE\n→ CENTER FEED\n({t.SPRAY_BAR_HOSE_M}m, COILED)", color=HOSE)
     v.lead(1100, z - 14, x + 246, y + 48, f"NEAR WALKWAY (PROJECTED, BEHIND THE BAR)", color=GRAY)
     v.lead(430, z - 6, x + 392, y + 48, "LEFT WK", color=GRAY)
     v.lead(-t.WALL_T / 2, 1500, x + 452, y + 270, "CONTAINER\nWALL (X=0)", ha="right", color=GRAY)
@@ -320,6 +320,7 @@ def sheet7():
     straight = [replace(p, key=f"up-{p.key}", solid=K.shift(p.solid, (0, 0, UP))) for p in D.arm(0) + D.feed(0)]
     s = Sheet(7, "DETAIL B — CENTER FEED · NOZZLE · ARM-TUBE HOSE BUNDLING", "FEED 1.5:1 · NOZZLE 2:1 · ARM 1:4", [*parts, *base, *straight], js + tj)
     bz, bt, cz, my = D.ZB + UP, D.ZT + UP, D.PZ + UP, GY + D.PY
+    ty = my + t.SPRAY_FEED_TEE_OFF
 
     x, y, k = 60, 196, 1.5
     v = s.view(x, y, 184 * k, 128 * k, k, GY - 60, 21, "CENTER FEED CONNECTION (×1) — SECTION AT THE BEAM CL, LOOKING ALONG X (1.5:1; fitting sizes est.)", look="left")
@@ -328,23 +329,23 @@ def sheet7():
     v.cut(CX, ["beam", "feed-tee", "feed-hose", "feed-stripe"], fasteners=False)
     v.line([GY - 60, GY + 124], [FM, FM], lw=1.2)
     tip = cz + t.SPRAY_FEED_TEE_BRANCH
-    arrow(v, my + 0.5, tip + 34, my, tip + 4, color="#7FC4F0", lw=1.6)
-    v.dv(x + 176, cz, tip, f"{fmt_mm(t.SPRAY_FEED_TEE_BRANCH)}", ref=my, right=True)
+    arrow(v, ty + 0.5, tip + 34, ty, tip + 4, color="#7FC4F0", lw=1.6)
+    v.dv(x + 176, cz, tip, f"{fmt_mm(t.SPRAY_FEED_TEE_BRANCH)}", ref=ty, right=True)
     L, R = x - 6, x + 184 * k + 4
     v.lead(GY - 32, 146, L, y + 184, "ARM (SHEET 14)", ha="right")
     pin = P.move((CX, GY, D.BALL_Z + UP), D.U, D.S_PIN)
     v.lead(pin[1] - 2, pin[2], L, y + 158, f"{t.SPRAY_ARM_PIN_D} × {t.SPRAY_ARM_PIN_L}mm\nSPRING PIN", ha="right")
-    v.lead(GY - 21, cz + 8, L, y + 84, "NYLON TIE BEYOND\n(±104mm OFF CL)", ha="right")
+    v.lead(GY - 21, cz + 8, L, y + 84, f"NYLON TIE BEYOND\n(±{fmt_mm(t.SPRAY_MANIFOLD_TIE_X0)} OFF CL)", ha="right")
     v.lead(GY - 19, bz + 6, L, y + 40, "1½×1½×0.062in\n304-SS square", ha="right")
     v.lead(GY - 14, bt + 8, L, y + 120, "igus GFSM-10\nBALL JOINT\n4× #10 SELF-DRILLERS\n→ BEAM TOP", ha="right")
-    v.lead(my + 12, tip + 30, x + 186, y + 160, "1/2in BRAIDED SUPPLY HOSE (FROM BV-06),\nSTRAIGHT DOWN ONTO THE TEE", color=HOSE)
-    v.lead(my + 8, cz - 13, x + 186, y + 26, "3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH UP")
+    v.lead(ty + 12, tip + 30, x + 186, y + 160, "1/2in BRAIDED SUPPLY HOSE (FROM BV-06),\nSTRAIGHT DOWN ONTO THE TEE", color=HOSE)
+    v.lead(ty + 8, cz - 13, x + 186, y + 26, f"3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH UP;\nBODY ON THE BEAM, PIPE\nBOWS {fmt_mm(round(t.SPRAY_FEED_TEE_OFF))} ROUND IT")
     v.text(GY + 100, FM + 3, "TRAY FLOOR", color=GRAY)
 
     x, y, k = 112, 44, 2
     n = s.view(x, y, 88 * k, 62 * k, k, GY - 24, FL - 5, "NOZZLE CONNECTION — SECTION AT A JET, LOOKING ALONG X (2:1; TYP. ×40; JET SIZES FROM ITS PHOTO)", look="left")
-    n.cut(D.JETS[20], ["beam", "manifold", "water", "jet-21"], fasteners=False)
-    n.cut(D.JETS[20], ["panel-m"], fasteners=False)
+    n.cut(D.JETS[23], ["beam", "manifold", "water", "jet-24"], fasteners=False)
+    n.cut(D.JETS[23], ["panel-m"], fasteners=False)
     jy, jz = my + t.SPRAY_JET_Y_OFF, cz
     fan(n, jy, jz, FM, edge=True)
     jet_thread(n, my + D.OD / 2, cz, False)
@@ -456,7 +457,7 @@ def sheet5():
     v.lead(end + 6, GY + 36, x - 16, y + 196, "304 CHEEK ×2 —\n2× M5 THROUGH-BOLTS\n+ 4× M5 WING BOLTS", ha="right")
     v.lead(end + 226, GY + D.PY + 6, x + 196, y + 206, f"{BEAM}\n+ SIDE 3/4\" LDPE MANIFOLD")
     first, tie = t.spray_manifold_tie_xs()[:2]
-    v.lead(tie, GY - 16, x + 196, y + 86, f"NYLON TIE ×{t.SPRAY_MANIFOLD_TIES - 2} @ {fmt_mm(t.SPRAY_MANIFOLD_TIE_PITCH)}\n+ 2 END TIES (SHEET 9)")
+    v.lead(tie, GY - 16, x + 196, y + 86, f"NYLON TIE ×{t.SPRAY_MANIFOLD_TIES - 4} @ {fmt_mm(t.SPRAY_MANIFOLD_TIE_PITCH)}\n+ 2 BY THE TEE + 2 END TIES (SHEET 9)")
     v.lead(first, GY - 22, x + 128, y + 66, "END TIE, between the pipe's\nclamp and the end jet")
     v.dh(t.SPRAY_MANIFOLD_X_L, first, y + 258, fmt_mm(t.SPRAY_MANIFOLD_TIE_END), ref=(GY + 30, GY + D.PY + 14))
     jet_tail(v, D.JETS[0])

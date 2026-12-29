@@ -34,7 +34,6 @@ def tap(swing=False):
 
 
 BV05 = (t.BV05_X, WALL_YD, t.BV05_Z)
-SPRAY_TOP_Z = 1000                                           # the riser's top elbow, where the coiled spray hose starts
 PIPE_IN = 33                                                 # a pipe's end from the selector's center, threaded into its port
 BAND_PITCH = 2 * BAND                                        # brown bands on a line that carries either water
 
@@ -60,6 +59,6 @@ def spray():
     acc = (t.PWP_ACC2_X - t.ACC_D / 2 - bought.ACC_PORT_L, lane, t.PWP_ACC2_Z0 + bought.ACC_PORT_Z)
     fresh = Route("bv05-fresh", "BV-05 fresh supply (trunk -> selector)", [(x, y, TRUNK_Z), (x, y, z - port)], color=t.C_PIPE_FRESH, bend=t.PVC40_EL90_G["1/2"], **half)
     used = Route("bv05-used", "ACC-02 -> BV-05 (recycled spray)", [acc, (run, *acc[1:]), (run, lane, z), (run, y, z), (x + port, y, z)], color=t.C_PIPE_RECYCLE, bend=t.PVC40_EL90_G["1/2"], **half)
-    up = Route("bv06-riser", "BV-05 -> BV-06 (up the pinhole wall)", [(x, y, z + port), (x, y, SPRAY_TOP_Z), (x, y + 2 * HALF, SPRAY_TOP_Z)], color=t.C_PIPE_FRESH, **half)
+    up = Route("bv06-riser", "BV-05 -> BV-06 (up the pinhole wall)", [(x, y, z + port), (x, y, t.SPRAY_HOSE_TOP_Z), (x, y + 2 * HALF, t.SPRAY_HOSE_TOP_Z)], color=t.C_PIPE_FRESH, **half)
     return (bought.put("tee-half", None, *TEE[:2], x=TEE[2], z=TEE[3]) + fresh.parts() + used.parts() + up.parts() + bands(up) + bought.put("valve-3way-half", "bv-05", "3W-BV-05 (Blue/Brown selector)", BV05, x=(1, 0, 0), y=OUT)
             + bought.put("valve-v050fp-supply", "bv-06", "BV-06 (spray on/off)", (x, y, t.BV06_Z), z=UP, y=OUT))

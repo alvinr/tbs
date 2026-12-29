@@ -52,7 +52,7 @@ from tbs_constants import (SPRAY_CARRIAGE_AXLE_D, SPRAY_CARRIAGE_AXLE_L, SPRAY_C
 from tbs_constants import (SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_END_IN, SPRAY_MANIFOLD_END_CLR,
                            SPRAY_MANIFOLD_FOLD_L, SPRAY_MANIFOLD_CLIP_T, SPRAY_MANIFOLD_CLIP_WALL, SPRAY_MANIFOLD_TAIL, SPRAY_MANIFOLD_CUT_L, SPRAY_NOZZLE_X_L, SPRAY_NOZZLE_END_INSET,
                            SPRAY_MANIFOLD_TIES, SPRAY_MANIFOLD_TIES_SIDE, SPRAY_MANIFOLD_TIE_PITCH,
-                           SPRAY_MANIFOLD_TIE_X0, SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T, SPRAY_MANIFOLD_TIE_L,
+                           SPRAY_MANIFOLD_TIE_X0, SPRAY_BAR_HOSE_M, SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T, SPRAY_MANIFOLD_TIE_L,
                            spray_manifold_tie_xs, spray_tie_loop, SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID,
                            SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D, SPRAY_FEED_TEE_BRANCH, SPRAY_FEED_BARB_IN,
                            SPRAY_FEED_STUB_L, SPRAY_FEED_ELBOW_LEG, SPRAY_FEED_ELBOW_D, SPRAY_FEED_ELBOW_Y)
@@ -420,7 +420,7 @@ def draw_sheet1():
     ax.plot(hose_xs, hose_zs, color=C_HOSE, lw=2.0, alpha=0.7, zorder=11)
 
     ax.text(pole_x + 25, bv_z - 60,
-            "1/2\" FLEX HOSE\n-> CENTER FEED\n(4m COILED)",
+            f"1/2\" FLEX HOSE\n-> CENTER FEED\n({SPRAY_BAR_HOSE_M}m, COILED)",
             ha="left", va="top", fontsize=4.5, color=C_HOSE, **FONT, zorder=15)
 
     # ── Single center-feed inlet (½" barbed tee) into the manifold center ──
@@ -1468,7 +1468,7 @@ def draw_sheet5():
     y_m = wing_out + 14
     tie1 = bx0 + spray_manifold_tie_xs()[1] - SPRAY_BEAM_X_L
     leader(ax_w, tie1, -BEAM_W / 2 - SPRAY_MANIFOLD_TIE_T, tie1 + 20, -BEAM_W / 2 - 34,
-           f"NYLON TIE ×{SPRAY_MANIFOLD_TIES - 2} @ {fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)}\n+ 2 END TIES (SHEET 9)", fs=5, color=C_TIE,
+           f"NYLON TIE ×{SPRAY_MANIFOLD_TIES - 4} @ {fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)}\n+ 2 BY THE TEE + 2 END TIES (SHEET 9)", fs=5, color=C_TIE,
            font=FONT, zorder=20)
     for xw, y0w in ((wx0, wing_out), (wx1, wing_out), (apex_x, BEAM_W / 2 + 2 * POLY_OD)):
         ax_w.plot([xw, xw], [y0w, y_m + 18], **WIT)
@@ -2252,7 +2252,7 @@ def draw_sheet9():
     draw_dim_h(ax, sx(0), sx(TIES[0]), sz(bz_bot - 540), f"{fmt_mm(TIES[0])}  (1ST PITCH TIE)", fs=6.3, font=FONT, above=False)
     ax.plot([sx(TIES[1]), sx(TIES[1])], [sz(mz - POLY / 2 - 4), sz(bz_bot - 660)], **WIT)
     draw_dim_h(ax, sx(TIES[0]), sx(TIES[1]), sz(bz_bot - 640),
-               f"{fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {SPRAY_MANIFOLD_TIES - 2} TIES, MID-GAP BETWEEN NOZZLES; + 2 END TIES)", fs=6.3, font=FONT, above=False)
+               f"{fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {SPRAY_MANIFOLD_TIES - 4} TIES, MID-GAP BETWEEN NOZZLES; + 2 BY THE TEE + 2 END TIES)", fs=6.3, font=FONT, above=False)
     ax.plot([sx(TIES[-1]), sx(TIES[-1])], [sz(mz - POLY / 2 - 4), sz(bz_bot - 460)], **WIT)
     draw_dim_h(ax, sx(TIES[-1]), sx(HALF), sz(bz_bot - 440), f"{fmt_mm(SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)", fs=6.0, font=FONT, above=False)
     # single center feed callout
@@ -2317,7 +2317,7 @@ def draw_sheet9():
         "4. cut length (overall) .... ±1.5mm",
         "5. beam: 304 SS 1½×1½×0.062in sq. tube — both ends OPEN, flush with the carriages",
         f"6. manifold: 3/4\" LDPE ({fmt_dia(POLY)}/{fmt_dia(SPRAY_BAR_POLY_ID)}), cut {fmt_mm(SPRAY_MANIFOLD_CUT_L)} — fold-back ends, figure-8 clamps",
-        f"7. manifold held to the beam by {SPRAY_MANIFOLD_TIES} nylon ties ({fmt_in(SPRAY_MANIFOLD_TIE_L)}; {SPRAY_MANIFOLD_TIES - 2} at pitch, 1 at each end), head on the outboard face",
+        f"7. manifold held to the beam by {SPRAY_MANIFOLD_TIES} nylon ties ({fmt_in(SPRAY_MANIFOLD_TIE_L)}; {SPRAY_MANIFOLD_TIES - 4} at pitch, 1 each side of the tee, 1 at each end), head on the outboard face",
         f"8. NO beam-wall drilling — the jets screw into the EXTERNAL manifold (10-32); jet holes: start at {fmt_dia(SPRAY_JET_HOLE_D)}, the bench test settles the size",
         f"9. pre-camber: cold-set {fmt_mm(SPRAY_BEAM_CAMBER)} UP at mid-span · BENCH ACCEPT "
         f"{fmt_mm(SPRAY_BEAM_BENCH_RISE)} ±{fmt_mm(SPRAY_BEAM_CAMBER_TOL)} rise — PRE-CAMBER detail",

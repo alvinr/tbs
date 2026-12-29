@@ -384,6 +384,16 @@ spray_manifold_tie_pitch_mm:
   owner: processing-tray-and-spray-bar.md
 # Spray manifold true size (DripDepot 3552), clamp/wing footprint, camber, saddle blank (processing-tray §3, Sheets 9/12/13).
 # INJECTION-ONLY — small numbers, filled only where a placeholder marks them.
+spray_manifold_tie_x0_mm:
+  constant: SPRAY_MANIFOLD_TIE_X0
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_bar_hose_m:
+  constant: SPRAY_BAR_HOSE_M
+  unit: m
+  owner: processing-tray-and-spray-bar.md
+
 spray_manifold_tie_loop_mm:
   constant: SPRAY_MANIFOLD_TIE_LOOP
   unit: mm

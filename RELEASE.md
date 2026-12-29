@@ -98,6 +98,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- The construction page opens its 3D model on Phase 5 with every step in place (`&step=last` in the viewer's address), and *Next step* goes on from wherever the slider stands. The labels on parts that move, in the film plane, disc holder and classroom camera models, now say double-click, which is what the viewer needs.
 - **Publish script:** no longer checks the retired SketchUp files against their scripts. It checks the site's own 3D models instead: a model out of date, or a page that opens a model or scene that doesn't exist, stops the publish.
 - **The 3D models on the site are the project's own.** The 11 pages that showed a Sketchfab model now open the same model in the viewer in `docs/models3d/`, on the same scene, with a full-screen link; moving parts have a button and a slider. The brochure leaves the new frames out. `lint.py --verify-web` checks that every model matches its definitions and that every page opens a model and a scene that exist; `publish.sh` runs it and stops a deploy on a fault.
 - **Old drawing scripts trimmed:** the electrical, film plane, IBC frame, plywood and water scripts keep only the seven sheets with no part geometry, 9,200 lines fewer. Electrical Sheets 1 and 7 now count 14 sheets in the set.

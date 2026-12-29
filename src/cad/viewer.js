@@ -80,10 +80,10 @@ for(const m of H.motions){const h=document.createElement('h2'), b=document.creat
    else if(p.fit)n.fade=x; else{n.lift=p.lift*Math.min(1,x/.6); n.fade=1-Math.max(0,x-.6)/.4; if(x>=1)n.fade=0}});
   say.textContent=v<=0?'Deployed':v>=1?'Transport':now<0?'':back?`Step ${steps.length-now} of ${steps.length}: ${steps[now].back}`:`Step ${now+1} of ${steps.length}: ${steps[now].text}`};
  const box=document.createElement('div'), say2=document.createElement('div'); say2.className='say';
- let i=0,run=0,at=m.stops[0]; const set=v=>{if(v!==at)back=v<at; at=v; if(steps)staged(v); else st[m.key]=v; if(build)say2.textContent=`Step ${m.stops.filter(q=>q<=v+1e-6).length} of ${m.stops.length}`; r.value=v; locks(); pose()}; r.oninput=()=>{run++;set(+r.value)};
+ let i=0,run=0,at=m.stops[0]; const set=v=>{if(v!==at)back=v<at; at=v; if(steps)staged(v); else st[m.key]=v; if(build)i=m.stops.filter(q=>q<=v+1e-6).length-1,say2.textContent=`Step ${m.stops.filter(q=>q<=v+1e-6).length} of ${m.stops.length}`; r.value=v; locks(); pose()}; r.oninput=()=>{run++;set(+r.value)};
  b.onclick=()=>{i=(i+1)%m.stops.length; if(m.stops[i]===at)i=(i+1)%m.stops.length; const a=at,z=m.stops[i],ms=steps?total*1000*Math.abs(z-a):1200,id=++run; if(matchMedia('(prefers-reduced-motion: reduce)').matches)return set(z); const t0=performance.now(); const f=t=>{if(id!==run)return; const k=Math.min(1,(t-t0)/ms); set(a+(z-a)*(steps?k:k*k*(3-2*k))); if(k<1)requestAnimationFrame(f)}; requestAnimationFrame(f)};
  box.append(h,b,r); $('motions').append(box); if(steps){say.className='say';box.append(say);staged(at)} if(build){box.append(say2);set(at)} const why=document.createElement('div'); why.className='why'; box.append(why);
- const under=k=>{for(;k!==null&&k!==undefined;k=H.nodes[k].parent)if(k===m.node||keyed.includes(k))return true}; go.push([m,b,set,r,()=>run++,()=>at,why,box,meshes.filter(o=>under(o.userData.node))]);}
+ const under=k=>{for(;k!==null&&k!==undefined;k=H.nodes[k].parent)if(k===m.node||keyed.includes(k))return true}; go.push([m,b,set,r,()=>run++,()=>at,why,box,meshes.filter(o=>under(o.userData.node)),build]);}
 locks();
 const nodeUp=k=>{while(k!==null&&k!==undefined){const g=go.find(g=>g[0].node===k||MV.concat('hidden').some(a=>H.nodes[k][a]?.includes('"'+g[0].key+'"'))); if(g)return g; k=H.nodes[k].parent}};
 
@@ -111,6 +111,7 @@ R.domElement.addEventListener('click',e=>{if(Math.hypot(e.clientX-dn[0],e.client
  if(k){const p=k.part; hi=new THREE.Mesh(geo([p])[0],hot); k.mesh.parent.add(hi); $('info').textContent=`${p[0]}\n${p[1]}\n${p[10].join(' × ')}mm   ${p[11]} cm³`; $('info').style.whiteSpace='pre-wrap'} draw()});
 R.domElement.addEventListener('dblclick',e=>{const k=hit(e), g=k&&nodeUp(k.node); if(g)g[1].click()});
 const first=Q.get('scene')||H.scene; $('scene').value=H.scenes[first]?first:H.scene; fit(); show($('scene').value); cut();
+if(Q.get('step')==='last')for(const g of go)if(g[9]&&!g[7].hidden)g[2](g[0].stops.at(-1));
 $('info').textContent='Drag to orbit, right-drag to pan, scroll to zoom. Click a part for its name and size.'+(H.motions.length?' Double-click a moving part to animate it.':'');
 document.body.dataset.ready=1; window.__v={THREE,go,st,meshes,nodes,cam,show,seen,H,calls:()=>R.info.render.calls};
 })().catch(e=>{document.getElementById('info').textContent='Viewer failed: '+e.message;document.body.className='';throw e});

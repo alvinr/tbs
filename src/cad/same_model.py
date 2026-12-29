@@ -98,6 +98,8 @@ ACCEPTED["electrical"][:0] = [LIGHTS, ("moved", r"Panel light", LIGHTS[2]), GROU
 for _whole in ("overview", "construction"):
     ACCEPTED[_whole].insert(0, GROUND)
 ACCEPTED["film-plane-mechanism"].append(STOP)
+for _moving in ("mini-tbs", "pinhole-disc-holder"):
+    ACCEPTED.setdefault(_moving, []).append(("label|moved", r"(?i)double-click|\bclick(:| the ring)", "the viewer moves a part on a double-click, SketchUp on one"))
 
 
 def facts(p, nodes):

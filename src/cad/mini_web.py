@@ -58,9 +58,9 @@ def model():
 
     say = lambda at, text, lead: M.label(at, text, lead, "Labels")                # noqa: E731
     say((1, D.CY, D.PZ + 25), f"PINHOLE  Ø{m.PH_D}mm  (f/{m.F_NO})", (-70, -110, 80))
-    say((shutter[0] + 1, *shutter[1:]), "SHUTTER\n(click: lift to expose)", (-110, -140, 130))
-    say((fold[0] - 2.5, fold[1], fold[2] + m.PANEL_H), "FILM-PLANE PANEL\n(click: fold down / up)", (40, -150, 120))
-    say((m.BOX_D + m.PREP_D / 2, D.CY, m.BOX_H), "PREP-BOX TOP FLAPS\n(flaps-up; click: open to extract)", (110, -120, 140))
+    say((shutter[0] + 1, *shutter[1:]), "SHUTTER\n(double-click: lift to expose)", (-110, -140, 130))
+    say((fold[0] - 2.5, fold[1], fold[2] + m.PANEL_H), "FILM-PLANE PANEL\n(double-click: fold down / up)", (40, -150, 120))
+    say((m.BOX_D + m.PREP_D / 2, D.CY, m.BOX_H), "PREP-BOX TOP FLAPS\n(flaps-up; double-click: open to extract)", (110, -120, 140))
     say(((m.TOTAL_D - m.WALL_T) / 2, D.CY, m.BOX_H), "TWO CARDBOARD BOXES\n(joined with grey tape)", (-90, 150, 190))
     say((m.TOTAL_D + D.SLEEVE_L, D.ARMS[0], m.BOX_H / 2), "ARM SLEEVES\n(coat in the dark)", (130, -90, 90))
     say((m.BOX_D / 2, D.CY, D.PZ), "LIGHT CONE\n(pinhole → paper)", (-40, -150, 60))

@@ -117,7 +117,7 @@ def corner_demo(m, tag):
     m.add(f"Panel tilt {tag}", on, *copies(r"frame-fr-(bottom|top|left|right|acm)", d, ((x[0], -FAR, z[0]), (x[1], FAR, z[1]))), top=top)
     way = "purple X" if swing else "green Z"
     m.label((c.cx + (DEMO_X - c.cx if swing else 0) + c.cin * 420, t.FP_Y + 500, c.fz + c.sz * 520),
-            f"CLICK {tag}: 1st click {'swings' if swing else 'tilts'} toward the PINHOLE, 2nd toward the FAR WALL — the {way} slider foreshortens the SAME both ways",
+            f"DOUBLE-CLICK {tag}: the 1st {'swings' if swing else 'tilts'} it toward the PINHOLE, the 2nd toward the FAR WALL — the {way} slider foreshortens the SAME both ways",
             (c.cin * 300, -400, c.sz * 300), on, full=True)
 
 
@@ -146,7 +146,7 @@ def plane_demo(m, mode, tilt, swing, say):
             node = f"Plane {name} {mode} {n}"
             m.hinge(node, (0, 0, 0), {"_name": f"Plane{name}{mode}{n}"} | {e: 0.0 for e in axes} | {f"_{e}_formula": go[e] for e in axes}, top)
             m.add(node, on, *copies(f"{tag}-{group}-", (0, MID - D.PARK, 0)), D.RHO, top=top)
-    m.label((CX, MID + 300, t.FP_FRAME_Z1 + 150), f"CLICK: {say} — the joints slide on their ways, each carriage rolls on its rail", (300, -300, 300), on, full=True)
+    m.label((CX, MID + 300, t.FP_FRAME_Z1 + 150), f"DOUBLE-CLICK: {say} — the joints slide on their ways, each carriage rolls on its rail", (300, -300, 300), on, full=True)
 
 
 def full_rails():

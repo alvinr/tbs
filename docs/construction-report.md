@@ -174,15 +174,15 @@ as the Overview 3D model, staged by install order:
   install order, so the assembly can be watched building up and the sequence checked for
   trapped work / access conflicts before the real build.
 
-Each phase scene opens showing only its first step; **Next step** or the slider brings in the
-next in install order (drag to orbit, scroll to zoom). Model-generation internals are documented in
+The model opens on Phase 5 with every step in place; the other phases open on their first step.
+**Next step** or the slider brings in the next in install order (drag to orbit, scroll to zoom). Model-generation internals are documented in
 [component-dependency-map.md](component-dependency-map.md) §3.1 (the `construction` model row).
 
 <!-- brochure:skip -->
 <div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
-  <iframe title="TBS-001 build sequence, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=construction&amp;scene=Phase%205%20%E2%80%94%20Photo%20System&amp;embed"></iframe>
+  <iframe title="TBS-001 build sequence, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=construction&amp;scene=Phase%205%20%E2%80%94%20Photo%20System&amp;step=last&amp;embed"></iframe>
 </div>
-<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=construction&amp;scene=Phase%205%20%E2%80%94%20Photo%20System" target="_blank">Open the model full screen</a></p>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=construction&amp;scene=Phase%205%20%E2%80%94%20Photo%20System&amp;step=last" target="_blank">Open the model full screen</a></p>
 <!-- brochure:endskip -->
 
 

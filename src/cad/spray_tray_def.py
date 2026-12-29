@@ -197,10 +197,15 @@ def build():
 
 
 def bath(alpha=0.45):
-    """The chemistry in the tray, 8mm below the rim: shown in the 3D models, never drawn."""
-    x0, y0, x1, y1, s = t.PROC_TRAY_X_L, t.PROC_TRAY_YD_NEAR, t.PROC_TRAY_X_R, t.PROC_TRAY_YD_FAR, 2
-    z = t.tray_floor_z((x0 + x1) / 2, (y0 + y1) / 2)
-    return Part("bath", "Chemistry Bath", K.box(x0 + s, y0 + s, z, x1 - x0 - 2 * s, y1 - y0 - 2 * s, t.PROC_TRAY_RIM - t.SPRAY_BAR_TRAY_FLOOR - 8), None, "", "#2E6FA0", make="context", alpha=alpha)
+    """The chemistry in the tray, level across all three panels, over the floor and down the step into the gutter and the well: shown in the 3D models."""
+    z = t.tray_floor_z((XL + XR) / 2, (YN + YF) / 2) + RIM - TS - 8
+    level, up = lambda x, y: z, lambda f, mid: lambda x, y: f(x, y, mid) + 0.2      # just off the sheet, or the two faces flicker  # noqa: E731
+    cuts, out = [XL + TS, SEAMS[0][1], SEAMS[1][0], XR - TS], []
+    for k, (a, b) in enumerate(zip(cuts, cuts[1:])):
+        edge = (YG if k == 1 else YE) - TS
+        out += [between(breaks(a, b), [edge, YG, YB, YF - TS], up(floor, k == 1), level), between(breaks(a, b), [YN + TS, edge], up(gutter, k == 1), level)]
+    out.append(K.box(W0 + TS, YN + TS, TS + 0.2, W1 - W0 - 2 * TS, YG - YN - 2 * TS, 20))
+    return Part("bath", "Chemistry Bath", K.join(*out), None, "", "#2E6FA0", make="context", alpha=alpha)
 
 
 # ── the same three panels before forming, laid up as the pan with the rims folded flat ──

@@ -144,7 +144,7 @@ def components():
 
 
 GROUPS = (panel, drum, walkway, totes, shell)
-WHOLE = {"Film Plane Mechanism": film, "Pinhole Assembly": lambda: of(EW.disc_def, EW.disc()), "Spray Bar": lambda: of(S, S.build()), "Chemistry Shelf": lambda: of(SH, SH.build()), "Cargo Doors": lambda: ([p for p in of(C, C.build("folded"))[0] if p.key.startswith("door-")], [])}
+WHOLE = {"Film Plane Mechanism": film, "Pinhole Assembly": lambda: of(EW.disc_def, EW.disc()), "Spray Bar": lambda: of(S, S.parked()), "Chemistry Shelf": lambda: of(SH, SH.build()), "Cargo Doors": lambda: ([p for p in of(C, C.build("folded"))[0] if p.key.startswith("door-")], [])}
 
 
 @lru_cache(None)

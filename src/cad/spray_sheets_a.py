@@ -34,18 +34,6 @@ def bar(skip=(), floor=FL, yd=GY):
     return [p for p in parts if not p.key.startswith(tuple(skip) or "?")], js
 
 
-def on_slope(parts, js):
-    """The bar tipped with the tray's fall, so its near and far wheels both stand on the floor."""
-    a = math.atan(t.PROC_TRAY_SLOPE)
-    m, c = ((1, 0, 0), (0, math.cos(a), -math.sin(a)), (0, math.sin(a), math.cos(a))), (CX, GY, FL)
-    spot = lambda q: tuple(c[i] + sum(m[i][k] * (q[k] - c[k]) for k in range(3)) for i in range(3))              # noqa: E731
-    for p in parts:
-        p.solid, p.blank = K.place(p.solid, m, c, c), None
-    for j in js:
-        j.solid, j.at = K.place(j.solid, m, c, c), spot(j.at)
-    return parts, js
-
-
 def tray(*only):
     parts, js = T.build()
     keep = [p for p in parts if p.key.startswith(only or "")]
@@ -91,7 +79,7 @@ def broken(v, x, z0, z1):
 
 # ── 2 ──
 def sheet2():
-    parts, js = on_slope(*bar())
+    parts, js = D.on_slope(*bar(), (CX, GY, FL))
     base, tj = tray("panel-r", "panel-m", "shim-slope-5", "shim-slope-3", "shim-gutter")
     deck, _ = P.beside(W.build(), "deck-near-widened")
     wall = block("wall", "Pinhole wall", K.box(CX - 200, -t.WALL_T, 0, 400, t.WALL_T, 1500), "#C9C9C9")

@@ -95,7 +95,7 @@ const ink=$('leaders').getContext('2d'), STEP=[]; for(let y=0;y<=44;y++)for(cons
 const labels=()=>{const w=innerWidth,h=innerHeight,put=[],said=new Set(); ink.canvas.width=w; ink.canvas.height=h; ink.strokeStyle=ink.fillStyle='#1a1a1a'; ink.lineWidth=1;
  for(const l of labs){const p=l.b.clone().project(cam), show=on[l.tag]&&p.z<1&&!said.has(l.text); l.e.style.display=show?'':'none'; if(show){said.add(l.text); put.push({l,x:(p.x+1)*w/2,y:(1-p.y)*h/2})}}
  for(const p of put){p.w=p.l.e.offsetWidth; p.h=p.l.e.offsetHeight} put.sort((a,b)=>a.y-b.y);
- const u=$('ui').getBoundingClientRect(), done=[{x:(u.left+u.right)/2,y:(u.top+u.bottom)/2,w:u.width,h:u.height}];
+ const done=['ui','credit'].map(q=>$(q).getBoundingClientRect()).map(u=>({x:(u.left+u.right)/2,y:(u.top+u.bottom)/2,w:u.width,h:u.height}));
  for(const p of put){const X=p.x,Y=p.y; for(const [i,j] of STEP){p.x=Math.max(p.w/2+4,Math.min(w-p.w/2-4,X+i*p.w)); p.y=Y+j*9; if(p.y<p.h/2+2||p.y>h-p.h/2-2)continue;
    if(done.every(q=>Math.abs(p.x-q.x)>=(p.w+q.w)/2+4||Math.abs(p.y-q.y)>=(p.h+q.h)/2+3))break}
   done.push(p); p.l.e.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-50%)`; const a=p.l.a.clone().project(cam), ax=(a.x+1)*w/2, ay=(1-a.y)*h/2;

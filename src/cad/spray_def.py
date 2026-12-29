@@ -404,6 +404,24 @@ def at(parts, js, yd=GY, floor=FLOOR):
     return parts, js
 
 
+def on_slope(parts, js, about, to=None, stay="?"):
+    """The bar tipped with the tray's fall about a point, so its near and far wheels both stand on the floor; `to` is where that point lands."""
+    a = math.atan(t.PROC_TRAY_SLOPE)
+    m, to = ((1, 0, 0), (0, math.cos(a), -math.sin(a)), (0, math.sin(a), math.cos(a))), to or about
+    spot = lambda q: tuple(to[i] + sum(m[i][k] * (q[k] - about[k]) for k in range(3)) for i in range(3))              # noqa: E731
+    for p in parts:
+        if not p.key.startswith(stay):
+            p.solid, p.blank = K.place(p.solid, m, about, to), None
+    for j in js:
+        j.solid, j.at = K.place(j.solid, m, about, to), spot(j.at)
+    return parts, js
+
+
+def parked():
+    """The bar as the 3D models show it, all four wheels on the sloped floor; the arm on its ball and the hose stay as they meet the hose from the wall."""
+    return on_slope(*build(), (CX, GY, FLOOR), (CX, GY, t.tray_floor_z(CX, GY)), ("arm-", "joint-stud", "feed-hose", "feed-stripe"))
+
+
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
 SWAP = {"old": r"Spray Beam |Side Poly Manifold|Water in Manifold|Manifold (Fold-Back|Figure-8|Tie)|Nozzle (Tail|Body)|Carriage Wing [LR]|Wheel [LR]$|Axle (Pin 10mm|Pin head|Saddle)|Cheek |Crush Tube|"
                r"Pole Mount Flange|Flange S|Ball-Joint (Housing|Stud)|Arm (M10|Adapter|Tube|Clamp)|Telescoping Pole|Pole Handle|Feed Hose|Center Feed|Zip Tie",

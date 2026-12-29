@@ -22,7 +22,7 @@ def floor_strip():
 
 def model():
     m = Model("Spraybar Model", TAGS)
-    P, J = S.build()
+    P, J = S.parked()
     m.add("Spray Beam", "Beam", *pick(P, J, r"beam|manifold|water|clamp-|jet-|tie-|feed-tee"), S.P.RHO)
     m.add("Wheel Carriage L", "Carriage L", *pick(P, J, r"cl-"), S.P.RHO)
     m.add("Wheel Carriage R", "Carriage R", *pick(P, J, r"cr-"), S.P.RHO)

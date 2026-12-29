@@ -43,7 +43,7 @@ def model():
     m.add("Film-plane support beams", "Film Plane", P + FW.lock_arrows(J), J, F.RHO, faint=FAINT)
     P, J = TR.build()
     m.add("Processing tray (ghost)", "Processing Tray", [TR.bath(), *P], J, TR.P.RHO, faint=FAINT)
-    m.add("Spray Bar", "Spray Bar", *S.build(), S.P.RHO)
+    m.add("Spray Bar", "Spray Bar", *S.parked(), S.P.RHO)
     totes = TOTE.totes()
     pale = [p for p in totes if re.search(r"bottle$|pallet", p.name)]
     m.add("IBC Tanks (full)", "IBC", pale, faint=FAINT)

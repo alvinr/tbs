@@ -1506,8 +1506,8 @@ def gate_label_leaders() -> tuple[bool, list[str]]:
 def gate_power_panel_layout() -> tuple[bool, list[str]]:
     """The external power panel's face layout has ONE source (tbs_constants PP_*). The 3D model (generate_electrical_model)
     and both fabrication sheets (Electrical Sheets 6 + 8) must draw every device where those constants put it: builds
-    the 3D panel in-process and compares each device center (±0.5mm), and fails a sheet that re-types a layout literal
-    instead of reading PP_* (how the three copies drifted apart before 2026-12-08)."""
+    the 3D panel in-process and compares each device center (±0.5mm), fails when the definition those sheets are cut from, or the
+    sheets, stop reading a device's PP_*, and fails a sheet that re-types a layout literal instead of reading PP_* (how the three copies drifted apart before 2026-12-08)."""
     import re
     sys.path[:0] = [_MODELS]
     import tbs_constants as t
@@ -1544,6 +1544,10 @@ def gate_power_panel_layout() -> tuple[bool, list[str]]:
               (got["WR duplex in-use cover"][1] + got["WR duplex in-use cover"][3] / 2)
         if gap < t.PP_COVER_GAP - 0.5:
             msgs.append(f"inlet/outlet covers only {gap:.1f}mm apart (PP_COVER_GAP {t.PP_COVER_GAP}mm)")
+    for f in ("electrical_def.py", "electrical_sheets_b.py"):              # the panel's definition, and Sheets 6 + 8 cut from it
+        src = open(os.path.join(ROOT, "src", "cad", f), encoding="utf-8").read()
+        msgs += [f"src/cad/{f} no longer reads {name} — place every device from PP_*"
+                 for name in ("PP_INLET", "PP_DUPLEX", "PP_ESTOP_XY", "PP_MC4_XS", "PP_MC4_ZS") if not re.search(rf"\bt\.{name}\b", src)]
     src = open(os.path.join(ROOT, "src", "generators", "generate_electrical_diagram.py"), encoding="utf-8").read()
     for var in ("_MC4_X", "_NEMA_X", "_DUP_X", "_EST_X", "MC4_X", "NEMA_X", "DT_X", "ESTOP_X"):
         for m in re.finditer(rf"^\s*{var}\b[^=\n]*=\s*([^#\n]*)", src, re.M):

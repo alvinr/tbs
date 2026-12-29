@@ -15,10 +15,7 @@ LOW, keeping the torso band clear.  Includes the (widened) near-walkway deck and
 """
 import sys, os, argparse
 sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) for q in ("cad", "generators")]
-from skid_at_old import (ACC2_DROP_CLIP_Z, ACC2_X, ACC2_Z0, ACC_CRADLE_SLOT, BV04_Z, BV05_DROP_X, DIST_BLOCK_X, DIST_BLOCK_Z, DROP_YD, DV01_CX, DV01_CY, DV01_CZ, EDGE_CLIP_FOOT,  # noqa: E402, F401
-                     FEED_PART_NAMES, P04_BODY_X, P04_DROP_X, PUMP_RUN_NAMES, PUMP_WIRE_R, SKID_CLIP_YD, SKID_FACE_YD, SPRAY_HOSE_PTS, SROW_YD, SROW_Z0, SV01_CZ,
-                     SV01_DROP_DX, SV01_X, SV01_Y, TAP_YD, TRUNK_CLIP_XS, dist_block_box, feed_parts, p04_suction_pts, pump_clips, pump_routes, skid_block_clips,
-                     skid_blocks)
+from skid_at_old import ACC2_DROP_CLIP_Z, ACC2_X, ACC2_Z0, ACC_CRADLE_SLOT, BV04_Z, BV05_DROP_X, DIST_BLOCK_Z, DROP_YD, DV01_CX, DV01_CY, DV01_CZ, EDGE_CLIP_FOOT, FEED_PART_NAMES, PUMP_RUN_NAMES, PUMP_WIRE_R, SKID_CLIP_YD, SKID_FACE_YD, SPRAY_HOSE_PTS, SROW_YD, SROW_Z0, SV01_CZ, SV01_DROP_DX, SV01_X, SV01_Y, TAP_YD, TRUNK_CLIP_XS, dist_block_box, feed_parts, p04_suction_pts, pump_clips, pump_routes, skid_block_clips, skid_blocks
 from water_labels import (LABEL_CONTEXT_POINTS, LABEL_INSTANCES, LABEL_POINTS)  # noqa: E402, F401
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_HERE))   # repo root (src/models -> src -> root)

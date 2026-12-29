@@ -131,11 +131,14 @@ Each rule was also given a part made wrong on purpose, and reported it.
 3. **Done 2026-12-29: `src/generators/dependencies.yml`** names `src/cad/<system>_sheets.py` as the script of each sheet it draws, and `lint.py --cascade` and the missing-cascade
    check follow imports into `src/cad`. A check that has to redraw such a sheet runs `src/cad/sheets.py` with the interpreter named in `TBS_CAD_PYTHON`, as it needs
    build123d; without one it reports the sheet instead of passing it. `scripts/regenerate_diagrams.sh`, which a release runs, does the same and skips the replaced scripts.
-4. Seven sheets keep an old script, as they hold no part geometry or show a rejected idea: Electrical Sheets 1 and 7, film plane E4 and F1, IBC frame Sheet 7,
-   Plywood Cut Sheets 1 and Water System Sheet 1. Cut the other sheets out of `generate_electrical_diagram.py`,
-   `generate_film_plane_mechanism.py`, `generate_ibc_frame_drawing.py`, `generate_plywood_cutsheets.py` and `generate_water_system.py`, and archive
-   the scripts whose sheets are all replaced, once nothing imports them. If they stayed, the next run would write the old drawing over the new one.
-   Electrical Sheets 1 and 7 say "of 9" in their title blocks: make it "of 14".
+4. **Cut 2026-12-29.** Seven sheets keep an old script, as they hold no part geometry or show a rejected idea: Electrical Sheets 1 and 7, film plane E4 and F1, IBC frame Sheet 7,
+   Plywood Cut Sheets 1 and Water System Sheet 1. The other sheets are out of `generate_electrical_diagram.py`, `generate_film_plane_mechanism.py`, `generate_ibc_frame_drawing.py`,
+   `generate_plywood_cutsheets.py` and `generate_water_system.py`. Still to archive, as every sheet they draw is replaced (running one writes the old drawing over the new):
+   `generate_assembly_overview.py`, `generate_assembly_fabrication.py`, `generate_floorplan_diagram.py`, `generate_floor_anchor_map.py`, `generate_line_of_sight.py`,
+   `generate_pinhole_disc_holder.py`, `generate_lighttrap_diagram.py`, `generate_pinhole_wall_elevation.py`, `generate_ibc_plate_schedule.py`, `generate_ibc_stacking_diagram.py`,
+   `generate_mini_tbs_diagram.py`, `generate_hingepanel_diagram.py`, `generate_shelf_diagram.py`, `generate_spray_bar_diagram.py`, `generate_tray_slope_diagram.py`,
+   `generate_ventilation_diagram.py`, `generate_walkway_diagram.py`, `generate_walkway_sections.py`, `generate_grp_cutplan.py`, `generate_panel_layout.py` and `generate_support_detail.py`.
+   `lint.py`'s support-board gate still reads that last one.
 5. **Done 2026-12-29: second rivet row on the drum's two end brush holders** (decision 116, option A): 15 each through the inner flange, 97525A425 with a washer inside, midway between the
    channel's 16. In the definition, Light Trap Sheets 3, 4 and 7, `parts.py` and the hinged panel report. `light_check.py --region door` is dark at all 8 drum positions.
 6. Read each page's captions and sheet references against the new sheets, then check the whole site with a local build.

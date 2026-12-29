@@ -21,7 +21,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
     project environment at the merge. No `bd_warehouse`, and no STEP exports for now.
 - [x] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*).
 - [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 151 sheets and the made parts of all 11 models come
-  from the definitions. Today's sheets in `docs/assets/`, the other reports, SketchUp and Sketchfab are untouched; nothing is merged or published.
+  from the definitions. The owner reviewed and approved all 11 web models on 2026-12-28 (`docs/build123d-decisions.md`, *3D models*). Today's sheets in `docs/assets/`, the other reports, SketchUp and Sketchfab are untouched; nothing is merged or published.
 - [x] **Designs from the first answers built** (decisions 49 to 52): pivot corner, walkway brackets on the wall's flats with closer bolts, cooler turned.
 - [x] **SketchUp re-send for them:** done 2026-12-25, eight models, no new interferences. The Sketchfab push runs from `tidy-up` after the merge.
 - [x] **What to measure, and when:** `docs/build-checkpoints.md` holds every measuring task, from before the purchase to the first exposure.

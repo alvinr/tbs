@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- Pivot post: the thrust collar is welded on, a 5mm fillet all round its underside. Hinged panel Sheets 10 and 21 and the report's assembly order say how its height is set and what to check (decision 143).
 - Corner apron: both strip battens 8mm taller, so the outside latches' lower screws stand 12mm from the edge; a 1/16in pilot for every latch screw (decision 142).
 - Hinged panel Sheet 21: the hub tube and the post's journal bands are on hold until decision 119 is settled. Sheet 22: crowded dimensions separated.
 - Shelf Sheets 2 and 3, Film plane Sheet E8 and Spray bar Sheet 2 redrawn so that screws that don't touch no longer look as if they do.
@@ -46,6 +47,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 - **Construction 3D model:** every phase now opens looking into the container at the pinhole wall, with the whole container in view.
 - **Film plane 3D model:** the tote straps and their end-wall rings are out of the Overview scene.
 - **Tote 3D model:** the IBC Tanks scene is gone, and the IBC Frame scene shows the frame without the straps and their end-wall rings; they have their own tag.
+- **Light trap 3D model:** the Drum fasteners only scene is gone.
+- **3D viewer:** labels have no white box behind them; a thin light outline round the letters keeps them readable, and leaders stop at the text.
 - - **Hinged panel Sheets 21 to 23, shop sheets:** the pivot post, hub, collar and plug; the latch, tab and box plates; and the corner apron's twelve pieces with their 77 holes in a table. Sheet 14 shows the hinge bracket block by itself.
 - - **Water 3D model, Plumbing scene:** the screws, studs, brackets and welds that hold only plywood now disappear with it. Build checkpoint 3 has a new line: measure the X-port bulkhead fittings before cutting their holes.
 - - **Light trap Sheet 14, a shop sheet:** the drum-lock receiver block, handle stile with a hole table, stile end plugs and the upper bearing's end-retainer plate.

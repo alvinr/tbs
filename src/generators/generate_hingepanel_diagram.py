@@ -2280,12 +2280,12 @@ def sheet10():
            f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_stock(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PIVOT_ROOF_W / 2, PTOP + PIVOT_ROOF_CAP_T / 2, LX - 20, HGT - 170, f"ROOF BRACKET — cap bolted\nto the post end, ear on\n{len(PIVOT_ROOF_BOLT_DXS)}× M10 rivet nuts in the\ncontainer's top side rail\n(Sheet 18 Detail F)", color=C_OUT)
     _leader(ax, cx - PW + 14, HGT - 14, LX, HGT + 40, f"CONTAINER TOP SIDE RAIL, beyond\n(assumed {CONTAINER_TOP_RAIL} × {CONTAINER_TOP_RAIL} × {fmt_mm(CONTAINER_TOP_RAIL_T)} RHS — measure)", color=C_DIM)
-    # thrust collar (clamped on the post) + 51118 thrust bearing directly under the hub tube
+    # thrust collar (welded to the post) + 51118 thrust bearing directly under the hub tube
     _tz = PIVOT_HUB_Z[0] - PIVOT_THRUST_H
     ax.add_patch(Rectangle((cx - PIVOT_COLLAR_OD / 2, PIVOT_COLLAR_Z0), PIVOT_COLLAR_OD, PIVOT_COLLAR_H, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
     ax.add_patch(Rectangle((cx - PIVOT_THRUST_OD / 2, _tz), PIVOT_THRUST_OD, PIVOT_THRUST_H, fc="#5A5AA0", ec=C_OUT, lw=1.1, zorder=6))
     _leader(ax, cx - PIVOT_COLLAR_OD / 2, PIVOT_COLLAR_Z0 + PIVOT_COLLAR_H / 2, LX, 500,
-           f"THRUST COLLAR {fmt_dia(PIVOT_COLLAR_OD)} × {fmt_mm(PIVOT_COLLAR_H)} steel,\nØ{fmt_stock(PIVOT_POST_OD)} bore — fixed on the post\nat Z{fmt_num(PIVOT_COLLAR_Z0)}; the 51118 rests on it", color=C_OUT, relpos=(1, 0.5))
+           f"THRUST COLLAR {fmt_dia(PIVOT_COLLAR_OD)} × {fmt_mm(PIVOT_COLLAR_H)} steel,\nØ{fmt_stock(PIVOT_POST_OD)} bore — welded to the post\nat Z{fmt_num(PIVOT_COLLAR_Z0)}; the 51118 rests on it", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PIVOT_THRUST_OD / 2, _tz + PIVOT_THRUST_H / 2, LX, 800, f"51118 THRUST BEARING (Ø90×{PIVOT_THRUST_OD}×{fmt_mm(PIVOT_THRUST_H)})\ncarries ~330 kg vertical\n— single-direction", color=C_OUT, relpos=(1, 0.5))
     # moving hub tube
     for sgn in (-1, 1):

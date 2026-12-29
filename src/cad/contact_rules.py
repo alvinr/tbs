@@ -138,7 +138,7 @@ _SANCTIONED_SOLID = [
     ("gasket", "", "compression gasket"),
     # BEARING / shaft fits and shrink/press collars:
     ("bearing", "shaft", "bearing bore on its shaft (interference fit)"),
-    ("thrust collar", "pivot post", "thrust collar clamped on the pivot post"),
+    ("thrust collar", "pivot post", "thrust collar welded to the pivot post"),
     # LIQUID contents inside a vessel (not a solid seam):
     ("bath", "", "chemistry bath liquid inside the tray/spray/manifold"),
     ("water in manifold", "poly manifold", "concentric spray manifolds"),

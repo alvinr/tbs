@@ -132,7 +132,7 @@ def sheet9():
 def pivot_section(s, x, y, w, h, k, x0, z0, title=None):
     """Section on the swing axis looking to the near wall: the leaf's stile stands behind the hub, the roof ear is on the viewer's side (dashed)."""
     v = s.view(x, y, w, h, k, x0, z0, title, look="near")
-    keys = ["pv-", "hb-", "w-post", "ctx-floor", "ctx-plate"]
+    keys = ["pv-", "hb-", "w-post", "w-collar", "ctx-floor", "ctx-plate"]
     v.see(["lf-pivot", "hb-brk", "hb-tube", "pv-post"], past=PY - 0.1, fasteners=False, faint=True)
     v.cut(PY, keys, skip=("pv-shim",), fasteners=False)
     for j in s.js:
@@ -159,7 +159,7 @@ def sheet10():
     lead(PX + 42, 1560, 276, "FIXED Ø89 POST — 3½in OD ×\n0.250in WALL TUBE —\ncarries the 3.6 kN·m swing\ncantilever (SF ≈ 3.1)")
     lead(PX + 55, 800, 200, "MOVING HUB TUBE (Ø112, machined)\nswings with the frame")
     lead(PX + 58, t.PIVOT_HUB_Z[0] - 11, 131, "51118 THRUST BEARING (Ø90×120×22mm)\ncarries ~330 kg vertical\n— single-direction", relpos=(1, 0.5))
-    lead(PX + 74, t.PIVOT_COLLAR_Z0 + 10, 115, f"THRUST COLLAR Ø150 × 25mm steel,\nØ3½in (88.9mm) bore — fixed on the post\nat Z{t.PIVOT_COLLAR_Z0}; the 51118 rests on it")
+    lead(PX + 74, t.PIVOT_COLLAR_Z0 + 10, 115, f"THRUST COLLAR Ø150 × 25mm steel,\nØ3½in (88.9mm) bore — welded to the post\nat Z{t.PIVOT_COLLAR_Z0}; the 51118 rests on it")
     lead(PX + 84, t.FLOOR_PLATE_T + 10, 98, "FLOOR MOUNT PLATE 170×140mm × ¾in (19.1mm)\n— 4× M12×45 Gr.8.8 (McMaster 91280A722) through\nthe sub-plate into M12 weld nuts under it\n(plan + bolt section: Sheet 18)")
     lead(t.PROC_TRAY_X_L - 4, 4, 80, f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_stock(t.FLOOR_PLATE_T)})\nshared with the walkway legs —\nself-tapped to the cross-members")
     v.dv(143, 0, H, f"{fmt_mm(H)} floor→ceiling", right=False)
@@ -186,7 +186,7 @@ def sheet10():
     b.lead(PX - 47, 230, G, 200, "bushing reamed into the hub,\nØ95 × 100mm")
     b.lead(PX - 52, 360, G, 236, "hinge bracket, welded to the\nhub and the stile")
     b.lead(PX - 56, 168, G, 170, "51118, hub on its top race")
-    b.lead(PX - 70, 140, G, 152, "thrust collar on the post")
+    b.lead(PX - 70, 140, G, 152, f"thrust collar, {fmt_mm(t.PIVOT_COLLAR_WELD)} fillet weld\nall round its underside only")
     b.lead(PX - 48, 32, G, 128, "8mm fillet weld all round")
     b.lead(PX - 60, 45 - 2.2 / k, G, 108, "M12×45 + split washer; weld nut\nin the sub-plate's floor counterbore")
     s.notes(["FRAME → HUB BRACKET", "3 hinge brackets FILLET-WELDED to both the hub tube and the leaf's pivot-edge stile (hub + leaf + cage = one weldment). Drawn full-size on SHEET 14 (Frame → Pivot-Post Connection)."])
@@ -401,7 +401,7 @@ def sheet14():
     d.lead(PX - 10, PY + 42, 340, y - 10, "FIXED post 3½in (Ø88.9)")
     d.lead(105, 2255, 384, y + 146, "hinge bracket, solid steel")
     e = s.view(x + 60, 92, 130, 76, 0.5, 246, t.HP_HINGE_BRKT_ZS[1] - 40, "BRACKET AND ITS WELDS, FROM THE NEAR WALL (1:2)", look="near", shop="bracket and welds")
-    e.see(["hb-", "lf-pivot", "w-"], skip=("w-st", "w-tab", "w-beam", "w-jamb", "w-top", "w-la", "w-pe", "w-ear", "w-post", "w-df"), fasteners=False)
+    e.see(["hb-", "lf-pivot", "w-"], skip=("w-st", "w-tab", "w-beam", "w-jamb", "w-top", "w-la", "w-pe", "w-ear", "w-post", "w-collar", "w-df"), fasteners=False)
     e.dv(x + 196, t.HP_HINGE_BRKT_ZS[1], t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H, fmt_mm(t.HP_HINGE_BRKT_H), ref=100, right=True)
     e.lead(54, t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H + 2, x + 206, 158, "W6 fillet welds along the\nbracket's top and bottom edges", color="#B03010")
     # the block by itself

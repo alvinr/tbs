@@ -561,13 +561,16 @@ standing one. The post, the hub and the leaf frame go into the container as one 
 post's top end is no wider than the post until the unit is standing.
 
 1. In the shop, weld the floor plate and the top plug to the post, and grind the plug flush.
-2. Slide on the thrust collar and fix it, then the 51118 bearing, then the hub with the leaf frame and drum cage already welded to it.
-3. Strap the leaf frame to the post so the hub can't ride up. The leaf top (Z2300) stands 8mm higher than the doorway, so bring the unit in
+2. Slide on the thrust collar and stand it on three equal spacers, 106mm long, on the floor plate: that sets its underside at Z133. Tack it,
+   take the spacers out and weld its underside to the post, 5mm fillet all round. Put no weld on the top, where the bearing sits, and check that
+   face square to the post after welding, within 0.1mm across the bearing. Polish the post's two bushing bands after this weld.
+3. Slide on the 51118 bearing, then the hub with the leaf frame and drum cage already welded to it.
+4. Strap the leaf frame to the post so the hub can't ride up. The leaf top (Z2300) stands 8mm higher than the doorway, so bring the unit in
    foot first with its top leaning out about 10°, on an engine crane or gantry (§2.4), before the door frame goes in. That passes a
    2,292mm header with about 15mm to spare. Stand it up about 300mm inside, then slide it back to the door.
-4. Set the unit on the sub-plate, plumb the post and bolt the floor plate.
-5. Bolt the bracket to the post, mark the rail through the ear, take the bracket off, drill and set the rivet nuts, then refit and shim it.
-6. Swing the leaf in and fit the door frame from outside (§7).
+5. Set the unit on the sub-plate, plumb the post and bolt the floor plate.
+6. Bolt the bracket to the post, mark the rail through the ear, take the bracket off, drill and set the rivet nuts, then refit and shim it.
+7. Swing the leaf in and fit the door frame from outside (§7).
 
 The **moving hub** rides the post and swings with the frame: a **51118 single-direction
 thrust bearing** at the base carries the ~330 kg vertical load, and **two iglide J journal
@@ -576,7 +579,9 @@ hub ties to the panel through **three solid steel hinge brackets**, each saddle-
 fillet-welded to it and to the leaf's pivot-edge stile — hub, leaf frame and drum cage are one weldment,
 with no bolts through the closed stile (Sheet 14). The hub is a 4-1/2in DOM tube turned to Ø112 and
 bored Ø95 at each end for the bushings; it rests through the thrust bearing on a Ø150 × 25mm steel
-thrust collar fixed on the post (Sheet 10). The pivot post,
+thrust collar welded to the post (Sheets 10 and 21). The weld, a 5mm fillet all round the collar's underside, is 279mm long on a 3.5mm
+throat: the 3.24 kN rests on it at 3.3 MPa, against 145 MPa allowed for an E70 fillet
+([AISC 360-16](https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary.pdf) Table J2.5, 0.6 × 482 MPa over a safety factor of 2). It ends 90mm above the floor plate's bolt heads. The pivot post,
 its bearings, and the frame→hub bracket still require a **structural sign-off** before fab.
 The hinge-bracket weldment is Sheet 14 and the floor mount plate and roof bracket Sheet 18 (Detail E: the floor-bolt section, weld nut + ply counterbore; Detail F: the roof bracket) ([Appendix A](#appendix-a-fabrication-drawings)).
 

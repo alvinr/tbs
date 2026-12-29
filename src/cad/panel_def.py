@@ -166,6 +166,8 @@ def axle(add):
         add(f"w-ear-{k}", "Fillet weld, ear → cap", fillet((PX - w / 2, y, c1), (0, s * wl, 0), (0, 0, wl), (w, 0, 0)), "steel", "sp-pivot-mounts", WELD, make="weld")
     add("w-post", "Fillet weld, post → floor plate", K.shift(K.turned([(r, z0 + T), (r + 8, z0 + T), (r, z0 + T + 8)]), P(0)), "steel", "sp-pivot-mounts", WELD, make="weld")
     add("pv-collar", "Thrust collar", K.cut(K.rod(P(t.PIVOT_COLLAR_Z0), up, t.PIVOT_COLLAR_OD / 2, t.PIVOT_COLLAR_H), K.rod(P(t.PIVOT_COLLAR_Z0 - 1), up, r, 99)), "steel", "sp-thrust-collar", ST)
+    lc = t.PIVOT_COLLAR_WELD
+    add("w-collar", "Fillet weld, thrust collar → post", K.shift(K.turned([(r, t.PIVOT_COLLAR_Z0 - lc), (r + lc, t.PIVOT_COLLAR_Z0), (r, t.PIVOT_COLLAR_Z0)]), P(0)), "steel", "sp-pivot-mounts", WELD, make="weld")
     for i, dx in enumerate(t.PIVOT_ROOF_BOLT_DXS):
         at = (PX + dx, e1, t.PIVOT_ROOF_BOLT_Z)
         add(f"pv-shim-{i}", "Shim washers, M10", K.cut(K.rod(at, (0, 1, 0), t.LT_FRAME_WASHER_OD / 2, SHIM), K.rod(move(at, (0, 1, 0), -1), (0, 1, 0), 5.25, SHIM + 2)),
@@ -744,7 +746,7 @@ SWAP = {
     "like": {"sk-": "Corner skin", "cs-ext": "Center-zone face skin exterior", "cs-int": "Center-zone face skin interior", "Far box bolt": "Fixed far box exterior", "df-": "Door Frame threshold", "w-df": "Door Frame threshold", "Header plate bolt": "Door Frame threshold", "Sill screw": "Door Frame threshold",
              "bn-ply": "Fixed left ply", "bn-": "Fixed left box exterior", "w-tab-0": "Fixed left box exterior", "w-tab-1": "Fixed left box exterior", "se-cut-far": "EPDM far cut", "se-cut": "EPDM cut seal", "se-fix-far": "EPDM fixed-far",
              "se-fix-corner": "EPDM pivot-corner", "se-fix": "EPDM fixed-panel top", "bf-": "Fixed far box exterior", "Box bolt": "Fixed left box exterior", "Tie bolt": "Fixed left box exterior", "Wall-tab bolt": "Fixed left box exterior",
-             "Fixed lip screw": "Fixed left box exterior", "ap-lip-fixed": "Fixed lip cleat", "pv-": "Pivot post", "w-ear": "Pivot post", "w-post": "Pivot post", "Pivot floor bolt": "Pivot post", "Roof ": "Pivot post",
+             "Fixed lip screw": "Fixed left box exterior", "ap-lip-fixed": "Fixed lip cleat", "pv-": "Pivot post", "w-ear": "Pivot post", "w-post": "Pivot post", "w-collar": "Pivot post", "Pivot floor bolt": "Pivot post", "Roof ": "Pivot post",
              "st-": "Stay inside plate", "w-st-": "Stay inside plate", "Stay anchor bolt": "Stay inside plate", "ap-base": "Apron fixed base", "ap-holder": "Apron fixed base", "ap-brush": "Apron fixed base",
              "Holder screw": "Apron fixed base", "Fixed-plate screw": "Apron fixed base", "ap-lip": "Leaf lip cleat", "Lip screw": "Leaf lip cleat", "ap-": "Pull-out apron strip", "al-": "Pull-out apron strip", "Batten screw": "Pull-out apron strip", "Latch screw": "Pull-out apron strip",
              "se-top": "EPDM seal top", "se-cast": "Casting foam pad", "se-fold": "EPDM fixed-panel top", "fb-ply": "Fan B mount band", "fb-cleat": "Fan B band top", "fb-": "Fan B band tab", "Band tab bolt": "Fan B band tab", "Cleat screw": "Fan B band top",

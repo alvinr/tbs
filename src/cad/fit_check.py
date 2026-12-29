@@ -44,7 +44,7 @@ TIGHT = [                                                     # (inner, outer, w
     (r"^SKF", r"^(Upper bearing ring|Lower bearing collar)", "bearing seat"),
     (r"^Guide pin", r"^Guide (bracket|roller)", "the pin is held in the bracket, and the bearing's inner ring on the pin; the ball bearing turns"),
     (r"^iglide bushing", r"^Moving hub tube", "pressed in, Ø95 H7"),
-    (r"^Fixed pivot post", r"^(Pivot floor mount plate|Thrust collar|Fillet weld)", "fixed on the post"),
+    (r"^Fixed pivot post", r"^(Pivot floor mount plate|Thrust collar|Fillet weld)", "welded to the post"),
     (r"^Lower stub shaft", r"^Bottom cap", "bolted together"),
     (r"^Lift-out dowel", r"^Saddle seat", "pressed in"),
     (r"^(Load|Keeper) axle", r"^(Axle spacer sleeve|Circlip)", "clamped on the axle"),

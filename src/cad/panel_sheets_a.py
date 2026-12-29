@@ -37,7 +37,7 @@ def sheet1():
     for z, q in ((0, "FLOOR Z0"), (top, f"CEILING Z{top}")):
         v.line([W + 60, -60], [z, z], lw=1.2)
         v.text(-20, z - 34 if z else -62, q, fs=6, color=C_DIM, ha="left")
-    v.see(skip=("ctx-", "df-", "w-df", "bn-back", "bn-sleeve", "st-", "w-st", "pv-", "ty-", "se-fix", "se-top", "ap-", "al-", "w-post", "w-ear"))
+    v.see(skip=("ctx-", "df-", "w-df", "bn-back", "bn-sleeve", "st-", "w-st", "pv-", "ty-", "se-fix", "se-top", "ap-", "al-", "w-post", "w-collar", "w-ear"))
     for j in s.js:
         if j.name == "Adapter plate screw":
             v.circle(j.at[1], j.at[2], j.cat["head_d"] / 2)

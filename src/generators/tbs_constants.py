@@ -3325,6 +3325,7 @@ assert PIVOT_FLOOR_BOLT_PAST >= 2 * 1.75 and PIVOT_CBORE_DEPTH <= CONTAINER_FLOO
 assert PIVOT_CBORE_D > PIVOT_WELD_NUT_AF / math.cos(math.radians(30)) + 1
 PIVOT_COLLAR_OD     = 150    # thrust collar OD
 PIVOT_COLLAR_H      = 25     # thrust collar height
+PIVOT_COLLAR_WELD   = 5      # fillet leg, collar underside → post, all round; the bearing face on top stays free of weld
 PIVOT_THRUST_OD     = 120    # 51118 thrust bearing (Ø90 × Ø120 × 22) — OD
 PIVOT_THRUST_H      = 22     # 51118 thrust bearing height; it sits directly under the hub tube (PIVOT_HUB_Z[0])
 PIVOT_COLLAR_Z0     = PIVOT_HUB_Z[0] - PIVOT_THRUST_H - PIVOT_COLLAR_H   # 133 — thrust collar bottom Z: its top carries the bearing's underside

@@ -33,6 +33,10 @@ def sheet21():
         v.line([PX - r, PX + r], [q, q], lw=0.7)
     chain(v, [z0, *bands, top], x - 8, PX - r, up=True)
     v.lead(PX + r, bands[2] + 50, x + 24, y + 262, "journal band: polish\nto Ra 0.4µm, both", fs=5.8)
+    low = t.PIVOT_COLLAR_Z0
+    v.line([PX - r, PX + r], [low, low], lw=0.7, ls=(0, (4, 3)))
+    v.dv(x + 2 * r * k + 8, z0, low, mm(low - z0), ref=PX + r, right=True, fs=5.4)
+    v.lead(PX + r, low, x + 27, y + 38, f"dashed: thrust collar's\nunderside, {fmt_mm(t.PIVOT_COLLAR_WELD)} fillet\nweld all round (note 6)", fs=5.8)
     s.text(x + 24, y + 272, HOLD.replace("not", "bands not"), fs=6.4, bold=True, ha="left", va="bottom")
     # hub
     x, (h0, h1), R = 142, t.PIVOT_HUB_Z, t.PIVOT_HUB_OD / 2
@@ -81,7 +85,8 @@ def sheet21():
              f"2. The bands are where the hub's bushings run. The lower one starts {mm(bands[0] - z0)} from the lower end."],
             ["HUB AND COLLAR", f"3. HOLD: the hub and the post's bands are not to be made until decision 119 is settled. Turn the hub to {fmt_dia(t.PIVOT_HUB_OD)} over its whole length, then bore both ends in line for the two pressed bushings (JFM-9095-100).",
              "4. Weld the hinge brackets on before the last pass on the bores, or check them after: welding pulls the tube.",
-             "5. Collar: turn, bore and face in one setting."])
+             "5. Collar: turn, bore and face in one setting.",
+             f"6. Collar to post, after the floor plate: stand it on three equal spacers {mm(t.PIVOT_COLLAR_Z0 - t.FLOOR_PLATE_T - t.PIVOT_PLATE_T)} long on the plate, tack, take them out, weld the underside only. No weld on the bearing face: check it square to the post after welding, within 0.1mm across the bearing."])
     return s
 
 

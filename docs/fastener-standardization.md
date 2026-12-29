@@ -49,7 +49,7 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M6 tee-nut | 98965A320, one 50-pack (38 used) | SP1 16, filters 6, SV-02/DV-02 4, ACC-01/02 4, EP enclosure 4, shelf 4 |
 | M4 FH | M4×8 18-8 92125A188 (6 of 100) | brake seats 6 |
 | M4 FH + nyloc | M4×12 18-8 92010A222 + 93625A150 (28 of 100 each) | ACM → film frame, through-bolted |
-| M4 FH | M4×20 18-8, SKU to verify (8 of 50) | film guide brackets 8 |
+| M4 FH | M4×20 18-8 92125A198 (8 of 100) | film guide brackets 8 |
 | M3 FH | M3×10 18-8 92125A130 (84 of 100) | film rail lips 76, rack-back stops 8 |
 | M6 nyloc / washer | 93625A250 / 93475A250 (18-8) | spray, electrical, film |
 | M6 nyloc / washer, 316 | 94205A250 nyloc (24 of 50) / 95211A160 Ø18 oversized washer (24 of 25) | tray seam (with the 316 M6×16 bolt: the wet joint all 316) |

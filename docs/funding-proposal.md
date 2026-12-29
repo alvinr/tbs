@@ -46,7 +46,7 @@ The project pairs a fixed, quick-change pinhole front board with a fully articul
 | [Cameratruck](https://www.npr.org/sections/pictureshow/2009/11/the_worlds_largest_camera_is_o.html) (2009) | Delivery truck, [surplus lenses](https://gizmodo.com/cameratruck-takes-shots-3000x-the-size-of-35mm-5166683) | Photographic paper | Paper negatives | 8 × 4 ft sheets | Yes |
 | [Liminal Camera](https://massmoca.org/event/liminal-camera/) (2011) | 20-foot container on a truck, pinhole | Silver gelatin paper | Paper negatives | 12 × 6 ft | Yes |
 | [Container Camera](https://www.japancamerahunter.com/2019/07/camera-geekery-brendan-barrys-shipping-container-camera/), Brendan Barry (2019) | Shipping container, lens | Paper negative, contact-printed | Positive prints | Not stated | Set up in a city park |
-| **The Big Shoebox** | 20-foot container, pinhole, film plane that tilts and swings | Cyanotype on muslin: iron salts, no silver | Unique negatives in Prussian blue, each on one piece of cloth | <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> | Yes |
+| **The Big Shoebox** | **20-foot container, pinhole, film plane that tilts and swings** | **Cyanotype on muslin: iron salts, no silver** | **Unique negatives in Prussian blue, each on one piece of cloth** | **<!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin -->** | **Yes** |
 
 Two things set The Big Shoebox apart. The others that name their process use silver; it uses iron and develops in water. It is also the only one described with a film plane that tilts and swings, which changes the perspective of the picture as it is being made.
 
@@ -102,7 +102,7 @@ The container moves by commercial hire tilt-bed truck. No CDL is required for th
 ## 6. Budget and Use of Funds
 All figures are drawn from the [full cost breakdown](project-cost-breakdown.md). Per-item procurement details with supplier URLs are in the [master shopping list](master-shopping-list.md). Three funding levels are presented to allow partial or phased support.
 
-### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$48,799<!-- END costing:fund-l1-total -->, Standard scenario)
+### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$48,811<!-- END costing:fund-l1-total -->, Standard scenario)
 Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$40,000–$58,000<!-- END costing:fund-scenario-span -->.
 
 <!-- BEGIN costing:funding-level1 -->
@@ -111,7 +111,7 @@ Everything required to operate the camera for a first deployment. Figures are th
 | 20ft container (Cargo Worthy grade) + delivery | $3,300 |
 | Interior conversion (light-seal, paint, ventilation, door) | $235 |
 | Pinhole plate (precision laser-drilled, SS-302, interchangeable frame) | $124 |
-| Film plane mechanism (4-corner U-channel + acetal skate + ball-joint rod end) | $4,994 |
+| Film plane mechanism (4-corner U-channel + acetal skate + ball-joint rod end) | $5,006 |
 | Pinhole disc holder (front board) | $379 |
 | Housed revolving-door light trap (plastic-skin Ø800 housing + C-shell drum, bearings, seals, fabrication) | $4,939 |
 | Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $10,905 |
@@ -123,7 +123,7 @@ Everything required to operate the camera for a first deployment. Figures are th
 | Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $294 |
 | Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $2,510 |
 | Contingency (10%) | ~$4,440 |
-| **Level 1 total** | **~$48,799** |
+| **Level 1 total** | **~$48,811** |
 <!-- END costing:funding-level1 -->
 
 ### Level 2 — Three Public Deployments (+<!-- BEGIN costing:fund-l2-total -->$3,075–8,250<!-- END costing:fund-l2-total -->)
@@ -149,7 +149,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$53,874–62,049<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation. Waste-water collection is still to be confirmed (TBC) and is not in this total.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$53,886–62,061<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation. Waste-water collection is still to be confirmed (TBC) and is not in this total.
 
 ## 7. Timeline
 A 12-month build and deployment program:

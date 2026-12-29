@@ -13,7 +13,7 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + rod end, incl. wall-seat saddles) | $4,640 | $5,358 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + rod end, incl. wall-seat saddles) | $4,652 | $5,370 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $10,154 | $11,694 |
 | 6. Electrical — power, circuits, wiring | $4,984 | $5,584 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,611 | $5,268 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $2,120 | $3,690 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$40,340** | **~$49,696** |
+| **TOTAL (base build + 50-print run)** | **~$40,352** | **~$49,708** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -55,10 +55,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,288–$8,148 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 136 | $10,843–$12,573 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 110 | $6,135–$6,922 |
-| far-walkway | the film-plane wall, up to the far walkway | 86 | $5,977–$6,695 |
+| far-walkway | the film-plane wall, up to the far walkway | 86 | $5,989–$6,707 |
 | center | the processing tray + spray bar, print tools + process consumables | 69 | $4,178–$5,039 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **653** | **$41,106–$49,052** |
+| **Total** | | **653** | **$41,118–$49,064** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -399,7 +399,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [McMaster 5128A63 low-profile hold-down toggle clamp (rail brake)](https://www.mcmaster.com/5128A63/) (5128A63) | 2 ea | McMaster-Carr | film | far-walkway | $26 |
 | [M6×1 × 20 flat-head (90° countersunk) hex-drive screw, 18-8 SS (McMaster 92125A240) — SP1 side boards, 25-pack](https://www.mcmaster.com/92125A240/) (92125A240) | 24 ea | McMaster-Carr | film, water | right, far-walkway | $17 |
 | [304 stainless rod Ø12mm, 1 ft (McMaster 1272T43) — guide-roller pins (8 × 20.5mm)](https://www.mcmaster.com/1272T43/) (1272T43) | 1 1 ft rod | McMaster-Carr | film | far-walkway | $32 |
-| [M4×0.7 × 20 flat-head (90° countersunk) hex-drive screw, 18-8 (A2) SS — guide bracket → plate → J1 spacer, 50-pack](https://www.zoro.com/zoro-select-m4-070-socket-head-cap-screw-flat-plain-18-8-stainless-steel-20-mm-length-50-pk-m510600400020/i/G9787477) (G9787477) | 8 ea | Zoro | film | far-walkway | $3 |
+| [M4×0.7 × 20 flat-head (90° countersunk) hex-drive screw, 18-8 SS — guide bracket → plate → J1 spacer, 100-pack](https://www.mcmaster.com/92125A198/) (92125A198) | 8 ea | McMaster-Carr | film | far-walkway | $15 |
 | [18-8 stainless shim washer 12mm ID × 18mm OD × 0.5mm, 25-pack — under each guide's inner ring](https://www.mcmaster.com/98089A344/) (98089A344) | 1 pk | McMaster-Carr | film | far-walkway | $9 |
 | [M5×0.8 × 16 flat-head (90° countersunk) hex-drive screw, 18-8 SS (McMaster 92125A212) — fan adapter plate → duct flange](https://www.mcmaster.com/92125A212/) (92125A212) | 24 ea | McMaster-Carr | film, spray, ventilation | far-walkway, center, whole-container | $10 |
 | [M8×1.25 × 20 flat-head (90° countersunk) hex-drive screw, 18-8 SS — J1 carriage plate → J1 spacer, 25-pack](https://www.mcmaster.com/92125A284/) (92125A284) | 22 ea | McMaster-Carr | film, lightlock | left, far-walkway | $19 |
@@ -478,7 +478,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M16 flat washer, zinc steel, 30mm OD (Grainger 25DK62, 25-pack) — transport-stay wall anchors](https://www.grainger.com/product/25DK62) (25DK62) | 1 pack-25 | Grainger | swing | left | $6 |
 | Wall-stay 4-bolt anchor plates + stay eyes (fab, ×2 stays) | 2 set | Local fab | swing | left | $30–$60 |
 | [M10×1.5 jam nut, SS — McMaster 90710A125 (pack of 25)](https://www.mcmaster.com/90710A125/) (90710A125) | 1 pack of 25 | McMaster-Carr | spray | center | $9 |
-| [Slotted spring pin, 5 × 24mm, 18-8 stainless (pack of 10)](https://www.zoro.com/zoro-select-slotted-spring-pin-5-mm-outside-dia-24-mm-l-stainless-steel-10-pk-5de58/i/G1891066) (G1891066) | 1 pack of 10 | Zoro | spray | center | $3 |
+| Slotted spring pin, 5 × 24mm, 18-8 stainless (pack of 10) | 1 pack of 10 |  | spray | center | $3 |
 | [10mm × 60mm 304 SS axle pin (4-pack)](https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6) (B0816MQ5T6) | 1 pack | Amazon | spray | center | $5 |
 | [Cotter pins, zinc-plated steel, 1/8 × 3/4in — McMaster 98338A175 (pack of 100)](https://www.mcmaster.com/98338A175/) (98338A175) | 1 100-pack | McMaster-Carr | spray | center | $5 |
 | [Hook-and-loop strap, 1/2 × 8in, black, reusable (pack of 50)](https://www.zoro.com/velcro-brand-velcro-one-wrap-pre-cut-thin-ties-05in-x-8in-black-50pk-95172/i/G010778477/) (95172) | 1 pack of 50 | Zoro | spray | center | $13–$14 |
@@ -501,7 +501,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
 | [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 97 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
-| **fasteners-hardware subtotal** | | | | | **$4,304–$4,563** |
+| **fasteners-hardware subtotal** | | | | | **$4,316–$4,574** |
 
 ### optics
 
@@ -789,7 +789,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 97 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,077–$9,156 |
-| McMaster-Carr | 294 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,484–$7,601 |
+| McMaster-Carr | 295 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,499–$7,615 |
 | Online Metals | 18 | aluminum, stainless-sheet, steel-structural | $4,874–$5,299 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
@@ -806,7 +806,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Metals Depot | 3 | steel-structural | $428–$511 |
 | Local machine shop | 1 | fabrication-labor | $250–$500 |
 | Grainger | 10 | aluminum, fasteners-hardware, seals-gaskets | $485 |
-| Zoro | 9 | adhesives-finishes, electrical-distribution, fasteners-hardware, steel-structural, tools-safety | $444–$463 |
+| Zoro | 7 | adhesives-finishes, electrical-distribution, fasteners-hardware, steel-structural, tools-safety | $438–$457 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
 | Local powder coater | 3 | adhesives-finishes | $100–$300 |
@@ -827,7 +827,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Lenox Laser | 1 | optics | $60–$120 |
 | Local waterjet shop | 1 | fabrication-labor | $60–$120 |
 | Stud-welding supplier | 4 | fasteners-hardware | $53–$101 |
-| — | 6 | adhesives-finishes, fasteners-hardware, seals-gaskets | $41–$85 |
+| — | 7 | adhesives-finishes, fasteners-hardware, seals-gaskets | $44–$88 |
 | HitLights | 1 | electrical-distribution | $75–$85 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
 | Nassau National Cable | 1 | electrical-distribution | $70 |

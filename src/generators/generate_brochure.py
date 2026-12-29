@@ -567,13 +567,14 @@ def _parse_table_html(table_html):
     """
     Parse an HTML table into structured data.
     Returns: {"header": [str, ...], "rows": [[str, ...], ...],
-              "row_images": [[str|None, ...], ...]}
+              "row_images": [[str|None, ...], ...], "row_bold": [bool, ...]}
     row_images[i][j] is the image path found in that cell, or None.
     header may be empty if the table has no <th> cells.
     """
     header = []
     rows = []
     row_images = []   # parallel to rows
+    row_bold = []     # parallel to rows: every filled cell is bold throughout
 
     def _extract_cell(cell_html):
         """Return (plain_text, img_path_or_None) for a cell."""
@@ -603,6 +604,7 @@ def _parse_table_html(table_html):
             continue
         cells = []
         imgs = []
+        bold = []
         has_th = bool(re.search(r"<th[\s>]", tr_m.group(1), re.IGNORECASE))
         for cell_m in re.finditer(r"<t[dh][^>]*>(.*?)</t[dh]>",
                                   tr_m.group(1),
@@ -610,6 +612,8 @@ def _parse_table_html(table_html):
             text, img = _extract_cell(cell_m.group(1))
             cells.append(text)
             imgs.append(img)
+            if text.strip():
+                bold.append(not _TAG_RE.sub("", re.sub(r"<strong>.*?</strong>", "", cell_m.group(1), flags=re.DOTALL)).strip())
         if not cells:
             continue
         if has_th and not header:
@@ -617,8 +621,9 @@ def _parse_table_html(table_html):
         else:
             rows.append(cells)
             row_images.append(imgs)
+            row_bold.append(bool(bold) and all(bold))
 
-    return {"header": header, "rows": rows, "row_images": row_images}
+    return {"header": header, "rows": rows, "row_images": row_images, "row_bold": row_bold}
 
 
 def _extract_tables(html):
@@ -1493,8 +1498,8 @@ class BrochurePDF(FPDF):
             return max_cell_h + 2 * PAD_Y
 
         # -- Helper: draw one row ----------------------------------------------
-        def _draw_row(row, is_header=False, is_alt=False):
-            rh = _row_height(row, bold=is_header)
+        def _draw_row(row, is_header=False, is_alt=False, bold=False):
+            rh = _row_height(row, bold=is_header or bold)
 
             # Page break if row won't fit
             if self.get_y() + rh > PAGE_H - M_B:
@@ -1530,7 +1535,7 @@ class BrochurePDF(FPDF):
                     self.set_font(FONT_BODY, "B", FONT_SZ)
                     self.set_text_color(*C_WHITE)
                 else:
-                    self.set_font(FONT_BODY, "", FONT_SZ)
+                    self.set_font(FONT_BODY, "B" if bold else "", FONT_SZ)
                     self.set_text_color(*C_BODY)
                 # A cell holding only a fallback glyph (☐) leaves fpdf2 believing the page font is set: the next cell comes out garbled
                 self.current_font_is_set_on_page = False
@@ -1582,7 +1587,7 @@ class BrochurePDF(FPDF):
                     if img_src:
                         self._render_image_page(img_src, caption=caption)
             else:
-                _draw_row(row, is_alt=(ri % 2 == 1))
+                _draw_row(row, is_alt=(ri % 2 == 1), bold=tdata["row_bold"][ri])
 
         self.ln(2)
 

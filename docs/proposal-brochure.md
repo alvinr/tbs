@@ -113,11 +113,7 @@ Tilt and swing can also be combined, within the length of the rails: at the full
 
 ## Seven positions of the film
 
-The next page shows the film moving inside the camera: swung, tilted, and both together. The pages after it show what the film records in seven positions, from flat to the limit of the rails.
-
-![Swing, tilt, and both together. Below each pose is the picture it would record of the same scene.](proposal-3-swing-and-tilt.jpg "full")
-
-<!-- brochure:pagebreak -->
+The pictures that follow show what the film records in seven positions, from flat to the limit of the rails.
 
 Each picture was calculated by tracing light from the scene through the pinhole to the film. On the left is a flat checkered wall eight meters away. On the right is a street with two figures standing in it. The pictures are upside down, as the film records them.
 
@@ -134,6 +130,8 @@ Each picture was calculated by tracing light from the scene through the pinhole 
 ![Full swing. One side is compressed and the other stretched, so the two figures no longer match in size.](film-plane-distortion-r5.png)
 
 ![Tilt and swing together, at the limit of the rails. No two lines of the grid stay parallel.](film-plane-distortion-r6.png)
+
+<!-- brochure:pagebreak -->
 
 ## How large things appear
 

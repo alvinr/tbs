@@ -2,6 +2,15 @@
 <!-- © 2026 Alvin Richards -->
 # Electrical Report
 
+<!-- brochure:skip -->
+**Interactive 3D model** — the solar array, the panel internals (MPPT / fuse block / busbars / disconnects), the battery, the external power panel, the Circuit-E inverter, and the color-coded circuit runs out to each load. Drag to orbit, scroll to zoom.
+
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 electrical system, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=electrical&amp;scene=Overview&amp;embed"></iframe>
+</div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=electrical&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
+<!-- brochure:endskip -->
+
 ## 1. Purpose
 
 This report specifies the complete electrical and environmental control systems for TBS-001: solar power architecture, battery bank, cooling, ventilation, interior lighting, and wiring. All systems run at 12V DC from a solar array with optional shore power backup, enabling fully off-grid operation.
@@ -16,15 +25,6 @@ See also: [Operating Manual](operating-manual.md) for step-by-step operational p
 TBS-001 is designed for fully off-grid operation. All power comes from a solar array charging a LiFePO4 battery bank. Shore power (grid AC) is accommodated as an optional backup charging input only — the system operates identically without it.
 
 All loads run at **12V DC** - the one exception is the dedicated Circuit-E cooler inverter — see §7.6.
-
-<!-- brochure:skip -->
-**Interactive 3D model** — the solar array, the panel internals (MPPT / fuse block / busbars / disconnects), the battery, the external power panel, the Circuit-E inverter, and the color-coded circuit runs out to each load. Drag to orbit, scroll to zoom.
-
-<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
-  <iframe title="TBS-001 electrical system, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=electrical&amp;scene=Overview&amp;embed"></iframe>
-</div>
-<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=electrical&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
-<!-- brochure:endskip -->
 
 ---
 

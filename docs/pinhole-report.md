@@ -2,6 +2,15 @@
 <!-- © 2026 Alvin Richards -->
 # Pinhole Wall & Front-Board Mount
 
+<!-- brochure:skip -->
+**Interactive 3D model** — the pinhole disc holder that bolts to the adapter. Drag to orbit, scroll to zoom; press **Animate**, or double-click the ring, to pull the retaining ring off and show the carrier.
+
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 pinhole disc holder, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=pinhole-disc-holder&amp;scene=Assembled&amp;embed"></iframe>
+</div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=pinhole-disc-holder&amp;scene=Assembled" target="_blank">Open the model full screen</a></p>
+<!-- brochure:endskip -->
+
 ## 1. Purpose
 
 The pinhole wall is the scene-facing long side wall of the container — the plane that carries the camera's aperture. The optical axis runs across the container's width to the film plane on the opposite long wall. This report covers the **wall interface**: the aperture cut through the container wall and the flat **wall-frame adapter** that the front board bolts to. The front board itself — the interchangeable pinhole/lens mount — is the [Pinhole Disc Holder](pinhole-disc-holder-report.md); the pinhole optics are in the [Pinhole Optics Report](pinhole-optics-report.md).

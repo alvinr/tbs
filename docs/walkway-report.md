@@ -2,6 +2,15 @@
 <!-- © 2026 Alvin Richards -->
 # Walkway System
 
+<!-- brochure:skip -->
+**Interactive 3D model** — the four removable grated sections, the wall-cantilevered near/far brackets, the right walkway on its cantilever frame, the removable left lift-out grate on 5 floor-leg cantilever brackets, and the processing tray, inside a ghost of the container. Drag to orbit, scroll to zoom.
+
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 walkway, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=walkway&amp;scene=Overview&amp;embed"></iframe>
+</div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=walkway&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
+<!-- brochure:endskip -->
+
 ## 1. Purpose
 
 The perimeter walkway provides dry-foot operator access around all four sides of
@@ -27,15 +36,6 @@ prevents chemical contamination of walkway structures and avoids disrupting the
 tray's watertight seal.
 
 The body of the report covers what the walkway is and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
-
-<!-- brochure:skip -->
-**Interactive 3D model** — the four removable grated sections, the wall-cantilevered near/far brackets, the right walkway on its cantilever frame, the removable left lift-out grate on 5 floor-leg cantilever brackets, and the processing tray, inside a ghost of the container. Drag to orbit, scroll to zoom.
-
-<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
-  <iframe title="TBS-001 walkway, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=walkway&amp;scene=Overview&amp;embed"></iframe>
-</div>
-<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=walkway&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
-<!-- brochure:endskip -->
 
 ---
 

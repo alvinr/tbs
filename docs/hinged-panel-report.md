@@ -2,6 +2,15 @@
 <!-- © 2026 Alvin Richards -->
 # Hinged Light-Trap Panel
 
+<!-- brochure:skip -->
+**Interactive 3D model** — the revolving light-trap drum, hinged stepped panel, Ø89 swing pivot, fixed door frame, and Fan B. Drag to orbit, scroll to zoom. **Animate** under *Panel Swing* plays the change to transport mode step by step.
+
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 light trap, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=lighttrap&amp;scene=Overview&amp;embed"></iframe>
+</div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=lighttrap&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
+<!-- brochure:endskip -->
+
 ## 1. Purpose
 
 TBS-001 requires a light-tight seal at the cargo door end of the container that
@@ -25,15 +34,6 @@ The body of the report covers what the panel and light lock are and why; the sho
 - Emergency egress operable from inside without tools
 - Weatherproof for outdoor field deployment (seals against splash and rain)
 - Single-person mode conversion (~10 minutes)
-
-<!-- brochure:skip -->
-**Interactive 3D model** — the revolving light-trap drum, hinged stepped panel, Ø89 swing pivot, fixed door frame, and Fan B. Drag to orbit, scroll to zoom. **Animate** under *Panel Swing* plays the change to transport mode step by step.
-
-<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
-  <iframe title="TBS-001 light trap, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=lighttrap&amp;scene=Overview&amp;embed"></iframe>
-</div>
-<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=lighttrap" target="_blank">Open the model full screen</a></p>
-<!-- brochure:endskip -->
 
 ---
 

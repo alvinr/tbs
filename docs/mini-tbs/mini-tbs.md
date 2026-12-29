@@ -2,10 +2,6 @@
 <!-- © 2026 Alvin Richards -->
 # TBS-002 — A Pinhole Camera for the Classroom
 
-## Design for Educational Use
-
-A classroom-ready design for teaching **pinhole photography** — its process and its craft — to students from elementary school through college. TBS-002 is the hands-on companion to [The Big Shoebox Project](../index.md) (TBS-001): the same optics, the same cyanotype chemistry, the same light-to-image process, scaled from a 20-foot shipping container down to two cardboard moving boxes. In one class period plus a sunny afternoon, a class builds a working camera and every student takes home a real photograph — a deep Prussian-blue cyanotype print on watercolor paper, about 10 × 14 inches. No darkroom, no enlarger, no film.
-
 <!-- brochure:skip -->
 **Interactive 3D model** — the two ghosted cardboard boxes joined with grey tape, the pinhole and its light cone, and three parts that move with the buttons beside the model or a double-click: the **shutter** (lifts to expose), the **film-plane panel** (folds down to coat / up to expose), and the **prep-box top flaps** (open to remove the print). Drag to orbit, scroll to zoom.
 
@@ -14,6 +10,10 @@ A classroom-ready design for teaching **pinhole photography** — its process an
 </div>
 <p style="font-size:13px;margin:5px"><a href="../../models3d/viewer.html?m=mini-tbs&amp;scene=Assembled" target="_blank">Open the model full screen</a></p>
 <!-- brochure:endskip -->
+
+## Design for Educational Use
+
+A classroom-ready design for teaching **pinhole photography** — its process and its craft — to students from elementary school through college. TBS-002 is the hands-on companion to [The Big Shoebox Project](../index.md) (TBS-001): the same optics, the same cyanotype chemistry, the same light-to-image process, scaled from a 20-foot shipping container down to two cardboard moving boxes. In one class period plus a sunny afternoon, a class builds a working camera and every student takes home a real photograph — a deep Prussian-blue cyanotype print on watercolor paper, about 10 × 14 inches. No darkroom, no enlarger, no film.
 
 ![TBS-002 design — two-box camera with a hinged film-plane panel cut from the box wall, plan view, and pinhole face](../assets/mini-tbs-sheet1.png)
 

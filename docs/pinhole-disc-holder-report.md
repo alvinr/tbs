@@ -2,6 +2,15 @@
 <!-- © 2026 Alvin Richards -->
 # Pinhole Disc Holder (Front Board)
 
+<!-- brochure:skip -->
+**Interactive 3D model** — the two-plate front plate on its gasket, neoprene washer, interchangeable carrier, retaining ring and star knobs. Drag to orbit, scroll to zoom; press **Animate**, or double-click the ring, to pull the retaining ring + star knobs out along the optical axis and reveal the interchangeable carrier and the seat plate's four tapped holes (again to re-seat).
+
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 pinhole disc holder, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=pinhole-disc-holder&amp;scene=Assembled&amp;embed"></iframe>
+</div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=pinhole-disc-holder&amp;scene=Assembled" target="_blank">Open the model full screen</a></p>
+<!-- brochure:endskip -->
+
 ## 1. Purpose
 
 The front board carries the pinhole in the scene-facing long side wall of the container. This report specifies a simple **quick-change disc/lens-board holder**: an interchangeable **Ø80 carrier** is clamped against a neoprene light-seal washer by a circular retaining ring held with four star knobs. Carriers swap in seconds — a pinhole board (any diameter), or a **large-format lens board** taking a Copal/Compur 0, 1 or 3 shutter — with no tools beyond fingers, so one compact holder serves as both the pinhole and the lens mount.
@@ -26,15 +35,6 @@ The holder is a compact front board mounted to the wall-frame adapter with a sma
 - **Four star knobs** — Ø32 on an M6 × 16mm stainless stud ([McMaster 2907T56](https://www.mcmaster.com/2907T56/), the film plane's rail-brake knob), on the Ø100 circle, into the seat plate's taps (each stud's tail runs 3mm into the aperture plate's clearance hole). They stand inside the camera, outside the light to the racked-back film: its corners stand 46° off the axis, the knobs' inner edges 52°. They shade the diagonals of a film rolled well forward (§4).
 
 **Quick-change:** the carrier is retained only by the ring and four hand-turned star knobs, so a carrier swap takes about 30 seconds with no tools (§7).
-
-**Interactive 3D model** — the two-plate front plate on its gasket, neoprene washer, interchangeable carrier, retaining ring and star knobs. Drag to orbit, scroll to zoom; press **Animate**, or double-click the ring, to pull the retaining ring + star knobs out along the optical axis and reveal the interchangeable carrier and the seat plate's four tapped holes (again to re-seat).
-
-<!-- brochure:skip -->
-<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
-  <iframe title="TBS-001 pinhole disc holder, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=pinhole-disc-holder&amp;scene=Assembled&amp;embed"></iframe>
-</div>
-<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=pinhole-disc-holder&amp;scene=Assembled" target="_blank">Open the model full screen</a></p>
-<!-- brochure:endskip -->
 
 ![Pinhole Disc Holder — Sheet 1: General Arrangement](assets/pinhole-disc-holder-sheet1.png)
 

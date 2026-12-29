@@ -2,6 +2,15 @@
 <!-- © 2026 Alvin Richards -->
 # Film Plane — Mechanism Design
 
+<!-- brochure:skip -->
+**Interactive 3D model** — the fixed-size rigid film plane on its four slide-and-clamp corner carriages, shown against a ghost of the perimeter walkway and the IBC frame. Drag to orbit, scroll to zoom; the **Movement** and **whole-plane** scenes move a corner, or the whole frame, with the buttons beside the model or a double-click on the part, through a tilt or swing, and the per-corner detail scenes show each 6061 Al U-channel depth rail, acetal skate, Z/X cross-slide, and the rod-end corner joint.
+
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 film plane, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=film-plane-mechanism&amp;scene=Overview&amp;embed"></iframe>
+</div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=film-plane-mechanism&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
+<!-- brochure:endskip -->
+
 ## 1. Purpose
 
 The photosensitive film plane sits against one of the container's 20ft long-side walls, opposite the pinhole wall. This report describes a **view-camera-style moveable film plane** — a mechanism with **four corner carriages** (TL, TR, BL, BR) driven in **coordinated pairs**, carrying a **fixed-size rigid** plane that changes only its angle — allowing tilt, swing, and limited combined movements comparable to a large-format view camera's rear standard.
@@ -12,15 +21,6 @@ The body of the report covers what the mechanism is and why; the shop drawings f
 The floor plan below shows the film plane rail positions in the context of the complete TBS-001 interior, including left end zone (light trap), processing tray and perimeter walkway in the optical zone, and right end zone (4× IBCs in 2×2 stack, pump manifold on the Corridor Plumbing Panel and the filter skid on the Pinhole Wall Plumbing Panel).
 
 ![TBS-001 Container Floor Plan — All Systems](assets/container-floorplan.png)
-
-<!-- brochure:skip -->
-**Interactive 3D model** — the fixed-size rigid film plane on its four slide-and-clamp corner carriages, shown against a ghost of the perimeter walkway and the IBC frame. Drag to orbit, scroll to zoom; the **Movement** and **whole-plane** scenes move a corner, or the whole frame, with the buttons beside the model or a double-click on the part, through a tilt or swing, and the per-corner detail scenes show each 6061 Al U-channel depth rail, acetal skate, Z/X cross-slide, and the rod-end corner joint.
-
-<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
-  <iframe title="TBS-001 film plane, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=film-plane-mechanism&amp;scene=Overview&amp;embed"></iframe>
-</div>
-<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=film-plane-mechanism&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
-<!-- brochure:endskip -->
 
 ---
 

@@ -18,7 +18,8 @@
  #ui.min>:not(h1){display:none}
  .say{min-height:2.6em;font-size:12px;line-height:1.3}
  #ui,#info{z-index:2}
- .embed #tagbox,.embed #info{display:none}
+ .embed #tagbox,.embed:not(.picked) #info{display:none}
+.embed #info{max-width:240px;padding:6px 9px;font-size:12px}
  @media(max-width:640px){#ui{width:180px;font-size:12px} #tagbox{display:none}}
 </style></head><body>
 <canvas id="leaders"></canvas>

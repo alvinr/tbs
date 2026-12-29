@@ -3,6 +3,8 @@
 # Plumbing Report
 
 <!-- brochure:skip -->
+**Interactive 3D model** — the totes, both plumbing panels, the pipe runs, the tray and the spray bar. Drag to orbit, scroll to zoom.
+
 <div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
   <iframe title="TBS-001 water system, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=water&amp;scene=Overview&amp;embed"></iframe>
 </div>

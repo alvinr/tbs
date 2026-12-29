@@ -103,12 +103,12 @@ const labels=()=>{const w=innerWidth,h=innerHeight,put=[],said=new Set(); ink.ca
  for(const p of put)ink.clearRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h)};
 function draw(){if(!q)q=requestAnimationFrame(()=>{q=0; R.render(S,cam); labels()})}
 const fit=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();draw()}; addEventListener('resize',fit); ctl.addEventListener('change',draw);
-let hi=null,dn=[0,0]; R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+let hi=null,pickedPart=null,dn=[0,0]; R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 const hot=new THREE.MeshLambertMaterial({color:'#ff7a00',side:THREE.DoubleSide,flatShading:true,clippingPlanes:[clip],polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4});
 const hit=e=>{const r=new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);
  const k=r.intersectObjects(meshes.filter(m=>m.userData.al>=.4&&seen(m)),false).find(k=>clip.distanceToPoint(k.point)>=0); if(!k)return; const u=k.object.userData; let i=u.first.length-1; while(u.first[i]>k.faceIndex)i--; return {mesh:k.object,part:u.list[i],node:u.node}};
-R.domElement.addEventListener('click',e=>{if(Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>4)return; const k=hit(e); if(hi)hi.removeFromParent(); hi=null;
- if(k){const p=k.part; hi=new THREE.Mesh(geo([p])[0],hot); k.mesh.parent.add(hi); $('info').textContent=`${p[0]}\n${p[1]}\n${p[10].join(' × ')}mm   ${p[11]} cm³`; $('info').style.whiteSpace='pre-wrap'} draw()});
+R.domElement.addEventListener('click',e=>{if(Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>4)return; const k=hit(e); if(hi)hi.removeFromParent(); hi=null; pickedPart=k&&k.part!==pickedPart?k.part:null; document.body.classList.toggle('picked',!!pickedPart);
+ if(pickedPart){const p=k.part; hi=new THREE.Mesh(geo([p])[0],hot); k.mesh.parent.add(hi); $('info').textContent=`${p[0]}\n${p[1]}\n${p[10].join(' × ')}mm   ${p[11]} cm³`; $('info').style.whiteSpace='pre-wrap'} draw()});
 R.domElement.addEventListener('dblclick',e=>{const k=hit(e), g=k&&nodeUp(k.node); if(g)g[1].click()});
 const first=Q.get('scene')||H.scene; $('scene').value=H.scenes[first]?first:H.scene; fit(); show($('scene').value); cut();
 if(Q.get('step')==='last')for(const g of go)if(g[9]&&!g[7].hidden)g[2](g[0].stops.at(-1));

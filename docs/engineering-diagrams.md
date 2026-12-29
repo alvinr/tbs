@@ -2,17 +2,18 @@
 <!-- © 2026 Alvin Richards -->
 # Engineering Overview
 
-## 1. System Assembly Overview
-
-There are a number of discrete systems, color-coded in the diagram below. This view is shown from the optical axis, looking through the container wall. Each of these sub-systems has a detailed breakdown of construction, schematic, and other diagrams to show how each system is built, installed, used, and maintained. The 3D model below provides a simple way to view the whole system.
-
 <!-- brochure:skip -->
+**Interactive 3D model** — the whole camera with its systems in color; the scene menu shows one system at a time. Drag to orbit, scroll to zoom.
+
 <div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
   <iframe title="TBS-001 whole container, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=overview&amp;scene=Overview&amp;embed"></iframe>
 </div>
 <p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=overview&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
 <!-- brochure:endskip -->
 
+## 1. System Assembly Overview
+
+There are a number of discrete systems, color-coded in the diagram below. This view is shown from the optical axis, looking through the container wall. Each of these sub-systems has a detailed breakdown of construction, schematic, and other diagrams to show how each system is built, installed, used, and maintained. The 3D model above provides a simple way to view the whole system.
 
 The major systems are:
 

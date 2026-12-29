@@ -2,6 +2,15 @@
 <!-- © 2026 Alvin Richards -->
 # Processing Tray & Spray Bar Assembly
 
+<!-- brochure:skip -->
+**Interactive 3D model** — the processing tray, spray-bar gantry, carriages, feed manifold, and push pole. Drag to orbit, scroll to zoom.
+
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 tray and spray bar, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=spraybar&amp;scene=Overview&amp;embed"></iframe>
+</div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=spraybar&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
+<!-- brochure:endskip -->
+
 ## 1. Purpose
 
 Cyanotype prints on muslin substrate (<!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm) require a controlled flood wash
@@ -19,15 +28,6 @@ The body of the report covers what the tray and spray bar are and why; the shop 
 - Drain water to a sump for pump-out and recycling via the Brown circuit
 - Single-operator use from the walkway — no stepping on the print surface
 - Permanently installed — no removal required for transport mode conversion
-
-<!-- brochure:skip -->
-**Interactive 3D model** — the processing tray, spray-bar gantry, carriages, feed manifold, and push pole. Drag to orbit, scroll to zoom.
-
-<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
-  <iframe title="TBS-001 tray and spray bar, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=spraybar&amp;scene=Overview&amp;embed"></iframe>
-</div>
-<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=spraybar&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
-<!-- brochure:endskip -->
 
 ---
 

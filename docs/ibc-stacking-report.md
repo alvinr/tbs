@@ -2,6 +2,15 @@
 <!-- © 2026 Alvin Richards -->
 # IBC Stacking System
 
+<!-- brochure:skip -->
+**Interactive 3D model** — the four IBC totes, the welded stacking frame, and the plumbing corridor. Drag to orbit, scroll to zoom.
+
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 water tanks and frame, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=ibc-stack&amp;scene=Overview&amp;embed"></iframe>
+</div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=ibc-stack&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
+<!-- brochure:endskip -->
+
 ## 1. Purpose
 
 TBS-001's three-circuit water system requires four 1,000 L caged composite totes arranged in a
@@ -20,15 +29,6 @@ The body of the report covers what the stacking system is and why; the shop draw
 - Maintain a central plumbing corridor for pipe routing and valve access
 - Enable external fill and drain without opening cargo doors
 - Fit within the <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm container ceiling height with adequate clearance
-
-<!-- brochure:skip -->
-**Interactive 3D model** — the four IBC totes, the welded stacking frame, and the plumbing corridor. Drag to orbit, scroll to zoom.
-
-<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
-  <iframe title="TBS-001 water tanks and frame, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=ibc-stack&amp;scene=Overview&amp;embed"></iframe>
-</div>
-<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=ibc-stack&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
-<!-- brochure:endskip -->
 
 ---
 

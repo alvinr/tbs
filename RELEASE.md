@@ -98,6 +98,10 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Container pictures redrawn from the merged design:** all eight (Assembly overview 1 to 3, Assembly 1 and 2, floor plan, floor anchor map, line of sight). Hoses, cables and wires keep their short pieces, so they no longer show gaps, and four labels point at their parts.
+- **Labels on two sheets:** Hinged panel Sheet 2's plan shows the hinge bracket's W6 welds, dashed, above and below the cut. Walkway sections Sheet 6 says the tray's step into the well is one folded sheet.
+- **Build checkpoints:** measure a tote outlet's dust cap on arrival, and its gap to the film plane, before the film plane is first moved. The maker publishes no size, so it is not drawn yet.
+- **Copyright year 2026-2027** on the site footer, the licensing page and the README. The drawings follow when they are redrawn for the site.
 - **Wording brought to the merged design on four new sheets:** Water system Sheet 2 and IBC frame Sheet 1 (tote outlet valves shut and capped), Electrical Sheet 5 (one + stud on the fuse block), Hinged panel Sheet 17 (galvanized jam-nut pair 3000T757). The fan screws read the shared hole pattern; no ventilation sheet changed.
 - **Light trap joints drawn as they fit:** the drum's opening-edge channels sit square to the end brush holders, so the flange lies flush under the leg, and the housing's HDPE lies flat in the mullion slots instead of cutting into the metal. Two entries that excused these overlaps are gone from the clash check's list. Sheets 1, 3, 4, 7, 8 and 9 redrawn; no part or size changes.
 - **Film plane definition and sheets:** the film backing board is bolted through its frame, 28 M4×12 screws with nyloc nuts behind in plain Ø4.5 holes, as in the merged design. Sheets E2, E6, E9 and F8 redrawn, waiting for review.
@@ -109,6 +113,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 - Fan A: the eight holes for its #12 drilling screws, four in the wall bracket and four in the louver box flange, are 5.95mm (15/64in) in place of 5.5mm, the tote frame's size for the same screw. No cost.
 - Tray slope Sheet 1 and the spray bar model's beam scenes show the center tee between the two halves of the pipe. The fit check knows the spring pin and the pool pole's grip as tight on purpose, and reports Fan A's #12 screw holes as question 153.
 - Spray bar manifold: the pipe bows 3mm off the beam round the center tee, and the first ties sit 208mm each side of it instead of 104mm, as on main.
+- Spray bar supply hose: striped blue and brown along its whole length, on the sheets and the 3D models, because it carries either water.
+- Light trap Sheets 9 and 13: the housing rivets are drawn at their real 116.4mm pitch.
 - Spray bar supply hose: the coil is drawn at its true 19mm, its lowest point 30mm further into the room so the hose clears itself; the length stated is the drawn one, 5.1m, not about 4m. The clash check tests every coiled hose and cord against itself.
 - Corridor rear board: the X4 drain hose passes in a notch open to the edge, like X3's, in place of a hole with 1.1mm of wood at the back face.
 - Hinged panel Sheet 19: the header and tie bolt holes and the wall tabs are drawn at their true size, with the end bolt's 16mm and the tie bolt's 15mm to the plate's edges.
@@ -134,7 +140,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 - - **IBC stacking Sheet 7, a shop sheet:** the X-port recess box: back plate with its three 3in holes, walls, the four flange strips and the welded box in section.
 - - **Chemistry shelf, front lip screws (decision 141):** the outer two moved from 25mm to 55mm in from the lip's ends, 20mm beside the corner eye bolts. Shelf Sheet 4 cuts each kind of fastener on its own, so nothing looks as if it touches.
 - - **Shop sheet for the fan ducts:** ventilation Sheet 7, flat patterns of both ducts, the baffles, Fan A's bracket and Fan B's flange. The text's "10mm" mouth flange is corrected to the 30mm that is drawn.
-- - **Pointer lines cleared on the signed-off sheets:** 19 sheets redrawn, labels and pointers only; two container pictures follow with their redraw.
+- **Pointer lines cleared on the signed-off sheets:** 19 sheets redrawn, labels and pointers only; two container pictures follow with their redraw.
 - - **Assembly sections in color on the shop sheets:** 18 sheets, 26 views. A section that shows how parts fit is in color with its hatching; views of one part or one weldment stay black and white. `src/cad/shop_sheets.py` holds the test and names every black and white view.
 - **Two pipe unions with no job left are off the parts list** with their four adapters (decision 139), −$13: every pump and the filters come off at a hose.
 - **Tray strainer comes out without a screw** (decision 140): a snap clip, Spears CLIC-005, in place of the screwed clip beside the suction pipe's top elbow, open side up on a plywood ledge. Water system Sheet 4 Detail D, report §2.3, manual, a build checkpoint, +$4.

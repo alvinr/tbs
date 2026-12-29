@@ -27,7 +27,7 @@ ROWS = [                                                      # (name, diameter 
     (r"^Battery [+-] post stud", 8, METRIC[8], False, 8),
 ]
 NONE = [                                                      # sounds threaded, and is not: why
-    (r"washer|cap \(neoprene\)|handle|boot|seal", "no thread of its own"),
+    (r"washer|sleeve|cap \(neoprene\)|handle|boot|seal", "no thread of its own"),
     (r"\bnuts?\b(?<!Press-fit nut)", "hex nuts stay whole; tee-nuts are drawn with their screw"),
     (r"screw: |tapped M12", "a catalog fastener, or the hole one goes in: drawn with the joint"),
     (r"->", "a cable or pipe run named after its ends"),

@@ -813,10 +813,10 @@ class View:
         if not keep:
             return
         shot = lambda some: _hidden_line(some, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth)   # noqa: E731
-        img, segs = shot(keep)
+        img, segs, dist = shot(keep)
         through = [(body, color) for body, color in keep if not any(body is q for q, _ in panes)]
         if len(through) < len(keep) and through:
-            inner, more = shot(through)
+            inner, more, dist = shot(through)
             img, segs = np.where(inner[..., 3:] > 0, 0.72 * inner + 0.28 * img, img), [*segs, *more]
         if mono or self.mono:
             weld = (np.abs(img[..., :3] / np.maximum(img[..., :3].max(axis=2, keepdims=True), 1e-9) - np.array(to_rgb(WELD)) / max(to_rgb(WELD))) < 0.02).all(axis=2) & (img[..., 3] > 0)
@@ -834,6 +834,46 @@ class View:
         c = LineCollection(segs, colors="#8A8F96" if faint else C_OUT, linewidths=lw * (0.7 if faint else 1), zorder=zorder + 0.3, capstyle="round")
         self.ax.add_collection(c, autolim=False)
         c.set_clip_path(self.ax.patch)
+        if not faint and alpha == 1:
+            self._side_threads(self._picked(only, skip), fasteners, dist, (x0, z0), zorder)
+
+    def _side_threads(self, parts, fasteners, dist, corner, zorder):
+        """The thread on every length of screw, bolt or stud that an elevation leaves in sight, in the sections' own form."""
+        h, _, v, _, n, sg = self.look
+        k, (nz, nx), keys, rods = self.k * PX, dist.shape, {p.key for p in parts}, []
+        for j in self.s.js if fasteners else ():
+            if set(j.through) & keys and j.cat["kind"] != "rivet":
+                rows, lift = P.shank(j.spec), sum(P.thick(q) for q in j.under)
+                rows, (minor, pitch, first) = [(u - lift, q) for u, q in rows], _thread_of(j)
+                rods.append((j.at, j.d, j.cat["d"] / 2, minor, pitch, first - lift, rows[1][0], rows[-1][0] if len(rows) == 3 and rows[-1][1] == 0 else None))
+        for p in parts:
+            for d, pitch, hole, face in TH.of(p.name) or ():
+                for inner, r, a, c, length in K.rounds(p.solid) if d * self.k >= 2.5 and not hole else ():
+                    if not inner and abs(r - face / 2) < 0.06 and length > pitch:
+                        rods.append((a, c, d / 2, d / 2 - 0.6134 * pitch, pitch, 0, length, None))
+        for at, d, r, minor, pitch, first, full, tip in rods:
+            if 2 * r * self.k < 2.5 or abs(d[n]) > 0.05:
+                continue
+            T = lambda u, w, at=at, d=d: (at[h] + u * d[h] - w * d[v], at[v] + u * d[v] + w * d[h])               # noqa: E731
+
+            def bare(u, r=r, at=at, d=d, T=T):
+                for w in (-0.75, 0, 0.75):
+                    a, b = T(u, w * r)
+                    i, m = int((b - corner[1]) * k), int((a - corner[0]) * k)
+                    near = (at[n] + u * d[n]) * sg - r * math.sqrt(1 - w * w)
+                    if not (0 <= i < nz and 0 <= m < nx) or abs(dist[i, m] - near) > 0.15 * r + 0.05:
+                        return False
+                return True
+            m = max(2, math.ceil((full - first) * k))
+            seen = [bare(first + (full - first) * (i + 0.5) / m) for i in range(m)]
+            on = np.nonzero(np.diff(np.r_[False, seen, False].astype(int)))[0]
+            for a, b in zip(on[::2], on[1::2]):
+                a, b = (first + (full - first) * q / m for q in (a, b))
+                if (b - a) * self.k < 0.6:
+                    continue
+                on_rod(self, T, (r, minor), pitch, a, b, zorder + 0.05)
+                if tip and b > full - 1 / k and 2 * r * self.k >= SCHEMATIC:
+                    _threads(self, T, (r, minor), pitch, full, tip, zorder + 0.05, lambda u, full=full, tip=tip: (tip - u) / (tip - full))
 
     def hidden(self, *keys, color="#555555", lw=0.6, zorder=8, ls=(0, (4, 2.5))):
         """Every edge of these parts, dashed: what stands behind something else."""
@@ -962,7 +1002,7 @@ def _edges(body, n, turn=0.94):
 
 
 def _hidden_line(items, look, win, k, past, depth):
-    """→ (RGBA image of the nearest faces, [visible edge runs]) over the window, k pixels per part mm."""
+    """→ (RGBA image of the nearest faces, [visible edge runs], how far off each pixel is) over the window, k pixels per part mm."""
     h, v, n, sg = look
     x0, x1, z0, z1 = win
     nx, nz = max(2, round((x1 - x0) * k)), max(2, round((z1 - z0) * k))
@@ -1017,7 +1057,7 @@ def _hidden_line(items, look, win, k, past, depth):
                 ok &= Q[:, 2] <= stop
             on = np.nonzero(np.diff(np.r_[False, ok, False].astype(int)))[0]
             segs += [(Q[u][:2], Q[w - 1][:2]) for u, w in zip(on[::2], on[1::2]) if w - 1 > u]
-    return img, segs
+    return img, segs, dist
 
 
 def _wall(blank, j):
@@ -1052,6 +1092,25 @@ def _threads(v, T, radii, pitch, a, b, zo, at=lambda u: 1, hole=False):
         if i:
             line(a + i * gap, r, 0.35)
         line(a + (i + 0.5) * gap, minor, 0.9)
+
+
+def on_rod(v, T, radii, pitch, a, b, zo):
+    """The thread on a rod from a to b along T's axis: a line at every crest and root, or the two root lines alone where it is too narrow on paper."""
+    r, minor = radii
+    if 2 * r * v.k >= SCHEMATIC:
+        return _threads(v, T, radii, pitch, a, b, zo)
+    root = min(minor, max(r - ROOT_GAP / v.k, r / 2))
+    for w in (-root, root):
+        (x0, y0), (x1, y1) = T(a, w), T(b, w)
+        v.line([x0, x1], [y0, y1], color=C_OUT, lw=0.4, ls="-", zorder=zo + 0.3)
+
+
+def _thread_of(j):
+    """→ its root radius, its pitch (0: not known) and where it starts, from the seat of the head."""
+    c, (tpi, long) = j.cat, P.THREAD.get(j.spec, (None, None))
+    pitch = 25.4 / tpi if tpi else 0 if j.spec in P.POINT or j.spec in P.THREAD else P.PITCH.get(c["d"], 0)
+    minor = c["d"] / 2 - 0.6134 * (pitch or P.PITCH.get(c["d"], c["d"] * 0.16))
+    return minor, pitch, max(0, c["L"] - long * 25.4 if long else c["L"] - c.get("thread_min", c["L"]))
 
 
 def symbol(v, j, at, d, z=8, bare=False):
@@ -1089,11 +1148,7 @@ def symbol(v, j, at, d, z=8, bare=False):
             for q in (-1, 1):                            # the broken mandrel left in the hollow body
                 line(0, q * c["mandrel"] / 2, body + n * 0.6, q * c["mandrel"] / 2, lw=0.4)
         return
-    tip, minor = c["L"], r - 0.6134 * P.PITCH.get(c["d"], c["d"] * 0.16)
-    tpi, long = P.THREAD.get(j.spec, (None, None))
-    pitch = 25.4 / tpi if tpi else 0 if j.spec in P.POINT or j.spec in P.THREAD else P.PITCH.get(c["d"], 0)       # 0: not known
-    if pitch:
-        minor = r - 0.6134 * pitch
+    tip, (minor, pitch, thread) = c["L"], _thread_of(j)
     big, under = SCHEMATIC <= c["d"] * v.k, sum(P.thick(q) for q in j.under)
 
     def threads(a, b, zo, at=lambda u: 1, hole=False):
@@ -1182,7 +1237,7 @@ def symbol(v, j, at, d, z=8, bare=False):
         socket, start = 0.45 * tip, 0
     if v.k < 0.4 and c["d"] * v.k < 2.5:
         return
-    first = max(start, tip - long * 25.4) if long else max(start, tip - c["thread_min"]) if "thread_min" in c else start
+    first = max(start, thread)
     if first > start:
         line(first, -r, first, r, lw=0.8)                # where the thread ends
     if big:

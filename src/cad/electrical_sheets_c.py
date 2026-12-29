@@ -16,6 +16,7 @@ import film_def as F
 import ibc_def as I
 import kernel as K
 import panel_def as LT
+import part as P
 import sheet as S
 import skid_at as pw
 import spray_tray_def as TRAY
@@ -192,6 +193,13 @@ def facing(s, x, y, k, z1=2400):
 CALM = ("water:", "skid:", "shelf:", "cooler:", "disc:", "shell:")
 
 
+def stud(v, y, z, length, zo):
+    """An M5 weld stud out of the wall at height z, with its thread."""
+    r, pitch = t.CD_STUD_M5_D / 2, P.PITCH[5]
+    v.rect(y, z - r, length, 2 * r, fc="#D7DADF", ec=C_OUT, lw=0.8, zorder=zo)
+    S.on_rod(v, lambda u, w: (y + u, z + w), (r, r - 0.6134 * pitch), pitch, 0, length, zo)
+
+
 def corner(s, x, y, k):
     """DETAIL A: the section through the ceiling corner at the EP riser."""
     a0, z0 = -62, t.EP_RISER_Z1 - 46
@@ -210,12 +218,11 @@ def corner(s, x, y, k):
     for side in (-1, 1):
         a, b = sorted((side * sleeve, side * t.RISER_SLEEVE_ID / 2))
         v.rect(back, fix + a, t.WALL_SLEEVE_L, b - a, fc="#F4F2E8", ec=C_OUT, lw=0.7, hatch="////", zorder=6)
-    v.rect(back, fix - t.CD_STUD_M5_D / 2, t.CD_STUD_M5_LONG_L, t.CD_STUD_M5_D, fc="#D7DADF", ec=C_OUT, lw=0.8, zorder=7)
+    stud(v, back, fix, t.CD_STUD_M5_LONG_L, 7)
     v.rect(0, z0 - 10, 1.5, t.EP_RISER_Z1 - z0 + 10, fc="#E4E8EC", ec=C_OUT, lw=0.6, zorder=6)
     v.rect(1.5, fix - t.CD_NUT_M5_FLANGE_D / 2, t.CD_NUT_M5_H, t.CD_NUT_M5_FLANGE_D, fc="#B8BCC4", ec=C_OUT, lw=0.7, zorder=8)
     head = t.CEIL_TRUNK_YD0 + 1.5
-    v.line([head - t.IBC_BC_SCREW_L, head], [t.CEIL_TRUNK_SCREW_Z] * 2, lw=1.8, zorder=7)
-    v.rect(head, t.CEIL_TRUNK_SCREW_Z - t.IBC_BC_SCREW_HEAD_D / 2, t.IBC_BC_SCREW_HEAD_H, t.IBC_BC_SCREW_HEAD_D, fc=C_OUT, zorder=7)
+    S.symbol(v, P.Joint("Trunk screw", "90822A580", "ibcf-bc-screws", (0, head, t.CEIL_TRUNK_SCREW_Z), (0, -1, 0), [], 1.5), (head, t.CEIL_TRUNK_SCREW_Z), (-1, 0), z=6)
     for c in ("C1", "F", "B", "D", "A"):
         q = em.riser_top(c, z0)
         v.line([p[1] for p in q], [p[2] for p in q], color=em.CCT[c][0], lw=1.6, zorder=8)
@@ -244,9 +251,7 @@ def clip(s, x, y, k):
     v = s.view(x, y, 34 * k, 48 * k, k, -8, -14, None, look="left")
     s.text(x, y + 48 * k + 8, "DETAIL B — CABLE P-CLIP ON A\nCD-WELDED STUD (2:1)", fs=7, bold=True, linespacing=1.1)
     v.rect(-wall, -14, wall, 60, fc="#C8C8CE", ec=C_OUT, lw=0.8, hatch="////")
-    v.rect(0, at - t.CD_STUD_M5_D / 2, t.CD_STUD_M5_L, t.CD_STUD_M5_D, fc="#D7DADF", ec=C_OUT, lw=0.8)
-    for q in (-1, 1):
-        v.line([2, t.CD_STUD_M5_L], [at + q * t.CD_STUD_M5_D * 0.4] * 2, lw=0.4)
+    stud(v, 0, at, t.CD_STUD_M5_L, 4)
     v.rect(0, 0, 1, at + t.CD_NUT_M5_FLANGE_D / 2, fc="#55575E", ec=C_OUT, lw=0.5, zorder=5)
     v.rect(1, at - t.CD_NUT_M5_FLANGE_D / 2, 1.2, t.CD_NUT_M5_FLANGE_D, fc="#B8BCC4", ec=C_OUT, lw=0.7, zorder=6)
     v.rect(2.2, at - 4, t.CD_NUT_M5_H - 1.2, 8, fc="#B8BCC4", ec=C_OUT, lw=0.7, zorder=6)

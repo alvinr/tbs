@@ -198,7 +198,7 @@ def pickup():
     v.dh(0, T.YN, y - 4, fmt_mm(T.YN), ref=0, above=False)
     v.dh(T.YN, T.YG, y - 4, f"{fmt_mm(T.YG - T.YN)} WELL", ref=0, above=False)
     R = x + 312
-    v.lead(t.PROC_TRAY_PICKUP_YD + HALF, 172, R, y + 160, "SUCTION, 1/2in Sch 40 PVC, up through\nthe walkway's slot", color=SUCTION)
+    v.lead(t.PROC_TRAY_PICKUP_YD + HALF, 172, R, y + 160, f"SUCTION, 1/2in Sch 40 PVC, up through\nits Ø{2 * t.NEAR_GRATE_HOLES[0][2]} hole in the walkway", color=SUCTION)
     v.lead(70, t.SUMP_SUCTION_WALL_RUN_Z + HALF, R, y + 178, "turns to the wall lane, then along\nthe wall to P-04 (Elevation B)", color=SUCTION)
     v.lead(300, 130, R, y + 128, "WALKWAY GRATING, hung from the wall", color="#6D4C41")
     v.lead(t.TRUNK_WALL_YD + 6, t.SPRAY_BAR_FEED_Z + 6, x - 58, y + 82, "Blue supply trunk\n(1/2in PVC)", color=BLUE)
@@ -215,7 +215,7 @@ def pickup():
     s.title(x + 63, y + 144, "ELEVATION B — WELL TO P-04 (from inside, facing the pinhole wall)")
     b.see([*run, "Plumbing Panel/Wall", "Plumbing Panel/Filter"], fasteners=False, zorder=3)
     b.cut(T.YN + 55, ["panel", "bed", "c-ply"], fasteners=False)       # beside the seam bolts, not through them
-    b.cut(300, ["Walkways/"], fasteners=False)
+    b.cut(t.PROC_TRAY_PICKUP_YD, ["Walkways/"], fasteners=False)
     q = x + 131
     b.lead(t.PWP_FILTER_X1 + 50, 1240, x - 4, y + 132, "P-04", color=SKID, ha="right")
     b.lead(2850, 1000, q, y + 104, "FILTER BOARD,\n18mm plywood", color=GRAY)
@@ -224,6 +224,7 @@ def pickup():
     b.lead(up[0][0] - 8, 600, q, y + 56, f"{clips} P-CLIPS and a snap clip\nhold it, on plywood blocks", color=GRAY)
     b.lead(2440, t.SUMP_SUCTION_WALL_RUN_Z + 14, q, y + 36, "SNAP CLIP: open it to take\nthe strainer out (Detail D)", color=GRAY)
     b.lead(2262, 128, q, y + 22, "WALKWAY", color="#6D4C41")
+    b.lead(t.SPRAY_BAR_SLIT_X + t.SPRAY_BAR_SLIT_W / 2 + 4, 123, x + 75, y + 9.5, "the spray arm's slit", color="#6D4C41", fs=6)
     b.lead(2376, 40, q, y + 8, "PICKUP in the well", color=GRAY)
     b.dv(x - 8, 0, t.SUMP_SUCTION_WALL_RUN_Z, fmt_mm(t.SUMP_SUCTION_WALL_RUN_Z), ref=3400)
     b.dv(x - 18, 0, t.PWP_SROW_Z0, f"{fmt_num(t.PWP_SROW_Z0)}mm TO P-04", ref=3350)

@@ -34,6 +34,18 @@ def bar(skip=(), floor=FL, yd=GY):
     return [p for p in parts if not p.key.startswith(tuple(skip) or "?")], js
 
 
+def on_slope(parts, js):
+    """The bar tipped with the tray's fall, so its near and far wheels both stand on the floor."""
+    a = math.atan(t.PROC_TRAY_SLOPE)
+    m, c = ((1, 0, 0), (0, math.cos(a), -math.sin(a)), (0, math.sin(a), math.cos(a))), (CX, GY, FL)
+    spot = lambda q: tuple(c[i] + sum(m[i][k] * (q[k] - c[k]) for k in range(3)) for i in range(3))              # noqa: E731
+    for p in parts:
+        p.solid, p.blank = K.place(p.solid, m, c, c), None
+    for j in js:
+        j.solid, j.at = K.place(j.solid, m, c, c), spot(j.at)
+    return parts, js
+
+
 def tray(*only):
     parts, js = T.build()
     keep = [p for p in parts if p.key.startswith(only or "")]
@@ -79,7 +91,7 @@ def broken(v, x, z0, z1):
 
 # ── 2 ──
 def sheet2():
-    parts, js = bar(skip=("arm-hosetie",))
+    parts, js = on_slope(*bar())
     base, tj = tray("panel-r", "panel-m", "shim-slope-5", "shim-slope-3", "shim-gutter")
     deck, _ = P.beside(W.build(), "deck-near-widened")
     wall = block("wall", "Pinhole wall", K.box(CX - 200, -t.WALL_T, 0, 400, t.WALL_T, 1500), "#C9C9C9")
@@ -111,7 +123,7 @@ def sheet2():
     a.lead(n + 38, FL + 24, L, y + 96, f"CARRIAGE WING ×2\n({WING}, WHEEL SLOT)", ha="right")
     a.lead(GY + 24, cl, R, y + 104, "M5×55 THROUGH-BOLT + NYLOC\n(304 CRUSH TUBE INSIDE)")
     a.lead(GY + D.B / 2 + 1.5, bz + 28, R, y + 86, "304 ANGLE CHEEK 1in×1in×⅛in\n(EACH SIDE, SHEET 12)")
-    a.lead(GY + 35, FL + 32, R, y + 56, "M5×16 FLAT HEAD CHEEK → WING\n(CSK FLUSH UNDER, NYLOC ON TOP)")
+    a.lead(GY + 35, FL + 32, R, y + 56, "M5×16 FLAT HEAD\nCHEEK → WING (CSK FLUSH\nUNDER, NYLOC ON TOP)")
     a.lead(GY + 140, FL - 0.4, R, y + 41, "FORMED 316/304-SS PAN (rims up-bent,\ndog-ear corners) — set on the tapered shim ramp", color=GRAY)
     a.lead(GY + 132, 9, R, y + 8, "TAPERED HDPE SHIM RAMP\n(tilts the whole pan · Yd-only 1:200)", color=GRAY)
 
@@ -141,7 +153,7 @@ def sheet2():
     b.lead(GY - 19, 124, L, y + 122, "TURNED AL ADAPTER\nM10 female → Ø22 spigot\n+ M10 jam nut", ha="right")
     b.lead(GY - 11, bt + 15, L, y + 94, "igus GFSM-10-AG-ES\nFLANGE BALL JOINT (M10 SS stud)", ha="right")
     b.lead(GY - 14, bt + 9, L, y + 74, "4× #10 SELF-DRILLING SCREW\n(FLANGE → BEAM TOP WALL)", ha="right", color=GRAY)
-    b.lead(GY + 46, bt + 72, R, y + 150, f"1/2\" FLEX HOSE, {fmt_dia(t.SPRAY_FEED_HOSE_OD)} from\nthe center tee's top barb,\nup behind the arm (Sheet 7)", color=HOSE)
+    b.lead(GY + 46, bt + 72, R, y + 150, f"1/2\" FLEX HOSE, {fmt_dia(t.SPRAY_FEED_HOSE_OD)} from\nthe center tee's top barb,\nfree here: its first tie is\n{t.SPRAY_FEED_HOSE_TIE_S}mm up the arm", color=HOSE)
     b.lead(GY + 10, bt - 1, R, y + 116, BEAM)
     b.lead(GY + D.PY + 6, D.PZ + UP + 10, R, y + 92, "3/4\" LDPE POLY MANIFOLD\n(SIDE-MOUNTED)")
     b.lead(jy + 3, jz + 2, R, y + 70, f"HALF-CIRCLE JET ×{t.SPRAY_BAR_N_NOZZLES}\n(SCREWED INTO THE PIPE)", color=GREEN)
@@ -164,6 +176,9 @@ def sheet2():
     c.dv(x + 88, 0, t.WALKWAY_H, f"{t.WALKWAY_H}mm\nDECK HGT", ref=520, right=True)
     c.lead(400, 130, x + 60, y + 58, f"NEAR WALKWAY\n(widened to {t.WALKWAY_NEAR_WIDE_W}mm here)", color=GRAY)
     c.lead(872, 740, x + 86, y + 112, "ARM + POLE\nto the operator's hand", ha="right")
+    first, slack = P.move((CX, GY, ball), D.U, t.SPRAY_FEED_HOSE_TIE_S), t.SPRAY_FEED_HOSE_LOOP_L
+    c.lead(first[1] + 33, first[2] + 12, x + 153, y + 80, f"FIRST TIE, {t.SPRAY_FEED_HOSE_TIE_S}mm up\nfrom the ball joint")
+    c.lead(GY + 46, 290, x + 172, y + 56, f"FREE LOOP, {slack}mm of hose:\nthe slack that lets the arm tip\n{t.SPRAY_LEAN_BACK}° to the wall, {t.SPRAY_LEAN_FWD}° away", color=HOSE)
     c.text(50, 1000, "PINHOLE WALL", rotation=90)
     c.lead(80, 60, x + 24, y + 12, "RIM", fs=6)
     s.notes(["CROSS SECTION:", f"1. Beam rides on Ø{t.SPRAY_BAR_WHEEL_DIA} acetal wheels through slots in the wings; the axle bears on the wing underside, a saddle each side retains it.",
@@ -453,9 +468,12 @@ def sheet5():
     v.dh(t.SPRAY_MANIFOLD_X_L, first, y + 258, fmt_mm(t.SPRAY_MANIFOLD_TIE_END), ref=(GY + 30, GY + D.PY + 14))
     v.lead(end + 51, GY - 17, x + 112, y + 86, "BEAM RUNS BETWEEN\nTHE TWO WINGS")
     v.lead(xc + t.SPRAY_CARRIAGE_SADDLE_DX + 3, GY - 100 + 16, R, y + 48, "AXLE-SADDLE M6 NYLOC NUTS\n(M6×20 UP FROM UNDER THE FOOT)\n2 each side of the wheel —\naxle + saddles are under the wing")
-    k, x, y = 0.5, 410, 60
-    w = s.view(x, y, 130, 130, k, 4629 - 250, GY - 130, "THE OTHER END: RIGHT-HAND CARRIAGE (1:2)", look="top")
+    k, x, y = 0.5, 402, 60
+    cut = (D.JETS[-3] + D.JETS[-2]) / 2 - 0.1                                 # between two jets; the 0.1 keeps their edges off a pixel boundary
+    w = s.view(x, y, math.ceil((TUBE1 + 4 - cut) * k), 130, k, cut, GY - 130, None, look="top")
+    s.title(x + (TUBE1 - cut) * k / 2, y + 137, "DETAIL C — THE RIGHT-HAND END (1:2)")
     w.see()
+    broken(w, cut, GY - 26, GY + 50)
     s.notes(["DETAIL C — CARRIAGE ARRANGEMENT:", "1. Two separate 0.190in 6061 wings per carriage (Sheet 10), one each side of the beam, 0mm off the beam face, under a 304 angle cheek, flush with the beam end.",
              f"2. Each wheel pokes up through a {fmt_mm(t.SPRAY_CARRIAGE_SLOT_W)} × {fmt_mm(t.SPRAY_CARRIAGE_SLOT_L)} slot ({fmt_mm(t.SPRAY_CARRIAGE_SLOT_CLR)} clear all round); the Ø10 axle bears on the wing underside."],
             ["SADDLES + MANIFOLD:", "3. A formed 304 saddle each side of the wheel holds the axle up; M6 bolts up from under the foot (head under, Sheet 6), nyloc on the wing top.",

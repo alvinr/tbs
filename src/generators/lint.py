@@ -1462,6 +1462,7 @@ _MONEY_COINCIDENCE = {
     ("component-dimension-audit.md", 830): "historical cost-breakdown 5b mid ($769→$830) in an audit note, not the GRP grating low",
     ("mini-tbs/mini-tbs-shopping-list.md", 124): "TBS-002 classroom kit total (low), not TBS-001 (= the reinforcing-plates low by chance)",
     ("process-comparison.md", 124): "Van Dyke brown per-print cost (alternative process), not TBS-001",
+    ("project-cost-breakdown.md", 1175): "chassis + semi weekly rental low ($175 + $1,000), not the ventilation low",
     ("process-comparison.md", 142): "Chem-Impex ammonium dichromate unit quote $142.41 (alternative process)",
 }
 

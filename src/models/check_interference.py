@@ -53,6 +53,7 @@ physically wrong — the class that only ever surfaced when a render was eyeball
             a member edge — the BC-C/BC-W 3mm-edge class), FLOATING (pierces no structural member), and
             PROJECT (shank runs well past the grip — the "bolts projecting past the plates" class).
 """
+import importlib
 import math
 import sys, os, json, re, itertools
 from collections import defaultdict
@@ -1644,7 +1645,7 @@ def _ply_evidence(P, S, bite):
     """Offline stand-in for the face test: the two true solids share material (check_solid_clash.clash). Without numpy, or for
     a part with no solid: a vertex of one part inside the other's box, or one box spanning the other across two axes."""
     try:
-        import numpy  # noqa: F401
+        importlib.import_module("numpy")   # check_solid_clash exits the whole run when numpy is missing
         from check_solid_clash import Part, clash
         if P.get("shapes") and S.get("shapes"):
             return clash(Part(P), Part(S)) is not None

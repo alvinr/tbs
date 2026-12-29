@@ -2,12 +2,14 @@
 # © 2026 Alvin Richards
 """drum_sheets_b.py — light-trap Sheets 7 to 13. Outlines are cut from the solids; only label positions are authored here."""
 import math
+from dataclasses import replace
 
 from matplotlib.patches import Ellipse, FancyBboxPatch
 
 import drum_def as D
 import drum_notes as N
 import kernel as K
+import sheet as S
 import tbs_constants as t
 from shop_views import chain, face, mm, small
 from drum_draw import FONT, GLUE, TITLE, WELD, Sheet
@@ -51,7 +53,7 @@ def weld(v, x, z, dx, dz):
 def lock_plan(v, z, turn=0, **k):
     """Housing and drum at height z with the interior at the top of the page, each in its own color."""
     v.level(z, only=("skin", "header", "mullion", "sill"), fasteners=False, page=90, color=HOUS, lw=0.5, **k)
-    v.level(z, only=("shell", "chan"), fasteners=False, page=90, turn=turn, color=DRUMC, lw=0.5, **k)
+    v.level(z, only=("shell", "chan", "filler"), fasteners=False, page=90, turn=turn, color=DRUMC, lw=0.5, **k)
     v.level(z, only=("holder", "brush"), fasteners=False, page=90, turn=turn, color="#4A4A4A", lw=0.4, **k)
 
 
@@ -168,11 +170,16 @@ def sheet8(parts, js):
     p = s.view(440, 350, 172, 172, 1 / 6, -516, -516, hatch=False, shop="plan")
     s.title(526, 341, "PLAN — LOOKING DOWN (cut through the top rails)")
     zc = Z1 - 10
-    p.level(zc, skip=("strip", "shell", "chan", "holder", "brush"), fasteners=False)
+    p.level(zc, skip=("tie", "clip", "shell", "chan", "holder", "brush"), fasteners=False)
     p.circle(0, 0, D.OR, fill=True, fc="#F1ECE0", ec=D.ST, zorder=1)
     for k in parts:
-        if k.key.startswith("strip-top"):
-            p.beyond(k.key, "xy", color="#C9A24A", zorder=3.5)
+        if k.key.startswith(("tie-top", "clip-top")):                            # below the cut, and out of sight where they run under a rail
+            tie, wall = k.key[0] == "t", YB - RHS
+            for loops in K.section_level(k.solid, Z1 - RHS + (-1 if tie else 1) * t.LT_TIE_T / 2):
+                p.poly([(x, max(-wall, min(wall, y))) for x, y in loops[0]], fc="#C9A24A" if tie else "#8FA8C0", lw=0.7, zorder=3.5 if tie else 3.7)
+    for j in js:
+        if j.name == "L-clip → tie" and j.at[2] > 1000:
+            p.circle(*j.at[:2], t.LT_HBAR_END_BOLT / 2, fill=True, fc="white", ec=C_OUT, lw=0.6, zorder=3.8)
     for rr, c in ((t.LT_BRG_OD / 2, C_OUT), (t.LT_BRG_BORE / 2, WELD)):
         p.circle(0, 0, rr, ec=c, ls=(0, (4, 2)), zorder=9)
     for x, q in ((XA + RHS, 1), (XB - RHS, -1)):
@@ -194,8 +201,8 @@ def sheet8(parts, js):
     p.dh(-t.LT_AXLE_BEAM_W / 2, t.LT_AXLE_BEAM_W / 2, 525, f"{fmt_stock(t.LT_AXLE_BEAM_W)} AXLE BEAM W (at drum axis X)", ref=YB)
     p.lead(XA + RHS / 2, YB - 12, 432, 542, f"CORNER POST + PERIMETER RAILS\n{fmt_tube(RHS, RHS, t.LT_FRAME_T)} RHS welded box", ha="right")
     a = math.radians(D.OPEN / 2)
-    p.lead(HR * math.cos(a) + 12, YB - 16, 622, 545, f"1×1×1/8in Al ANGLE SUPPORT STRIP (×4: each opening, top + bottom) — rail-to-rail across\nthe opening; the H-mullion ends bolt to the up-leg via an L-clip (M{t.LT_HBAR_END_BOLT} + {t.LT_HBAR_CLIP_RIVETS}× 97525A425 rivets\n— Sheet 9 note 5)", color="#8A6A20")
-    p.lead(HR * math.cos(a), HR * math.sin(a), 622, 508, f"Al H-MULLION ({t.LT_HBAR_N} total, Eagle SGN-113 H-divider)\n— the arc panels slide into the H slots (no welded seam);\nends bolt to the support strips — see Sheet 9")
+    p.lead(t.LT_TIE_X1 - 6, 390, 622, 545, f"MULLION TIE (×{t.LT_TIE_N}: each mullion, top + bottom) — 1×1×1/8in Al angle,\n{fmt_mm(round(t.LT_TIE_L))} long, riveted to the cage rail, M{t.LT_HBAR_END_BOLT} to the mullion's L-clip\n— Sheet 9 Detail C", color="#8A6A20")
+    p.lead(HR * math.cos(a), HR * math.sin(a), 622, 508, f"Al H-MULLION ({t.LT_HBAR_N} total, Eagle SGN-113 H-divider)\n— the arc panels slide into the H slots (no welded seam);\neach end tied to the cage rail — see Sheet 9")
     p.lead(t.LT_AXLE_BEAM_W / 2, 150, 535, 468, f"AXLE BEAM\n{fmt_tube(t.LT_AXLE_BEAM_W, t.LT_AXLE_BEAM_H, t.LT_AXLE_BEAM_T).replace(' (', chr(10) + '(')}\nSHS, carries central\nSKF 6215 at midspan", lbl_bg=True)
     # cut sections of the stock, off the solids
     s.title(760, 502, "FRAME MEMBER (RHS) + BEARING MOUNT PLATE — cut sections:", fs=7.6)
@@ -244,10 +251,44 @@ def sheet8(parts, js):
     return s
 
 
+def plain_view(s, *a, **k):
+    """A view along a container axis: the light trap's own views cut on planes through the drum axis."""
+    s.VIEW = S.View
+    v = s.view(*a, **k)
+    del s.VIEW
+    return v
+
+
+def tie_detail(s, js):
+    """Detail C: one mullion end tied to its cage rail, from above and in section on the M8."""
+    T, L, bx, by, x0, x1, y1 = t.LT_TIE_T, t.LT_TIE_LEG, t.LT_TIE_BOLT_X, t.LT_TIE_BOLT_YD, t.LT_TIE_X0, t.LT_TIE_X1, t.LT_TIE_YD1
+    zr, yr, k = Z0 + RHS, y1 - RHS / 2, 1.5
+    j = next(j for j in js if j.name == "Mullion tie → cage rail" and j.through[0] == "tie-bot-in-far")
+    only = ("tie-bot-in-far", "clip-bot-in-far", "mullion-in-far", "skin-far", "sill-in", j.through[1])
+    s.title(622, 402, "DETAIL C — MULLION TIE + L-CLIP  (3:2 · bottom end, far interior mullion; the other 7 alike or mirrored)")
+    p = plain_view(s, 424, 300, 398, 87, k, 489, 288, look="down")
+    p.cut(zr + L + 6, only=only, beyond=True)
+    p.hidden("clip-bot-in-far")
+    s.text(418, 340, "PLAN", fs=6.6, color=C_DIM, ha="right")
+    p.dh(y1, t.lt_tie_yd(x1), 394, f"{fmt_mm(round(t.LT_TIE_L))} LONG POINT", ref=x1)
+    p.dh(y1, t.lt_tie_yd(x0), 288, f"{fmt_mm(round(t.LT_TIE_L_SHORT))} SHORT POINT", ref=x0, above=False)
+    p.dh(yr, by, 296, f"{r1(yr - by)} M8 → RAIL CL", ref=(x0, bx))
+    p.lead(*reversed([next(j for j in js if j.name == "L-clip → mullion" and j.through[0] == "clip-bot-in-far").at[q] for q in (0, 1)]), 792, 380, f"2× 97525A440 per clip, through clip +\nmullion + panel / band ({r1(t.LT_CLIP_STACK)})")
+    d = plain_view(s, 424, 122, 398, 144, k, 489, 132, look="right")
+    d.cut(bx, only=only, beyond=x1 - bx + 1, pull=t.LT_TIE_RIVET_DX / 2 + 0.1)
+    s.text(418, 200, "SECTION\non the M8", fs=6.6, color=C_DIM, ha="right")
+    d.dh(yr + t.LT_TIE_RIVET_DYD / 2, yr - t.LT_TIE_RIVET_DYD / 2, 262, fmt_mm(t.LT_TIE_RIVET_DYD), ref=zr + T)
+    d.lead(380, zr + T / 2, 585, 268, f"MULLION TIE {fmt_shape(L, L, T)} 6061-T6,\nflat leg on the rail, upstand away from the drum", color="#8A6A20")
+    d.lead(yr - t.LT_TIE_RIVET_DYD / 2 - 2, zr - 1, 530, 176, f"{t.LT_TIE_RIVETS}× 97525A425 per tie, tie + rail wall ({r1(T + t.LT_FRAME_T)}):\n{fmt_mm(t.LT_TIE_RIVET_DYD)} × {fmt_mm(t.LT_TIE_RIVET_DX)} pattern")
+    d.lead(y1 - RHS + 1, zr - 30, 530, 148, "NEAR / FAR CAGE RAIL (Sheet 8)")
+    d.lead(by + 14, zr - T, 640, 178, f"L-CLIP {fmt_mm(t.LT_HBAR_CLIP_L)} of the same angle, under the tie:\nM{t.LT_HBAR_END_BOLT}×20 + nyloc nut, a washer each side", ha="left")
+    return p, d
+
+
 def sheet9(parts, js):
-    s = Sheet(9, "HOUSING → FRAME ATTACHMENT (OUTER-SKIN FIXING)", "SECTION A–A 5:2 · DETAIL B 5:2 · HOUSING PLAN 1:6 · ALL DIMS IN mm", parts, js)
+    s = Sheet(9, "HOUSING → FRAME ATTACHMENT (OUTER-SKIN FIXING)", "SECTION A–A 5:2 · DETAIL B 5:2 · DETAIL C 3:2 · HOUSING PLAN 1:6 · ALL DIMS IN mm", parts, js, size=(863.6, 558.8))
     ring, mul = s.joint("Housing panel → rivet ring"), s.joint("Mullion → housing panel")
-    s.move(dy=-50)
+    s.move(dy=120)
     v = s.view(75, 250, 165, 142, 2.5, 344, B1 - 41)
     s.title(165, 405, "SECTION A–A  (housing skin → rolled RIVET RING · on the axle-beam radius · 5:2)")
     v.cut(90, only=("beam-top", "skin", "ring-top", "weld-ring-top"))
@@ -265,15 +306,21 @@ def sheet9(parts, js):
     s.text(155, 236, f"(bottom end mirrored: the ring sits ON the bottom beam, rivet row {r1(t.LT_HOUSING_RIVET_Z_BOT - B0)} above it)", fs=6.2, color=C_DIM, ha="center")
     s.scale_bar(12, 256, 20, 2.5, "20 mm  (SECTION 5:2)")
     zm = max(j.at[2] for j in js if j.name == mul.name)
-    Rc, g, w = HR - t.LT_HOUSING_T / 2, t.LT_HBAR_LEG, t.LT_HBAR_T
-    s.move()
+    Rc, g, fo = HR - t.LT_HOUSING_T / 2, t.LT_HBAR_LEG, t.LT_HBAR_FACE_R
+    s.move(180, 112)
     d = s.view(318, 322, 190, 60, 2.5, -48, Rc - 12)
     s.title(413, 410, "DETAIL B — OPENING-EDGE H-MULLION  (plan · 5:2)")
     d.level(zm, only=("skin", "header", "mullion"), page=90 - D.OPEN / 2)
-    d.dh(-g, g, 318, f"{fmt_mm(2 * g)} H-BAR\n(1-3/8in nominal)", above=False, ref=Rc - 6)
-    d.lead(-10, Rc + 6, 318, 404, f"Al H-MULLION (Eagle SGN-113 H-divider) — the arc PANEL edge slides into\nthis slot; riveted thru the flange + {fmt_mm(t.LT_HOUSING_T)} HDPE @ {fmt_mm(t.LT_HBAR_RIVET_PITCH)} (ends → support strip)")
-    d.lead(12, Rc - 5, 455, 311, "opposite slot = the OPENING lip;\nthe sill / header BAND edge slides\nin here at top + bottom")
-    s.text(320, 336, "arc panel", fs=6.2, color=C_DIM)
+    d.dh(-g, g, 318, f"{r1(2 * g)} (1-3/8in) H-BAR", above=False, ref=fo - t.LT_HBAR_D)
+    d.dh(-t.LT_HBAR_RIVET_U, 0, 328, f"{r1(t.LT_HBAR_RIVET_U)} RIVET → CL", above=False, ref=fo - t.LT_HBAR_D)
+    d.dv(526, fo - t.LT_HBAR_D, fo, r1(t.LT_HBAR_D), right=True, ref=g)
+    d.dv(514, Rc - t.LT_HBAR_SLOT / 2, Rc + t.LT_HBAR_SLOT / 2, f"{r1(t.LT_HBAR_SLOT)} SLOT", right=True, ref=g)
+    d.lead(-14, fo, 318, 404, f"Al H-MULLION (Eagle SGN-113 H-divider) — the arc PANEL edge slides into this slot;\n97525A430 right through flange + panel + flange @ {fmt_mm(t.LT_HBAR_RIVET_PITCH)} (ends → Detail C)")
+    d.lead(12, fo - t.LT_HBAR_D, 455, 311, "opposite slot = the OPENING lip;\nthe sill / header BAND edge slides\nin here at top + bottom")
+    s.text(320, 334, "arc panel", fs=6.2, color=C_DIM)
+    s.move()
+    tie_detail(s, js)
+    s.move(-262, 30)
     p = s.view(375, 108, 144, 144, 1 / 6, -432, -432, hatch=False)
     s.title(447, 267, "HOUSING PLAN — 1:6  (at the top rivet row)")
     p.level(zr, only=("skin", "mullion", "ring-top"), fasteners=False)
@@ -299,7 +346,7 @@ def sheet10(parts, js):
     s = Sheet(10, "COMBINED TOP-END ASSEMBLY (INNER + OUTER LAP JOINTS)", "HALF-SECTION 1:2 · DETAILS A/B → SHEETS 4 & 9 · ALL DIMS IN mm", parts, js)
     v = s.view(130, 208, 256, 152, 1 / 2, -14, H - 170)
     s.title(258, 421, "TOP-END ASSEMBLY  (radial half-section on the axle-beam radius — 1:2)")
-    v.cut(90, skip=("post", "strip", "notch"))
+    v.cut(90, skip=("post", "notch"))
     v.cl(0, H - 165, 0, Z1 + 12)
     s.text(140, 366, "DRUM\nAXIS", fs=6.2, color=C_CL)
     shell, ring, cap = s.joint("Shell → rim angle"), s.joint("Housing panel → rivet ring"), s.joint("Cap → stub flange")
@@ -428,20 +475,75 @@ def sheet13(parts, js):
         row("Drum-lock receiver block", "1 × 1-1/2in 1018 flat bar", "block", f"bottom axle beam, Yd {t.LT_TLOCK_YD[0]} + {t.LT_TLOCK_YD[1]} (Sheet 8 Detail L)", 2),
         ("ALUMINUM",),
         row("H-mullion (opening edge)", "Eagle SGN-113 H-divider", "mullion", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
-        row("Channel-support angle", al, "strip", "rail to rail across each opening, top + bottom (Sheet 8)"),
-        ("H-mullion L-clip", f"{al} (offcut)", str(2 * t.LT_HBAR_N), fmt_mm(t.LT_HBAR_CLIP_L), f"M{t.LT_HBAR_END_BOLT} to the strip, {t.LT_HBAR_CLIP_RIVETS}× rivets to the mullion (Sheet 9)"),
-        row("Drum opening-edge channel", f"{fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, t.LT_DRUM_CHAN_T)} U-channel 9001K428", "chan", f"riveted @{fmt_mm(t.LT_DRUM_CHAN_RIVET_PITCH)} thru both legs + shell (Sheet 3)"),
-        ("Drum rim angle", "1 × 1 × ⅛in 6061-T6 angle", n("rim-"), f"{fmt_mm(round(D.RIM_SEG_L))} arc", f"2 rings at R{fmt_num(D.CR)}, each cut in 2 at the stile (Sheet 4)"),
+        row("Mullion tie", al, "tie", f"one end mitered {D.OPEN // 2}° (short point {fmt_mm(round(t.LT_TIE_L_SHORT))}); Sheet 9 Detail C, Sheet 14"),
+        ("H-mullion L-clip", al, n("clip-"), fmt_mm(t.LT_HBAR_CLIP_L), "ties + clips come from one 8 ft stick (Sheets 9, 14)"),
+        row("Drum opening-edge channel", f"{fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, t.LT_DRUM_CHAN_T)} U-channel 9001K428", "chan", f"inner leg cut back {fmt_mm(t.LT_DRUM_CHAN_COPE)} each end; riveted @{fmt_mm(t.LT_DRUM_CHAN_RIVET_PITCH)} (Sheets 3, 14)"),
+        row("Channel filler strip", f"{fmt_in(t.LT_DRUM_FILL_T)[:-2]} × {fmt_in(t.LT_DRUM_FILL_W)} 6061 bar 8975K111", "filler", "in the channel slot, shell bore side (Sheet 3 DETAIL)"),
+        ("Drum rim angle", "1 × 1 × ⅛in 6061-T6 angle", n("rim-"), f"{fmt_mm(round(t.LT_RIM_SEG_L))} arc", f"2 rings at R{fmt_num(D.CR)}, each cut in 2 at the stile (Sheet 4)"),
     ]
     s.text(20, 418, "LIGHT-TRAP CUT LIST — STOCK MEMBERS (one light trap)", fs=11, bold=True)
     y = s.table(20, 398, (0, 130, 268, 286, 326), ("PART", "STOCK", "QTY", "CUT", "NOTE"), rows, pitch=9.6, fs=7.4)
-    s.text(20, y - 9, "Quantities and straight cut lengths are measured on the solids; the L-clips are not modeled yet.", fs=6.6, color=C_DIM)
+    s.text(20, y - 9, "Quantities and straight cut lengths are measured on the solids.", fs=6.6, color=C_DIM)
     s.notes(N.sheet13())
     return s
 
 
+def housing_ties(s):
+    """The mullion tie, its L-clip, and the lower end of the opening-edge channel and its filler strip: each turned square to the page."""
+    P = {q.key: q for q in s.parts}
+    for key, name, turn in (("clip-bot-in-far", "clip", -D.OPEN / 2), ("chan-a", "channel", D.OPEN / 2 - 180), ("filler-a", "filler", D.OPEN / 2 - 180)):
+        s.by[name] = replace(P[key], key=name, solid=K.spin(P[key].solid, turn))
+    s.parts = [*s.parts, *(s.by[k] for k in ("clip", "channel", "filler"))]
+    T, L, x, y, rivet = t.LT_TIE_T, t.LT_TIE_LEG, 582, 352, fmt_dia(t.LT_RIVET_HOLE)
+    v = small(s, x, y, 1, "tie-bot-in-far", "down", f"MULLION TIE — {t.LT_TIE_N} OFF: 4 AS DRAWN, 4 MIRROR IMAGE", f"{fmt_shape(L, L, T)} 6061-T6 angle · flat leg from above · {rivet} rivet holes, {fmt_dia(9)} for the M8", up=False, under=20)
+    a, b = t.lt_tie_yd(t.LT_TIE_X1), t.LT_TIE_YD1
+    v.dh(b, t.lt_tie_yd(t.LT_TIE_X0), y - 13, f"{r1(t.LT_TIE_L_SHORT)} to the short point", ref=t.LT_TIE_X0, above=False)
+    v.dv(x - 6, t.LT_TIE_X0, t.LT_TIE_BOLT_X - t.LT_TIE_RIVET_DX / 2, r1(t.LT_TIE_BOLT_X - t.LT_TIE_RIVET_DX / 2 - t.LT_TIE_X0), ref=b, perpendicular=True)
+    v.dv(x + b - a + 8, t.LT_TIE_X0, t.LT_TIE_BOLT_X, f"{r1(t.LT_TIE_BOLT_X - t.LT_TIE_X0)} M8", right=True, ref=t.LT_TIE_BOLT_YD, perpendicular=True)
+    v.dv(x + 60, t.LT_TIE_BOLT_X - t.LT_TIE_RIVET_DX / 2, t.LT_TIE_BOLT_X + t.LT_TIE_RIVET_DX / 2, f"{r1(t.LT_TIE_RIVET_DX)} PITCH", right=True, ref=b - RHS / 2 - t.LT_TIE_RIVET_DYD / 2, perpendicular=True)
+    y = 262
+    e = plain_view(s, x - 1, y - 1, L + 2, L + 2, 1, t.LT_TIE_X0 - 1, Z0 + RHS - 1, look="far")
+    e.cut(b - 5, only=("tie-bot-in-far",), fasteners=False)
+    e.dh(t.LT_TIE_X0, t.LT_TIE_X1, y - 6, r1(L), ref=Z0 + RHS, above=False)
+    e.dv(x + L + 6, Z0 + RHS, Z0 + RHS + L, r1(L), ref=t.LT_TIE_X1, right=True)
+    e.dv(x - 6, Z0 + RHS, Z0 + RHS + T, r1(T), ref=t.LT_TIE_X0, perpendicular=True)
+    s.title(x + L / 2, y + L + 4, "TIE — SECTION", fs=7)
+    small(s, 665, y, 1, "clip", "top", f"L-CLIP — {2 * t.LT_HBAR_N} OFF, flat leg", f"{fmt_mm(t.LT_HBAR_CLIP_L)} of the same angle · {fmt_dia(9)}")
+    small(s, 770, y, 1, "clip", "left", "L-CLIP — leg on the mullion", f"2× {rivet}")
+    # the lower ends at full size, broken above the first rivet
+    y, tall, C, R, F = 116, 100, t.LT_DRUM_CHAN_T, t.LT_DRUM_CHAN_RIVET_IN, t.LT_DRUM_FILL_W
+    end, pitch = t.LT_DRUM_CHAN_RIVET_END, f"{t.LT_DRUM_CHAN_RIVET_N}× {rivet}\n@ {fmt_mm(t.LT_DRUM_CHAN_RIVET_PITCH)}"
+    zs = [z for z in D.chan_zs() if z < ZB + tall]
+    o = plain_view(s, 598, y, t.LT_DRUM_CHAN_W + 2, tall, 1, -t.LT_DRUM_CHAN_LAP - 1, ZB - 1, None, look="left")
+    i = plain_view(s, 700, y, t.LT_DRUM_CHAN_W + 2, tall, 1, t.LT_DRUM_CHAN_R_IN - 1, ZB - 1, None, look="far")
+    w = plain_view(s, 790, y, F + 2, tall, 1, -F - 1, ZB + t.LT_DRUM_CHAN_COPE - 1, None, look="left")
+    for q, key in ((o, "channel"), (i, "channel"), (w, "filler")):
+        q.see([key], fasteners=False)
+        lo, hi = K.bounds(s.by[key].solid)
+        h = q.look[0]
+        q.breaks([[(lo[h], lo[2]), (hi[h], lo[2]), (hi[h], hi[2]), (lo[h], hi[2])]], 6)
+    for q, bottom in ((o, ZB), (w, ZB + t.LT_DRUM_CHAN_COPE)):
+        for z in zs:
+            q.circle(-R, z, t.LT_RIVET_HOLE / 2, fc="white", ec=C_OUT, lw=0.8, zorder=9)
+            q.dv(q.x - 6, bottom, z, r1(end - (bottom - ZB)), ref=-R)
+    o.dh(-R, C, y - 6, r1(R + C), ref=(zs[0], ZB), above=False)
+    o.dh(-t.LT_DRUM_CHAN_LAP, C, y - 13, r1(t.LT_DRUM_CHAN_LEG), ref=ZB, above=False)
+    w.dh(-F, -R, y - 6, r1(F - R), ref=(ZB + t.LT_DRUM_CHAN_COPE, zs[0]), above=False, shift=-3)
+    w.dh(-F, 0, y - 13, r1(F), ref=ZB + t.LT_DRUM_CHAN_COPE, above=False)
+    i.dv(694, ZB, ZB + t.LT_DRUM_CHAN_COPE, f"{r1(t.LT_DRUM_CHAN_COPE)} COPE", ref=D.IR)
+    i.dh(D.IR, t.LT_DRUM_CHAN_R_OUT, y - 6, r1(t.LT_DRUM_CHAN_R_OUT - D.IR), ref=ZB, above=False)
+    i.dh(t.LT_DRUM_CHAN_R_IN, t.LT_DRUM_CHAN_R_OUT, y - 13, r1(t.LT_DRUM_CHAN_W), ref=ZB + t.LT_DRUM_CHAN_COPE, above=False)
+    for x, name, sub in ((606, f"CHANNEL — {t.LT_DRUM_CHAN_N} OFF", "outer leg, lower end"), (708, "CHANNEL — INTO THE SLOT", "inner leg cut back, both ends"), (797, "FILLER STRIP — 2 OFF", "lower end")):
+        s.title(x, y + tall + 7, name, fs=7)
+        s.text(x, y + tall + 3, sub, fs=5.8, ha="center", va="bottom")
+    for q, x in ((o, 622), (w, 811)):
+        s.text(x, y + 60, pitch, fs=5.8)
+    for key, z0 in (("channel", ZB), ("filler", ZB + t.LT_DRUM_CHAN_COPE)):
+        s.given[key, 2] = set(D.chan_zs())
+
+
 def sheet14(parts, js):
-    s = Sheet(14, "SMALL PARTS — RECEIVER BLOCK · HANDLE STILE · END PLUGS · END-RETAINER PLATE", "1:1 · STILE 1:7", parts, js)
+    s = Sheet(14, "SMALL PARTS — RECEIVER BLOCK · HANDLE STILE · END PLUGS · END-RETAINER PLATE · MULLION TIE · L-CLIP · CHANNEL", "1:1 · STILE 1:7", parts, js, size=(863.6, 431.8))
     s.MONO = True
     S, w, PH, y = t.LT_HANDLE_STILE_W, t.LT_HANDLE_STILE_T, t.LT_HANDLE_STILE_PLUG_H, 110
     # stile
@@ -486,6 +588,7 @@ def sheet14(parts, js):
     v.dh(lo[1], hi[1], y - 6, mm(hi[1] - lo[1]), ref=lo[2], above=False)
     s.title(x + 13, y + hi[2] - lo[2] + 7, "SECTION", fs=7)
     s.text(x + 13, y + hi[2] - lo[2] + 3, "1 × 1-1/2in 1018 bar", fs=5.8, ha="center", va="bottom")
+    housing_ties(s)
     # retainer
     small(s, 262, y + 190, 1, "retainer", "top", "END-RETAINER PLATE — 1 OFF", f"{fmt_dia(t.LT_RETAINER_OD)} × {fmt_mm(t.LT_RETAINER_T)} steel · one hole Ø11")
     s.notes(["NOTES", "1. Stile: cut both ends square; it fits between the two caps. Holes 1, 2, 7 and 8 are for the plugs' set screws, 3 to 6 for the handle.",
@@ -494,7 +597,8 @@ def sheet14(parts, js):
             ["RECEIVER BLOCK",
              "4. Drill the hole after the block is welded to the bottom axle beam, down through the cap's lock hole with the drum in the lock pose. The sizes here are where it should fall.",
              f"5. {fmt_mm(t.LT_TLOCK_WELD)} fillet all round. Place on the beam: Sheet 8 Detail L.",
-             "END-RETAINER PLATE", "6. Flat and free of burrs on the bearing side: it clamps the upper bearing's inner race (Sheet 5)."])
+             "END-RETAINER PLATE", "6. Flat and free of burrs on the bearing side: it clamps the upper bearing's inner race (Sheet 5)."],
+            N.sheet14())
     return s
 
 

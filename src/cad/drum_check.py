@@ -18,8 +18,9 @@ import kernel as K
 # fastener pattern → the words that state its count in the registry spec
 COUNTS = {"Cap → stub flange": r"(\d+) through the top cap", "Bottom cap → stub": r"(\d+) through the bottom cap", "Bearing ring → mount plate": r"F2, (\d+) used",
           "Bearing collar → mount plate": r"F3, (\d+) used", "End retainer": r"(\d+) used", "Stile plug lock": r"(\d+) used", "Handle → stile": r"(\d+) used",
-          "Shell → rim angle": r"shell→cap lap rivets \(.*?= (\d+)", "Rim angle → cap": r"15 per cap at 120mm = (\d+)|per cap = (\d+)", "Channel → shell": r"16 per channel = (\d+)",
-          "Mullion → housing panel": r"17 per mullion at 120mm = (\d+)", "Brush holder → shell": r"(\d+) used", "Housing panel → rivet ring": r"(\d+) used"}
+          "Shell → rim angle": r"shell→cap lap rivets \(.*?= (\d+)", "Rim angle → cap": r"15 per cap at 120mm = (\d+)|per cap = (\d+)", "Channel → shell": r"per channel = (\d+)",
+          "Mullion → housing panel": r"17 per mullion at 120mm = (\d+)", "Brush holder → shell": r"and (\d+) \(the", "Housing panel → rivet ring": r"HOUSING, (\d+)",
+          "L-clip → mullion": r"per clip = (\d+)", "L-clip → tie": r"(\d+) used", "Mullion tie → cage rail": r"per tie = (\d+)"}
 
 
 def counts(js):
@@ -50,6 +51,11 @@ def grips(parts, js):
                 bad.append("OUT OF RANGE")
         elif c["kind"] == "set":
             text = f"{last:.2f}mm of thread in the wall, {c['L'] - last:.2f}mm into the plug"
+        elif not j.into:
+            tip = c["L"] - last - sum(D.thick(q) for q in (*j.under, *j.back))
+            text = f"stack {last:.1f}mm, tip {tip:.1f}mm past its nut"
+            if tip < 1.5 * D.PITCH[c["d"]]:
+                bad.append("TIP SHORT")
         else:
             start = last + (D.CATALOG[j.nut]["flange_t"] if j.nut else 0)
             a, b = next((a, b) for a, b in K.along(by[j.into].blank, D.move(j.at, j.d, start - 0.5), j.d, 60) if b > 0.6)

@@ -1011,8 +1011,8 @@ LT_WIPER_HOLDER_H  = 12.19  # holder overall height, flange face → slot face (
 LT_WIPER_HOLDER_FL = 31.75  # holder flange width (mm) — 1.250in (8813T426)
 LT_WIPER_HOLDER_CH = 11.43  # holder channel outer width (mm) — 0.450in (8813T426)
 LT_HOLDER_RIVET_PITCH = 120 # holder flange → drum OD blind rivets, most mm between two in a row (as drilled: LT_HOLDER_RIVET_STEP); the DP8010 bond is primary
-LT_HOLDER_RIVET_ROWS  = (1, 2, 2, 1)   # rows per holder, from the opening edge: a row through each flange, half a pitch apart; the two end holders
-                                       # straddle the opening edge, so only one of their flanges has shell behind it
+LT_HOLDER_RIVET_ROWS  = (0, 2, 2, 0)   # rows of 97525A425 per holder: the middle pair a row through each flange, half a pitch apart; the end pair's
+                                       # outer flange stands in the opening-edge channel and takes the channel's own row (LT_DRUM_CHAN_RIVET_*)
 LT_HOLDER_WASHER_T = 0.43  # #4 18-8 backup washer under each holder rivet's bulb, 0.017in (92141A005) — part of the rivet grip
 # Drum-end light seal — a black closed-cell foam band bonded to the housing bore at the top and
 # bottom of the drum, wiped by the drum OD; closes the ends of the running gap. Thicker than
@@ -1356,6 +1356,8 @@ assert (LT_LBRG_Z0 - LT_CIRCLIP_GROOVE_W) - LT_COLLAR_Z0 >= LT_HUB_RUN_GAP - 1e-
 LT_RETAINER_CLR  = LT_TBEAM_Z0 - (LT_UBRG_ZC + LT_BRG_W / 2 + LT_RETAINER_T + LT_RETAINER_SCREW_K)   # retainer screw head top → top-beam underside (in the plate hole)
 assert LT_RETAINER_CLR >= 3, LT_RETAINER_CLR
 LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1888.9 — drum overall: bottom-cap underside → top-cap top
+LT_DRUM_CHAN_RIVET_N = int((LT_DRUM_HEIGHT - 2 * (LT_DRUM_CHAN_COPE + 2 * LT_RIVET_D)) / LT_DRUM_CHAN_RIVET_PITCH) + 1   # 16 per channel, the end ones clear of the coped inner leg
+LT_DRUM_CHAN_RIVET_END = (LT_DRUM_HEIGHT - (LT_DRUM_CHAN_RIVET_N - 1) * LT_DRUM_CHAN_RIVET_PITCH) / 2   # 44.4 — first rivet from either end of the drum
 LT_DRUM_FILL_L = LT_DRUM_HEIGHT - 2 * LT_DRUM_CHAN_COPE   # drum channel filler strip = the inner leg's length
 LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1873.2 — standing clear height, cap inner face → cap inner face
 LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — operator head → top-cap underside

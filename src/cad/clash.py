@@ -58,6 +58,8 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Toggle clamp", r"^Toggle clamp", "one bought clamp"),
     (r"^Half-circle jet", r"^Water in", "the water in the jet"),
     (r"cable tie|^Hose strap", r"^(Feed hose|Side manifold)", "the tie round its own pipe"),
+    (r"^H-mullion ", r"^(Sill|Header) band", "in its slot: the skin is drawn 5mm thick, the 3/16in sheet is 4.76mm and the slot 4.83mm"),
+    (r"^Brush holder [14] ", r"^Opening-edge channel", "a flat flange on the round shell: its edge stands 0.3mm off until the channel's rivets draw it down"),
     (r"^Pool pole's own grip", r"^Telescoping pool pole", "the grip on its own pole"),
     (r"^Pole spring clip", r"^(Arm tube|Telescoping pool pole)", "its buttons stand in the holes of both"),
     (r"^Gutter wheel bridge", r"^Tray panel", "lies on the tray; a flat bridge drawn on a floor that slopes"),
@@ -80,14 +82,11 @@ CONTACTS = [                                                  # (part, part, why
     (r"^(Charge line \(MPPT|PV-? feed)", r"^MPPT terminal cover", "through the terminal cover's own cable entries"),
     (r"^Cct C return, pump feed cable breakout", r"^Cct C feed", "the return is a core of the feed's own cable and leaves it here"),
 ]
-MERGE = "fixed on tidy-up, comes with the merge"
 CCT = {"A": r"^Circuit A", "B": r"^Circuit B", "C": r"^Cct C (feed|branch P-04)", "D": r"^Circuit D (ceiling|drop|feed)", "F": r"^Circuit F (ceiling|drop|feed)"}
 WAITING = [                                                   # (part, part, decision)
     (r"^Solar Panel", r"^Tilt Frame", "decision 104: what the solar panels stand on"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
     (r"^Arm spring pin", r"^Arm (tube|adapter)", "pressed into its hole through both"),
-    (r"^(Channel-support strip|H-mullion|Opening-edge channel|Channel → shell)", r"^(Cage rail|H-mullion|Housing arc|Sill band|Header band|Rim angle|Brush holder|Strip brush [14]\b)", MERGE),
-    (r"^Brush holder → shell", r"^Opening-edge channel", MERGE),
 ]
 S = []
 

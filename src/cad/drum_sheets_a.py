@@ -41,7 +41,7 @@ def sheet1(parts, js):
     v.lead(0, B1 + 25, 172, 392, f"TOP AXLE BEAM {fmt_tube(t.LT_AXLE_BEAM_W, t.LT_AXLE_BEAM_H, t.LT_AXLE_BEAM_T)} (end-on)\non the {fmt_dia(t.LT_BRG_PLATE_OD)} mount plate\n(spans Yd — full span on Sheet 8)", ha="right", color=C_DIM)
     v.lead(t.LT_BRG_OD / 2, H + 34, 172, 372, f"UPPER: {fmt_stock(TT)} Al cap → {fmt_dia(t.LT_STUB_FLANGE_OD)} steel flange →\n{fmt_dia(t.LT_BRG_BORE)} stub shaft → SKF 6215-2RS1 C3 ({fmt_dia(t.LT_BRG_BORE)} bore)\n"
            f"HANGS below the top beam · hard-anodized\nAl ring, {N.RING_SCREWS} flat head · {fmt_dia(t.LT_RETAINER_OD)} end-retainer plate", ha="right")
-    v.lead(-HR + 2, 2010, 172, 346, f"FIXED HOUSING\n{fmt_dia(t.DRUM_D)} · {fmt_mm(t.LT_HOUSING_T)} (3/16in)\nUV-HDPE, sill + header\nbands cut here", ha="right")
+    v.lead(-HR + 2, 2200, 216, 376, f"FIXED HOUSING\n{fmt_dia(t.DRUM_D)} · {fmt_mm(t.LT_HOUSING_T)} (3/16in)\nUV-HDPE, sill + header\nbands cut here", ha="right")
     grip = K.bounds(s.by["handle"].solid)
     v.dv(286, grip[0][2], grip[1][2], f"{fmt_stock(t.HP_PULL_HANDLE_L)} handle", lbl_bg=True)
     v.dv(296, ZB + D.TB, t.LT_DRUM_HANDLE_Z, f"{fmt_mm(t.LT_DRUM_HANDLE_Z - ZB - D.TB)} (cap inner edge → grip CL)", lbl_bg=True)
@@ -61,9 +61,14 @@ def sheet1(parts, js):
     v.lead(grip[0][0] + 6, t.LT_DRUM_HANDLE_Z - 50, 362, 205, "PULL HANDLE — off-the-shelf 12\" round pull handle\n(McMaster 1871A65, Ø0.5\" bent rod, flat end tabs)\n— 4× M6 into rivnuts, 2 per tab, in a steel\n"
            f"STILE ({fmt_tube(t.LT_HANDLE_STILE_W, t.LT_HANDLE_STILE_W, t.LT_HANDLE_STILE_T)} steel RHS)\nthat spans + bolts to the two Al caps — pull load\ninto the caps · see MOUNT DETAIL")
     s.text(362, 178, "PULL-HANDLE MOUNT — see SHEET 11\n(handle → stile → cap · plug joint, to scale)", fs=7.4, color=TITLE, bold=True)
-    v.lead(D.CR - 1, ZB + D.TB + 20, 362, 125, f"RIM ANGLE (hidden): a {fmt_mm(D.RIM_GAP)} gap\nlets the stile through — Sheet 4", color=C_CL)
+    v.lead(D.CR - 1, ZB + D.TB + 20, 362, 125, f"RIM ANGLE (hidden): a {fmt_mm(t.LT_RIM_STILE_GAP)} gap\nlets the stile through — Sheet 4", color=C_CL)
     v.lead(470, Z0 + 25, 362, 98, f"DRUM CAGE RAIL {fmt_tube(t.LT_FRAME_RHS, t.LT_FRAME_RHS, t.LT_FRAME_T)}", color=C_DIM)
-    v.lead(HR * math.cos(math.radians(40)) + 10, Z0 + 1, 362, 80, f"CHANNEL SUPPORT STRIP {fmt_shape(t.LT_STRIP_LEG, t.LT_STRIP_LEG, t.LT_STRIP_T)}\naluminum (Sheet 8)", color=C_DIM)
+    a, b, T, L = t.LT_TIE_X0, t.LT_TIE_X1, t.LT_TIE_T, t.LT_TIE_LEG
+    for _, z, d in D.rail_faces():                                               # the mullion ties lie behind the cut
+        for q in (-1, 1):
+            x, y = zip(*((q * u, z + d * w) for u, w in ((a, 0), (b, 0), (b, L), (b - T, L), (b - T, T), (a, T), (a, 0))))
+            v.line(x, y, color=C_CL, lw=0.7, ls=(0, (4, 2)), zorder=9)
+    v.lead(b, t.LT_CAGE_BOT + t.LT_FRAME_RHS + L - 4, 362, 80, f"MULLION TIE (hidden) {fmt_shape(L, L, T)}\naluminum (Sheets 8 + 9)", color=C_CL)
     v.dv(544, 0, H, f"{fmt_mm(t.DRUM_H_LT)} TOP AFF")
     v.line([D.CR, v.X(545)], [H, H], clip=False, color="#AEAEAE", lw=0.5, ls=(0, (1, 3)))
     v.line([600, v.X(545)], [0, 0], clip=False, color="#AEAEAE", lw=0.5, ls=(0, (1, 3)))
@@ -89,7 +94,7 @@ def flat(v, body, r, mid, fc, dx=0):
 def sheet2(parts, js):
     s = Sheet(2, "HOUSING — CUT SHEET (2 ARC PANELS + BAND PIECES)", "FLAT PATTERNS 1:8 · ALL DIMS IN mm", parts, js)
     s.MONO = True
-    n, p, PITCH = t.LT_HOUSING_RIVETS_PER_ARC, N.PW, N.PW / t.LT_HOUSING_RIVETS_PER_ARC
+    n, p, PITCH = t.LT_HOUSING_RIVETS_PER_ARC, N.PW, math.radians(N.PANEL_DEG) * HR / t.LT_HOUSING_RIVETS_PER_ARC
     blue, tan = "#5B6E8C", "#8A6A20"
     for key, x, tag, mid in (("skin-near", 70, "NEAR-Yd (A)", 270), ("skin-far", 235, "FAR-Yd (B)", 90)):
         v = s.view(x, 118, 98, 268, 1 / 8, -392, Z0 - 25, hatch=False)
@@ -104,9 +109,10 @@ def sheet2(parts, js):
         for e, a in ((x0, mid - 50), (x1, mid + 50)):
             v.line([e, e], [z0, z1], color=blue, lw=2.6)
             v.text(e, z0 - 40, f"{a}°\n→ H-bar", fs=6.4, color=blue, bold=True, va="top")
-        v.dh(x0, x1, 402, f"{fmt_mm(round(x1 - x0))} ({N.PANEL_DEG}° arc)", ref=z1)
+        v.dh(x0, x1, 402, f"{fmt_mm(round(x1 - x0))} ({N.PANEL_DEG}° arc less {r1(t.LT_PANEL_INSET)} each edge)", ref=z1)
         v.dh(-N.ntw / 2, N.ntw / 2, 392, fmt_mm(N.ntw), ref=z1)
-        m = sorted({round(j.at[2], 1) for j in js if j.name.startswith("Mullion")})
+        m = sorted({round(j.at[2], 1) for j in js if j.name == "Mullion → housing panel"})
+        clips = sorted({round(j.at[2], 1) for j in js if j.name == "L-clip → mullion"})
         for e, sg in ((x0, 1), (x1, -1)):                                        # the mullion rows, from the panel's side edges
             row = min(abs(math.radians((j.az - mid + 180) % 360 - 180) * HR - e) for j in js if j.name.startswith("Mullion") and key in j.through)
             q = v.y + (m[2] + t.LT_HBAR_RIVET_PITCH / 2 - v.z0) / 8
@@ -116,14 +122,17 @@ def sheet2(parts, js):
             v.dv(184, z0, rows[0], f"{r1(rows[0] - z0)}\nRIVET ROW", right=True, perpendicular=True, ref=x1)
             v.dv(184, rows[1], z1, f"{r1(z1 - rows[1])}\nRIVET ROW", right=True, perpendicular=True, ref=x1)
             zp = v.y + (rows[1] - 90 - v.z0) / 8
-            v.dh(x0, x0 + PITCH / 2, zp, "", ref=rows[1])
-            v.text(x0 - 14, rows[1] - 90, r1(PITCH / 2), fs=6.2, color=C_DIM, ha="right")
-            v.dh(x0 + PITCH / 2, x0 + PITCH * 1.5, zp, f"{r1(PITCH)} PITCH\n({n}× per edge)", ref=rows[1], above=False)
+            first = min(math.radians((j.az - mid + 180) % 360 - 180) * HR for j in js if j.name.startswith("Housing") and key in j.through)
+            v.dh(x0, first, zp, "", ref=rows[1])
+            v.text(x0 - 14, rows[1] - 90, r1(first - x0), fs=6.2, color=C_DIM, ha="right")
+            v.dh(first, first + PITCH, zp, f"{r1(PITCH)} PITCH\n({n}× per edge)", ref=rows[1], above=False)
             v.dv(46, z0, z1, f"{fmt_mm(N.FULL_H)} BLANK HT (beam outer→outer)", ref=x0)
             v.dv(58, B0, B1, f"{r1(B1 - B0)} (inner faces)", ref=x0)
         else:
             v.dv(222, m[-2], m[-1], f"{fmt_mm(t.LT_HBAR_RIVET_PITCH)} PITCH", ref=x0 + 9)
             v.dv(222, m[-1], z1, r1(z1 - m[-1]), ref=(x0 + 9, x0))
+            v.dv(342, z0, clips[0], f"{r1(clips[0] - z0)}\nL-CLIP HOLE", right=True, perpendicular=True, ref=(x1, x1 - 6))
+            v.dv(342, clips[1], z1, f"{r1(z1 - clips[1])}\nL-CLIP HOLE", right=True, perpendicular=True, ref=(x1 - 6, x1))
             v.lead(x1 - 9, m[9], 343, 330, f"4 EDGES → Al H-MULLION\n(Eagle H-divider; panel slides in\none slot, band in the other · SHEET 9);\n{len(m)}× {fmt_in(t.LT_RIVET_D)} rivets per edge", color=blue)
     s.text(193, 107, "(the mid-panel notch clears the axle beam; the panel edges slide into the opening H-mullions)", fs=6.2, color=C_DIM, ha="center")
     s.move(330, 132)
@@ -138,17 +147,25 @@ def sheet2(parts, js):
         edge = B0 if tag == "SILL" else B1
         v.line([x0, x1], [edge, edge], color=tan, lw=0.9, ls=(0, (6, 4)))
         v.text(0, (z0 + z1) / 2 + (18 if tag == "SILL" else -18), f"{tag} BAND", fs=7.4, bold=True)
-        v.dh(x0, x1, 44, f"{fmt_mm(round(x1 - x0))} ({D.OPEN}° arc)", above=False, ref=z0)
-        v.dv(x - 4, z0, z1, r1(z1 - z0), ref=x0)
+        v.dh(x0, x1, 44, f"{fmt_mm(round(x1 - x0))} ({D.OPEN}° arc less {r1(t.LT_PANEL_INSET)} each edge)", above=False, ref=z0)
+        v.dv(x - 14, z0, z1, r1(z1 - z0), ref=x0)
+        own = sorted((math.radians((j.az - 180 + 180) % 360 - 180) * HR, j.at[2]) for j in js if key in j.through)
+        for q, z in own:
+            v.circle(q, z, 9, fill=True, fc="white", lw=0.7, zorder=8)
+        (qa, za), (qb, _) = own
+        top = v.y + (z1 - v.z0) / 8 + 6
+        v.dh(x0, qa, top, r1(qa - x0), ref=(z1, za), shift=-9)
+        v.dh(qb, x1, top, r1(x1 - qb), ref=(za, z1), shift=9)
+        v.dv(x - 4, *((z0, za) if tag == "SILL" else (za, z1)), f"{r1(za - z0 if tag == 'SILL' else z1 - za)} HOLE", ref=x0)
         v.dv(x + 84, *((edge, z1) if tag == "SILL" else (z0, edge)), fmt_mm(t.LT_SILL_H if tag == "SILL" else t.LT_HEADER_H), right=True, ref=x1)
     s.notes(N.sheet2())
     s.move()
-    s.text(362, 255, "Dashed line = the axle beams' inner faces (= rivet-ring faces).\n● = rivets to the rivet ring · ○ = rivets to the H-mullions.\nBoth panels are drilled alike.", fs=6.6, color=C_DIM)
+    s.text(362, 255, "Dashed line = the axle beams' inner faces (= rivet-ring faces).\n● = rivets to the rivet ring · ○ = rivets to the H-mullions; the outermost one\nat each end is the mullion's L-clip rivet (Sheet 9 Detail C).\nBoth panels are drilled alike.", fs=6.6, color=C_DIM)
     return s
 
 
 def sheet3(parts, js):
-    s = Sheet(3, "ROTATING DRUM SHELL — CUT SHEET (FLAT PATTERN)", "FLAT PATTERN 1:8 · DETAIL 4:1 · ALL DIMS IN mm", parts, js)
+    s = Sheet(3, "ROTATING DRUM SHELL — CUT SHEET (FLAT PATTERN)", "FLAT PATTERN 1:8 · DETAIL 3:1 · ALL DIMS IN mm", parts, js, size=(660.4, 431.8))
     s.HATCHED = True
     w, gold = N.W_SHELL, "#B08020"
     v = s.view(62, 118, 236, 244, 1 / 8, -944, ZB - 30, hatch=False, shop="flat pattern")
@@ -170,9 +187,11 @@ def sheet3(parts, js):
     v.dv(55, q[-2], q[-1], r1(q[-1] - q[-2]), ref=x0 + 6)
     v.dv(55, z0, q[0], r1(q[0] - z0), ref=(x0, x0 + 6))
     v.dv(38, z0, z1, f"{fmt_mm(t.LT_DRUM_HEIGHT)} SHELL HEIGHT", ref=x0)
-    hold = [math.radians((a + 180) % 360 - 180) * D.OR for a in D.wiper_degs()[1:-1]]
+    hold = [math.radians((a + 180) % 360 - 180) * D.OR for a in D.wiper_degs()]
     for x in hold:
         v.line([x, x], [z0, z1], color="#5A6A7A", lw=0.8, ls=(0, (10, 3, 2, 3)))
+    hold = hold[1:-1]
+    for x in hold:
         v.dh(min(0, x), max(0, x), 175.9, f"{r1(abs(x))} to holder CL")
     v.lead(hold[0], z1 - 175, 150, 340, "brush-holder CL\n(Sheet 4)", fs=6)
     v.line([0, 0], [z0, z1], lw=2.2)
@@ -183,11 +202,11 @@ def sheet3(parts, js):
     v.dh(x0, x1, 385, f"DEVELOPED WIDTH = {t.LT_SHELL_ARC}°·π·{fmt_dia(2 * D.OR)} = {fmt_mm(w)}", fs=7.4, ref=z1)
     s.text(180, 402, f"single {D.OPEN}° opening removed  ·  arc = {r1(math.radians(D.OPEN) * D.OR)}", fs=6.8, color=C_DIM, ha="center")
     v.text(-620, z0 + 760, f"ROTATING DRUM C-SHELL\n{fmt_in(t.LT_DRUM_T)} HDPE\n{t.LT_SHELL_ARC}° of {fmt_dia(2 * D.OR)} — roll to R{D.OR}", fs=8.4, bold=True)
-    v.lead(x0, z0 + 1330, 78, 305, f"OPENING JAMB → riveted Al U-channel\n{fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, t.LT_DRUM_CHAN_T)}\n(rivet-only) — see DETAIL", color=gold)
-    v.lead(x1, z0 + 1330, 236, 305, "OPENING JAMB → riveted Al\nU-channel (both edges)", color=gold)
+    v.lead(x0, z0 + 1330, 78, 305, f"OPENING JAMB → riveted Al U-channel\n{fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, t.LT_DRUM_CHAN_T)}\n+ END BRUSH HOLDER — see DETAIL", color=gold)
+    v.lead(x1, z0 + 1330, 236, 305, "OPENING JAMB → riveted Al\nU-channel + end brush\nholder (both edges)", color=gold)
     holes = {n: sorted({(round(math.radians((j.az + 180) % 360 - 180) * D.OR, 2), round(j.at[2], 2)) for j in js if j.name == n}) for n in marks}
     col = {x for n in ("Channel → shell", "Brush holder → shell") for x, _ in holes[n]}
-    HT.along(s, v, (v, ("h", 0)), {*col, *(round(q, 2) for q in hold)}, x0, 112, lambda x: min([z for n in holes for a, z in holes[n] if a == x], default=z0))
+    HT.along(s, v, (v, ("h", 0)), {*col, *(round(math.radians((a + 180) % 360 - 180) * D.OR, 2) for a in D.wiper_degs())}, x0, 112, lambda x: min([z for n in holes for a, z in holes[n] if a == x], default=z0))
     rim = [x for x, z in holes["Shell → rim angle"] if z > 1000]
     n, p = len(rim) // 2 - 1, rim[1] - rim[0]
     v.dh(x0, rim[0], 365, r1(rim[0] - x0), ref=(z1, z1 - 20))
@@ -198,23 +217,38 @@ def sheet3(parts, js):
     ends = sorted({z for _, z in holes["Shell → rim angle"]})
     v.dv(303, z0, ends[0], r1(ends[0] - z0), right=True, ref=(x1, rim[-1]))
     v.dv(303, ends[-1], z1, r1(z1 - ends[-1]), right=True, ref=(rim[-1], x1))
-    for at, who in ((312, 1), (321, 0)):                                         # the two staggered rows of a brush holder
-        x = [x for x, _ in holes["Brush holder → shell"] if x > 0]
-        x = max(x) if who == 0 else min(x)
-        row = [z for a, z in holes["Brush holder → shell"] if a == x]
+    rows = {}
+    for x in sorted({x for x, _ in holes["Brush holder → shell"] if x > 0}):      # one dimension line per spacing: the holders' rows are staggered
+        rows.setdefault(tuple(z for a, z in holes["Brush holder → shell"] if a == x), x)
+    for k, (row, x) in enumerate(rows.items()):
+        at = 312 + 9 * k
         n, p = len(row) - 1, (row[-1] - row[0]) / (len(row) - 1)
         for a, b, word in ((z0, row[0], r1(row[0] - z0)), (row[0], row[-1], f"{n}× {r1(p)} = {r1(n * p)}"), (row[-1], z1, r1(z1 - row[-1]))):
             v.dv(at, a, b, word, right=True, ref=x)
-    s.text(62, 94, f"Across: from the left jamb. Rivet holes read from the solid: ○ = {len(q)} per opening-edge channel · ● = {D.SHELL_RIVETS} per cap to the rim angles\n(Sheet 4) · × = the brush holders (Sheet 4).", fs=6.6, color=C_DIM)
+    s.text(62, 94, f"Across: from the left jamb. Rivet holes read from the solid: ○ = {len(q)} per opening-edge channel · ● = {t.LT_RIVET_N} per cap to the rim angles\n(Sheet 4) · × = the brush holders (Sheet 4).", fs=6.6, color=C_DIM)
     # detail: plan section of the edge, the jamb turned to face right
     j = next(j for j in js if j.name == "Channel → shell" and j.through[0] == "chan-a")
-    s.move(dy=-75)
-    d = s.view(345, 296, 120, 80, 4, -8, D.OR - 12, title="DETAIL — DRUM-OPENING EDGE  (section · 4:1)")
-    d.level(j.at[2], only=("shell", "chan-a"), page=-50)                         # jamb at 140° brought to the top of the page
-    leg = t.LT_DRUM_CHAN_LEG - t.LT_DRUM_CHAN_T
-    d.dh(-t.LT_DRUM_CHAN_T, leg, 290, f"{fmt_stock(t.LT_DRUM_CHAN_LEG)} LEG", above=False, ref=D.IR - 5)
-    d.lead(leg, D.OR + 3, 472, 366, f"Al U-CHANNEL {fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, t.LT_DRUM_CHAN_T)} 6063-T5\nRIVET-ONLY — {fmt_in(t.LT_RIVET_D)} SS blind\nthru both legs + HDPE (spec in note 2)")
-    d.lead(19, D.OR - 1, 472, 338, f"{fmt_in(t.LT_DRUM_T)} drum HDPE")
+    C, lap, hole, cl = t.LT_DRUM_CHAN_T, t.LT_DRUM_CHAN_LAP, t.LT_DRUM_CHAN_RIVET_IN, t.LT_WIPER_END_IN
+    ro, ri = t.LT_DRUM_CHAN_R_OUT, t.LT_DRUM_CHAN_R_IN
+    s.move(dy=-20)
+    d = s.view(425, 240, 150, 114, 3, -6, 364, hatch=True)
+    s.title(500, 384, "DETAIL — DRUM-OPENING EDGE  (plan section · 3:1)")
+    d.level(j.at[2], only=("shell", "chan-a", "holder-3", "brush-3", "filler-a"), page=-50)       # jamb at 140° brought to the top of the page
+    x = [-4 + k * 0.5 for k in range(96)]
+    d.line(x, [math.sqrt(HB * HB - q * q) for q in x], color=C_DIM, lw=1.1, ls=(0, (6, 3)))
+    b, c = math.cos(cl / D.OR), math.sin(cl / D.OR)
+    f = t.LT_WIPER_HOLDER_FL / 2
+    d.line([D.OR * c - f * b, D.OR * c + f * b], [D.OR * b + f * c, D.OR * b - f * c], color=GLUE, lw=2.4, zorder=7)
+    for k, (u, word) in enumerate(((hole, "RIVET"), (lap, "LAP"), (t.LT_DRUM_FILL_W, "FILLER"), (cl, "BRUSH CL"))):
+        d.dh(0, u, 236 - 9 * k, f"{r1(u)} {word}", above=False, ref=ri)
+    d.dv(418, ri, ro, f"{fmt_stock(t.LT_DRUM_CHAN_W)}", ref=-C)
+    d.lead(-C, D.OR + 2, 400, 372, f"Al U-CHANNEL {fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, C)}\n6063-T5 (9001K428), {fmt_stock(t.LT_DRUM_CHAN_SLOT)} slot")
+    d.lead(hole + 1.5, ro + 1, 428, 356, f"{fmt_in(t.LT_RIVET_D)} SS BLIND RIVET (97525A440)\nthrough leg + flange + HDPE + filler +\nleg, {fmt_mm(t.LT_DRUM_CHAN_STACK)} drawn tight", ha="left")
+    d.lead(cl + 12, D.OR, 585, 330, "8813T426 HOLDER — flange\nDP8010-bonded to the drum OD\n(brown), its edge INSIDE the\nchannel's slot")
+    d.lead(38, D.OR - 3, 585, 292, f"{fmt_in(t.LT_DRUM_T)} drum HDPE")
+    d.lead(36, 393, 560, 352, "housing bore", color=C_DIM)
+    d.lead(t.LT_DRUM_FILL_W, D.IR - 1, 545, 262, f"FILLER STRIP {fmt_in(t.LT_DRUM_FILL_T)[:-2]} × {fmt_in(t.LT_DRUM_FILL_W)}\n6061 Al (8975K111), on the bore\nside: shows {fmt_mm(t.LT_DRUM_FILL_W - lap)} past the leg")
+    d.lead(lap, ri + 1, 505, 241, f"INNER leg (drum bore side):\ncut back {fmt_mm(t.LT_DRUM_CHAN_COPE)} at each end")
     s.notes(N.sheet3())
     return s
 
@@ -239,7 +273,7 @@ def sheet4(parts, js):
     a.dv(136, H - cap.grip, H, f"{r1(cap.grip)} GRIP", shift=24)
     a.lead(D.CR - 5.4, zr, 98, 290, f"SS {fmt_in(t.LT_RIVET_D)} BLIND RIVET\n(radial, low-profile head)\nthrough shell + lip · ~{fmt_mm(t.LT_RIVET_PITCH)}\ncircumferential pitch", ha="right")
     a.lead(D.CR - 2, ri - 23, 98, 250, f"RIM ANGLE {fmt_shape(t.LT_RIM_LEG, t.LT_RIM_LEG, t.LT_RIM_T)},\nrolled to R{fmt_num(D.CR)}\n6061-T6 Al — UNDER the cap,\nlip toward the drum interior", ha="right")
-    a.lead(xr - 2, H - cap.grip - 1, 98, 322, f"FLAT LEG → CAP rivet ({r1(cap.grip)} grip)\n(SS blind, {D.RIM_RIVETS} per cap, ≤{fmt_mm(t.LT_RIM_RIVET_PITCH)} apart)", ha="right", color=C_DIM)
+    a.lead(xr - 2, H - cap.grip - 1, 98, 322, f"FLAT LEG → CAP rivet ({r1(cap.grip)} grip)\n(SS blind, {t.LT_RIM_RIVET_N} per cap, ≤{fmt_mm(t.LT_RIM_RIVET_PITCH)} apart)", ha="right", color=C_DIM)
     a.lead(D.OR, H - 3, 236, 376, f"HDPE SHELL {fmt_in(t.LT_DRUM_T)}\nlaps the lip; top FLUSH\nwith the cap's outer face")
     a.lead((D.CR + D.IR) / 2, ri - 1, 262, 347, "3M DP8010 bead\n(bond + light seal)", color=GLUE)
     a.lead(HB, H - 50, 270, 262, f"RUNNING-GAP BRUSH — 74405T126 strip\nbrush in an 8813T426 Al holder ({t.LT_WIPER_N} strips,\nSheet 7): the holder is DP8010-BONDED to\nthe HDPE shell (brown, PRIMARY) + backup\nblind rivets (washer inside); see HOLDER\nPROFILE →; runs clear BELOW the cap lap")
@@ -249,7 +283,7 @@ def sheet4(parts, js):
     c = s.view(372, 248, 158, 158, 1 / 5, -395, -395, title="CAP PLAN — 1:5  (cut through the lap, seen from above)", hatch=False)
     c.level(zr, only=("shell", "rim-top", "stile", "plug-top", "chan"), fasteners=False)
     c.circle(0, 0, D.CR, ec=C_DIM, ls=(0, (6, 3)))
-    for q in D.rim_degs(D.SHELL_RIVETS):
+    for q in D.rim_degs(t.LT_RIVET_N):
         x, y, _ = D.polar(D.OR, q, 0)
         c.circle(x, y, 7, fill=True, fc=WELD, ec=WELD, zorder=9)
     for q in (140, 220):
@@ -257,12 +291,12 @@ def sheet4(parts, js):
         c.line([0, x], [0, y], color="#B08020", lw=1.2)
     c.text(-215, 0, f"{D.OPEN}° OPENING\n(no rim / shell)", fs=6.4, color="#B08020")
     c.text(130, 0, f"{fmt_dia(t.LT_CAP_OD)}\ncap rim ({t.LT_SHELL_ARC}° arc)", fs=7, color=C_DIM)
-    c.lead(D.CR - 8, 22, 462, 352, f"{fmt_mm(D.RIM_GAP)} GAP in\nthe rim angle\nat the stile")
-    s.text(451, 244, f"RIVET PATTERN — {D.SHELL_RIVETS}× {fmt_in(t.LT_RIVET_D)} per cap @ ~{fmt_mm(t.LT_RIVET_PITCH)} pitch\n(BOTH caps · {2 * D.SHELL_RIVETS} rivets total)", ha="center", fs=6.8)
+    c.lead(D.CR - 8, 22, 462, 352, f"{fmt_mm(t.LT_RIM_STILE_GAP)} GAP in\nthe rim angle\nat the stile")
+    s.text(451, 244, f"RIVET PATTERN — {t.LT_RIVET_N}× {fmt_in(t.LT_RIVET_D)} per cap @ ~{fmt_mm(t.LT_RIVET_PITCH)} pitch\n(BOTH caps · {2 * t.LT_RIVET_N} rivets total)", ha="center", fs=6.8)
     # developed rim: the first rivets after the opening, at their true spacing
     p = s.view(385, 211, 140, 12, 1 / 2.5, 0, -15, hatch=False, shop="developed rim")
     p.rect(0, -12.5, 400, 25, fc=D.AL)
-    arc = [math.radians(q - 180 - 40) * D.CR for q in D.rim_degs(D.SHELL_RIVETS)[:6]]
+    arc = [math.radians(q - 180 - 40) * D.CR for q in D.rim_degs(t.LT_RIVET_N)[:6]]
     for q in arc:
         p.circle(q, 0, 4, fill=True, fc="white")
     p.dh(arc[1], arc[2], 226, r1(arc[2] - arc[1]), ref=0)
@@ -270,7 +304,7 @@ def sheet4(parts, js):
     s.text(455, 208, f"developed rim at the cap's radius ({fmt_mm(D.CR)}), from the opening edge — rivet pitch (1:2.5)", ha="center", fs=6.2, color=C_DIM)
     # holder profile, radial up
     j = min((j for j in js if j.name == "Brush holder → shell" and j.through[0] == "holder-2"), key=lambda j: abs(j.at[2] - 1200))
-    h = s.view(378, 108, 160, 76, 2.5, -32, D.OR - 8, title="HOLDER PROFILE — section ⊥ brush  (5:2)")
+    h = s.view(378, 108, 160, 76, 2.5, -32, D.OR - 8, title="MIDDLE HOLDER PROFILE — section ⊥ brush  (5:2)")
     h.level(j.at[2], only=("shell", "holder-2", "brush-2", "skin", "sill"), page=90 - D.wiper_degs()[2])
     f, off = t.LT_WIPER_HOLDER_FL / 2, (t.LT_WIPER_HOLDER_CH + t.LT_WIPER_HOLDER_FL) / 4
     far = off * math.copysign(1, math.sin(math.radians(j.az - D.wiper_degs()[2])))
@@ -285,7 +319,7 @@ def sheet4(parts, js):
     h.lead(-1, HB - 2.5, 362, 176, f"74405T126 STRIP BRUSH (5/16\" backing)\n0.010\" black nylon, {fmt_mm(t.LT_WIPER_TRIM)} trim", ha="right")
     h.lead(-f + 2, D.OR + 1, 378, 104, f"8813T426 CENTER-CHANNEL HOLDER (Al, 0.050\" wall, 1.25\" flange):\nflange DP8010-BONDED to the HDPE shell (brown — spreads the load,\nno pull-through) + 1/8in blind rivets @ {r1(t.LT_HOLDER_RIVET_STEP)}, backup washer inside")
     h.lead(far, D.OR + t.LT_WIPER_HOLDER_W + 1, 540, 176, "SECOND ROW, half a pitch along:\nthis rivet stands beyond the cut")
-    s.text(378, 90, "Holders 2 and 3 (drawn): a row through EACH flange. Holders 1 and 4, at the opening edges: one row,\nthrough the flange that has shell behind it.", fs=6.4)
+    s.text(378, 90, "Holders 2 and 3 (drawn): a row through EACH flange. Holders 1 and 4, at the opening edges: the outer\nflange is riveted inside the opening-edge channel (Sheet 3 DETAIL).", fs=6.4)
     s.notes(N.sheet4())
     return s
 
@@ -294,7 +328,7 @@ def sheet5(parts, js):
     s = Sheet(5, "BEARING HUB & STUB-SHAFT — ASSEMBLY", "SECTIONS 3:4 · MOUNT-PLATE DETAIL 1:1 · ALL DIMS IN mm", parts, js)
     r = 132
     u = s.view(48, 245, 2 * r * .75, 106, .75, -r, H - 14)
-    u.cut(90, skip=("rail", "post", "shell", "rim", "skin", "ring-top", "foam", "weld-ring", "strip"))
+    u.cut(90, skip=("rail", "post", "shell", "rim", "skin", "ring-top", "foam", "weld-ring"))
     u.cl(0, H - 25, 0, Z1 + 12)
     s.title(147, 398, "UPPER HUB — DRUM TOP")
     y = lambda z: u.y + (z - u.z0) * .75
@@ -313,7 +347,7 @@ def sheet5(parts, js):
                            (286, e[0][2], e[1][2], f"{r1(e[1][2] - e[0][2])} RING H", 120), (286, B1, Z1, f"{fmt_stock(t.LT_AXLE_BEAM_H)} BEAM H", 130), (274, H + t.LT_STUB_FLANGE_T, H + t.LT_STUB_FLANGE_T + t.LT_STUB_SHAFT_L, f"{fmt_mm(t.LT_STUB_SHAFT_L)} SHAFT L", 37)):
         u.dv(px, a, b, q, right=True, ref=x, fs=5.8, perpendicular=b - a < 20)
     lo = s.view(335, 258, 2 * r * .75, 93, .75, -r, Z0 - 6)
-    lo.cut(90, skip=("rail", "post", "shell", "rim", "skin", "ring-bot", "foam", "weld-ring", "strip", "block", "lock"))
+    lo.cut(90, skip=("rail", "post", "shell", "rim", "skin", "ring-bot", "foam", "weld-ring", "block", "lock"))
     lo.cl(0, Z0 - 16, 0, ZB + 22)
     s.title(434, 398, "LOWER HUB — DRUM BOTTOM")
     lo.lead(66, ZB + 4, 440, 379, f"BOTTOM CAP {fmt_stock(D.TB)} 6061-T6 Al — {fmt_dia(t.LT_LSTUB_SPIGOT_D)} spigot bore +\n{N.LSTUB_BOLTS} CSK into the stub end face (ligament {fmt_mm(t.LT_LSTUB_LIG)})")
@@ -412,7 +446,7 @@ def sheet6(parts, js):
             v.thread_end(0, t.LT_TLOCK_R, t.LT_TLOCK_THREAD)
     s.text(428, 281, f"TOP: {t.LT_STUB_FLANGE_BOLT_N}× Ø9 CSK (drum face) on {fmt_dia(t.LT_STUB_FLANGE_PCD)} PCD (→ tapped flange) · BOTTOM: {fmt_dia(t.LT_LSTUB_SPIGOT_D)} H7 spigot bore + {t.LT_LSTUB_BOLT_N}× Ø9 CSK on {fmt_dia(t.LT_LSTUB_PCD)} PCD\n"
            f"(→ stub end face) + M16×1.5 lock hole, 90° off the opening centerline · BOTH: Ø11 CSK (outer face) for the stile screw\nat R{r1(D.IR - t.LT_HANDLE_STILE_W / 2)} · {fmt_stock(TT)} 6061-T6 Al · "
-           f"{D.RIM_RIVETS}× {fmt_dia(t.LT_RIVET_HOLE)} rim-rivet holes at R{r1(D.CR - t.LT_RIM_LEG / 2)}, {D.RIM_RIVETS // 2} per\nrim-angle segment @ {r1(D.RIM_SEG_L / (D.RIM_RIVETS / 2))} on the heel (none at the stile)", ha="center", fs=6.4)
+           f"{t.LT_RIM_RIVET_N}× {fmt_dia(t.LT_RIVET_HOLE)} rim-rivet holes at R{r1(D.CR - t.LT_RIM_LEG / 2)}, {t.LT_RIM_RIVET_N // 2} per\nrim-angle segment @ {r1(t.LT_RIM_SEG_L / (t.LT_RIM_RIVET_N / 2))} on the heel (none at the stile)", ha="center", fs=6.4)
     # stubs: section above, end view below
     u = s.view(345, 190, 92, 57, .75, -61, H - TT - 4.4, shop="stub-top section")
     s.title(391, 252, "UPPER STUB-SHAFT + FLANGE  (3:4)", fs=8)

@@ -62,8 +62,6 @@ KNOWN = [       # (fastener, part, why it is meant, thickness it goes through: m
 WAITING = [     # real clashes, not yet decided: printed on every run
     (r"^Seam \d bolt", r"^Container floor|^Gutter shim", "decision 5: trial stack-up at checkpoint 3"),
     (r"^Louver box screw", r"^Container sealed-end header", "decision 35: the ridge the box sits on is found when the container is measured"),
-    (r"^Cap rivet", r"^Channel-support strip", clash.MERGE),
-    (r"^(Channel|Brush holder) → shell", r"^(Opening-edge channel|Brush holder|Strip brush)", clash.MERGE),
 ]
 FRAME = {"drum_def": (t.DRUM_CX, t.DRUM_CY, 0), "disc_def": (t.PH_X, -disc_def.AD0, t.PH_H)}                       # definitions drawn about their own axis: where they stand
 SAME = 0.1                                                   # mm: one part, found again in the whole container by its name and box

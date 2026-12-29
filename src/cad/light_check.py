@@ -30,7 +30,7 @@ import tbs_constants as t
 BEAD = 3.0
 DRUM_AXIS = (t.DRUM_CX, t.DRUM_CY)
 DRUM_AT = (0, 40, 90, 140, 180, 220, 270, 320)
-ROTOR = re.compile(r"^(Drum shell|Top cap|Bottom cap|Rim angle|Opening-edge channel|Handle stile|Stile end plug|Pull handle \(1871|Brush holder|Strip brush|Drum-lock)")
+ROTOR = re.compile(r"^(Drum shell|Top cap|Bottom cap|Rim angle|Opening-edge channel|Channel filler strip|Handle stile|Stile end plug|Pull handle \(1871|Brush holder|Strip brush|Drum-lock)")
 NOT_SOLID = re.compile(r"ghost|arrow|label|cone|bath|water in|ruler|figure|muslin", re.I)
 INSIDE = ((0, t.C_LEN), (0, t.C_WID), (0, t.C_HGT))
 SHELL = 45                                                 # the corrugated walls, floor and roof stand within this of the inside faces

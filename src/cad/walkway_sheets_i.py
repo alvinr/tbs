@@ -14,6 +14,7 @@ import walkway_notes as N
 import water_parts as WL
 import waterpanel_def as WP
 import water_clips_def as WC
+from shop_views import mm
 from part import CATALOG, PLY, ST, Joint, Part, build as drilled
 from tbs_constants import C_DIM, C_OUT, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 from tbs_drawing import fmt_in, fmt_mm, fmt_num, fmt_stock
@@ -29,7 +30,7 @@ SKIP = ("Pump", "ACC", "Cct", "Mouth", "Drain", "X4", "X3")
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE, DOC = 3, "PUMP-RUN SUPPORT DETAIL", "TBS-001 · IBC Plumbing Corridor · #29"
+    SHEETS, TITLE, DOC = 5, "PUMP-RUN SUPPORT DETAIL", "TBS-001 · IBC Plumbing Corridor · #29"
 
 
 def clips(b):
@@ -340,6 +341,9 @@ def sheet3():
             v.rect(u0, w0, u1 - u0, w1 - w0, fc="none", ec=C_DIM, lw=0.7, ls=(0, (4, 2)), zorder=5)
         for at in filter(None, map(cp.sb_block_screw, clips(b))):
             v.circle(*at, t.WS8_HEAD_D / 2, fc="none", lw=0.7, ls=(0, (2, 1.5)), zorder=8)
+        for a0, a1, c0, c1 in b["cutouts"]:                    # its corner nearest the datum joins the ordinates, its size stands in it
+            holes.append((a0, c0))
+            v.text((a0 + a1) / 2, (c0 + c1) / 2, f"{mm(a1 - a0)} × {mm(c1 - c0)}" if a1 - a0 < 50 else f"{mm(a1 - a0)}\n× {mm(c1 - c0)}", fs=5.8, color=C_DIM, rotation=90 if a1 - a0 < 50 else 0)
         faint = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4, clip=False)
         tick = dict(color=C_DIM, lw=0.5, zorder=7, clip=False)
         xs = sorted({round(h[0], 1) for h in holes}, key=X)
@@ -349,7 +353,7 @@ def sheet3():
             v.line([q, v.X(at)], [v.Z(base), v.Z(base - 3)], **tick)
             s.text(at, base - 3.6, fmt_mm(round(q - x0, 1)), fs=5.8, rotation=90, ha="center", va="top")
         far = x + (x1 - x0) * k + 7 if d > 0 else x - 7        # the Z ordinates stand away from the datum
-        zs = sorted({round(h[1], 1) for h in holes})
+        zs = sorted({round(h[1], 1) for h in holes if h[1] > z0})
         for q, at in zip(zs, spread([Z(q) for q in zs], 3.1)):
             row = [h[0] for h in holes if round(h[1], 1) == q]
             v.line([min(row) if d > 0 else min(row), v.X(far)], [q, q], **faint)

@@ -13,6 +13,7 @@ import walkway_sheets_g as g
 import walkway_sheets_h as h
 import walkway_sheets_i as i
 import walkway_sheets_j as j
+import walkway_sheets_k as k
 
 GENERATOR = ["generate_walkway_diagram.py", "generate_walkway_sections.py", "generate_grp_cutplan.py", "generate_support_detail.py", "generate_plywood_cutsheets.py"]
 SHEETS = {"walkway-sheet1.png": a.sheet1, "walkway-sheet2.png": a.sheet2, "walkway-sheet3.png": b.sheet3, "walkway-sheet4.png": b.sheet4,
@@ -21,4 +22,4 @@ SHEETS = {"walkway-sheet1.png": a.sheet1, "walkway-sheet2.png": a.sheet2, "walkw
           "walkway-sections-sheet1.png": f.sheet1, "walkway-sections-sheet2.png": f.sheet2, "walkway-sections-sheet3.png": f.sheet3, "walkway-sections-sheet4.png": g.sheet4,
           "walkway-sections-sheet5.png": f.sheet5, "walkway-sections-sheet6.png": g.sheet6,
           "grp-cutplan.png": h.cutplan, "plywood-cutsheets-sheet2.png": h.ply2, "plywood-cutsheets-sheet3.png": h.ply3,
-          "support-detail-sheet1.png": i.sheet1, "support-detail-sheet2.png": i.sheet2, "support-detail-sheet3.png": i.sheet3}
+          "support-detail-sheet1.png": i.sheet1, "support-detail-sheet2.png": i.sheet2, "support-detail-sheet3.png": i.sheet3, "support-detail-sheet4.png": k.sheet4, "support-detail-sheet5.png": k.sheet5}

@@ -13,7 +13,7 @@ film-plane-f4 film-plane-f5 film-plane-f6 film-plane-f7 film-plane-f9 film-plane
 shelf-sheet5
 lighttrap-sheet2 lighttrap-sheet14
 hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9 hingepanel-sheet21 hingepanel-sheet22 hingepanel-sheet23
-walkway-sheet9 walkway-sheet11 walkway-sheet12 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 grp-cutplan
+walkway-sheet9 walkway-sheet11 walkway-sheet12 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 support-detail-sheet4 support-detail-sheet5 grp-cutplan
 spray-bar-sheet10 spray-bar-sheet12 spray-bar-sheet13
 ibc-frame-sheet6 ibc-frame-sheet9 ibc-plate-schedule-sheet1 ibc-stacking-sheet7
 electrical-sheet13 electrical-sheet14

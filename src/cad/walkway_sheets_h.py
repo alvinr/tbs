@@ -4,6 +4,8 @@
 band. The nesting is the shop's packing of the blanks; every piece's finished outline, holes and windows come from its defined part."""
 import functools
 
+import electrical_def                                      # before electrical_sheets_a: it installs the recorder the builders draw into
+import electrical_sheets_a
 import grp_cut as G
 import kernel as K
 import panel_def
@@ -11,6 +13,7 @@ import ply_cut as W
 import sheet as S
 import shelf_def
 import tbs_constants as t
+import corridor_at as cp
 import walkway_def as D
 import walkway_notes as N
 import waterpanel_def
@@ -147,6 +150,12 @@ PLY_PARTS = {"Corridor rear backing board": "rear", "Pump-mount shirt": "shirt",
              "Mouth spine board": "mouth", "Mouth spine rear cleat": "mouth-cleat", "Apron fixed base (full width)": "ap-base", "Near pull-out apron strip": "ap-strip-near",
              "Far pull-out apron strip": "ap-strip-far", "Near leaf lip cleat B1": "ap-lip-near", "Far leaf lip cleat B1": "ap-lip-far", "Fixed lip cleat": "ap-lip-fixed", "Near strip batten B2": "ap-b2-near",
              "Far strip batten B2": "ap-b2-far", "Fan-B swinging mount panel": "fb-ply", "Chem-prep shelf board": "board"}
+EP_PARTS = {"EP electrical backboard": "back", "EP side lip, shelf side (splash wall)": "lip-l", "EP side lip, far side": "lip-r", "EP fascia (switch panel)": "fascia", "EP MPPT cross-member": "cross",
+            "EP fan converter cross-member": "fan-cross", "EP battery shelf": "shelf", "EP contactor block": "block"}
+STRIP = "Shirt standoff cleat strip"
+SHOP = {"Support detail 3": ("Pump-run side board",), "Support detail 4": ("Pinhole backing",), "Support detail 5": ("Corridor rear", "Pump-mount shirt", "Drain-riser", "Mouth spine", STRIP, "Pipe-clip standoff"),
+        "Hinged panel 11": ("Fan-B swinging",), "Hinged panel 23": ("Apron fixed base", "Near ", "Far ", "Fixed lip"), "Shelf 4": ("Chem-prep",),
+        "Electrical 10": ("EP contactor",), "Electrical 13": ("EP electrical backboard", "EP side lip"), "Electrical 14": ("EP ",)}     # the sheet that dimensions each board
 
 
 @functools.lru_cache(1)
@@ -157,10 +166,11 @@ def boards():
         for p in getattr(m, build)()[0]:
             P.setdefault(p.key, p)
     skid = {p.key: p for p in waterpanel_def.skid()[0]}
+    ep = {p.key: p for p in electrical_sheets_a.board()[0]}
     out = {}
-    for label, key in [*PLY_PARTS.items(), ("Pinhole backing, EP side", ("back-1",)), ("Pinhole backing, IBC side", ("back-2",))]:
+    for label, key in [*[(label, (key,)) for label, key in EP_PARTS.items()], *PLY_PARTS.items(), ("Pinhole backing, EP side", ("back-1",)), ("Pinhole backing, IBC side", ("back-2",))]:
         faces = []
-        for body in [P[key].solid] if isinstance(key, str) else [skid[q].solid for q in key]:
+        for body in [P[key].solid] if isinstance(key, str) else [(ep if label in EP_PARTS else skid)[q].solid for q in key]:
             lo, hi = K.bounds(body)
             n = min(range(3), key=lambda i: hi[i] - lo[i])
             h, v = [(1, 2), (0, 2), (0, 1)][n]
@@ -173,9 +183,10 @@ def boards():
 def face(ax, label, x, y, w, h, rot, seat, k=1.0):
     """The finished board inside its blank: cut-outs open, drilled holes round."""
     faces = boards().get(label)
-    if faces is None:
-        for u0, u1, v0, v1 in W.CUTOUTS.get(label, ()):
-            ax.add_patch(Rectangle((x + u0, y + v0), u1 - u0, v1 - v0, fc="white", ec=C_OUT, lw=0.7, ls=(0, (3, 1.5)), zorder=4))
+    if faces is None:                                      # a plain blank, or a strip cut to equal blocks
+        ax.add_patch(Rectangle((x, y), w, h, fc="white", ec="none", zorder=3.5))
+        for n in range(1, cp.SHIRT_CLEAT_N if label == STRIP else 1):
+            ax.add_line(Line2D([x, x + w], [y + n * cp.SHIRT_CLEAT_H] * 2, color=C_OUT, lw=0.7, zorder=3.6))
         return []
     loops = faces[seat % len(faces)]
     if rot:
@@ -242,7 +253,7 @@ def ply2():
     k, y0, pitch, x = 1 / 13, 188, 104.5, 20
     s.title(279, 410, "PLYWOOD NESTING — OPTIMIZED CUT LAYOUT", fs=10.5)
     s.text(279, 407, f"guillotine nest (every cut is a 90° edge-to-edge panel-saw cut) · {len(stock)} stock sheets · {total} cuts total · ↻ = rotated · dashed = saw cut, circled number = cutting order · hatched = waste\n"
-                     "each blank carries its finished board: outline, windows and drilled holes from the defined part; dotted = cut away from the blank, or a blank with no defined board", fs=6.6, ha="center", color=C_DIM)
+                     "each blank carries its finished board: outline, windows and drilled holes from the defined part; dotted = cut away from the blank · the sheet that dimensions each board stands beside its size", fs=6.6, ha="center", color=C_DIM)
     seats = {}
     for i, (letter, g, shown, pl, skip) in enumerate(stock):
         w0, h0 = g["stock"]
@@ -264,8 +275,9 @@ def ply2():
             open_ = [] if band else face(ax, label, a, b, w, h, rot, seats[label])
             tag = f"{letter}{m}"
             name = ("↻ " if rot else "") + label
+            made_on = next((f" · {q}" for q, starts in SHOP.items() if label.startswith(starts)), "")
             s.text(px, y0 - 5 - m * 7.4, f"{tag}", fs=6, bold=True)
-            s.text(px + 8, y0 - 5 - m * 7.4, f"{name}\n{short(w, h)}", fs=5.7, color=C_OUT, linespacing=1.05)
+            s.text(px + 8, y0 - 5 - m * 7.4, f"{name}\n{short(w, h)}{made_on}", fs=5.7, color=C_OUT, linespacing=1.05)
             mark(ax, a, b, w, h, tag, name, spots, open_, [p[:4] for p in shown], w0)
     s.text(20, 62, "Blanks are rounded to the shop's 5mm; a board that goes between two members is cut to its opening. The Drain-riser lower spine and the Mouth spine board are cut under their opening on purpose.", fs=6.2, color=C_DIM)
     return s

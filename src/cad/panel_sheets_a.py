@@ -169,6 +169,9 @@ def sheet2():
     s.title(14 + b / 2, 150, "FRAME → PIVOT POST, PLAN (1:2)")
     p.cut(AH, only, fasteners=False)
     s.text(14 + b / 2, 148.5, f"cut at Z{fmt_num(AH)}, top bracket", fs=5.8, ha="center", color=C_DIM)
+    for key in ("w-brk-20", "w-hub-20"):
+        p.ghost(key, color="#B03010", lw=1.3, at=TOP_BRKT - 0.1)
+    p.lead(t.HP_STILE_X0 + t.HP_STILE_W + 3, D.PY - 6, 82, 74, "W6 FILLET WELDS (dashed),\nbracket → stile and bracket → hub:\nalong the bracket's top and bottom\nedges, above and below this cut", color="#B03010")
     p.lead(PX, D.PY + t.PIVOT_POST_OD / 2 - 3, 20, 130, "FIXED POST\n3½in (Ø88.9)", color=VIOLET)
     p.lead(PX - 30, D.PY - 36, 44, 141, "BUSHING JFM-9095-100", color="#7A6A00")
     p.lead(PX - 38, D.PY - 36, 62, 132, f"HUB TUBE Ø{t.PIVOT_HUB_OD}\n(swings)")

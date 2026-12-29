@@ -18,7 +18,6 @@ import time
 import container_def as C
 import kernel as K
 import overview_web
-from container_parts import part_of
 from part import Part
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +38,7 @@ def _assemble(path):
         import models
         got = [p for p in models.load("overview")[0] if p["solid"]]
     else:
-        got = [p for p in overview_web.model(part_of)[0] if p["top"] not in SHELL]
+        got = [p for p in overview_web.model()[0] if p["top"] not in SHELL]
     own = f"{path}.{os.getpid()}"
     K.save([p["solid"] for p in got], own)
     with open(own + ".names", "wb") as f:

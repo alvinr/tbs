@@ -144,7 +144,7 @@ def components():
 
 
 GROUPS = (panel, drum, walkway, totes, shell)
-WHOLE = {"Film Plane Mechanism": film, "Pinhole Assembly": lambda: of(EW.disc_def, EW.disc()), "Spray Bar": lambda: of(S, S.build()), "Chemistry Shelf": lambda: of(SH, SH.build()), "Cargo Doors": lambda: ([p for p in of(C, C.build("folded"))[0] if p.key.startswith("door-")], [])}
+WHOLE = {"Film Plane Mechanism": film, "Pinhole Assembly": lambda: of(EW.disc_def, EW.disc()), "Spray Bar": lambda: of(S, S.parked()), "Chemistry Shelf": lambda: of(SH, SH.build()), "Cargo Doors": lambda: ([p for p in of(C, C.build("folded"))[0] if p.key.startswith("door-")], [])}
 
 
 @lru_cache(None)
@@ -159,18 +159,10 @@ def part_of(comp, phased=False):
         return electric(phased)[comp]
     if comp == "Processing Tray":
         P, J = of(TR, TR.build())
-        return of(TR, TR.flat_bath())[0] + P, J
+        return of(TR, TR.bath())[0] + P, J
     if comp == "Fans A & B":
         return tuple(a + b for a, b in zip(of(FA, FA.build()), of(FB, FB.build())))
     for group in GROUPS:
         if comp in group():
             return group()[comp]
     return WHOLE[comp]()
-
-
-def shown(comp, phased=False):
-    """part_of() as the 3D models show it: the spray bar stands on the tray's slope, and the bath fills the tray down to its floor."""
-    if comp == "Spray Bar":
-        return of(S, S.parked())
-    P, J = part_of(comp, phased)
-    return (of(TR, TR.bath())[0] + P[1:] if comp == "Processing Tray" else P), J

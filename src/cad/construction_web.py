@@ -112,7 +112,7 @@ def sorted_out():
             continue
         ours = [(step, re.compile(names)) for step, c, names in asked if c == comp]
         got = {}
-        for k, things in enumerate((TOTE.totes(alpha=0.85), []) if comp == "IBC Stack" else CP.shown(comp, True)):
+        for k, things in enumerate((TOTE.totes(alpha=0.85), []) if comp == "IBC Stack" else CP.part_of(comp, True)):
             for q in things:
                 step = next((s for s, names in ours if names.match(text(q))), None) or rest.get(comp)
                 if step is None:

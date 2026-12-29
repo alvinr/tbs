@@ -197,7 +197,7 @@ def build():
 
 
 def bath(alpha=0.45):
-    """The chemistry in the tray, level across all three panels, over the floor and down the step into the gutter and the well: shown in the 3D models."""
+    """The chemistry in the tray, level across all three panels, over the floor and down the step into the gutter and the well."""
     z = t.tray_floor_z((XL + XR) / 2, (YN + YF) / 2) + RIM - TS - 8
     level, up = lambda x, y: z, lambda f, mid: lambda x, y: f(x, y, mid) + 0.2      # just off the sheet, or the two faces flicker  # noqa: E731
     cuts, out = [XL + TS, SEAMS[0][1], SEAMS[1][0], XR - TS], []
@@ -206,14 +206,6 @@ def bath(alpha=0.45):
         out += [between(breaks(a, b), [edge, YG, YB, YF - TS], up(floor, k == 1), level), between(breaks(a, b), [YN + TS, edge], up(gutter, k == 1), level)]
     out.append(K.box(W0 + TS, YN + TS, TS + 0.2, W1 - W0 - 2 * TS, YG - YN - 2 * TS, 20))
     return Part("bath", "Chemistry Bath", K.join(*out), None, "", "#2E6FA0", make="context", alpha=alpha)
-
-
-def flat_bath():
-    """The bath as the signed-off container pictures show it: a level box from the floor's middle height up."""
-    z = t.tray_floor_z((XL + XR) / 2, (YN + YF) / 2)
-    b = bath()
-    b.solid = K.box(XL + 2, YN + 2, z, XR - XL - 4, YF - YN - 4, RIM - TS - 8)
-    return b
 
 
 # ── the same three panels before forming, laid up as the pan with the rims folded flat ──

@@ -15,7 +15,7 @@ import tbs_constants as t
 import walkway_def as W
 import walkway_web
 import water_web
-from container_parts import RHO, WATER, shown
+from container_parts import RHO, WATER, part_of
 from water_labels import LABEL_CONTEXT_POINTS, LABEL_POINTS
 from webmodel import Model
 
@@ -39,10 +39,10 @@ own = "Labels {}".format                                      # a grouped scene'
 TAGS = [*SYSTEMS, "Labels", *map(own, GROUPS)]
 
 
-def model(get=shown):
+def model():
     m = Model("Overview", TAGS)
     for comp, tag in SHOWN.items():
-        m.add(comp, tag, *get(comp), RHO, {W.REINF: "#B0B0B8"}, CLEAR.get(comp, 1.0))
+        m.add(comp, tag, *part_of(comp), RHO, {W.REINF: "#B0B0B8"}, CLEAR.get(comp, 1.0))
     m.add("Optical Cone", "Optical Cone", SC.optical_cone())
     m.add("Image Cone", "Image Cone", SC.image_cone())
 

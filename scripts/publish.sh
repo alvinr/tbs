@@ -7,7 +7,7 @@
 #   bash scripts/publish.sh --build    # sync + build to site/ only (no deploy)
 #
 # Run from the project root (same directory as mkdocs.yml).
-# Requires: mkdocs, mkdocs-material (run setup_docs.py first).
+# Requires: mkdocs, mkdocs-material (pip install -r requirements.txt). Creates published/ when it is missing.
 
 set -euo pipefail
 
@@ -48,12 +48,10 @@ if ! python3 -m mkdocs --version &>/dev/null; then
 fi
 
 if [[ ! -f "$SCRIPT_DIR/mkdocs.yml" ]]; then
-    error "mkdocs.yml not found. Run: python3 src/generators/setup_docs.py"
+    error "mkdocs.yml not found. It is tracked in git: restore it with git checkout -- mkdocs.yml"
 fi
 
-if [[ ! -d "$DOCS_DIR" ]]; then
-    error "published/ directory not found. Run: python3 src/generators/setup_docs.py"
-fi
+mkdir -p "$DOCS_DIR"
 
 # ── Publish gate: the 3D models on the site are current, and every page's viewer opens one that exists. Reads the
 #    hashes packed in docs/models3d/*.bin, so it needs neither SketchUp nor build123d. ──

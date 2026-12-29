@@ -52,15 +52,14 @@ site/                    ← built output — gitignored, never commit
 2. If drawings are needed: write `src/generators/generate_<name>.py` → save via `DIAGRAMS_DIR` (from `tbs_constants.py`) so output lands in `docs/assets/<name>-sheet1.png`, etc. (all generated PNGs go into `docs/assets/` — never hardcode the path).
 3. Register the `.md` in `scripts/publish.sh` → `MD_FILES` array.
 4. Register any new `.png` files in `scripts/publish.sh` → `DIAG_FILES` array (for generated diagrams) or `IMG_FILES` (for root-only images like logos).
-5. Register the `.md` in `src/generators/setup_docs.py` → `MD_FILES` list (controls nav title).
+5. Register the `.md` in `src/generators/setup_docs.py` → `MD_FILES` list.
 6. Register any new `.png` files in `src/generators/setup_docs.py` → `DIAG_IMAGE_FILES` list (for generated diagrams) or `ROOT_IMAGE_FILES` (for root-only images).
 7. **Add every new diagram PNG to `all-diagrams.md`** (the gallery index) under the right section, in sheet order. **This applies to a NEW SHEET added to an EXISTING generator too — not just new documents** (the common miss: `electrical-sheet4/5` and `hingepanel-sheet6` were added to existing generators and never reached the gallery). Audit any time — the output must be empty:
    `python3 src/generators/lint.py` — its *all-diagrams gallery coverage* WARNING lists any generated PNG (per `dependencies.yml`) missing from `docs/all-diagrams.md`.
-8. Add a row to the `INDEX_MD` table in `setup_docs.py`.
-9. Add a nav entry to `mkdocs.yml` → `nav:` block.
-10. Add a row to `docs/index.md` → Documents table.
-11. Run `bash scripts/publish.sh` to sync and deploy.
-12. Commit all source files together: scripts + `.md` + `.png`.
+8. Add a nav entry to `mkdocs.yml` → `nav:` block (the only copy of the site settings and menu).
+9. For a main report, add a row to the documents table in `docs/project-summary.md` (the site's home page).
+10. Run `bash scripts/publish.sh` to sync and deploy.
+11. Commit all source files together: scripts + `.md` + `.png`.
 
 ---
 

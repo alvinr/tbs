@@ -31,6 +31,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Tidy-up
 
+- **Site set-up can't overwrite the site:** `setup_docs.py` held old copies of `mkdocs.yml` and the home page and wrote them over the real ones; both are gone, and it no longer stops at the TBS-002 pages. `publish.sh` makes `published/` itself, so a fresh folder deploys without a set-up step.
 - **Film guide screws:** McMaster 92125A198, $14.53/100, sized from its data sheet (+$12). **Spray arm's spring pin:** McMaster 91610A611, $5.12/10, from its data sheet; the Zoro number was a 7 × 26mm pin.
 - **Proposal brochure:** the seven film positions open straight on the recorded pictures; The Big Shoebox's row and the budget totals stand out in bold, as the PDF builder now keeps bold table rows.
 - **Proposal brochure on the merged design:** its 17 3D pictures are redrawn from the site's own models (`docs/models3d`), which `generate_proposal_images.py` now reads directly; the lengthwise section's caption names the right viewing direction.

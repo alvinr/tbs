@@ -224,6 +224,6 @@ See `skills/skill_plumbing_drawing.md` for detailed pipe crossing and fitting co
 After creating a new diagram generator, register its outputs in:
 
 1. `scripts/publish.sh` → `MD_FILES` (if new report) and `DIAG_FILES` (PNG names)
-2. `src/generators/setup_docs.py` → `MD_FILES`, `DIAG_IMAGE_FILES`, `INDEX_MD`
+2. `src/generators/setup_docs.py` → `MD_FILES`, `DIAG_IMAGE_FILES`
 3. `mkdocs.yml` → `nav:` block
 4. `engineering-diagrams.md` → diagram index table

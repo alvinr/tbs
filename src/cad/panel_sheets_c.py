@@ -463,14 +463,17 @@ def sheet19():
     v = s.view(x, y0, 200, 204, k, -20, -50, look="left", shop="elevation")
     v.see(["ctx-header", "ctx-post-near", "ctx-post-far", "ctx-cast"], fasteners=False, faint=True)
     v.see(["df-"], fasteners=False, zorder=3)
-    for yb in t.HEADER_PLATE_BOLT_YDS:
-        v.circle(yb, zb, 20, fill=True, fc="white", lw=1.0, zorder=7)
-    v.circle(t.DOOR_TIE_YD, t.DOOR_TIE_Z, 14, fill=True, fc=C_OUT, lw=0.9, zorder=7)
+    def bore(w, y, z, arm):                                             # true size, with its center mark
+        w.circle(y, z, (t.LT_FRAME_ANCHOR_D + 1) / 2, fill=True, fc="white", lw=0.7, zorder=7)
+        for a, b in (((y - arm, y + arm), (z, z)), ((y, y), (z - arm, z + arm))):
+            w.line(a, b, color=C_OUT, lw=0.4, zorder=8)
+    for yb, z in (*((q, zb) for q in t.HEADER_PLATE_BOLT_YDS), (t.DOOR_TIE_YD, t.DOOR_TIE_Z)):
+        bore(v, yb, z, 13)
     lo, hi = K.bounds(s.by["bn-out"].solid)
     v.rect(lo[1], lo[2], D.FY - lo[1], hi[2] - lo[2], fc="none", ec=C_DIM, lw=0.8, ls=(0, (5, 3)), zorder=8)
     for i in range(2):
         a, b = K.bounds(s.by[f"bn-tab-{i}"].solid)
-        v.rect(a[1], a[2], 2 * (b[1] - a[1]), b[2] - a[2], fc=C_OUT, lw=0.7, zorder=8)
+        v.rect(a[1], a[2], b[1] - a[1], b[2] - a[2], fc=C_OUT, lw=0.3, zorder=8)
     for yb in t.DOOR_SILL_SCREW_YDS:
         v.line([yb, yb], [FW, FW - t.DOOR_SILL_SCREW_L], color=C_OUT, lw=1.8, zorder=7)
         v.rect(yb - 14, FW, 28, 14, fc=C_OUT, lw=0.5, zorder=8)
@@ -503,6 +506,7 @@ def sheet19():
     v.dh(by, Y1, y0 + (bz[0] - 110 + 50) * k, fmt_in(Y1 - by), ref=bz[0], above=False, shift=7)
     v.dh(Y0, t.HP_BOX_BOLT_YD, y0 + (bz[0] - 110 + 50) * k, fmt_in(t.HP_BOX_BOLT_YD - Y0), ref=bz[0], above=False, shift=7)
     v.dh(Y0, t.DOOR_TIE_YD, y0 + (2190 + 50) * k, fmt_mm(t.DOOR_TIE_YD - Y0), ref=t.DOOR_TIE_Z, above=False, shift=3)
+    v.dv(x + 440 * k, P0, t.DOOR_TIE_Z, whole(t.DOOR_TIE_Z - P0), ref=t.DOOR_TIE_YD, right=True, shift=-8)
     v.dv(G, 0, z0, fmt_mm(z0), ref=20, right=True)
     v.dv(G, z0, z1, f"{fmt_mm(z1 - z0)} TABS", ref=20, right=True)
     q = lambda yd, z, px, z1_, txt, **c: v.lead(yd, z, x + px, y0 + (z1_ + 50) * k, txt, **c)
@@ -511,7 +515,7 @@ def sheet19():
     q(12, z1 - 10, 24, 1760, "2× ¼in WALL TABS at the cam latches, on the fixed left box\n(edge-on; section at right)")
     q(t.HP_BOX_BOLT_YD + 15, t.HP_BOX_BOLT_ZS[2], 24, 1480, "10× Ø9 THRU — M8 BOX BOLTS, 5 per stile\n(left → fixed left box, right → fixed far box; Sheet 8)")
     v.lead(W - 30, 2370, G + 2, y0 + 236, "container DOOR HEADER,\nCORNER POSTS + CASTINGS\n(assumed)", color=C_DIM)
-    s.text(x + 98, y0 - 22, "○ Ø11 header bolt   ■ Ø9 box bolt   ▬ #14 sill screw   ● tie bolt   ▮ wall tabs", fs=6.4, color=C_DIM, ha="center")
+    s.text(x + 98, y0 - 22, "○ with center mark: Ø11 header bolt and tie bolt holes, true size   ■ Ø9 box bolt   ▬ #14 sill screw   ▮ wall tabs", fs=6.4, color=C_DIM, ha="center")
     # the wall tab
     X, y, k = 380, 268, 1 / 2
     s.title(X + 70, y + 148, "PLAN SECTION AT A WALL TAB (near side, at a cam latch)")
@@ -547,7 +551,8 @@ def sheet19():
     c = s.view(X, y, 50, 30, k, -8, 2240, look="left", shop="top corner")
     c.see(["ctx-cast-near", "ctx-wall", "df-plate", "bn-", "se-cast-near"], skip=("ctx-wall-far", "bn-tie", "bn-tab", "bn-back"), fasteners=False)
     c.rect(t.HP_CAST_YD, zc, yn - t.HP_CAST_YD, 100, fc=C_OUT, ec="none", zorder=8)
-    c.circle(ys[0], zb, t.LT_FRAME_ANCHOR_HEAD_S / 2, fill=True, fc="#3A3A42", lw=0.6, zorder=9)
+    bore(c, ys[0], zb, 9)
+    c.dh(yn, ys[0], y + 17, whole(ys[0] - yn), ref=zb, above=False, shift=5)
     c.dh(Y0, yn, y - 5, f"{fmt_mm(t.HEADER_PLATE_NOTCH)} NOTCH", ref=zc, above=False)
     c.lead(50, 2330, 10, y + 48, f"container CORNER CASTING (nominal: Z{zf},\n{fmt_mm(t.HP_CAST_YD)} in from the wall): MEASURE", color="#C02020", fs=6)
     c.lead((t.HP_CAST_YD + yn) / 2, 2352, X + 30, y + 38, f"black SEALANT up the\n{fmt_mm(yn - t.HP_CAST_YD)} gap", fs=6)

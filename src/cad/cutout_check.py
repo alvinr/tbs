@@ -7,7 +7,7 @@ white sheet. Round holes are hole_check.py's. Also the made parts whose overall 
 
 A list to judge by eye: a size counts when a dimension runs from edge to edge of the cut-out, or its two numbers stand in the sheet's words as
 "W×H"; a corner when a dimension or a table reaches one of its edges. A sheet that draws a part flat, away from its place in the container, is
-matched by the words only. Only a run of all systems (8 minutes) judges a part
+matched by the words only. A part drawn in two poses (the spray bar tipped with the tray's fall) is one part, judged in the pose that is dimensioned best. Only a run of all systems (8 minutes) judges a part
 against every sheet that shows it; with a system named, against that system's sheets alone (up to 2.5 minutes).
 """
 import argparse
@@ -29,6 +29,7 @@ from scipy import ndimage
 SYSTEMS = "disc drum electrical film ibc panel shelf spray vent walkway water waterpanel".split()
 KNOWN = {}
 GRID, LEAST, FULL, NEAR = 1200, 3.0, 0.8, 0.3               # cells along a part's long side · the smallest cut-out side looked at · how much of its box a notch fills · mm
+SAME = 1e-8                                                # turning a solid changes its volume, surface and moments by 1e-10 of themselves at most
 
 
 def key_of(p):
@@ -86,13 +87,22 @@ def read(job):
         if p.make == "made" and p.solid is not None:
             k = key_of(p)
             if k not in KNOWN:
-                KNOWN[k] = cutouts(p), sum(len(K.holes(p.solid, u)) for u in range(3))
+                KNOWN[k] = cutouts(p), sum(len(K.holes(p.solid, u)) for u in range(3)), K.shape_of(p.solid)
             parts.setdefault(k, (p.key, p.name, K.bounds(p.solid), *KNOWN[k]))
     given = {k: [float(q) for q in vals] for k, vals in s.given.items() if isinstance(k[0], str)}
     s.finish()
     words = " ".join(sheets.words(s.fig)).replace("\n", " ")
     plt.close(s.fig)
     return system, n, parts, dims, given, words
+
+
+def poses(parts):
+    """[[key_of, …]]: the entries that are one part in different poses."""
+    out = []
+    for k, p in parts.items():
+        same = next((g for g in out if g[0][0] == k[0] and all(abs(a - b) <= SAME * a for a, b in zip(parts[g[0]][5], p[5]))), None)
+        same.append(k) if same else out.append([k])
+    return out
 
 
 def main():
@@ -108,7 +118,10 @@ def main():
         for k, p in g[2].items():
             parts.setdefault(k, p)
     num = lambda q: {f"{q:.0f}", f"{q:.1f}".removesuffix(".0")}
-    for k, (key, name, (lo, hi), cuts, drilled) in sorted(parts.items(), key=lambda q: q[1][1]):
+    shapes = sorted(poses(parts), key=lambda g: parts[g[0]][1])
+
+    def cut_lines(k):
+        (key, name, _, cuts, _, _), out = parts[k], []
         for n, kind, box in cuts:
             axes, size, place = [q for q in range(3) if q != n], [], []
             for (_, png, shown, dims, given, said) in mine:
@@ -126,16 +139,28 @@ def main():
                 w, h = (e - s for s, e in box)
                 if any(re.search(rf"(?<![\d.]){re.escape(i)}(mm)? ?[×x] ?{re.escape(j)}(?![\d.])", said) for i in num(w) for j in num(h)) or any(re.search(rf"(?<![\d.]){re.escape(j)}(mm)? ?[×x] ?{re.escape(i)}(?![\d.])", said) for i in num(w) for j in num(h)):
                     size.append(f"words {png}{mark}")
-            print(f"{kind:6} {box[0][1] - box[0][0]:7.1f} × {box[1][1] - box[1][0]:6.1f}  {name} [{key}]  size: {', '.join(sorted(set(size))) or 'NONE'}  place: {', '.join(sorted(set(place))) or 'NONE'}")
-    for k, (key, name, (lo, hi), cuts, drilled) in sorted(parts.items(), key=lambda q: q[1][1]):
+            out.append(f"{kind:6} {box[0][1] - box[0][0]:7.1f} × {box[1][1] - box[1][0]:6.1f}  {name} [{key}]  size: {', '.join(sorted(set(size))) or 'NONE'}  place: {', '.join(sorted(set(place))) or 'NONE'}")
+        return out
+
+    def overall(k):
+        key, name, (lo, hi), _, _, _ = parts[k]
         axes = sorted(range(3), key=lambda u: lo[u] - hi[u])[:2]
         on = {m: {(u, g[1]) for g in mine for q, ax, x, y in g[3] for u in axes if q == m and ax == u and abs(x - lo[u]) < NEAR and abs(y - hi[u]) < NEAR} for m in (True, False)}
         if len({u for u, _ in on[True]}) < 2:
-            print(f"overall {name} [{key}] {' × '.join(f'{h - l:.1f}' for l, h in zip(lo, hi))}  black and white: {sorted({q for _, q in on[True]}) or 'NONE'}  color: {sorted({q for _, q in on[False]}) or 'NONE'}")
+            return [f"overall {name} [{key}] {' × '.join(f'{h - l:.1f}' for l, h in zip(lo, hi))}  black and white: {sorted({q for _, q in on[True]}) or 'NONE'}  color: {sorted({q for _, q in on[False]}) or 'NONE'}"]
+        return []
+
+    none = lambda q: sum(r.count("NONE") for r in q)
+    for g in shapes:                                       # a pose turned out of the axes shows no cut-outs: it never speaks for one that does
+        print(*min((cut_lines(k) for k in g), key=lambda q: (-len(q), none(q))), sep="\n", end="\n" if parts[g[0]][3] else "")
+    for g in shapes:
+        for q in min((overall(k) for k in g), key=none):
+            print(q)
 
     fab = {png.removesuffix(".png") for system, words in hole_check.FAB.items() for png in importlib.import_module(system + "_sheets").SHEETS if any(w in png for w in words)}
-    for k, (key, name, _, _, drilled) in sorted(parts.items(), key=lambda q: q[1][1]):
-        on = [g[1] for g in got if k in g[2]]
+    for g in shapes:
+        key, name, _, _, drilled, _ = parts[g[0]]
+        on = [q[1] for q in got if set(g) & set(q[2])]
         if drilled and not fab & set(on):
             print(f"drilled {name} [{key}] {drilled} holes, on none of hole_check.py's sheets: {', '.join(on)}")
 

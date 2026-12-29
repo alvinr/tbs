@@ -166,6 +166,11 @@ def volume(body):
     return body.volume
 
 
+def shape_of(body):
+    """(volume, surface, the three main moments of inertia): the same however the body is turned, another as soon as a hole is moved, added or left out."""
+    return body.volume, body.area, *sorted(m for _, m in body.principal_properties)
+
+
 def mesh(body, tol, ang):
     """Triangles for the web view: (vertices, index triples)."""
     v, tri = body.tessellate(tol, ang)

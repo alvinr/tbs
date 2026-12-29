@@ -277,13 +277,14 @@ def joints():
         for z in chan_zs():                                  # drawn over the channel as it comes; the rivet draws the legs up to LT_DRUM_CHAN_STACK
             add("Channel → shell", "97525A440", "ll-rivets-long", (x, y, z), (-c, -q, 0), [f"chan-{side}", f"holder-{end}", "shell", f"filler-{side}"], t.LT_DRUM_CHAN_W)
     z0, n, v = t.LT_WIPER_Z[0], t.LT_HOLDER_RIVET_N, t.LT_WIPER_HOLDER_W
+    between = [z - t.LT_DRUM_CHAN_RIVET_PITCH / 2 for z in chan_zs()][:t.LT_HOLDER_END_RIVET_N]
     for k, az in enumerate(wiper_degs()):
         c, q = math.cos(math.radians(az)), math.sin(math.radians(az))
         off = (t.LT_WIPER_HOLDER_CH + t.LT_WIPER_HOLDER_FL) / 4 * (-1 if k == t.LT_WIPER_N - 1 else 1)
         for row in range(t.LT_HOLDER_RIVET_ROWS[k]):
             (x, y), = across([(OR + v, off * (1 - 2 * row))], az)
-            for i in range(n - row):
-                add("Brush holder → shell", "97525A425", "ll-holder-rivets", (x, y, z0 + (i + (1 + row) / 2) * t.LT_HOLDER_RIVET_STEP), (-c, -q, 0), [f"holder-{k}", "shell"], v + t.LT_DRUM_T + t.LT_HOLDER_WASHER_T, washer=t.LT_HOLDER_WASHER_T)
+            for z in between if k in (0, t.LT_WIPER_N - 1) else [z0 + (i + (1 + row) / 2) * t.LT_HOLDER_RIVET_STEP for i in range(n - row)]:
+                add("Brush holder → shell", "97525A425", "ll-holder-rivets", (x, y, z), (-c, -q, 0), [f"holder-{k}", "shell"], v + t.LT_DRUM_T + t.LT_HOLDER_WASHER_T, washer=t.LT_HOLDER_WASHER_T)
     m = t.LT_HOUSING_RIVETS_PER_ARC
     for k, mid in (("far", 90), ("near", 270)):
         for end, z in (("top", t.LT_HOUSING_RIVET_Z_TOP), ("bot", t.LT_HOUSING_RIVET_Z_BOT)):

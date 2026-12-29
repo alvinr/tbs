@@ -135,9 +135,8 @@ Each rule was also given a part made wrong on purpose, and reported it.
    `generate_film_plane_mechanism.py`, `generate_ibc_frame_drawing.py`, `generate_plywood_cutsheets.py` and `generate_water_system.py`, and archive
    the scripts whose sheets are all replaced, once nothing imports them. If they stayed, the next run would write the old drawing over the new one.
    Electrical Sheets 1 and 7 say "of 9" in their title blocks: make it "of 14".
-5. **Second rivet row on the drum's two end brush holders** (decision 116, option A), once `tidy-up`'s layout, the end brushes 16.5mm in from the edge, is in the tree: a row through the inner flange,
-   97525A425 with a washer inside, half a pitch from the first; 32 more rivets and 32 more washers. In the same commit: `drum_def.py`, Light Trap Sheets 4 and 7, 3D, `parts.py`, the light-trap
-   report, and `light_check.py --region door` dark at all 8 drum positions.
+5. **Done 2026-12-29: second rivet row on the drum's two end brush holders** (decision 116, option A): 15 each through the inner flange, 97525A425 with a washer inside, midway between the
+   channel's 16. In the definition, Light Trap Sheets 3, 4 and 7, `parts.py` and the hinged panel report. `light_check.py --region door` is dark at all 8 drum positions.
 6. Read each page's captions and sheet references against the new sheets, then check the whole site with a local build.
 7. **"Louvre" to "louver", one sweep:** the British spelling stands in 162 places in the reports, both sets of scripts, `parts.py` and `costing.py`, sheet labels among them (hinged panel Sheet 1), and in the
    14 `LOUVRE_*` constants. Change words and names together, inject and redraw, and add the word to `editorial_lint.py`'s spelling gate so it cannot come back.

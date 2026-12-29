@@ -239,16 +239,24 @@ def sheet3(parts, js):
     b, c = math.cos(cl / D.OR), math.sin(cl / D.OR)
     f = t.LT_WIPER_HOLDER_FL / 2
     d.line([D.OR * c - f * b, D.OR * c + f * b], [D.OR * b + f * c, D.OR * b - f * c], color=GLUE, lw=2.4, zorder=7)
-    for k, (u, word) in enumerate(((hole, "RIVET"), (lap, "LAP"), (t.LT_DRUM_FILL_W, "FILLER"), (cl, "BRUSH CL"))):
+    j2 = next(q for q in js if q.name == "Brush holder → shell" and q.through[0] == "holder-3")
+    a = math.radians(j2.az - 50)
+    (x2, y2), (u2, w2) = ((math.hypot(*j2.at[:2]) * f for f in (math.cos(a), math.sin(a))), (-math.cos(a), -math.sin(a)))
+    symbol(d, j2, (x2, y2), (u2, w2), z=0.5)                                     # half a pitch behind the cut: head and tail show, the shank is hidden
+    for q in (-1, 1):
+        r = q * j2.cat["d"] / 2
+        d.line([x2 + r * w2, x2 + r * w2 + u2 * j2.grip], [y2 - r * u2, y2 - r * u2 + w2 * j2.grip], lw=0.6, ls=(0, (4, 2.5)), zorder=8)
+    d.lead(x2 + u2 * 7.5 + 2, y2 + w2 * 7.5, 543, 258, f"97525A425 through the INNER flange +\nHDPE, washer inside: {t.LT_HOLDER_END_RIVET_N} per holder,\nmidway between the channel's\n(beyond this cut)")
+    for k, (u, word) in enumerate(((hole, "RIVET"), (lap, "LAP"), (t.LT_DRUM_FILL_W, "FILLER"), (cl, "BRUSH CL"), (round(x2, 1), "INNER ROW"))):
         d.dh(0, u, 236 - 9 * k, f"{r1(u)} {word}", above=False, ref=ri)
     d.dv(418, ri, ro, f"{fmt_stock(t.LT_DRUM_CHAN_W)}", ref=-C)
     d.lead(-C, D.OR + 2, 400, 372, f"Al U-CHANNEL {fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, C)}\n6063-T5 (9001K428), {fmt_stock(t.LT_DRUM_CHAN_SLOT)} slot")
     d.lead(hole + 1.5, ro + 1, 428, 356, f"{fmt_in(t.LT_RIVET_D)} SS BLIND RIVET (97525A440)\nthrough leg + flange + HDPE + filler +\nleg, {fmt_mm(t.LT_DRUM_CHAN_STACK)} drawn tight", ha="left")
-    d.lead(cl + 12, D.OR, 585, 330, "8813T426 HOLDER — flange\nDP8010-bonded to the drum OD\n(brown), its edge INSIDE the\nchannel's slot")
+    d.lead(cl + 5.9, D.OR + 8, 585, 340, "8813T426 HOLDER — flange\nDP8010-bonded to the drum OD\n(brown), its edge INSIDE the\nchannel's slot")
     d.lead(38, D.OR - 3, 585, 292, f"{fmt_in(t.LT_DRUM_T)} drum HDPE")
     d.lead(36, 393, 560, 352, "housing bore", color=C_DIM)
-    d.lead(t.LT_DRUM_FILL_W, D.IR - 1, 545, 262, f"FILLER STRIP {fmt_in(t.LT_DRUM_FILL_T)[:-2]} × {fmt_in(t.LT_DRUM_FILL_W)}\n6061 Al (8975K111), on the bore\nside: shows {fmt_mm(t.LT_DRUM_FILL_W - lap)} past the leg")
-    d.lead(lap, ri + 1, 505, 241, f"INNER leg (drum bore side):\ncut back {fmt_mm(t.LT_DRUM_CHAN_COPE)} at each end")
+    d.lead(t.LT_DRUM_FILL_W - 1.5, D.IR - t.LT_DRUM_FILL_T - 0.3, 497, 236, f"FILLER STRIP {fmt_in(t.LT_DRUM_FILL_T)[:-2]} × {fmt_in(t.LT_DRUM_FILL_W)}\n6061 Al (8975K111), on the bore\nside: shows {fmt_mm(t.LT_DRUM_FILL_W - lap)} past the leg")
+    d.lead(-1, ri, 414, 242, f"INNER leg (drum bore side):\ncut back {fmt_mm(t.LT_DRUM_CHAN_COPE)} at each end")
     s.notes(N.sheet3())
     return s
 
@@ -319,7 +327,7 @@ def sheet4(parts, js):
     h.lead(-1, HB - 2.5, 362, 176, f"74405T126 STRIP BRUSH (5/16\" backing)\n0.010\" black nylon, {fmt_mm(t.LT_WIPER_TRIM)} trim", ha="right")
     h.lead(-f + 2, D.OR + 1, 378, 104, f"8813T426 CENTER-CHANNEL HOLDER (Al, 0.050\" wall, 1.25\" flange):\nflange DP8010-BONDED to the HDPE shell (brown — spreads the load,\nno pull-through) + 1/8in blind rivets @ {r1(t.LT_HOLDER_RIVET_STEP)}, backup washer inside")
     h.lead(far, D.OR + t.LT_WIPER_HOLDER_W + 1, 540, 176, "SECOND ROW, half a pitch along:\nthis rivet stands beyond the cut")
-    s.text(378, 90, "Holders 2 and 3 (drawn): a row through EACH flange. Holders 1 and 4, at the opening edges: the outer\nflange is riveted inside the opening-edge channel (Sheet 3 DETAIL).", fs=6.4)
+    s.text(378, 90, "Holders 2 and 3 (drawn): a row through EACH flange. Holders 1 and 4, at the opening edges: the outer\nflange is riveted inside the opening-edge channel, the inner one as here (Sheet 3 DETAIL).", fs=6.4)
     s.notes(N.sheet4())
     return s
 

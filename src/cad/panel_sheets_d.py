@@ -16,6 +16,9 @@ def head(s, x, y, name, sub):
     s.text(x, y, sub, fs=5.8, ha="center", va="bottom")
 
 
+HOLD = "HOLD: not to be made\nuntil decision 119 is settled"
+
+
 def sheet21():
     s = Sheet(21, "PIVOT POST AND HUB — SHOP SHEET", "LENGTHS 1:8 · HUB END AND COLLAR 1:2 · PLUG 1:1")
     s.MONO = True
@@ -30,6 +33,7 @@ def sheet21():
         v.line([PX - r, PX + r], [q, q], lw=0.7)
     chain(v, [z0, *bands, top], x - 8, PX - r, up=True)
     v.lead(PX + r, bands[2] + 50, x + 24, y + 262, "journal band: polish\nto Ra 0.4µm, both", fs=5.8)
+    s.text(x + 24, y + 272, HOLD.replace("not", "bands not"), fs=6.4, bold=True, ha="left", va="bottom")
     # hub
     x, (h0, h1), R = 142, t.PIVOT_HUB_Z, t.PIVOT_HUB_OD / 2
     v = face(s, x, y, k, "hb-tube", "far", None, side=24)
@@ -40,6 +44,7 @@ def sheet21():
     chain(v, [h0, *(z for q in t.HP_HINGE_BRKT_ZS for z in (q, q + t.HP_HINGE_BRKT_H))], x - 8, PX - R, up=True)
     v.dv(x + 2 * R * k + 8, t.HP_HINGE_BRKT_ZS[-1] + t.HP_HINGE_BRKT_H, h1, mm(h1 - t.HP_HINGE_BRKT_ZS[-1] - t.HP_HINGE_BRKT_H), ref=PX + R, right=True, fs=5.4)
     v.lead(PX + R, t.HP_HINGE_BRKT_ZS[1] + 35, x + 24, y + 150, "dashed: where a hinge\nbracket is welded on\n(Sheet 14), three", fs=5.8)
+    s.text(x + 24, y + 200, HOLD, fs=6.4, bold=True, ha="left", va="bottom")
     s.given["hb-tube", 1] = s.given["pv-post", 1] = {PY}                       # their bores: on the tubes' own axis
     s.given["pv-post", 0] = {PX}
     # hub end
@@ -53,6 +58,7 @@ def sheet21():
     v.dv(a - 7, h0, h0 + t.PIVOT_BUSH_L, fmt_mm(t.PIVOT_BUSH_L), ref=PX - t.PIVOT_BUSH_OD / 2)
     v.cl(PX, h0 - 5, PX, h0 + L - 8)
     head(s, x + 30, y + L * k + 13, "HUB — LOWER END, SECTION  (1:2)", "the upper end is the same")
+    s.text(x + 62, y + L * k / 2, HOLD, fs=6.4, bold=True, ha="left", va="center")
     # collar
     x, c0, c1, q = 250, t.PIVOT_COLLAR_Z0, t.PIVOT_COLLAR_Z0 + t.PIVOT_COLLAR_H, t.PIVOT_COLLAR_OD / 2
     small(s, x, y + 160, k, "pv-collar", "top", "THRUST COLLAR — 1 OFF  (1:2)", "steel · bore to slide on the post you have")
@@ -73,7 +79,7 @@ def sheet21():
     head(s, x + 92 + q, y + 60, "SECTION THROUGH TWO HOLES", "")
     s.notes(["POST AND PLUG", "1. Cut the post square. Weld the plug all round, flush in the upper end, and grind it flat (Sheet 18 Detail F). The holes stand to the plug's center: far wall at the top of the view.",
              f"2. The bands are where the hub's bushings run. The lower one starts {mm(bands[0] - z0)} from the lower end."],
-            ["HUB AND COLLAR", f"3. Turn the hub to {fmt_dia(t.PIVOT_HUB_OD)} over its whole length, then bore both ends in line for the two pressed bushings (JFM-9095-100).",
+            ["HUB AND COLLAR", f"3. HOLD: the hub and the post's bands are not to be made until decision 119 is settled. Turn the hub to {fmt_dia(t.PIVOT_HUB_OD)} over its whole length, then bore both ends in line for the two pressed bushings (JFM-9095-100).",
              "4. Weld the hinge brackets on before the last pass on the bores, or check them after: welding pulls the tube.",
              "5. Collar: turn, bore and face in one setting."])
     return s
@@ -101,7 +107,7 @@ def sheet22():
     v.dh(t.C_WID, t.C_WID - b, y - 6, mm(b), ref=z0, above=False, fs=5.4)
     head(s, 103, y + h * k + 4, "FAR BOX,\nEXTERIOR WALL", f"{gauge}\nfrom outside")
     for x, key, name, sub in ((148, "bn-in", "LEFT BOX,\nROOM WALL", f"{gauge}\nfrom the room"), (208, "bn-ply", "LEFT BOX,\nPLYWOOD", "12mm ply\nfrom the room")):
-        v = face(s, x, y, k, key, "left", None, under=20 if key == "bn-ply" else 13, side=14)
+        v = face(s, x, y, k, key, "left", None, under=20, side=14)
         cuts = [(b, b + SH) for b in lows]
         for b, c in cuts:
             slot(v, a, a + SW, b, c)
@@ -114,7 +120,7 @@ def sheet22():
         chain(v, [z0, *(q for n in cuts for q in n), D.ZC], x + W * k + 6 if key == "bn-ply" else x - 6, W if key == "bn-ply" else 0, up=True, right=key == "bn-ply")
         v.dh(a, a + SW, y - 6, mm(SW), ref=z0, above=False, fs=5.4)
         if key == "bn-in":
-            v.dh(0, a, y - 6, mm(a), ref=z0, above=False, fs=5.4)
+            v.dh(0, a, y - 13, mm(a), ref=z0, above=False, fs=5.4)
         head(s, x + W * k / 2, y + h * k + 4, name, sub)
     # fittings
     k = 1 / 2
@@ -122,9 +128,10 @@ def sheet22():
     face(s, 374, 118, k, "la-bar-0", "left", None)
     head(s, 384, 157, "STAND-OFF BAR — 2 OFF", f"{fmt_stock(t.HP_LATCH_STANDOFF)} steel, plain")
     q = t.HP_LATCH_ZS[0]
-    v = face(s, 288, 200, k, "bn-strike-0", "left", None, under=13, side=14)
+    v = face(s, 288, 200, k, "bn-strike-0", "left", None, under=20, side=14)
     lo, hi = K.bounds(s.by["bn-strike-0"].solid)
-    chain(v, [lo[1], a, a + SW, hi[1]], 194, lo[2], above=False)
+    for q0, q1, line in ((lo[1], a, 194), (a + SW, hi[1], 194), (a, a + SW, 187)):
+        v.dh(q0, q1, line, mm(q1 - q0), ref=lo[2], above=False, fs=5.4)
     v.dv(282, lo[2], lows[0], mm(lows[0] - lo[2]), ref=a, fs=5.4)
     v.dv(282, lows[0], hi[2], mm(hi[2] - lows[0]), ref=lo[1], fs=5.4)
     head(s, 305, 239, "STRIKE DOUBLER — 2 OFF", f"{gauge}, notch open at the top")

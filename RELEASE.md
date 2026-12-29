@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- Hinged panel Sheet 21: the hub tube and the post's journal bands are on hold until decision 119 is settled. Sheet 22: crowded dimensions separated.
 - Shelf Sheets 2 and 3, Film plane Sheet E8 and Spray bar Sheet 2 redrawn so that screws that don't touch no longer look as if they do.
 - **Build order:** the film plane's top beams now go in before the processing tray (step 3.6) and its bottom beams after the pinhole (step 5.2). The steps after them are renumbered, in the construction report and the build order's 3D model. Checkpoint 5 measures the top rails first and settles the image center from them and the bottom rails' seats before the wall hole is cut; a new list for Phase 5 measures the bottom rails, the rack-back stops, the drum cage and the spray bar once each is in. The right rails go up with their skates on: a skate can't pass the two lips. The image center row's height was wrong: the pinhole stands 31.5mm below the middle of the rails, not on it.
 - **Construction 3D model:** every phase now opens looking into the container at the pinhole wall, with the whole container in view.

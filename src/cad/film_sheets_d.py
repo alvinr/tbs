@@ -207,7 +207,7 @@ def f7():
 def f8():
     P, J = D.build((), rails=False, muslin=False)
     P2, J2 = D.build(("BL",), rails=False, muslin=False)
-    s = Sheet("F8", f"Film-plane frame weldment ({fmt_num(t.FP_FRAME_W)}×{fmt_mm(t.FP_FRAME_H)}, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row, J5 relief", "A 1:12 · B 1:1.4 · C + D 2:1 (mm)", P, J)
+    s = Sheet("F8", f"Film-plane frame weldment ({fmt_num(t.FP_FRAME_W)}×{fmt_mm(t.FP_FRAME_H)}, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + hole row, J5 relief", "A 1:12 · B 1:1.4 · C + D 2:1 (mm)", P, J)
     s.MONO, s.HATCHED = False, True
     x0, x1, z0, z1, F = t.FP_FRAME_X_L, t.FP_FRAME_X_R, t.FP_FRAME_Z0, t.FP_FRAME_Z1, ["frame-fr-bottom", "frame-fr-top", "frame-fr-left", "frame-fr-right"]
     k = 1 / 12
@@ -220,11 +220,12 @@ def f8():
     i, xs, zs = t.FP_ACM_SCREW_IN, t.fp_acm_screw_xs(t.FP_FRAME_W), t.fp_acm_screw_xs(t.FP_FRAME_H)
     a.dh(x0, x0 + xs[0], 394, fmt_mm(xs[0]), ref=z1 - i)
     a.dh(x0 + xs[0], x0 + xs[1], 394, fmt_mm(xs[1] - xs[0]), ref=z1 - i)
+    a.dh(x1 - i, x1, 394, f"{fmt_mm(i)} (both sides)", ref=z1 - zs[0])
     a.dv(434, z1 - zs[0], z1, fmt_mm(zs[0]), ref=x1 - i, right=True)
     a.dv(434, z1 - zs[1], z1 - zs[0], fmt_mm(zs[1] - zs[0]), ref=x1 - i, right=True)
     a.lead(x1 - 25, z0 + 25, 448, 250, "4 CORNER welds (fillet, all-round) —\nthe ONLY joints; edges are single\n16 ft lengths")
     a.lead(x1 - 25, z0 + 700, 448, 330, "2×2×⅛in 6061-T6 PLAIN angle — leg\nopens INBOARD (muslin capture channel).\nEXPENDABLE part: inspect annually,\nreplace on pitting (the ACM carries\nflatness).")
-    a.lead(xs[3] + x0, z1 - i, 200, 340, f"+ = M4 taps for the ACM screws, {len(J)} in all (View C)")
+    a.lead(xs[3] + x0, z1 - i, 200, 340, f"+ = {fmt_dia(t.FP_ACM_HOLE_D)} holes for the ACM screws, {len(J)} in all (View C)")
     a.text((x0 + x1) / 2, (z0 + z1) / 2, f"Splice-free cut plan from 3× 16 ft lengths: 2 → horizontal edges\n({fmt_mm(t.FP_FRAME_W)} each) · 1 → both verticals ×2 ({fmt_mm(t.FP_FRAME_H)} each).\nNo mid-span splices — only the 4 corners join", ha="center", fs=7)
     m = t.FP_ANGLE_LEG
     s.show(P2, J2)
@@ -253,18 +254,18 @@ def f8():
     r.lead(D.PARK + 5, q[1], 506, 118, "J5 M6×10: gusset +\nframe leg (Sheet F7)")
     s.show(P, J)
     g = s.view(300, 84, 150, 116, 2, D.PARK - 62, z1 - m - 4, look="left", shop="member section")
-    s.title(375, 208, "C — MEMBER SECTION + M4 TAP ROW (2:1, top member)")
+    s.title(375, 208, "C — MEMBER SECTION + M4 HOLE ROW (2:1, top member)")
     g.cut(x0 + xs[3], ["frame-fr-top"], fasteners=False)
     ty = D.PARK
     g.dv(304, z1 - m, z1, fmt_stock(m), ref=ty - t.FP_ANGLE_T)
     g.dh(ty - m, ty, 198, fmt_stock(m), ref=z1)
     g.dv(440, z1 - i, z1, f"{fmt_mm(i)} (all {len(J)})", ref=ty, right=True)
     g.dh(ty - t.FP_ANGLE_T, ty, 88, fmt_in(t.FP_ANGLE_T), ref=z1 - m, above=False)
-    g.lead(ty, z1 - i, 452, 168, f"M4 TAPPED THRU the flat leg, {len(J)} in all:\ntop member {len(xs)} at {fmt_mm(xs[1] - xs[0])}, each side {len(zs)} at {fmt_mm(zs[1] - zs[0])},\n"
-           f"first + last {fmt_mm(xs[0])} from each member end (clear of\nthe corner gusset); bottom member none.\nDrill the ACM to match (Ø4.5, 90° countersink).")
+    g.lead(ty - t.FP_ANGLE_T, z1 - i + t.FP_ACM_HOLE_D / 2, 392, 142, f"{fmt_dia(t.FP_ACM_HOLE_D)} THRU the flat leg (M4 clearance, no tap), {len(J)} in all:\ntop member {len(xs)} at {fmt_mm(xs[1] - xs[0])}, each side {len(zs)} at {fmt_mm(zs[1] - zs[0])},\n"
+           f"first + last {fmt_mm(xs[0])} from each member end (clear of\nthe corner gusset); bottom member none.\nMatch-drill the ACM {fmt_dia(t.FP_ACM_HOLE_D)}, 90° countersink\nuntil the head sits flush.", ha="right")
     g.lead(ty - t.FP_ANGLE_T, z1 - m + 12, 392, 112, "FLAT LEG — the ACM backing lies on\nits inner face (assembly: Sheet E9 View A)", ha="right")
     g.lead(ty - 40, z1 - t.FP_ANGLE_T, 330, 168, "UPSTAND — toward\nthe pinhole", ha="left")
-    s.notes(["NOTES", "The frame hangs from the four corner gussets (Sheet F7); the board screws to its flat leg from the pinhole side (Sheet E9), so the board and the frame stiffen each other."])
+    s.notes(["NOTES", "The frame hangs from the four corner gussets (Sheet F7); the board bolts through its flat leg from the pinhole side, nyloc nuts behind (Sheet E9), so the board and the frame stiffen each other."])
     return s
 
 

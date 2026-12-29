@@ -206,7 +206,7 @@ def e9():
     v.lead(mu + 42.5, face + 0.9, 160, 330, "receptive strip, rubber + iron oxide (50mm)", **EDGE)
     v.lead(mu + 80, face, 228, 310, "muslin", **EDGE)
     v.lead(mu + 78, face + 2.5, 216, 244, f"ACM backing ({t.DIBOND_T}mm)", **EDGE)
-    v.lead(screw.at[0] + 1.6, ty + 1.2, 118, 246, "M4×8 18-8 flat-head, ACM → frame (28, top + sides): head flush\nunder the strip, into the M4 tap THRU the flat leg (Sheet F8 C),\ntip 1.8mm behind it, Loctite 243 (turned into this cut)")
+    v.lead(screw.at[0] + 1.6, ty + 1.2, 118, 246, f"M4×{t.FP_ACM_SCREW_L} 18-8 flat-head, ACM → frame ({t.FP_ACM_SCREW_N}, top + sides): head flush\nunder the strip, THROUGH the flat leg (Sheet F8 C) into an M4\nnyloc behind it, tip {fmt_mm(t.FP_ACM_SCREW_TAIL)} past the nut (turned into this cut)")
     s.title(330, 402, "VIEW B — TOP-LEFT CORNER (FRONT ELEVATION, FROM THE PINHOLE, 1:3)", ha="left")
     k = 1 / 3
     b = s.view(346, 214, 190, 160, k, x0 - 2, zt + 2 - 160 / k, look="far")

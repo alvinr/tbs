@@ -98,6 +98,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Film plane definition and sheets:** the film backing board is bolted through its frame, 28 M4×12 screws with nyloc nuts behind in plain Ø4.5 holes, as in the merged design. Sheets E2, E6, E9 and F8 redrawn, waiting for review.
 - Light trap: a second rivet row on the drum's two end brush holders, 15 each through the inner flange with a washer inside (decision 116); 497 of the 500 rivets bought are now used, no extra pack.
 - Light trap: the Python definition and its sheets follow the merged design: true-size H-mullions, eight mitered mullion ties with L-clips in place of the four long strips, coped opening-edge channels with a filler strip, and the end brushes 16.5mm in from the edge. Sheets 1 to 4, 7 to 9, 13 and 14 redrawn, waiting for review. The door stays dark at all 8 drum positions.
 - Threads: every screw, bolt and stud a sheet shows from the side now carries its thread, as in the sections; twelve sheets redrawn. No part changes.

@@ -545,7 +545,7 @@ def plane(ty, P, J, corners, ghost, muslin):
     i = t.FP_ACM_SCREW_IN
     spots = [(x0 + q, z1 - i, "top") for q in t.fp_acm_screw_xs(t.FP_FRAME_W)] + [(x, z0 + q, side) for x, side in ((x0 + i, "left"), (x1 - i, "right")) for q in t.fp_acm_screw_xs(t.FP_FRAME_H)]
     for x, z, side in spots:
-        J.append(Joint("ACM screw", "92125A188", "fp-brake-seat-screw", (x, face - n, z), (0, 1, 0), [acm(x)], n, "frame-fr-" + side))
+        J.append(Joint("ACM screw", "92010A222", "fp-acm-screw", (x, face - n, z), (0, 1, 0), [acm(x), "frame-fr-" + side], n + LT, back=("93625A150",), hole=t.FP_ACM_HOLE_D))
     if not muslin:
         return
     m, tw, out = t.MUSLIN_FRAME_INSET, t.MAG_TAPE_W, t.MAG_TAPE_OUT

@@ -419,7 +419,10 @@ def on_slope(parts, js, about, to=None, stay="?"):
 
 def parked():
     """The bar as the 3D models show it, all four wheels on the sloped floor; the arm on its ball and the hose stay as they meet the hose from the wall."""
-    return on_slope(*build(), (CX, GY, FLOOR), (CX, GY, t.tray_floor_z(CX, GY)), ("arm-", "joint-stud", "feed-hose", "feed-stripe"))
+    parts, js = on_slope(*build(), (CX, GY, FLOOR), (CX, GY, t.tray_floor_z(CX, GY)), ("arm-", "joint-stud", "feed-hose", "feed-stripe"))
+    by = {p.key: p for p in parts}
+    by["feed-hose"].solid = K.cut(by["feed-hose"].solid, by["feed-tee"].solid)                # its end sits on the tipped barb
+    return parts, js
 
 
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).

@@ -15,7 +15,7 @@ import tbs_constants as t
 import walkway_def as W
 import walkway_web
 import water_web
-from container_parts import RHO, WATER, part_of
+from container_parts import RHO, WATER, shown
 from water_labels import LABEL_CONTEXT_POINTS, LABEL_POINTS
 from webmodel import Model
 
@@ -39,10 +39,10 @@ own = "Labels {}".format                                      # a grouped scene'
 TAGS = [*SYSTEMS, "Labels", *map(own, GROUPS)]
 
 
-def model():
+def model(get=shown):
     m = Model("Overview", TAGS)
     for comp, tag in SHOWN.items():
-        m.add(comp, tag, *part_of(comp), RHO, {W.REINF: "#B0B0B8"}, CLEAR.get(comp, 1.0))
+        m.add(comp, tag, *get(comp), RHO, {W.REINF: "#B0B0B8"}, CLEAR.get(comp, 1.0))
     m.add("Optical Cone", "Optical Cone", SC.optical_cone())
     m.add("Image Cone", "Image Cone", SC.image_cone())
 
@@ -62,7 +62,7 @@ def labels(m):
     """One label for each system in the labeled scene; in a grouped scene, the labels of that system's own model."""
     fans = {"FAN A\n(exhaust, IBC end)": ((em.LOADS["A"][0], t.FAN_A_YD, t.FAN_A_H), (400, 0, 450)), "FAN B\n(intake, door end)": ((275, t.FAN_B_YD, t.FAN_B_H - 20), (-820, -200, 80)),
             "EVAP COOLER": (m.middle_of("Evap Cooler"), (-300, -500, 500)), "CCT-E INVERTER\n12->120V AC (cooler)": (m.middle_of("Cct E Inverter"), (-430, -820, 480))}
-    film = {f"PINHOLE  Ø{t.PH_D}mm": (m.middle_of("Pinhole shim"), (-140, -1120, 630)), "FILM PLANE\ntilt / swing": ((2399, 2400, 1200), (0, 600, 400))}
+    film = {f"PINHOLE  Ø{t.PH_D}mm": (m.middle_of("Pinhole shim"), (-140, -1120, 630)), "FILM PLANE\ntilt / swing": ((2399, t.FP_Y, 1200), (0, 600, 400))}
     every = film | fans | {
         "PROCESSING TRAY": (m.top_of("Processing Tray"), (-250, 0, 650)),
         "CORRIDOR PLUMBING PANEL": (m.middle_of("Pump P-02"), (520, 0, 820)),
@@ -85,9 +85,9 @@ def labels(m):
     r = SC.CIRCLE_R
     m.label((t.PH_X, t.FP_Y, t.PH_H + r), f"IMAGE CIRCLE (cone) — Ø{2 * r:.0f}mm\ncircumscribes the film; the pinhole's full\nimage circle is larger + fades at its edge", (0, -300, 350), own("Film Plane & Pinhole"))
     film_web.labels(m, own("Film Plane & Pinhole"), less=("PINHOLE", "UPPER rails", "HORIZONTAL slide"))
-    water_web.labels(m, own("Water Systems"), LABEL_POINTS + LABEL_CONTEXT_POINTS, less=("TO SPRAY BAR", "IBC-3 citric-acid"))
+    water_web.labels(m, own("Water Systems"), LABEL_POINTS + LABEL_CONTEXT_POINTS, less=("TO SPRAY BAR", "IBC-3 citric-acid", "S-03", "S-05", "12V DIST"))
     ibc_web.tote_labels(m, own("Water Systems"))
     spraybar_web.labels(m, own("Water Systems"))
-    electrical_web.labels(m, own("Electrical Systems"))
-    lighttrap_web.labels(m, own("Hinge Panel & Drum"), less=("PROCESSING", "CARGO", "WALKWAYS"))
-    walkway_web.labels(m, own("Walkways"))
+    electrical_web.labels(m, own("Electrical Systems"), less=("EVAP COOLER",))
+    lighttrap_web.labels(m, own("Hinge Panel & Drum"), less=("PROCESSING", "CARGO", "WALKWAYS", "FAN B", "FILM-PLANE RAILS"))
+    walkway_web.labels(m, own("Walkways"), less=("PROCESSING",))

@@ -60,7 +60,7 @@ def up_to(things, x):
 def model():
     m = Model("Light trap", TAGS)
     m.add("Context", "Context", [Part("floor", "Floor (context)", K.box(t.DOOR_HINGE_X, 0, -t.WALL_T, 2000 - t.DOOR_HINGE_X, t.C_WID, t.WALL_T), None, "", "#EFEDE4", make="context", alpha=0.25)])
-    P, J = CP.part_of("Processing Tray")
+    P, J = CP.shown("Processing Tray")
     m.add("Processing Tray (partial)", "Processing Tray", up_to(P, X1), up_to(J, X1))
     P, J = W.build()
     P, J = up_to([p for p in P if re.match(r"deck-|lc|sub-left|es-\w+-left", p.key)], X1), up_to([j for j in J if not j.name.startswith("Bracket wall")], X1)

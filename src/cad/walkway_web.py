@@ -60,9 +60,9 @@ def model():
     return m.done()
 
 
-def labels(m, tag="Labels"):
+def labels(m, tag="Labels", less=()):
     top, seat = t.WALKWAY_H, D.GZ
-    say = lambda at, text, lead: m.label(at, text, lead, tag)                # noqa: E731
+    say = lambda at, text, lead: text.startswith(tuple(less)) or m.label(at, text, lead, tag)                # noqa: E731
     say(m.top_of("Processing Tray"), "PROCESSING TRAY", (400, -700, 700))
     say((2400, 150, top), "NEAR WALKWAY", (0, -900, 550))
     say((710, 150, top), "NEAR LIFT-OUT\n(removable for transport)", (-350, -800, 700))

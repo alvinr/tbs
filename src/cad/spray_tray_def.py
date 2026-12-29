@@ -208,6 +208,14 @@ def bath(alpha=0.45):
     return Part("bath", "Chemistry Bath", K.join(*out), None, "", "#2E6FA0", make="context", alpha=alpha)
 
 
+def flat_bath():
+    """The bath as the signed-off container pictures show it: a level box from the floor's middle height up."""
+    z = t.tray_floor_z((XL + XR) / 2, (YN + YF) / 2)
+    b = bath()
+    b.solid = K.box(XL + 2, YN + 2, z, XR - XL - 4, YF - YN - 4, RIM - TS - 8)
+    return b
+
+
 # ── the same three panels before forming, laid up as the pan with the rims folded flat ──
 def flat():
     """→ (blanks, joints): outline, rim notches, seam holes and the pressed well's outline, at sheet thickness."""

@@ -44,7 +44,7 @@ def model():
 
     lo, hi = m.bounds(ghost)
     at, d = [(a + b) / 2 for a, b in zip(lo, hi)], (0.5, 0.72, 0.45)
-    far = 1.45 * sum((b - a) ** 2 for a, b in zip(lo, hi)) ** 0.5 / sum(q * q for q in d) ** 0.5
+    far = 1.62 * sum((b - a) ** 2 for a, b in zip(lo, hi)) ** 0.5 / sum(q * q for q in d) ** 0.5
     eye = [c + far * q for c, q in zip(at, d)]
     for name, on in (("Overview", TAGS[:-1]), ("IBC Frame", ["Context", "IBC Frame", "Walkway Cantilever"]), ("Plumbing & Panel", ["Context", "Plumbing & Panel"]), ("Labeled", TAGS)):
         m.scene(name, on, eye, at, 38)

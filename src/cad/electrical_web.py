@@ -63,7 +63,8 @@ def model():
     return m.done()
 
 
-def labels(m, tag="Labels"):
+def labels(m, tag="Labels", less=()):
     for row in ELEC_POINT_LABELS:
         name, text, *lead = row if isinstance(row[0], str) else (None, *row[3:])
-        m.label(m.middle_of(called(m, name)) if name else row[:3], text, lead, tag)
+        if not text.startswith(tuple(less)):
+            m.label(m.middle_of(called(m, name)) if name else row[:3], text, lead, tag)

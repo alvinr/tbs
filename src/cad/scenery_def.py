@@ -77,5 +77,6 @@ def image_cone(n=96, dash=120):
 
 def swap(parts):
     in_water = any(p["name"] == "Person legs" for p in parts)
-    out, n = bought.stand_in(parts, shared() + (person() + room() if in_water else []), "scenery_def", some=True)
+    ours = [p for p in shared() if p.key != "bath"]                      # the old bath had a flat bottom
+    out, n = bought.stand_in(parts, ours + (person() + room() if in_water else []), "scenery_def", some=True)
     return out, n, n

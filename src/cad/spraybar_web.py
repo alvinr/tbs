@@ -48,13 +48,15 @@ def model():
 
 def labels(m, tag="Labels"):
     say = lambda at, text, lead: m.label(at, text, lead, tag)                # noqa: E731
-    say((*[(a + b) / 2 for a, b in zip(*m.bounds("Processing Tray"))][:2], m.bounds("Processing Tray")[1][2]), "PROCESSING TRAY", (500, -700, 700))
+    x, y = (S.CX + t.SPRAY_BEAM_X_R) / 2, (S.GY + t.PROC_TRAY_YD_FAR) / 2                       # on the open floor, clear of the bar
+    say((x, y, t.tray_floor_z(x, y)), "PROCESSING TRAY", (500, -700, 700))
     say((1400, S.GY, S.ZT), "SPRAY BEAM\n(38 sq RHS, open ends + side 3/4-in LDPE manifold)", (0, -900, 650))
     say((t.SPRAY_BEAM_X_L, S.GY, 60), "WHEEL CARRIAGE\n(saddle clamp + 2 wheels)", (-750, -350, 600))
     say((t.SPRAY_BEAM_X_R, S.GY, 60), "WHEEL CARRIAGE", (700, -350, 600))
-    say((950, S.GY, 18), f"SPRAY NOZZLES\n({t.SPRAY_BAR_N_NOZZLES} half-circle jets @ {t.SPRAY_BAR_NOZZLE_PITCH}mm)", (250, -950, 380))
+    jet = [(a + b) / 2 for a, b in zip(*K.bounds(S.jet(S.JETS[6])))]
+    say((jet[0], jet[1] + S.bow(jet[0]), t.tray_floor_z(S.CX, S.GY) - S.FLOOR + jet[2]), f"SPRAY NOZZLES\n({t.SPRAY_BAR_N_NOZZLES} half-circle jets @ {t.SPRAY_BAR_NOZZLE_PITCH}mm)", (250, -950, 380))
     say(m.middle_of("Ball joint housing"), "FEED POLE + BALL JOINT\n(igus GFSM-10, M10)", (700, -250, 800))
     say(m.middle_of("Center feed barbed tee"), "CENTER FEED\n(barbed tee, branch up)", (-600, -700, 650))
-    say(m.middle_of("Manifold cable tie"), f"MANIFOLD TIES\n({t.SPRAY_MANIFOLD_TIES} nylon @ {t.SPRAY_MANIFOLD_TIE_PITCH}mm)", (-300, -600, 500))
+    say(m.middle_of("Manifold cable tie"), f"MANIFOLD TIES\n({t.SPRAY_MANIFOLD_TIES} nylon, {t.SPRAY_MANIFOLD_TIE_PITCH}mm apart, closer at the tee and the ends)", (-300, -600, 500))
     say(m.middle_of("Figure-8 end clamp"), "FOLD-BACK END\n(figure-8 clamp)", (300, 500, 400))
-    say((4550, 80, 0), "DRAIN SUMP", (200, -600, 450))
+    say((t.PROC_TRAY_DRAIN_X, t.PROC_TRAY_YD_NEAR + t.PROC_TRAY_SUMP_D / 2, t.PROC_TRAY_SHEET_T), "DRAIN SUMP", (200, -600, 450))

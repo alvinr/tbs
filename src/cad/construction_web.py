@@ -139,7 +139,7 @@ def model():
             node = f"Step {step} — {label}"
             m.hinge(node, (0, 0, 0), {"_name": f"P{phase}Step{step.replace('.', '_')}", "hidden": float(k > 1), "_hidden_formula": f"Phase{phase}Build!step<{k}"}, f"Phase {phase} Build")
             put(node, tag, step, BOARD if step == "3.1" else None, f"Phase {phase} Build")
-    eye, at = m.iso((0.72, -0.7, 0.5), 1.5)
+    eye, at = m.iso((-0.72, 0.7, 0.5), 1.5)
     for phase, name in PHASES.items():
-        m.scene(name, ["Context", *(tag for step, tag, _, _ in STEPS if step[0] == phase), *(STATIC(p) for p in "134" if p < phase)], eye, at, fit="all", zoom=0.92)
+        m.scene(name, ["Context", *(tag for step, tag, _, _ in STEPS if step[0] == phase), *(STATIC(p) for p in "134" if p < phase)], eye, at, fit="all", zoom=0.76)
     return m.done()

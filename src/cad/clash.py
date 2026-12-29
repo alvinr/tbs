@@ -58,8 +58,6 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Toggle clamp", r"^Toggle clamp", "one bought clamp"),
     (r"^Half-circle jet", r"^Water in", "the water in the jet"),
     (r"cable tie|^Hose strap", r"^(Feed hose|Side manifold)", "the tie round its own pipe"),
-    (r"^H-mullion ", r"^(Sill|Header) band", "in its slot: the skin is drawn 5mm thick, the 3/16in sheet is 4.76mm and the slot 4.83mm"),
-    (r"^Brush holder [14] ", r"^Opening-edge channel", "a flat flange on the round shell: its edge stands 0.3mm off until the channel's rivets draw it down"),
     (r"^Pool pole's own grip", r"^Telescoping pool pole", "the grip on its own pole"),
     (r"^Pole spring clip", r"^(Arm tube|Telescoping pool pole)", "its buttons stand in the holes of both"),
     (r"^Gutter wheel bridge", r"^Tray panel", "lies on the tray; a flat bridge drawn on a floor that slopes"),

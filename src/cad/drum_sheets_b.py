@@ -491,8 +491,9 @@ def sheet13(parts, js):
 def housing_ties(s):
     """The mullion tie, its L-clip, and the lower end of the opening-edge channel and its filler strip: each turned square to the page."""
     P = {q.key: q for q in s.parts}
-    for key, name, turn in (("clip-bot-in-far", "clip", -D.OPEN / 2), ("chan-a", "channel", D.OPEN / 2 - 180), ("filler-a", "filler", D.OPEN / 2 - 180)):
-        s.by[name] = replace(P[key], key=name, solid=K.spin(P[key].solid, turn))
+    end = -D.wiper_degs()[-1]
+    for key, name, turn, off in (("clip-bot-in-far", "clip", -D.OPEN / 2, 0), ("chan-a", "channel", end, -D.EDGE_IN), ("filler-a", "filler", end, -D.EDGE_IN)):
+        s.by[name] = replace(P[key], key=name, solid=K.shift(K.spin(P[key].solid, turn), (0, off, 0)))
     s.parts = [*s.parts, *(s.by[k] for k in ("clip", "channel", "filler"))]
     T, L, x, y, rivet = t.LT_TIE_T, t.LT_TIE_LEG, 582, 352, fmt_dia(t.LT_RIVET_HOLE)
     v = small(s, x, y, 1, "tie-bot-in-far", "down", f"MULLION TIE — {t.LT_TIE_N} OFF: 4 AS DRAWN, 4 MIRROR IMAGE", f"{fmt_shape(L, L, T)} 6061-T6 angle · flat leg from above · {rivet} rivet holes, {fmt_dia(9)} for the M8", up=False, under=20)

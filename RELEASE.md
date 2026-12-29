@@ -98,8 +98,9 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Light trap joints drawn as they fit:** the drum's opening-edge channels sit square to the end brush holders, so the flange lies flush under the leg, and the housing's HDPE lies flat in the mullion slots instead of cutting into the metal. Two entries that excused these overlaps are gone from the clash check's list. Sheets 1, 3, 4, 7, 8 and 9 redrawn; no part or size changes.
 - **Film plane definition and sheets:** the film backing board is bolted through its frame, 28 M4×12 screws with nyloc nuts behind in plain Ø4.5 holes, as in the merged design. Sheets E2, E6, E9 and F8 redrawn, waiting for review.
-- Light trap: a second rivet row on the drum's two end brush holders, 15 each through the inner flange with a washer inside (decision 116); 497 of the 500 rivets bought are now used, no extra pack.
+- Light trap: a second rivet row on the drum's two end brush holders, 15 each through the inner flange with a washer inside (decision 116); 497 rivets used in all, so the parts list takes a sixth pack of 97525A425 for spares (+$14).
 - Light trap: the Python definition and its sheets follow the merged design: true-size H-mullions, eight mitered mullion ties with L-clips in place of the four long strips, coped opening-edge channels with a filler strip, and the end brushes 16.5mm in from the edge. Sheets 1 to 4, 7 to 9, 13 and 14 redrawn, waiting for review. The door stays dark at all 8 drum positions.
 - Threads: every screw, bolt and stud a sheet shows from the side now carries its thread, as in the sections; twelve sheets redrawn. No part changes.
 - Sheets after review: Spray bar Sheet 2 has the bar standing on the sloped tray with all wheels down, and shows the hose's ties and free loop; Sheet 5's right-hand end has a break line and whole jets; Water system Sheet 4 shows the suction riser going through its hole in the walkway, and the snap clip's wood screws with their threads; the sheet check now also reports any screw or bolt cut without its thread. No part changes.

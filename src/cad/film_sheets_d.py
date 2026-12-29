@@ -6,7 +6,7 @@ import film_notes as N
 import kernel as K
 import tbs_constants as t
 from film_base import HID, Sheet, about, corner
-from tbs_drawing import fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
+from tbs_drawing import C_CL, fmt_dia, fmt_in, fmt_mm, fmt_num, fmt_stock
 
 
 def ring(v, x, z, d, **k):
@@ -257,6 +257,9 @@ def f8():
     s.title(375, 208, "C — MEMBER SECTION + M4 HOLE ROW (2:1, top member)")
     g.cut(x0 + xs[3], ["frame-fr-top"], fasteners=False)
     ty = D.PARK
+    for y in (ty - t.FP_ANGLE_T, ty):                        # the hole's far wall, seen beyond the cut
+        g.line([y, y], [z1 - i - t.FP_ACM_HOLE_D / 2, z1 - i + t.FP_ACM_HOLE_D / 2], lw=0.8, zorder=8)
+    g.line([ty - t.FP_ANGLE_T - 4, ty + 4], [z1 - i, z1 - i], color=C_CL, lw=0.7, ls=(0, (8, 3, 2, 3)), zorder=8)
     g.dv(304, z1 - m, z1, fmt_stock(m), ref=ty - t.FP_ANGLE_T)
     g.dh(ty - m, ty, 198, fmt_stock(m), ref=z1)
     g.dv(440, z1 - i, z1, f"{fmt_mm(i)} (all {len(J)})", ref=ty, right=True)

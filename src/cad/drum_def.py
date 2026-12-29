@@ -18,12 +18,34 @@ TT, TB = t.LT_CAP_TOP_T, t.LT_CAP_BOT_T
 OR, IR, CR = t.LT_DRUM_OR, t.LT_DRUM_OR - t.LT_DRUM_T, t.LT_CAP_OD / 2
 HR, HB = t.LT_HOUSING_R, t.LT_HOUSING_R - t.LT_HOUSING_T
 OPEN = t.LT_OPENING_DEG
+EDGE_IN = OR * math.sin(math.radians(t.LT_WIPER_END_DEG))          # end holder centerline → jamb edge, measured square to the holder
+_BACK = math.degrees(t.LT_PANEL_INSET / (HR - t.LT_HOUSING_T / 2))  # each panel and band edge stops short of its mullion's web
+PANEL_HALF, BAND_HALF = (180 - OPEN) / 2 - _BACK, OPEN / 2 - _BACK
 
 
 def across(r_s, az):
     """Section corners given as (radius, tangential offset) at angle az → plan points."""
     c, s = math.cos(math.radians(az)), math.sin(math.radians(az))
     return [(r * c - q * s, r * s + q * c) for r, q in r_s]
+
+
+def seated(mid, half, z0, z1):
+    """Curved housing sheet from mid - half to mid + half degrees, its two side edges held flat in the mullions' straight slots.
+    In a slot the sheet is its true 3/16in; past the flange it runs off tangent and settles back onto the drawn curve."""
+    rc, h0, h1, ease = HR - t.LT_HOUSING_T / 2, 3 / 32 * IN, t.LT_HOUSING_T / 2, 18
+    tip, on = (math.asin((t.LT_HBAR_LEG + 1 + q) / rc) for q in (0, ease))
+    body = [K.turned(rect(HB, HR, z0, z1), mid - half - _BACK + math.degrees(on), mid + half + _BACK - math.degrees(on))]
+    lift, slope = rc / math.cos(tip) - rc, rc * math.tan(tip) * (on - tip)       # the flat edge against the curve, where it leaves the slot
+    for s in (-1, 1):
+        out, bore = ([(rc + q * h0, t.LT_PANEL_INSET)] for q in (1, -1))
+        for k in range(17):
+            f = k / 16
+            a, w = tip + (on - tip) * f, f * f * (3 - 2 * f)
+            mean, h = rc + lift * (1 - w) + slope * f * (1 - f) ** 2, h0 + (h1 - h0) * w
+            for side, q in ((out, 1), (bore, -1)):
+                side.append(((mean + q * h) * math.cos(a), (mean + q * h) * math.sin(a)))
+        body.append(K.prism(across([(r, -s * q) for r, q in out + bore[::-1]], mid + s * (half + _BACK)), z0, z1 - z0))
+    return K.join(*body)
 
 
 def rim_degs(n):
@@ -63,10 +85,10 @@ def rotor():
     outer = [(o, -C), (o, lap), (o - C, lap), (o - C, 0)]                          # (radius, distance into the wall from the jamb)
     whole, coped = [(i, -C), *outer, (i + C, 0), (i + C, lap), (i, lap)], [(IR, -C), *outer, (IR, 0)]
     FW, FT = t.LT_DRUM_FILL_W, t.LT_DRUM_FILL_T
-    fo = math.sqrt(IR * IR - FW * FW)                                              # flat bar on the round bore: it touches along its far edge
+    fo = i + C + FT                                                                # flat on the inner leg
     filler = rect(fo - FT, fo, 0, FW)
-    for side, az, s in (("a", 180 - OPEN / 2, -1), ("b", 180 + OPEN / 2, 1)):
-        plan = lambda u: across([(r, s * q) for r, q in u], az)                    # noqa: E731, B023
+    for side, az, s in (("a", wiper_degs()[-1], -1), ("b", wiper_degs()[0], 1)):     # square to the end holder, whose flat flange lies under the outer leg
+        plan = lambda u: across([(r, s * (q - EDGE_IN)) for r, q in u], az)        # noqa: E731, B023
         chan = K.join(K.prism(plan(coped), ZB, H - ZB), K.prism(plan(whole), ZB + cope, H - ZB - 2 * cope))
         add(f"chan-{side}", f"Opening-edge channel ({side})", chan, "6063", "ll-drum-channel", AL)
         add(f"filler-{side}", f"Channel filler strip ({side})", K.prism(plan(filler), ZB + cope, t.LT_DRUM_FILL_L), "6061", "ll-drum-channel-filler", "#9AA0A8")
@@ -155,14 +177,12 @@ def housing():
     add = lambda *a, **k: P.append(Part(*a, **{"moves": False} | k))
     Z0, Z1, b0, b1 = t.LT_CAGE_BOT, t.LT_CAGE_TOP, t.LT_BBEAM_Z1, t.LT_TBEAM_Z0
     N = t.LT_BEAM_NOTCH_DEG
-    back = math.degrees(t.LT_PANEL_INSET / (HR - t.LT_HOUSING_T / 2))          # each panel and band edge stops short of its mullion's web
-    pa, ba = (180 - OPEN) / 2 - back, OPEN / 2 - back
     for k, az in (("far", 90), ("near", 270)):
-        skin = K.cut(K.turned(rect(HB, HR, Z0, Z1), az - pa, az + pa), K.turned(rect(HB - 1, HR + 1, Z0 - 1, b0), az - N, az + N), K.turned(rect(HB - 1, HR + 1, b1, Z1 + 1), az - N, az + N))
+        skin = K.cut(seated(az, PANEL_HALF, Z0, Z1), K.turned(rect(HB - 1, HR + 1, Z0 - 1, b0), az - N, az + N), K.turned(rect(HB - 1, HR + 1, b1, Z1 + 1), az - N, az + N))
         add(f"skin-{k}", f"Housing arc panel ({k})", skin, "HDPE", "ll-hdpe-housing", AL, alpha=0.5)
     for k, az in (("in", 0), ("out", 180)):
-        add(f"sill-{k}", f"Sill band ({k})", K.turned(rect(HB, HR, Z0, b0 + t.LT_SILL_H), az - ba, az + ba), "HDPE", "ll-hdpe-housing", AL, alpha=0.5)
-        add(f"header-{k}", f"Header band ({k})", K.turned(rect(HB, HR, b1 - t.LT_HEADER_H, Z1), az - ba, az + ba), "HDPE", "ll-hdpe-housing", AL, alpha=0.5)
+        add(f"sill-{k}", f"Sill band ({k})", seated(az, BAND_HALF, Z0, b0 + t.LT_SILL_H), "HDPE", "ll-hdpe-housing", AL, alpha=0.5)
+        add(f"header-{k}", f"Header band ({k})", seated(az, BAND_HALF, b1 - t.LT_HEADER_H, Z1), "HDPE", "ll-hdpe-housing", AL, alpha=0.5)
     face, g, v = t.LT_HBAR_FACE_R, t.LT_HBAR_LEG, t.LT_HBAR_WEB / 2
     o, i, e = face - t.LT_HBAR_FLG, face - t.LT_HBAR_D + t.LT_HBAR_FLG, face - t.LT_HBAR_D
     hbar = [(face, -g), (face, g), (o, g), (o, v), (i, v), (i, g), (e, g), (e, -g), (i, -g), (i, -v), (o, -v), (o, -g)]
@@ -271,9 +291,9 @@ def joints():
         for k in (0, 1):
             zh = t.LT_DRUM_HANDLE_Z + s * (t.HP_PULL_HANDLE_L / 2 - t.HP_PULL_HANDLE_HOLE_IN - k * t.HP_PULL_HANDLE_HOLE_PITCH)
             add("Handle → stile", "91287A137", "bolt-m6x20", (xs - S / 2 - nut["flange_t"] - t.HP_PULL_HANDLE_FOOT_T, 0, zh), (1, 0, 0), ["handle"], t.HP_PULL_HANDLE_FOOT_T, "stile", nut="95105A183")
-    for side, az, s, end in (("a", 180 - OPEN / 2, -1, t.LT_WIPER_N - 1), ("b", 180 + OPEN / 2, 1, 0)):
+    for side, az, s, end in (("a", wiper_degs()[-1], -1, t.LT_WIPER_N - 1), ("b", wiper_degs()[0], 1, 0)):
         c, q = math.cos(math.radians(az)), math.sin(math.radians(az))
-        (x, y), = across([(t.LT_DRUM_CHAN_R_OUT, s * t.LT_DRUM_CHAN_RIVET_IN)], az)
+        (x, y), = across([(t.LT_DRUM_CHAN_R_OUT, s * (t.LT_DRUM_CHAN_RIVET_IN - EDGE_IN))], az)
         for z in chan_zs():                                  # drawn over the channel as it comes; the rivet draws the legs up to LT_DRUM_CHAN_STACK
             add("Channel → shell", "97525A440", "ll-rivets-long", (x, y, z), (-c, -q, 0), [f"chan-{side}", f"holder-{end}", "shell", f"filler-{side}"], t.LT_DRUM_CHAN_W)
     z0, n, v = t.LT_WIPER_Z[0], t.LT_HOLDER_RIVET_N, t.LT_WIPER_HOLDER_W
@@ -323,10 +343,7 @@ def chan_zs():
 
 
 # Contacts the design intends: (names, why). drum_check.py lists them apart from the overlaps between rigid parts.
-MEANT = [(r"Housing arc panel/H-mullion|H-mullion/(Sill|Header) band|(Sill|Header) band/H-mullion|H-mullion/Housing arc panel",
-          "in its slot: the skin is drawn 5mm thick, the 3/16in sheet is 4.76mm and the slot 4.83mm;"),
-         (r"Opening-edge channel/Brush holder|Brush holder/Opening-edge channel", "flat flange on the round shell: its edge stands 0.3mm off until the channel's rivets draw it down;"),
-         (r"foam seal", "foam compressed or crossed by"), (r"Mullion → housing panel fastener/Strip brush|Strip brush/Mullion → housing panel fastener", "bristles bent by"), (r"Strip brush", "bristles bent by"), (r"^Bottom cap/Drum-lock plunger", "M16 thread in its tapped hole")]
+MEANT = [(r"foam seal", "foam compressed or crossed by"), (r"Mullion → housing panel fastener/Strip brush|Strip brush/Mullion → housing panel fastener", "bristles bent by"), (r"Strip brush", "bristles bent by"), (r"^Bottom cap/Drum-lock plunger", "M16 thread in its tapped hole")]
 
 
 # the drum, housing, hubs and cage of the 3D generators, which this definition replaces

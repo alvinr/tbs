@@ -82,9 +82,20 @@ def sheet1(parts, js):
     return s
 
 
-def flat(v, body, r, mid, fc, dx=0):
-    """Developed blank drawn at x = dx + arc length; returns its bounds."""
+def az_on(j, r):
+    """Angle at which a joint's axis crosses the cylinder of radius r about the drum axis."""
+    (x, y), (a, b) = j.at[:2], j.d[:2]
+    m, k = x * a + y * b, a * a + b * b
+    q = (-m - math.sqrt(m * m - k * (x * x + y * y - r * r))) / k
+    return math.degrees(math.atan2(y + q * b, x + q * a))
+
+
+def flat(v, body, r, mid, fc, dx=0, half=None):
+    """Developed blank drawn at x = dx + arc length; returns its bounds. `half`: degrees to each side edge, where the edges are held flat."""
     for loops in K.unrolled(body, r, mid):
+        if half:
+            w, e = max(a for a, _ in loops[0]), math.radians(half) * r
+            loops = [[(math.copysign(e, a) if abs(a) > w - 0.01 else a, b) for a, b in q] for q in loops]
         for i, q in enumerate(loops):
             v.poly([(a + dx, b) for a, b in q], fc="white" if i else fc, lw=0.7 if i else 1.4, zorder=5 if i else 4)
         xs, zs = [q[0] + dx for q in loops[0]], [q[1] for q in loops[0]]
@@ -98,7 +109,7 @@ def sheet2(parts, js):
     blue, tan = "#5B6E8C", "#8A6A20"
     for key, x, tag, mid in (("skin-near", 70, "NEAR-Yd (A)", 270), ("skin-far", 235, "FAR-Yd (B)", 90)):
         v = s.view(x, 118, 98, 268, 1 / 8, -392, Z0 - 25, hatch=False)
-        x0, x1, z0, z1 = flat(v, s.by[key].solid, HR, mid, "#DDE4EC")
+        x0, x1, z0, z1 = flat(v, s.by[key].solid, HR, mid, "#DDE4EC", half=D.PANEL_HALF)
         for z in (B0, B1):
             v.line([x0, x1], [z, z], color=tan, lw=0.9, ls=(0, (6, 4)))
         for j in js:                                                             # rivet rows to the ring, and the lines to the mullions
@@ -141,7 +152,7 @@ def sheet2(parts, js):
         s.move(390 - x, 132 if tag == "SILL" else 65)
         z = K.bounds(s.by[key].solid)
         v = s.view(x, 52, 78, 30, 1 / 8, -312, z[0][2] - 8, hatch=False)
-        x0, x1, z0, z1 = flat(v, s.by[key].solid, HR, 180, "#DDE4EC")
+        x0, x1, z0, z1 = flat(v, s.by[key].solid, HR, 180, "#DDE4EC", half=D.BAND_HALF)
         for e in (x0, x1):
             v.line([e, e], [z0, z1], color=blue, lw=2.2)
         edge = B0 if tag == "SILL" else B1
@@ -175,8 +186,7 @@ def sheet3(parts, js):
     marks = {"Channel → shell": "white", "Shell → rim angle": C_OUT, "Brush holder → shell": None}
     for j in js:
         if j.name in marks:
-            off = (j.az + 180) % 360 - 180
-            x = math.radians(off) * D.OR
+            x = math.radians((az_on(j, D.OR) + 180) % 360 - 180) * D.OR
             if marks[j.name]:
                 v.circle(x, j.at[2], 6, fill=True, fc=marks[j.name], lw=0.6, zorder=8)
             else:
@@ -204,7 +214,7 @@ def sheet3(parts, js):
     v.text(-620, z0 + 760, f"ROTATING DRUM C-SHELL\n{fmt_in(t.LT_DRUM_T)} HDPE\n{t.LT_SHELL_ARC}° of {fmt_dia(2 * D.OR)} — roll to R{D.OR}", fs=8.4, bold=True)
     v.lead(x0, z0 + 1330, 78, 305, f"OPENING JAMB → riveted Al U-channel\n{fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, t.LT_DRUM_CHAN_T)}\n+ END BRUSH HOLDER — see DETAIL", color=gold)
     v.lead(x1, z0 + 1330, 236, 305, "OPENING JAMB → riveted Al\nU-channel + end brush\nholder (both edges)", color=gold)
-    holes = {n: sorted({(round(math.radians((j.az + 180) % 360 - 180) * D.OR, 2), round(j.at[2], 2)) for j in js if j.name == n}) for n in marks}
+    holes = {n: sorted({(round(math.radians((az_on(j, D.OR) + 180) % 360 - 180) * D.OR, 2), round(j.at[2], 2)) for j in js if j.name == n}) for n in marks}
     col = {x for n in ("Channel → shell", "Brush holder → shell") for x, _ in holes[n]}
     HT.along(s, v, (v, ("h", 0)), {*col, *(round(math.radians((a + 180) % 360 - 180) * D.OR, 2) for a in D.wiper_degs())}, x0, 112, lambda x: min([z for n in holes for a, z in holes[n] if a == x], default=z0))
     rim = [x for x, z in holes["Shell → rim angle"] if z > 1000]
@@ -229,34 +239,33 @@ def sheet3(parts, js):
     # detail: plan section of the edge, the jamb turned to face right
     j = next(j for j in js if j.name == "Channel → shell" and j.through[0] == "chan-a")
     C, lap, hole, cl = t.LT_DRUM_CHAN_T, t.LT_DRUM_CHAN_LAP, t.LT_DRUM_CHAN_RIVET_IN, t.LT_WIPER_END_IN
-    ro, ri = t.LT_DRUM_CHAN_R_OUT, t.LT_DRUM_CHAN_R_IN
+    ro, ri, e, turn = t.LT_DRUM_CHAN_R_OUT, t.LT_DRUM_CHAN_R_IN, D.EDGE_IN, 90 - D.wiper_degs()[-1]     # the end holder at the top of the page: x = 0 on its centerline
     s.move(dy=-20)
-    d = s.view(425, 240, 150, 114, 3, -6, 364, hatch=True)
+    d = s.view(425, 240, 150, 114, 3, -6 - e, 364, hatch=True)
     s.title(500, 384, "DETAIL — DRUM-OPENING EDGE  (plan section · 3:1)")
-    d.level(j.at[2], only=("shell", "chan-a", "holder-3", "brush-3", "filler-a"), page=-50)       # jamb at 140° brought to the top of the page
-    x = [-4 + k * 0.5 for k in range(96)]
+    d.level(j.at[2], only=("shell", "chan-a", "holder-3", "brush-3", "filler-a"), page=turn)
+    x = [-4 - e + k * 0.5 for k in range(96)]
     d.line(x, [math.sqrt(HB * HB - q * q) for q in x], color=C_DIM, lw=1.1, ls=(0, (6, 3)))
-    b, c = math.cos(cl / D.OR), math.sin(cl / D.OR)
     f = t.LT_WIPER_HOLDER_FL / 2
-    d.line([D.OR * c - f * b, D.OR * c + f * b], [D.OR * b + f * c, D.OR * b - f * c], color=GLUE, lw=2.4, zorder=7)
+    d.line([-f, f], [D.OR, D.OR], color=GLUE, lw=2.4, zorder=7)
     j2 = next(q for q in js if q.name == "Brush holder → shell" and q.through[0] == "holder-3")
-    a = math.radians(j2.az - 50)
-    (x2, y2), (u2, w2) = ((math.hypot(*j2.at[:2]) * f for f in (math.cos(a), math.sin(a))), (-math.cos(a), -math.sin(a)))
+    a = math.radians(j2.az + turn)
+    (x2, y2), (u2, w2) = (math.hypot(*j2.at[:2]) * f for f in (math.cos(a), math.sin(a))), (0, -1)
     symbol(d, j2, (x2, y2), (u2, w2), z=0.5)                                     # half a pitch behind the cut: head and tail show, the shank is hidden
     for q in (-1, 1):
         r = q * j2.cat["d"] / 2
         d.line([x2 + r * w2, x2 + r * w2 + u2 * j2.grip], [y2 - r * u2, y2 - r * u2 + w2 * j2.grip], lw=0.6, ls=(0, (4, 2.5)), zorder=8)
     d.lead(x2 + u2 * 7.5 + 2, y2 + w2 * 7.5, 543, 258, f"97525A425 through the INNER flange +\nHDPE, washer inside: {t.LT_HOLDER_END_RIVET_N} per holder,\nmidway between the channel's\n(beyond this cut)")
-    for k, (u, word) in enumerate(((hole, "RIVET"), (lap, "LAP"), (t.LT_DRUM_FILL_W, "FILLER"), (cl, "BRUSH CL"), (round(x2, 1), "INNER ROW"))):
-        d.dh(0, u, 236 - 9 * k, f"{r1(u)} {word}", above=False, ref=ri)
-    d.dv(418, ri, ro, f"{fmt_stock(t.LT_DRUM_CHAN_W)}", ref=-C)
-    d.lead(-C, D.OR + 2, 400, 372, f"Al U-CHANNEL {fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, C)}\n6063-T5 (9001K428), {fmt_stock(t.LT_DRUM_CHAN_SLOT)} slot")
-    d.lead(hole + 1.5, ro + 1, 428, 356, f"{fmt_in(t.LT_RIVET_D)} SS BLIND RIVET (97525A440)\nthrough leg + flange + HDPE + filler +\nleg, {fmt_mm(t.LT_DRUM_CHAN_STACK)} drawn tight", ha="left")
-    d.lead(cl + 5.9, D.OR + 8, 585, 340, "8813T426 HOLDER — flange\nDP8010-bonded to the drum OD\n(brown), its edge INSIDE the\nchannel's slot")
-    d.lead(38, D.OR - 3, 585, 292, f"{fmt_in(t.LT_DRUM_T)} drum HDPE")
-    d.lead(36, 393, 560, 352, "housing bore", color=C_DIM)
-    d.lead(t.LT_DRUM_FILL_W - 1.5, D.IR - t.LT_DRUM_FILL_T - 0.3, 497, 236, f"FILLER STRIP {fmt_in(t.LT_DRUM_FILL_T)[:-2]} × {fmt_in(t.LT_DRUM_FILL_W)}\n6061 Al (8975K111), on the bore\nside: shows {fmt_mm(t.LT_DRUM_FILL_W - lap)} past the leg")
-    d.lead(-1, ri, 414, 242, f"INNER leg (drum bore side):\ncut back {fmt_mm(t.LT_DRUM_CHAN_COPE)} at each end")
+    for k, (u, word) in enumerate(((hole, "RIVET"), (lap, "LAP"), (t.LT_DRUM_FILL_W, "FILLER"), (cl, "BRUSH CL"), (x2 + e, "INNER ROW"))):
+        d.dh(-e, u - e, 236 - 9 * k, f"{r1(u)} {word}", above=False, ref=ri)
+    d.dv(418, ri, ro, f"{fmt_stock(t.LT_DRUM_CHAN_W)}", ref=-C - e)
+    d.lead(-C - e, D.OR + 2, 400, 372, f"Al U-CHANNEL {fmt_shape(t.LT_DRUM_CHAN_W, t.LT_DRUM_CHAN_LEG, C)}\n6063-T5 (9001K428), {fmt_stock(t.LT_DRUM_CHAN_SLOT)} slot")
+    d.lead(hole + 1.5 - e, ro + 1, 428, 356, f"{fmt_in(t.LT_RIVET_D)} SS BLIND RIVET (97525A440)\nthrough leg + flange + HDPE + filler +\nleg, {fmt_mm(t.LT_DRUM_CHAN_STACK)} drawn tight", ha="left")
+    d.lead(5.9, D.OR + 8, 585, 340, "8813T426 HOLDER — flange\nDP8010-bonded to the drum OD\n(brown), its edge INSIDE the\nchannel's slot")
+    d.lead(38 - e, D.OR - 1.7, 585, 292, f"{fmt_in(t.LT_DRUM_T)} drum HDPE")
+    d.lead(36 - e, 394.4, 560, 352, "housing bore", color=C_DIM)
+    d.lead(t.LT_DRUM_FILL_W - 1.5 - e, D.IR - t.LT_DRUM_FILL_T - 0.3, 497, 236, f"FILLER STRIP {fmt_in(t.LT_DRUM_FILL_T)[:-2]} × {fmt_in(t.LT_DRUM_FILL_W)}\n6061 Al (8975K111), on the bore\nside: shows {fmt_mm(t.LT_DRUM_FILL_W - lap)} past the leg")
+    d.lead(-1 - e, ri, 414, 242, f"INNER leg (drum bore side):\ncut back {fmt_mm(t.LT_DRUM_CHAN_COPE)} at each end")
     s.notes(N.sheet3())
     return s
 

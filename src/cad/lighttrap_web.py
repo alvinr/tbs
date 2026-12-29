@@ -31,7 +31,7 @@ SKIN = r"sk-|cs-|by-(near|far|roof|floor)|fb-ply|se-top"
 # the panel's fixed parts: component, tag, keys, joints it also holds
 FIXED = (("Fixed left panel", "Near Leaf", r"bn-|w-tab-|se-cut$|se-fix-(top|near)|se-fold-near|ap-lip-fixed", "Box bolt|Tie bolt"),
          ("Fixed far box", "Far Leaf", r"bf-|se-cut-far|se-fix-(far|corner)|se-fold-far", "Far box bolt"),
-         ("Pivot Axle (Ø89 post + bearings)", "Pivot Axle", r"pv-|w-ear|w-post", None), ("Transport stay wall anchors", "Lock anchor", r"st-|w-st-", None),
+         ("Pivot Axle (Ø89 post + bearings)", "Pivot Axle", r"pv-|w-ear|w-post|w-collar", None), ("Transport stay wall anchors", "Lock anchor", r"st-|w-st-", None),
          ("Apron fixed full-width base", "Bottom Apron", r"ap-(base|pack|holder|brush)", None), ("Fixed Door Frame", "Door Frame", r"df-|w-df|se-cast", None))
 
 # Panel swing in the order of the operating manual §5.5.8-5.5.50, and §1.3 in reverse: (caption, caption in reverse, component, what happens to it, seconds); `lift` is the travel (mm) before a part fades out

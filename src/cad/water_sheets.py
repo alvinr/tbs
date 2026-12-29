@@ -73,8 +73,8 @@ def layout():
     v.lead(T.WX, t.PROC_TRAY_PICKUP_YD, px(2230), low, f"PICKUP WELL, P-04 draws here\nX={fmt_mm(T.WX)}, Yd={fmt_mm(t.PROC_TRAY_PICKUP_YD)}", color="#1B5E20")
     v.lead(t.PWP_FILTER_X2, t.PWP_FILTER_YD, px(3230), low, "FILTER BOARD on the pinhole wall, above the tray\nF1, F2, F3 · P-04 · SV-02 · DV-02 · ACC-02 · SV-01", color=SKID)
     vx = t.IBC_COL_X - 25
-    v.lead(vx, t.IBC_FAR_Y + t.IBC_D / 2, px(3650), py(1960), "TOTE OUTLETS (walkway side)\nIBC-4 clean-out capped, IBC-2 plugged", color="white")
-    v.lead(vx, t.BLUE_IBC_Y + t.IBC_D / 2, px(3500), py(720), "TOTE OUTLETS (walkway side)\nIBC-3 clean-out capped, IBC-1 plugged", color="white")
+    v.lead(vx, t.IBC_FAR_Y + t.IBC_D / 2, px(3650), py(1960), "TOTE OUTLETS (walkway side)\nIBC-4 (clean-out) and IBC-2:\nvalve shut + capped", color="white")
+    v.lead(vx, t.BLUE_IBC_Y + t.IBC_D / 2, px(3500), py(720), "TOTE OUTLETS (walkway side)\nIBC-3 (clean-out) and IBC-1:\nvalve shut + capped", color="white")
     side = px(L) + 12
     v.lead(t.ZONE_R_START + 370, 1181, side, py(620), f"PUMP PANEL in the {fmt_mm(t.CORRIDOR_W)}\ncorridor between the totes:\nP-01, P-02, P-03, P-05,\nACC-01, DV-01, BV-01,\nBV-02, BV-03, BV-07", color=SKID)
     v.lead(L + 40, 1181, side, py(1700), "END-WALL PORTS\nX1 fill, X3 and X4\npump-out", color=GRAY)

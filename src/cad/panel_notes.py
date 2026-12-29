@@ -30,7 +30,7 @@ def sheet17():
     return [
         "TRANSPORT LOCK — SPEC",
         f"1. Two stays (panel eyes centered on the near bay top / bottom beam face, ≈Z{round(t.LT_STAY_Z[1])} / Z{round(t.LT_STAY_Z[0])}; wall anchors Z{t.LT_STAY_ANCHOR_Z[1]} / Z{t.LT_STAY_ANCHOR_Z[0]}), each: panel eye ↔ 3/4in jaw-jaw turnbuckle ↔ near-wall anchor eye. Pinned at both ends, so each stay pushes as well as pulls: one alone holds the panel both ways.",
-        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with a 3001T514 RH jaw at the panel and a 3001T714 LH jaw at the wall (5/8in pins, a 1/4in spacer washer each side of each eye), 2995T902 jam nuts. {fmt_mm(round(D.STAY_L[1]))} pin to pin.",
+        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with a 3001T514 RH jaw at the panel and a 3001T714 LH jaw at the wall (5/8in pins, a 1/4in spacer washer each side of each eye), one 3000T757 jam-nut pair (RH + LH) per stay. {fmt_mm(round(D.STAY_L[1]))} pin to pin.",
         "3. Eyes, near-wall anchor plates, through-bolts + crush sleeves: SHEET 18.",
         "4. PIN the stays only after the panel is swung to the transport angle; take the slack out, then LOCK BOTH JAM NUTS (the load reverses on the road). RELEASE both before swinging back.",
         "5. The revolving drum is locked separately BEFORE the swing (opening facing the walkway): lock-out plunger in its bottom cap → receiver block on the bottom axle beam — Light-Trap Sheet 8 DETAIL L.",

@@ -22,7 +22,6 @@ LEG_T, OVER = t.FAN_WALL_LEG_T, 30                                       # wall 
 BAFFLE_W, GAP = 125, t.DUCT_HEIGHT - 125                  # baffle width across the duct · the air gap it leaves
 TEK_D, STUD_HOLE = cl.SCREW_CLR, 7                        # #12 drilling-screw and louver-stud clearance holes in the wall bracket and louver box
 BEAD = 5                                                  # Sikaflex bead over the stub's gap, each way
-FAN_SCREW = [(-81, 0), (81, 0), (81 - 126.8, 133.3 / 2), (81 - 126.8, -133.3 / 2)]   # OD172SAP datasheet: four Ø4.3 holes per face on Ø162
 HOODS = [(c, -t.LOUVRE_H / 2 + 40 + k * (t.LOUVRE_H - 80) / 6) for c in (-50, 50) for k in range(7)]
 
 DW, BORE = t.DUCT_HEIGHT, t.FAN_DIAM / 2
@@ -74,7 +73,7 @@ def _fan(s):
     disk = lambda u0, u1, q: K.cut(s.rod(u0, u1, 0, 0, q), s.box(u0 - 1, u1 + 1, -200, 200, h, 200), s.box(u0 - 1, u1 + 1, -200, 200, -200, -h))
     skin = t.FAN_VENTURI_D / 2
     frame = K.join(disk(s.u2, s.u2 + f, r), disk(s.u3 - f, s.u3, r), disk(s.u2, s.u3, skin + 2.2))
-    frame = K.cut(frame, s.rod(s.u2 - 1, s.u3 + 1, 0, 0, skin), *(s.rod(s.u2 - 1, s.u3 + 1, y, z, 4.3 / 2) for y, z in FAN_SCREW))
+    frame = K.cut(frame, s.rod(s.u2 - 1, s.u3 + 1, 0, 0, skin), *(s.rod(s.u2 - 1, s.u3 + 1, y, z, 4.3 / 2) for y, z in t.FAN_HOLES))
     hub = t.FAN_VENTURI_D * 0.265
     blades = []
     for k in range(5):
@@ -153,7 +152,7 @@ def fan(tag, s, side, leg):
     J = []
     P.bolt_row(J, [s.at(s.u2, y, z) for y, z in corners(CORNER)], f"{tag} adapter bolt", "92125A212", "fp-hanger-screw", s.d(-1),
                [f"{tag}-plate", f"{tag}-duct"], t.FAN_ADAPTER_T + SHEET, back=("93625A200",))
-    P.bolt_row(J, [s.at(s.u2 + t.FAN_FLANGE_T, y, z) for y, z in FAN_SCREW], f"{tag} fan screw", "92005A218", "fan-screw-m4x8", s.d(-1),
+    P.bolt_row(J, [s.at(s.u2 + t.FAN_FLANGE_T, y, z) for y, z in t.FAN_HOLES], f"{tag} fan screw", "92005A218", "fan-screw-m4x8", s.d(-1),
                [], t.FAN_FLANGE_T, f"{tag}-plate", wall=t.FAN_ADAPTER_T)
     P.bolt_row(J, [s.at(U0 + SHEET, y, z) for y, z in lip_screws()], f"{tag} duct screw", "92005A218", "fan-screw-m4x8", s.d(-1),
                [f"{tag}-duct"], SHEET, leg, wall=LEG_T, under=("91166A230",) * t.DUCT_LIP_WASHER_N)

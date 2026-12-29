@@ -37,7 +37,7 @@ FRONT = [
     f"2. Front retaining bars (×{N_BAR}, 2/tote face) stop the totes sliding out the front. Each end drops into a {fmt_in(t.IBC_BC_CLEAT_T)} plate L-cleat and is held by {t.IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall: the corridor end on the upright (BC-C; its front plate is screwed to the upright's face after the totes are in, BC-U), the wall end on the wall hanger (BC-W).",
     f"3. IBC anatomy: Basco 275-gal caged tote, {t.IBC_W}×{t.IBC_D}×{t.IBC_H_1000}mm — {t.IBC_PALLET_H}mm pallet base + HDPE bottle + galvanized wire cage. Brown/Waste bottom, Blue on top.",
     f"4. Cage top rail ({t.IBC_CAGE_TUBE_D}mm Ø tube) is the highest point; the lashing straps bear on it.",
-    f"5. Tote outlet: 2\" NPS male, capped (no factory valve), centered on the {t.IBC_D:,}mm walkway (−X) face, CL Z={t.IBC_VALVE_Z}mm above each tote base. Every tote fills and draws by dip tube through its 6\" top cap.",
+    f"5. Tote outlet: 2\" NPS male, with its own shutoff valve, shut and capped, centered on the {t.IBC_D:,}mm walkway (−X) face, CL Z={t.IBC_VALVE_Z}mm above each tote base. Every tote fills and draws by dip tube through its 6\" top cap.",
     f"6. Member cut list: Sheet 7 · lash rings + panel brackets: Sheet 8 · datums + tolerances, fabrication notes, corner-joint weld: Sheet {9}.",
 ]
 

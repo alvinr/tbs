@@ -98,6 +98,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Wording brought to the merged design on four new sheets:** Water system Sheet 2 and IBC frame Sheet 1 (tote outlet valves shut and capped), Electrical Sheet 5 (one + stud on the fuse block), Hinged panel Sheet 17 (galvanized jam-nut pair 3000T757). The fan screws read the shared hole pattern; no ventilation sheet changed.
 - **Light trap joints drawn as they fit:** the drum's opening-edge channels sit square to the end brush holders, so the flange lies flush under the leg, and the housing's HDPE lies flat in the mullion slots instead of cutting into the metal. Two entries that excused these overlaps are gone from the clash check's list. Sheets 1, 3, 4, 7, 8 and 9 redrawn; no part or size changes.
 - **Film plane definition and sheets:** the film backing board is bolted through its frame, 28 M4×12 screws with nyloc nuts behind in plain Ø4.5 holes, as in the merged design. Sheets E2, E6, E9 and F8 redrawn, waiting for review.
 - Light trap: a second rivet row on the drum's two end brush holders, 15 each through the inner flange with a washer inside (decision 116); 497 rivets used in all, so the parts list takes a sixth pack of 97525A425 for spares (+$14).

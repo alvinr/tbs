@@ -217,7 +217,7 @@ def sheet5():
     WS.column(d, x2 + 206, [
         (1860, 1520, "MPPT on its\ncross-member; the\nWireBox-M covers\nits terminals", GREY),
         (em.EP_GLANDS["B +"][2], t.IP65_ENCL_Z0 + t.IP65_ENCL_H + 10, f"{sum(g[0] == 'top' for g in em.EP_GLANDS.values())} glands in the top, one\nper cable (Sheet 10)", C_OUT),
-        (em._FBLK_X0 + 4, 1240, f"Blue Sea 5026, cover off:\n− bus (12 screws + stud) ·\n12 ATO slots ({len(t.FUSEBLK_SLOT)} used) ·\n2× + stud", GREY),
+        (em._FBLK_X0 + 4, 1240, f"Blue Sea 5026, cover off:\n− bus (12 screws + stud) ·\n12 ATO slots ({len(t.FUSEBLK_SLOT)} used) ·\n1× + stud", GREY),
         (em.FUSE_POS["C1"][0], 1166, f"C1·C2; {sum(g[0] == 'floor' for g in em.EP_GLANDS.values())} glands in\nthe floor (Sheet 10)", CC),
         (em.MSW_X + 20, 1112, "fascia switch row in\nstart-up order: 1 main ·\n2 PV · 3 Cct-E · 4 pumps\n(shut down 4→1)", RED)], fs=6)
 

@@ -39,6 +39,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- Sheets after review: Spray bar Sheet 2 shows the center tee under the supply hose; Sheet 5 loses a stray hidden barb; Electrical Sheet 2 leaves the spray hose off; Walkway sections Sheet 6 and Water system Sheet 4 show the tray's laps sealed. No part changes.
+- Fan A: the eight holes for its #12 drilling screws, four in the wall bracket and four in the louver box flange, are 5.95mm (15/64in) in place of 5.5mm, the tote frame's size for the same screw. No cost.
 - Tray slope Sheet 1 and the spray bar model's beam scenes show the center tee between the two halves of the pipe. The fit check knows the spring pin and the pool pole's grip as tight on purpose, and reports Fan A's #12 screw holes as question 153.
 - Spray bar manifold: the pipe bows 3mm off the beam round the center tee, and the first ties sit 208mm each side of it instead of 104mm, as on main.
 - Spray bar supply hose: the coil is drawn at its true 19mm, its lowest point 30mm further into the room so the hose clears itself; the length stated is the drawn one, 5.1m, not about 4m. The clash check tests every coiled hose and cord against itself.

@@ -214,7 +214,7 @@ def pickup():
     b = s.view(x, y, 126, 140, 0.1, 3500, -20, look="near")
     s.title(x + 63, y + 144, "ELEVATION B — WELL TO P-04 (from inside, facing the pinhole wall)")
     b.see([*run, "Plumbing Panel/Wall", "Plumbing Panel/Filter"], fasteners=False, zorder=3)
-    b.cut(T.YN + 50, ["panel", "c-ply"], fasteners=False)
+    b.cut(T.YN + 55, ["panel", "bed", "c-ply"], fasteners=False)       # beside the seam bolts, not through them
     b.cut(300, ["Walkways/"], fasteners=False)
     q = x + 131
     b.lead(t.PWP_FILTER_X1 + 50, 1240, x - 4, y + 132, "P-04", color=SKID, ha="right")

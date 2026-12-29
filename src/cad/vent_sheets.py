@@ -244,7 +244,7 @@ def sheet4():
     v.dv(x - 44, z - tek, z + tek, f"{fmt_mm(2 * tek)} TEK", ref=yc - tek)
     v.dv(x - 2, z, z + pz, fmt_mm(pz), ref=yc - px)
     v.lead(yc + px + 2.8, z + pz + 2, x + 270, y + 236, "6× Ø7 THROUGH — louver 1/4in studs\n(nuts inside the box)")
-    v.lead(yc + tek, z - tek, x + 270, y + 22, "4× Ø5.5 — #12 × 3/4in drilling screw →\ncorrugation crests (back flange corners)")
+    v.lead(yc + tek, z - tek, x + 270, y + 22, f"4× 15/64in (Ø{D.TEK_D:.1f}) — #12 × 3/4in drilling screw →\ncorrugation crests (back flange corners)")
     ax = yc + cw - 30
     v.line([ax, ax], [z - fl - 7, z + fl + 6], lw=0.9, ls=(0, (9, 3, 2, 3)), clip=False, zorder=12)
     for e, va in ((fl + 3, "bottom"), (-fl - 3, "top")):
@@ -559,7 +559,7 @@ def sheet7():
     v.circle(yc, z, r, ls=(0, (4, 2.5)), lw=0.7)
     X = lambda q: x + 130 * k + (q - yc) * v.sx * k
     v.lead(yc + v.sx * 107, z + 60, x + 116, 368, "8× M4 tapped right\nthrough, Ø3.3 drill", fs=6)
-    v.lead(yc + v.sx * D.CORNER, z - D.CORNER, x + 116, 306, f"4× {fmt_dia(D.TEK_D)} THROUGH", fs=6)
+    v.lead(yc + v.sx * D.CORNER, z - D.CORNER, x + 116, 306, f"4× 15/64in (Ø{D.TEK_D:.1f})\nTHROUGH", fs=6)
     v.lead(yc + v.sx * r * 0.94, z - r * 0.34, x + 116, 328, f"{fmt_dia(round(2 * r, 1))} THROUGH for the\nlip; {fmt_dia(t.FAN_DIAM)} inside it", fs=6)
     v = wall_plate(s, x, 166, k, "b-flange", "left", t.FAN_B_YD, t.FAN_B_H, "FAN B MOUNTING FLANGE — 1 OFF", f"from the container · {fmt_stock(D.LEG_T)} 6061 aluminum")
     yc, z = t.FAN_B_YD, t.FAN_B_H

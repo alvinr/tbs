@@ -92,7 +92,7 @@ def sheet2():
            fs=6.4, color=C_DIM, ha="center")
     under = ("shell:ply", "deck:", "tray:")
     v.see(only=[p.key for p in parts if p.key.startswith(under)], fasteners=False, faint=True, mono=True, zorder=1)
-    v.see(skip=[p.key for p in parts if re.match(OVERHEAD, p.key) or p.key.startswith(under)], fasteners=False)
+    v.see(skip=[p.key for p in parts if re.match(OVERHEAD, p.key) or p.key.startswith((*under, "water:Spray-bar supply hose"))], fasteners=False)
     v.see(only=[p.key for p in parts if re.match(r"line:(White LED|Safelight)", p.key)], fasteners=False, zorder=5)
     v.see(only=[p.key for p in parts if p.key.startswith("solar:")], fasteners=False)
     for p in parts:

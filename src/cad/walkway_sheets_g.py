@@ -181,6 +181,7 @@ def sheet6():
     s.text(X(2410), 189, f"far rim (Yd{far}) — the high rim of the Yd slope, cut on the beam with its far wheels against the rim (Yd{fmt_num(round(yd))}) · vertical exaggeration {EXAG}×", fs=6.6, ha="center", color=C_DIM)
     v.rect(40, -18 * EXAG, 4740, 18 * EXAG, fc=FLOOR, hatch="///", lw=1, zorder=2)
     stretched(v, mid, "panel-", "shim-slope")
+    stretched(v, mid, "bed-", zorder=5)
     water(v, t.PROC_TRAY_X_L + 2, t.PROC_TRAY_X_R - 2, lambda x: tray_sheet_z(x, mid), 4)
     v.rect(lo[0], lo[2] * EXAG, hi[0] - lo[0], (hi[2] - lo[2]) * EXAG, fc="#C9D6E4", ec="none", zorder=5.5)
     stretched(v, mid, parts=[axis], zorder=6)
@@ -204,6 +205,8 @@ def sheet6():
     v.dv(X(st + 120), top * EXAG, soffit * EXAG, "", ref=st)
     v.text(st + 145, (top + soffit) / 2 * EXAG + 20, f"{fmt_mm(soffit - top)} under the arms\n({fmt_mm(N.SOFFIT_BEAM_MIN)} at the rim)", fs=6.2, ha="left", bg=True)
     v.lead(t.PROC_TRAY_X_R - 48, (top - 24) * EXAG, X(4400), Z(66), f"Ø{t.SPRAY_BAR_WHEEL_DIA} wheels + {fmt_shape(t.SPRAY_BAR_BEAM_W, t.SPRAY_BAR_BEAM_H)} SS beam (runs along X)", ha="right", relpos=(1, 0.5), **c)
+    lap = TR.SEAMS[0]
+    v.lead(sum(lap) / 2, (tray_sheet_z(lap[0], mid) - TR.TS - t.PROC_TRAY_SEAM_BED / 2) * EXAG, X(1760), Z(12), f"SEAM LAP ×2: {fmt_mm(t.PROC_TRAY_SEAM_BED)} silicone bed\nbetween the sheets, sealed (Tray slope Sheet 3)", color=TRAY_INK, relpos=(0, 0.5), **c)
     xl = t.PROC_TRAY_X_L
     v.lead(xl + 1, (tray_rim_top_z(xl, far) - 14) * EXAG, X(400), Z(66), f"pan/rim highest at the far-left corner\n(floor Z{fmt_num(tray_floor_z(xl, far))}, rim top Z{fmt_num(tray_rim_top_z(xl, far))})", color=TRAY_INK, relpos=(0, 0.5), **c)
     return s

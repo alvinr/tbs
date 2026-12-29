@@ -8,6 +8,7 @@ the cooler inlet, or everything with its walls for the sheets.
 """
 import math
 
+import ibc_frame_cutlist as cl
 import kernel as K
 import part as P
 import tbs_constants as t
@@ -19,7 +20,7 @@ from shelf_def import pinhole_wall
 SHEET = t.DUCT_SHEET_T                                    # 22 ga galvanized: duct walls and baffles (registry baffle-metal-fan)
 LEG_T, OVER = t.FAN_WALL_LEG_T, 30                                       # wall bracket / duct mounting flange thickness · flange past the duct
 BAFFLE_W, GAP = 125, t.DUCT_HEIGHT - 125                  # baffle width across the duct · the air gap it leaves
-TEK_D, STUD_HOLE = 5.5, 7                                 # drilling-screw and louver-stud clearance holes in the louver box
+TEK_D, STUD_HOLE = cl.SCREW_CLR, 7                        # #12 drilling-screw and louver-stud clearance holes in the wall bracket and louver box
 BEAD = 5                                                  # Sikaflex bead over the stub's gap, each way
 FAN_SCREW = [(-81, 0), (81, 0), (81 - 126.8, 133.3 / 2), (81 - 126.8, -133.3 / 2)]   # OD172SAP datasheet: four Ø4.3 holes per face on Ø162
 HOODS = [(c, -t.LOUVRE_H / 2 + 40 + k * (t.LOUVRE_H - 80) / 6) for c in (-50, 50) for k in range(7)]

@@ -30,6 +30,7 @@ from tbs_constants import (
     DIAGRAMS_DIR,
     SWUNG_DOOR_CLEARANCE_MM,
 )
+from ibc_frame_cutlist import SCREW_CLR
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, LBL_BG, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_title_block import title_block
 from tbs_constants import C_WID, FAN_B_H, FAN_B_YD, FAN_A_MARGIN, SWING_LOCK_DEG, cone_left
@@ -937,7 +938,7 @@ def draw_sheet4():
         for sz in (-1, 0, 1):
             ax.add_patch(mpatches.Circle((sx * SPX, sz * SPZ), 3.5, fc="none", ec=C, lw=1.3))      # Ø7 stud clearance
         for sz in (-1, 1):
-            ax.add_patch(mpatches.Circle((sx * TEK, sz * TEK), 2.75, fc="none", ec=C, lw=1.3))      # Ø5.5 TEK clearance
+            ax.add_patch(mpatches.Circle((sx * TEK, sz * TEK), SCREW_CLR / 2, fc="none", ec=C, lw=1.3))
     draw_dim_h(ax, -FL / 2, FL / 2, FL / 2 + 40, f"{fmt_mm(FL)} (back flange)", fs=8, color=C)
     draw_dim_h(ax, -FC / 2, FC / 2, FL / 2 + 16, f"{fmt_mm(FC)} (face)", fs=8, color=C)
     draw_dim_h(ax, -CW / 2, CW / 2, -FL / 2 - 22, f"{fmt_mm(CW)} OPENING", fs=8, color=C, above=False)
@@ -951,7 +952,7 @@ def draw_sheet4():
     for x, z in ((-CW / 2, CH / 2), (-CW / 2, -CH / 2), (-SPX, SPZ), (-SPX, -SPZ), (-SPX, 0)):
         ax.plot([x, -FL / 2 - 82], [z, z], **WIT)
     leader(ax, SPX, SPZ, FL / 2 + 30, FL / 2 - 10, "6× Ø7 THROUGH — louvre 1/4in studs\n(nuts inside the box)", fs=8, color=C, arrow_style="->", ha="left")
-    leader(ax, TEK, -TEK, FL / 2 + 30, -FL / 2 + 20, "4× Ø5.5 — #12 × 3/4in drilling screw →\ncorrugation crests (back flange corners)", fs=8, color=C, arrow_style="->", ha="left")
+    leader(ax, TEK, -TEK, FL / 2 + 30, -FL / 2 + 20, f"4× 15/64in (Ø{SCREW_CLR:.1f}) — #12 × 3/4in drilling screw →\ncorrugation crests (back flange corners)", fs=8, color=C, arrow_style="->", ha="left")
     axx = CW / 2 - 30                      # cut through the louvre opening
     ax.plot([axx, axx], [-FL / 2 - 10, FL / 2 + 6], color=C, lw=0.9, ls=(0, (9, 3, 2, 3)))
     ax.text(axx - 6, FL / 2 + 3, "A", ha="right", va="bottom", fontsize=9, fontweight="bold", color=C)
@@ -975,7 +976,7 @@ def draw_sheet4():
     ], -320, -330, 22, fs=8, color=C)
     title_block(ax, "SHEET 4 OF 5",
                 drawing_title="FAN-A LOUVRE BOX FRAME",
-                subtitle=f"5052-H32 · {fmt_mm(FL)} sq. × {fmt_mm(BD)} hat section · {fmt_num(CW)}×{fmt_num(CH)} opening · 6× Ø7 (studs) · 4× Ø5.5 (TEK) · monochrome",
+                subtitle=f"5052-H32 · {fmt_mm(FL)} sq. × {fmt_mm(BD)} hat section · {fmt_num(CW)}×{fmt_num(CH)} opening · 6× Ø7 (studs) · 4× 15/64in (Ø{SCREW_CLR:.1f}) (TEK) · monochrome",
                 scale_note="FRONT VIEW 1:1 · SECTION A–A 1:1 · mm",
                 doc_id="TBS-LT · Light Trap & Ventilation")
     plt.savefig(os.path.join(DIAGRAMS_DIR, "ventilation-sheet4.png"), dpi=DIAGRAM_DPI, bbox_inches="tight",

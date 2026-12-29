@@ -33,7 +33,8 @@ MAX_N = 800
 AWAY = re.compile(r"arrow|ghost|muslin|magnet|cooler cord|push-in coupling|flex duct|evap cooler|Fan B coiled cord|^Shelf board|removable section|, (door-end )?lift-out|^Water in", re.I)
 LOOSE = ("ap-strip", "ap-b2", "al-body", "al-bail", "ty-")         # the lift-out apron strips with their latches; the stays go on when the panel stands swung
 THROUGH = re.compile(r"^Cam (of the|latch) ")                        # the released cams leave by their slots in the fixed box
-MEANT = [(r"^Moving hub tube|^Thrust bearing", r"^Fixed pivot post|^Thrust collar", "the pivot's own bearing"),
+WAITING = [(r"^Moving hub tube", r"^Fixed pivot post", "WAITING for decision 119: the tube's bore is the size of the post")]
+MEANT = [(r"^Thrust bearing", r"^Fixed pivot post|^Thrust collar", "the pivot's own bearing"),
          (r"EPDM", r"^Apron base|^Door frame header plate", "a seal leaving what it presses on"),
          (r"^Leaf |^EPDM strip, leaf top", r"^Casting foam pad", "sliding out from under the foam that seals its top")]
 JOB = {}
@@ -157,7 +158,7 @@ def main():
     for case, (mov, fix, _, a0, a1) in JOB.items():
         got = sorted((r for r in res if r[0] == case), key=lambda r: r[3])
         hits = [r for r in got if r[6] == "touch"]
-        why = lambda r: _pair_reason(clash.WAITING + MEANT, mov[r[1]][1], fix[r[2]][1])
+        why = lambda r: _pair_reason(clash.WAITING + WAITING + MEANT, mov[r[1]][1], fix[r[2]][1])
         new = [r for r in hits if not why(r)]
         open_ = [r for r in got if r[6] == "unresolved"]
         print(f"\n{case}: {len(mov)} moving × {len(fix)} fixed, {a0:g}° to {a1:g}°; {total[case]:,} pairs, "

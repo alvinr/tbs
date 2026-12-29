@@ -67,15 +67,6 @@ def jet_thread(v, y, m, down):
             v.line(*(([m + a, m + b], [q, q]) if down else ([q, q], [m + a, m + b])), color="white", lw=0.7, zorder=14)
 
 
-def jet_tail(v, x):
-    """The end jet's threaded tail inside the pipe, seen from above as hidden lines."""
-    y, r, n = GY + D.PY + D.OD / 2, t.SPRAY_JET_THREAD_D / 2, t.SPRAY_JET_TAIL_L
-    for q in (r, r * 0.8):
-        for w in (-q, q):
-            v.line([x + w, x + w], [y - t.SPRAY_BAR_POLY_WALL, y - n + D.JET_POINT], lw=0.7, ls=(0, (3, 1.6)), color="white", zorder=14)
-    v.line([x - r, x, x + r], [y - n + D.JET_POINT, y - n, y - n + D.JET_POINT], lw=0.7, ls=(0, (3, 1.6)), color="white", zorder=14)
-
-
 def zigzag(v, pts, lw=1.0):
     v.line([p[0] for p in pts], [p[1] for p in pts], clip=False, lw=lw, zorder=25)
 
@@ -127,7 +118,7 @@ def sheet2():
     # B: at mid-beam, the manifold and a jet stepped forward to the jet's own plane
     x, y = 326, 184
     b = s.view(x, y, 124, 178, 1, GY - 62, 10, "B — STEPPED SECTION AT MID-BEAM: BALL JOINT + ARM ON THE\nBEAM CENTER, MANIFOLD AT A JET (1:1)", look="left")
-    b.see(["feed-hose", "feed-stripe"], past=CX + 60, fasteners=False, faint=True)
+    b.see(["feed-"], past=CX + 60, fasteners=False, faint=True)
     b.cut(CX, ["joint", "arm"], pull=14, leave=["Ball-joint screw"])
     jet = "jet-24"
     b.cut(D.JETS[23], ["beam", "manifold", "water", jet], fasteners=False)
@@ -460,7 +451,6 @@ def sheet5():
     v.lead(tie, GY - 16, x + 196, y + 86, f"NYLON TIE ×{t.SPRAY_MANIFOLD_TIES - 4} @ {fmt_mm(t.SPRAY_MANIFOLD_TIE_PITCH)}\n+ 2 BY THE TEE + 2 END TIES (SHEET 9)")
     v.lead(first, GY - 22, x + 128, y + 66, "END TIE, between the pipe's\nclamp and the end jet")
     v.dh(t.SPRAY_MANIFOLD_X_L, first, y + 258, fmt_mm(t.SPRAY_MANIFOLD_TIE_END), ref=(GY + 30, GY + D.PY + 14))
-    jet_tail(v, D.JETS[0])
     v.lead(end + 51, GY - 17, x + 112, y + 86, "BEAM RUNS BETWEEN\nTHE TWO WINGS")
     v.lead(xc + t.SPRAY_CARRIAGE_SADDLE_DX + 3, GY - 100 + 16, R, y + 48, "AXLE-SADDLE M6 NYLOC NUTS\n(M6×20 UP FROM UNDER THE FOOT)\n2 each side of the wheel —\naxle + saddles are under the wing")
     k, x, y = 0.5, 410, 60

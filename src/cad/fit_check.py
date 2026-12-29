@@ -70,7 +70,6 @@ TIGHT = [                                                     # (inner, outer, w
 ]
 WAITING = [
     (r"^Fixed pivot post", r"^(Moving hub tube|iglide bushing|Thrust bearing)", "decision 119"),
-    (r"^(Bracket|Louver box) screw", r"^(Wall bracket|Louver box frame)", "question 153"),
 ]
 PAD_TOL = 0.0125 * 25.4                                       # UHMW strip 4196A14 is 0.125 ±0.0125in thick
 FLAT = [                                                      # (what slides, gap, least it needs, why, decision it waits for)

@@ -98,6 +98,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Checks follow the new drawing scripts:** the map of scripts and sheets names `src/cad` for the sheets drawn from the part definitions, `lint.py --cascade` follows a constant into them, and the redraw at a release skips the old scripts they replace.
 - **Container pictures and 3D share one pose:** the spray bar stands on the tray's slope and the bath fills the tray down to its floor in both. **Shore charger:** the black lead's last bend beside the 5026 block is eased from 7.3mm to 7.5mm radius, its least; it runs 1mm nearer the cargo doors there. No part or price changed.
 - **"Louver" throughout:** the British spelling is gone from the reports, parts list, cost model, drawing scripts and constants, and the spelling check now stops it coming back. No size, price or quantity changed. Sheets show it when they are next drawn.
 - **3D models:** the copyright and license credit (© 2026-2027 Alvin Richards, GNU AGPLv3, thebigshoebox.org) stands in the top right corner of every view, embedded and full screen. The chemistry bath follows the tray's floor down into the gutter and well, and the spray bar stands on the tray's slope with all four wheels down.

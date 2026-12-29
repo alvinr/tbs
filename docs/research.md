@@ -128,9 +128,9 @@ Each rule was also given a part made wrong on purpose, and reported it.
    Add all 17 to
    `DIAG_FILES` in `scripts/publish.sh`, `DIAG_IMAGE_FILES` in `src/generators/setup_docs.py`, `docs/all-diagrams.md` after the set's
    last sheet, and the set's report where it describes them.
-3. `src/generators/dependencies.yml`: name `src/cad/<system>_sheets.py` as the script of each sheet it draws. `lint.py --cascade` and the missing-cascade
-   check then have to follow imports into `src/cad`. `generate_water_system.py` has no entry
-   there today, so the checks do not know its four sheets; add them.
+3. **Done 2026-12-29: `src/generators/dependencies.yml`** names `src/cad/<system>_sheets.py` as the script of each sheet it draws, and `lint.py --cascade` and the missing-cascade
+   check follow imports into `src/cad`. A check that has to redraw such a sheet runs `src/cad/sheets.py` with the interpreter named in `TBS_CAD_PYTHON`, as it needs
+   build123d; without one it reports the sheet instead of passing it. `scripts/regenerate_diagrams.sh`, which a release runs, does the same and skips the replaced scripts.
 4. Seven sheets keep an old script, as they hold no part geometry or show a rejected idea: Electrical Sheets 1 and 7, film plane E4 and F1, IBC frame Sheet 7,
    Plywood Cut Sheets 1 and Water System Sheet 1. Cut the other sheets out of `generate_electrical_diagram.py`,
    `generate_film_plane_mechanism.py`, `generate_ibc_frame_drawing.py`, `generate_plywood_cutsheets.py` and `generate_water_system.py`, and archive

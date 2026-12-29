@@ -347,7 +347,7 @@ _IMPORT_RE = re.compile(r"^\s*(?:from\s+([A-Za-z_]\w*)\s+import|import\s+([A-Za-
 
 def _src_py_files() -> list[str]:
     files = []
-    for base in ("src/generators", "src/models"):
+    for base in ("src/generators", "src/models", "src/cad"):
         d = os.path.join(ROOT, base)
         for fn in os.listdir(d) if os.path.isdir(d) else []:
             if fn.endswith(".py"):
@@ -397,6 +397,31 @@ def _deps():
     return deps
 
 
+def _draw(scr: str, td: str) -> tuple[list[str], dict]:
+    """→ (command, environment) that writes `scr`'s outputs into folder `td`. The sheets of src/cad need build123d, which the
+    shared venv does not have: TBS_CAD_PYTHON names an interpreter that does. Without it the command fails, and the caller
+    reports every sheet it could not compare."""
+    env = {**os.environ, "TBS_DIAGRAMS_DIR": td, "PYTHONDONTWRITEBYTECODE": "1"}
+    m = _CAD_SHEETS.fullmatch(scr)
+    if not m:
+        return [sys.executable, os.path.join(ROOT, scr)], env
+    return [os.environ.get("TBS_CAD_PYTHON") or sys.executable, os.path.join(ROOT, "src", "cad", "sheets.py"), m[1], "--out", td, "--jobs", "2"], env
+
+
+_CAD_SHEETS = re.compile(r"src/cad/([a-z]+)_sheets(?:_\w+)?\.py")
+
+
+def _sheet_script(path: str) -> str:
+    """The script that draws the sheet functions in `path`: a system's src/cad sheets are split over <system>_sheets_a.py, _b.py …"""
+    return _CAD_SHEETS.sub(r"src/cad/\1_sheets.py", path)
+
+
+def _named_pngs(txt: str) -> tuple[set[str], list[re.Pattern]]:
+    """The PNG names written in a script, and a pattern for each one that an f-string completes."""
+    names = set(re.findall(r'"([\w.{}-]+\.png)"', txt))
+    return {n for n in names if "{" not in n}, [re.compile(re.sub(r"\\{.*?\\}", r"[\\w-]+", re.escape(n))) for n in names if "{" in n]
+
+
 # ── WARNING: dependencies.yml validity (self-check so the single source can't drift) ──
 def warn_deps_valid() -> tuple[bool, list[str]]:
     deps = _deps()
@@ -407,6 +432,11 @@ def warn_deps_valid() -> tuple[bool, list[str]]:
             issues.append(f"{name}: script {e['script']} does not exist")
             continue
         txt = open(scr, encoding="utf-8").read()
+        cad = _CAD_SHEETS.fullmatch(e["script"])
+        if cad:
+            import glob
+            txt = "\n".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(ROOT, "src", "cad", cad[1] + "_sheets*.py"))))
+        named, patterns = _named_pngs(txt) if cad else (set(), [])
         for out in e["outputs"]:
             # .rb outputs are generated build artifacts (gitignored; the source_hash below is their
             # stand-in) — don't assert they exist on disk. .skp/.png are tracked deliverables.
@@ -415,7 +445,7 @@ def warn_deps_valid() -> tuple[bool, list[str]]:
             base = os.path.basename(out)
             # The script must reference each output's basename it writes (png stem / .rb). The .skp
             # is built in the SketchUp app, never named in the script — so don't require it there.
-            if not base.endswith(".skp") and base not in txt and f'"{os.path.splitext(base)[0]}"' not in txt:
+            if not base.endswith(".skp") and base not in txt and f'"{os.path.splitext(base)[0]}"' not in txt and not any(p.fullmatch(base) for p in patterns):
                 issues.append(f"{name}: script does not write its declared output {base}")
         # Reverse direction — UNDECLARED outputs: a .png/.svg the generator writes but that isn't in
         # the YAML (the gap that hid electrical-sheet1.png + panel-layout-back.png). A line carrying
@@ -427,6 +457,7 @@ def warn_deps_valid() -> tuple[bool, list[str]]:
             for line in txt.splitlines():
                 if "DIAGRAMS_DIR" in line:
                     written |= set(re.findall(r"([A-Za-z0-9_.\-]+\.(?:png|svg))", line))
+            written |= named
             for w in sorted(written - declared):
                 issues.append(f"{name}: writes {w} but it is NOT declared in dependencies.yml")
         # Models carry the Sketchfab identity + staleness manifest — structural check only (cheap; the
@@ -530,8 +561,8 @@ def _regen_diff(scr: str, pngs: list[str]) -> list[str]:
     if not pngs:
         return []
     with tempfile.TemporaryDirectory() as td:
-        r = subprocess.run([sys.executable, os.path.join(ROOT, scr)],
-                           capture_output=True, cwd=ROOT, env={**os.environ, "TBS_DIAGRAMS_DIR": td})
+        cmd, env = _draw(scr, td)
+        r = subprocess.run(cmd, capture_output=True, cwd=ROOT, env=env)
         if r.returncode != 0:
             return pngs
         stale = []
@@ -1814,7 +1845,7 @@ def _part_views_problems(deps) -> list[str]:
                 probs.append(f"part_views {part}: {path} missing or unparsable")
             elif fn not in defs[path]:
                 probs.append(f"part_views {part}: {path} defines no {fn}()")
-        gens = {r.partition("::")[0] for r in pv["sheets"]}
+        gens = {_sheet_script(r.partition("::")[0]) for r in pv["sheets"]}
         for png in pv["pngs"]:
             if png_gen.get(png) not in gens:
                 probs.append(f"part_views {part}: {png} is not a declared output of its sheet generator(s) in dependencies.yml")
@@ -1831,8 +1862,8 @@ def _regen_vs_index(scr: str, pngs: list[str], cache: dict) -> list[str]:
     import tempfile
     if scr not in cache:
         td = tempfile.mkdtemp(prefix="tbs-views-")
-        r = subprocess.run([sys.executable, os.path.join(ROOT, scr)], capture_output=True, cwd=ROOT,
-                           env={**os.environ, "TBS_DIAGRAMS_DIR": td})
+        cmd, env = _draw(scr, td)
+        r = subprocess.run(cmd, capture_output=True, cwd=ROOT, env=env)
         cache[scr] = td if r.returncode == 0 else None
     td = cache[scr]
     if td is None:
@@ -1857,9 +1888,8 @@ def _prefetch_regens(deps, png_gen: dict, cache: dict) -> None:
     procs = {}
     for scr in sorted(need - set(cache)):
         td = tempfile.mkdtemp(prefix="tbs-views-")
-        procs[scr] = (td, subprocess.Popen([sys.executable, os.path.join(ROOT, scr)], cwd=ROOT,
-                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                           env={**os.environ, "TBS_DIAGRAMS_DIR": td}))
+        cmd, env = _draw(scr, td)
+        procs[scr] = (td, subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env))
     for scr, (td, pr) in procs.items():
         cache[scr] = td if pr.wait() == 0 else None
 
@@ -2182,12 +2212,20 @@ def _cascade_report(const: str) -> int:
     deps = _deps()
     cons = _grep_consumers(const)
     print(f"`{const}` is read by {len(cons)} script(s) — re-run these and stage their outputs:\n")
+    rest = []
     for scr in cons:
         e = deps.for_script(scr)
-        outs = e["outputs"] if e else ["(no registered outputs — not a diagram/model generator)"]
+        if not e:
+            rest.append(scr)
+            continue
         print(f"  {scr}")
-        for o in outs:
+        for o in e["outputs"]:
             print(f"      → {o}")
+    web = [f for f in rest if f.startswith("src/cad/") and f.endswith("_web.py")]
+    if web:
+        print("\n  3D models on the site, rebuilt with cad/viewer.py <model> --site: " + ", ".join(web))
+    if set(rest) - set(web):
+        print("\n  read it too, with no registered output of their own: " + ", ".join(f for f in rest if f not in web))
     if not cons:
         print("  (no src/ script references this constant — doc-only or unused)")
     return 0

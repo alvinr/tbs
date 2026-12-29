@@ -198,6 +198,7 @@ def sheet6():
 def sheet8():
     parts, J = assembly()
     s = Sheet(8, "EXTERNAL POWER PANEL — FACE PLATE FABRICATION", "1:1.25 · pan, flange + hood pieces on Sheet 9", parts, J)
+    s.MONO = True
     k, x, y = 0.8, 126, 142
     px, pz, W, H = D.PX, D.PZ, D.PW, D.PH
     v = s.view(x, y, (W + 16) * k, (H + 16) * k, k, px - 8, pz - 8, None, look="far")
@@ -254,13 +255,13 @@ def sheet8():
     return s
 
 
-def piece(s, x, y, k, key, look, name, up=8):
+def piece(s, x, y, k, key, look, name, up=8, shop=None):
     """One flat piece in true shape with its two overall sizes; x, y is its lower-left corner on the page."""
     p = s.by[key]
     lo, hi = S.K.bounds(p.solid)
     h, sh, u, _, _, _ = S.LOOK[look]
     w, tall = hi[h] - lo[h], hi[u] - lo[u]
-    v = s.view(x - 1, y - 1, w * k + 2, tall * k + 2, k, (lo[h] if sh > 0 else hi[h]) - sh / k, lo[u] - 1 / k, None, look=look)
+    v = s.view(x - 1, y - 1, w * k + 2, tall * k + 2, k, (lo[h] if sh > 0 else hi[h]) - sh / k, lo[u] - 1 / k, None, look=look, shop=shop or key)
     v.see([key], fasteners=False, mono=True, lw=1.2)
     v.dh(lo[h], hi[h], y - 7, fmt_mm(round(w, 1)), ref=lo[u], above=False)
     v.dv(x - 6, lo[u], hi[u], fmt_mm(round(tall, 1)), ref=lo[h] if sh > 0 else hi[h])
@@ -281,7 +282,7 @@ def sheet9():
     f.dh(D.CUT[0], D.CUT[1], oy - 78 + 50, f"{fmt_mm(D.CUT[1] - D.CUT[0])} INSIDE", above=False)
     f.dv(ox + 116 + 60, D.CUT[2], D.CUT[3], fmt_mm(D.CUT[3] - D.CUT[2]), right=True)
     piece(s, ox, oy - 106, k, "wall-top", "top", f"3) PAN TOP + BOTTOM (×2), {fmt_mm(D.WT)}")
-    v = s.view(ox + 115, oy - 117, 64, 14, k, D.PZ - D.WT - 4, D.SKIN - 4, None, look="far")
+    v = s.view(ox + 115, oy - 117, 64, 14, k, D.PZ - D.WT - 4, D.SKIN - 4, None, look="far", shop="pan side")
     v.poly([(D.CUT[2], D.SKIN), (D.CUT[3], D.SKIN), (D.CUT[3], D.FACE_Y), (D.CUT[2], D.FACE_Y)], lw=1.2)
     v.dh(D.CUT[2], D.CUT[3], oy - 122, fmt_mm(D.CUT[3] - D.CUT[2]), ref=D.SKIN, above=False)
     v.dv(ox + 110, D.SKIN, D.FACE_Y, fmt_mm(t.PWR_PANEL_BOX_D), ref=D.CUT[2])
@@ -308,7 +309,7 @@ def sheet9():
     s.text(ox + 116, oy - 220, f"Pan = face plate + 4 walls ({fmt_mm(D.WT)}, {fmt_mm(t.PWR_PANEL_BOX_D)} deep)\nwelded round its EDGE, out to the wall skin; flange\nwelded to the pan mouth. Hood hangs on 4 M6 rods\nthrough the plate; bottom left OPEN.",
            fs=6.4, color=C_DIM)
 
-    q = piece(s, ox + 206, oy - 126, k, plate.key, "top", f"9) CCT E INLET PLATE, {fmt_mm(t.PWR_PANEL_D)}", up=10)
+    q = piece(s, ox + 206, oy - 126, k, plate.key, "top", f"9) CCT E INLET PLATE, {fmt_mm(t.PWR_PANEL_D)}", up=10, shop="inlet plate")
     (cx, _, _), cy = em.ac.FRONT["inverter inlet"][0], t.AC_INVERTER_AT[0]
     for i in (-1, 1):
         q.circle(cx, cy + i * t.AC_BOX_SCREW_PITCH / 2, t.PP_BLANK_HOLE / 2, lw=0.9)

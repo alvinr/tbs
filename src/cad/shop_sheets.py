@@ -16,7 +16,7 @@ hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9 hingepanel-sheet21 hingepa
 walkway-sheet9 walkway-sheet11 walkway-sheet12 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 support-detail-sheet4 support-detail-sheet5 grp-cutplan
 spray-bar-sheet10 spray-bar-sheet12 spray-bar-sheet13
 ibc-frame-sheet6 ibc-frame-sheet9 ibc-plate-schedule-sheet1 ibc-stacking-sheet7
-electrical-sheet13 electrical-sheet14
+electrical-sheet8 electrical-sheet13 electrical-sheet14
 ventilation-sheet4 ventilation-sheet6 ventilation-sheet7
 """.split()
 
@@ -46,6 +46,7 @@ MIXED = {                                                   # sheet: its black a
     "hingepanel-sheet14": {"elevation", "bracket and welds", "end plate", "bracket block"},
     "spray-bar-sheet9": {"stations", "left end"},
     "walkway-sheet3": {"cranked beam"},
+    "electrical-sheet9": {"face", "flange", "wall-top", "pan side", "hood-back", "hood-top", "hood-left", "hood-right", "inlet plate", "blank"},
     "electrical-sheet10": {"fascia", "far lip", "box floor", "box top", "contactor block", "battery shelf", "box back"},
     "electrical-sheet11": {"cross-member", "shelf-side lip", "far lip"},
     "electrical-sheet12": {"pocket blank", "collar blank", "screen blank"},
@@ -66,7 +67,7 @@ spray-bar-sheet1 spray-bar-sheet2 spray-bar-sheet3 spray-bar-sheet4 spray-bar-sh
 tray-slope-sheet1 tray-slope-sheet2 tray-slope-sheet3 tray-slope-sheet4
 ibc-frame-sheet1 ibc-frame-sheet2 ibc-frame-sheet3 ibc-frame-sheet4
 ibc-stacking-sheet1 ibc-stacking-sheet2 ibc-stacking-sheet3 ibc-stacking-sheet4 ibc-stacking-sheet5 ibc-stacking-sheet6
-electrical-sheet2 electrical-sheet3 electrical-sheet4 electrical-sheet5 electrical-sheet6 electrical-sheet8 electrical-sheet9 pinhole-wall-elevation
+electrical-sheet2 electrical-sheet3 electrical-sheet4 electrical-sheet5 electrical-sheet6 pinhole-wall-elevation
 ventilation-sheet1 ventilation-sheet2 ventilation-sheet3
 assembly-fab-sheet1 assembly-fab-sheet2 assembly-overview-fp assembly-overview-plan assembly-overview container-floorplan floor-anchor-map line-of-sight
 mini-tbs-sheet1 water-system-sheet2 water-system-sheet3 water-system-sheet4 panel-layout panel-spine-view-a panel-spine-view-b pinhole-panel

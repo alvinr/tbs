@@ -20,7 +20,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - One file imports build123d (`kernel.py`). The version is pinned in `cad/requirements.txt`, for this trial only; it joins the
     project environment at the merge. No `bd_warehouse`, and no STEP exports for now.
 - [x] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*).
-- [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 151 sheets and the made parts of all 11 models come
+- [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 165 sheets and the made parts of all 11 models come
   from the definitions. The owner reviewed and approved all 11 web models on 2026-12-28 (`docs/build123d-decisions.md`, *3D models*). Today's sheets in `docs/assets/`, the other reports, SketchUp and Sketchfab are untouched; nothing is merged or published.
 - [x] **Designs from the first answers built** (decisions 49 to 52): pivot corner, walkway brackets on the wall's flats with closer bolts, cooler turned.
 - [x] **SketchUp re-send for them:** done 2026-12-25, eight models, no new interferences. The Sketchfab push runs from `tidy-up` after the merge.
@@ -112,13 +112,18 @@ Each rule was also given a part made wrong on purpose, and reported it.
 | `dependencies.yml` `models:` (`uid`, `embed_files`, `source_hash`), `manifest.py`, `deps.py` | Sketchfab address, pages and a hash that shows a `.skp` is out of date | The same list with the `.bin` as the output and the hash taken from the definition; no `uid` |
 | `lint.py`: send guard, interference-report gate, aggregate and one-owner checks, `part_views:` | Stop drift between Ruby, `.skp` and sheets | Most go: one definition feeds both. Keep the clash report, now from the solids |
 | `src/requirements.txt` | Shared environment | Add `src/cad/requirements.txt` to it |
-| `docs/assets/`: the 148 sheets that have a new version still hold the old scripts' drawings | Every sheet on the site and in the brochure | The 155 new sheets, drawn by `sheets.py` from the merged tree. See the steps below |
+| `docs/assets/`: the 148 sheets that have a new version still hold the old scripts' drawings | Every sheet on the site and in the brochure | The 165 new sheets, drawn by `sheets.py` from the merged tree. See the steps below |
 
 **Putting the new sheets in place.** Nothing in `docs/assets/` is new yet. In one commit, on the merged tree:
 
 1. Draw all 14 systems: `python src/cad/sheets.py <system> --out docs/assets` for `container disc drum electrical film ibc mini panel shelf spray vent walkway water
    waterpanel`. Every sheet must report 0 label faults. 148 files replace the old ones under the same names, so pages and links stay as they are.
-2. Seven sheets have no old version: `ibc-stacking-sheet6.png` (goes after IBC stacking Sheet 5, in the IBC stacking report), `ventilation-sheet6.png` (the fan and louver adapter plates; after ventilation Sheet 5, in `docs/ventilation-report.md`) and, for the main panel, `electrical-sheet10.png` (the main panel's boards, fuse box holes and fixings), `electrical-sheet11.png` (its fan converters and switches), `electrical-sheet12.png` (the hoods over its units' lights), `electrical-sheet13.png` (its backboard and side lips, holes and cut-outs) and `electrical-sheet14.png` (its fascia, cross-members and small parts, holes). Add all seven to
+2. 17 sheets have no old version. Each goes in its set's report, after the set's last sheet there today:
+   - Electrical 10 to 14: the main panel's boards and fuse box, its fan converters and switches, the hoods over its lights, then two shop sheets of its holes.
+   - Hinged panel 21 to 23: pivot post and hub, frame fittings and fixed boxes, apron.
+   - Light trap 14: drum fittings. IBC stacking 6 and 7: the second is the X-port recess box. Ventilation 6 and 7: adapter plates, fan ducts.
+   - Walkway 11 and 12: floor plates; arms, beams and posts. Support detail 4 and 5: pinhole backings; corridor boards.
+   Add all 17 to
    `DIAG_FILES` in `scripts/publish.sh`, `DIAG_IMAGE_FILES` in `src/generators/setup_docs.py`, `docs/all-diagrams.md` after Sheet 9, and
    `docs/electrical-report.md` where it describes them.
 3. `src/generators/dependencies.yml`: name `src/cad/<system>_sheets.py` as the script of each sheet it draws. `lint.py --cascade` and the missing-cascade

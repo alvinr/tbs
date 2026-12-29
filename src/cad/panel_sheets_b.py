@@ -194,7 +194,7 @@ def sheet10():
 
 
 def sheet11():
-    s = Sheet(11, "FAN-B SWINGING MOUNT PANEL — FABRICATION · louvre opening, pockets, tee-nuts + frame-tab holes", "DRAWN TO SCALE 1:3 · SECTIONS 1:1")
+    s = Sheet(11, "FAN-B SWINGING MOUNT PANEL — FABRICATION · louver opening, pockets, tee-nuts + frame-tab holes", "DRAWN TO SCALE 1:3 · SECTIONS 1:1")
     s.HATCHED = True
     s.title(279, 418, "FAN-B SWINGING MOUNT PANEL — FABRICATION", fs=10.5)
     s.text(279, 415, "18mm exterior ply, bare · set into the near corner bay · swings with the leaf · stock + cut nesting → Plywood Cut Sheets", fs=7, ha="center", color=C_DIM)
@@ -209,19 +209,19 @@ def sheet11():
         v.circle(y, z, t.SMS14_PILOT_D / 2, fill=True, fc=C_OUT, zorder=9)
     v.cl(yc, z0 - 20, yc, zc + 230)
     v.cl(a - 12, zc, c + 12, zc)
-    v.text(yc, zc - 22, "louvre opening\n(thru, on fan CL)", color=C_DIM)
+    v.text(yc, zc - 22, "louver opening\n(thru, on fan CL)", color=C_DIM)
     v.text(yc - 20, zt - 54, "top cleat (interior face, hidden) — Sheet 13 C", fs=6, color=C_DIM, bg=True)
     v.text(yc, zc - t.FAN_B_ADAPT_H / 2 - 16, f"adapter plate {t.FAN_B_ADAPT_W} × {fmt_mm(t.FAN_B_ADAPT_H)} (ref.)", fs=6, color=C_DIM, bg=True)
     pu = lambda z: y0 + (z - z0 + 10) * k
     v.dh(c, a, pu(zt) + 11, fmt_mm(bw), ref=zt)
-    lw, lh = t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_H / 2
+    lw, lh = t.LOUVER_CUT_W / 2, t.LOUVER_CUT_H / 2
     v.dh(yc + lw, yc - lw, pu(zc + lh - 22), fmt_mm(2 * lw), above=False, lbl_bg=True)
-    v.dh(yc + t.LOUVRE_STUD_PX / 2, yc - t.LOUVRE_STUD_PX / 2, pu(zc + 172), f"{fmt_stock(t.LOUVRE_STUD_PX)} (pockets)", ref=zc + t.LOUVRE_STUD_PZ / 2, lbl_bg=True)
+    v.dh(yc + t.LOUVER_STUD_PX / 2, yc - t.LOUVER_STUD_PX / 2, pu(zc + 172), f"{fmt_stock(t.LOUVER_STUD_PX)} (pockets)", ref=zc + t.LOUVER_STUD_PZ / 2, lbl_bg=True)
     v.dh(yc + t.FAN_B_ADAPT_SCR_Y, yc - t.FAN_B_ADAPT_SCR_Y, pu(zc + 212), f"{2 * t.FAN_B_ADAPT_SCR_Y}mm (pilots)", ref=zc + t.FAN_B_ADAPT_SCR_Z, lbl_bg=True)
     v.dh(yc, a, pu(z0 + 40), f"{r1(yc - a)} (fan CL)", lbl_bg=True)
     pl = lambda yd: 140 + (c + 10 - yd) * k
     v.dv(pl(yc + lw - 24), zc - lh, zc + lh, fmt_mm(2 * lh), right=True, lbl_bg=True)
-    v.dv(290, zc - t.LOUVRE_STUD_PZ / 2, zc + t.LOUVRE_STUD_PZ / 2, f"{fmt_mm(t.LOUVRE_STUD_PZ)} (pockets, mid pair on CL)", ref=yc - t.LOUVRE_STUD_PX / 2, right=True, shift=-7)
+    v.dv(290, zc - t.LOUVER_STUD_PZ / 2, zc + t.LOUVER_STUD_PZ / 2, f"{fmt_mm(t.LOUVER_STUD_PZ)} (pockets, mid pair on CL)", ref=yc - t.LOUVER_STUD_PX / 2, right=True, shift=-7)
     v.dv(300, zc - t.FAN_B_ADAPT_SCR_Z, zc + t.FAN_B_ADAPT_SCR_Z, f"{2 * t.FAN_B_ADAPT_SCR_Z}mm (pilots)", ref=yc - t.FAN_B_ADAPT_SCR_Y, right=True)
     v.dv(310, z0, zc, f"{fmt_mm(zc - z0)} to fan CL", ref=a, right=True)
     v.dv(132, zc - D.DUCT_TEE / 2, zc + D.DUCT_TEE / 2, f"{fmt_mm(D.DUCT_TEE)} (tee-nuts,\non CL)", ref=yc, right=False)
@@ -240,11 +240,11 @@ def sheet11():
     G, tan = 324, "#8A5A1F"
     e = t.HP_BAND_TAB_BOLT - (a - t.FAN_B_BAND_Y0)
     v.lead(t.FAN_B_BAND_Y0 + t.HP_BAND_TAB_BOLT, q[2], G, 352, f"6× Ø10mm THRU, M8 tee-nut set\nfrom the exterior face (frame tabs,\n{r1(e)} in from each edge) — Sheet 13", color=tan)
-    v.lead(yc - t.LOUVRE_STUD_PX / 2, zc + t.LOUVRE_STUD_PZ / 2, G, 304, f"6× Ø{t.FAN_B_POCKET_D} × {fmt_mm(t.FAN_B_POCKET_DEPTH)} DEEP nut pocket\n(exterior face) + Ø7.2 THRU")
+    v.lead(yc - t.LOUVER_STUD_PX / 2, zc + t.LOUVER_STUD_PZ / 2, G, 304, f"6× Ø{t.FAN_B_POCKET_D} × {fmt_mm(t.FAN_B_POCKET_DEPTH)} DEEP nut pocket\n(exterior face) + Ø7.2 THRU")
     v.lead(yc, zc + D.DUCT_TEE / 2, G, 328, "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face + M8×20 hex bolt\n+ washer from inside (duct flange)", color=tan)
     v.lead(yc - t.FAN_B_ADAPT_SCR_Y, zc - t.FAN_B_ADAPT_SCR_Z, G, 90, f"4× Ø{t.SMS14_PILOT_D} × {fmt_mm(int(t.FAN_B_ADAPT_SCR_L - t.FAN_B_ADAPT_T))} DEEP pilot\n(#14 × {fmt_in(t.FAN_B_ADAPT_SCR_L)} zinc sheet-metal screw, adapter plate)")
     # sections through one of each hole
-    for x, z, u, title, tips in ((420, zc, yc - t.LOUVRE_STUD_PX / 2, "NUT POCKET (1:1)", ((4, 7, "Ø14 pocket"), (15, 3.6, "Ø7.2 thru"))), (420, q[1], t.FAN_B_BAND_Y0 + t.HP_BAND_TAB_BOLT, "TEE-NUT HOLE (1:1)", ((0.6, 9, "tee-nut flange, exterior"), (12, 4, "M8 barrel in the Ø10 hole")))):
+    for x, z, u, title, tips in ((420, zc, yc - t.LOUVER_STUD_PX / 2, "NUT POCKET (1:1)", ((4, 7, "Ø14 pocket"), (15, 3.6, "Ø7.2 thru"))), (420, q[1], t.FAN_B_BAND_Y0 + t.HP_BAND_TAB_BOLT, "TEE-NUT HOLE (1:1)", ((0.6, 9, "tee-nut flange, exterior"), (12, 4, "M8 barrel in the Ø10 hole")))):
         y = 250 if z == zc else 170
         w = s.view(x, y, 44, 50, 1, -12, u - 25, title, look="top", shop="nut pocket" if title.startswith("NUT") else None)
         w.cut(z, ["fb-ply", "fb-tee"], fasteners=False)
@@ -253,7 +253,7 @@ def sheet11():
             w.lead(px, u + dy, 474, y + 40 - i * 14, q_)
     s.notes(["FAN-B SWINGING MOUNT PANEL", "• Set into the near corner bay (stile → near jamb, on the bottom beam), exterior face flush with the frame's; top edge at the skins' datum.",
              "• Fan/duct → Ventilation Sheet 3; ply→frame tabs + the top cleat → Sheet 13.", "• Bare exterior ply: seal the edges + paint; matte black on the interior face.",
-             f"• Viewed from the EXTERIOR face (near wall at the right; in the 1:1 sections the exterior is at the left); louvre on a {fmt_mm(round(t.FAN_B_ADAPT_T, 1))} adapter plate → Ventilation Sheet 3."])
+             f"• Viewed from the EXTERIOR face (near wall at the right; in the 1:1 sections the exterior is at the left); louver on a {fmt_mm(round(t.FAN_B_ADAPT_T, 1))} adapter plate → Ventilation Sheet 3."])
     return s
 
 

@@ -98,7 +98,7 @@ def sheet1():
     v.lead(*v.at("ph-handle", 0.5, 0.25), G, 243, "INTERIOR PULL HANDLE (§4.3)\nbolted to the drum-aperture jamb (frame) —\npull the panel open from inside", color="#1B3A80")
     v.lead(t.HP_JAMB_YD_L + 20, 1070, G, 216, "2×2 STEEL JAMB —\nhandle bolts to steel,\nnot the skin (Sheet 5/8)")
     s.text(G, 282, f"Panel + drum SWING {t.SWING_LOCK_DEG}°\nabout the far-edge pivot for\ntransport (no rails / no slide)\n— see Sheet 4", fs=6.6, color="#1763C8")
-    v.lead(t.FAN_B_YD - 90, t.FAN_B_H + 60, G, 186, "FAN B (intake) louvre,\nMcMaster 5708N17 on its\nadapter plate (Sheet 11;\npanel exterior, swings\nwith the panel)", color=STEELY)
+    v.lead(t.FAN_B_YD - 90, t.FAN_B_H + 60, G, 186, "FAN B (intake) louver,\nMcMaster 5708N17 on its\nadapter plate (Sheet 11;\npanel exterior, swings\nwith the panel)", color=STEELY)
     v.lead(t.HP_LATCH_YD, t.HP_LATCH_ZS[0] + 10, G, 154, "CAM LATCH (McMaster 1619A74, ×2)\nOPENING EDGE, INTERIOR FACE — shown dashed\nEMERGENCY EGRESS: operate from inside\nif drum jams")
     v.lead(60, 380, G, 120, f"FIXED LEFT PANEL (Yd0–{CUT})\nbolted to the door frame —\ndoes NOT swing", color="#7A4A10")
     s.text(279, 47, f"BOTTOM STEPPED UP {fmt_mm(ZS - ZC)} AT BOTH CORNER ZONES — clears the bare walkway cantilever legs (walkway removed for transport, Sheet 15)", fs=6.8, color="#B00000", ha="center", bold=True)

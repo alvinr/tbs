@@ -2729,7 +2729,7 @@ SHELF_CLEAT_BOLT_TAIL_MAX = round(SHELF_CLEAT_BOLT_L + M8X16_LEN_TOL - SHELF_CLE
 SHELF_CLEAT_BOLT_ENGAGE = round(SHELF_CLEAT_BOLT_L - SHELF_CLEAT_WASHER_N * SHELF_CLEAT_WASHER_T - SHELF_CLEAT_T, 2)   # 6.45 — thread in the tapped plate
 assert SHELF_HINGE_TAIL <= 0 and SHELF_HINGE_ENGAGE >= 6 and SHELF_HINGE_SCREW_L - SHELF_HINGE_LEAF_T > SHELF_CLEAT_T, "shelf hinge screws"
 assert SHELF_CLEAT_BOLT_TAIL_MAX <= 0 and SHELF_CLEAT_BOLT_ENGAGE >= 0.8 * 8, "shelf cleat M8: tip inside the plate at worst case, ≥0.8d in the plate"
-# Shared screws into 18mm ply. #14 × 3/4in rounded-head sheet-metal, zinc (90190A313): P-clips, rear-panel brackets (RP1), Fan-B louvre
+# Shared screws into 18mm ply. #14 × 3/4in rounded-head sheet-metal, zinc (90190A313): P-clips, rear-panel brackets (RP1), Fan-B louver
 # plate. #8 × 1-1/4in flat-head wood (90031A201): pump feet, shirt spacer blocks (RP3), apron battens, Fan-B cleat. Datasheet sizes (mm).
 SMS14_D, SMS14_L, SMS14_HEAD_D, SMS14_HEAD_H = 6.15, 19.05, 12.1, 4.3
 SMS14_CLR_D, SMS14_PILOT_D = 6.8, 4.4                    # clearance hole (= the P-clip tab's 0.266in) · 11/64in pilot in ply
@@ -2765,7 +2765,7 @@ MPPT_AIR = 100
 MPPT_X, MPPT_Z = EP_X + 15, IP65_ENCL_Z0 + IP65_ENCL_H + MPPT_AIR
 MPPT_XC = MPPT_X + MPPT_W / 2
 MPPT_XM_Z0, MPPT_XM_H = 1400, 200                 # its cross-member: bottom edge · height
-MPPT_PLATE = (MPPT_XC - 99, 1456, 198, 144)       # x, z, width, height — off the Fan-B louvre plate's 1/8in 5052 sheet
+MPPT_PLATE = (MPPT_XC - 99, 1456, 198, 144)       # x, z, width, height — off the Fan-B louver plate's 1/8in 5052 sheet
 MPPT_PLATE_T = 3.175
 MPPT_SCREWS = tuple((MPPT_XC + sx * 88, MPPT_Z + MPPT_H - z) for sx in (-1, 1) for z in (30.4, 101.9))   # its R4 slots (drawing)
 MPPT_TERM_DX = {"BAT+": 15.6, "BAT-": 5.2, "PV-": -5.2, "PV+": -15.6}   # its terminals on the underside, from its middle: battery on the left as you face it (scaled off the drawing)
@@ -3742,7 +3742,7 @@ LT_STAY_RING_BASE_H = 19       # weld-on clip height off the mounting face (~3/4
 # side gap, so it bends between the bolts under the strap pull: 1in bar (ibc_frame_load.endwall_plate_check).
 # All four rings take it. The corridor pair sits LOW (IBC_ENDWALL_DRING_Z_CORR): at the side-gap height the inside plate
 # would fall in the 95mm between the X-port recess box and the Fan A bracket, and outside the wall the X-port box flange
-# and the Fan A louvre-box flange leave only 5mm — so the corridor plates go below the X-port box flange (2026-12-19).
+# and the Fan A louver-box flange leave only 5mm — so the corridor plates go below the X-port box flange (2026-12-19).
 CONTAINER_END_CORRUGATION_DEPTH = 36   # end-wall trapezium depth (mm) — MEASURE the real container
 CONTAINER_END_WALL_SHEET_T = 2.0       # end-wall sheet (mm)
 END_WALL_T = CONTAINER_END_CORRUGATION_DEPTH   # sealed end wall drawn as a solid block this deep in the 3D models (WALL_T is the side walls)
@@ -4666,7 +4666,7 @@ EXT_DRAIN_YD = EXT_PANEL_YD
 # Fan B: intake, mounted on the swinging panel (near corner zone, Yd=365 — outboard of
 #         the PANEL_CUT_YD swing cut, so it rides the swinging part), LOW position.
 #         Baffle duct protrudes 300mm from the panel EXTERIOR face. Self-contained wall fan
-#         (louvre+baffle+fan in the panel) — nothing to disconnect when the panel swings.
+#         (louver+baffle+fan in the panel) — nothing to disconnect when the panel swings.
 #         Operational mode (panel shut at the door): duct draws outside air through the open
 #         cargo doorway. Transport mode: swings ~56° inboard with the panel (X≈1838, fan off).
 #         Wiring via a flexible cable loop from the fixed door frame.
@@ -4683,36 +4683,36 @@ FAN_HOLES = ((-FAN_HOLE_SP / 2, 0), (FAN_HOLE_SP / 2, 0),
              (FAN_HOLE_PAIR_X, -FAN_HOLE_PAIR_SP / 2), (FAN_HOLE_PAIR_X, FAN_HOLE_PAIR_SP / 2))   # (across, up) from the fan center
 assert all(abs(math.hypot(*h) - FAN_HOLE_SP / 2) < 0.5 for h in FAN_HOLES)   # all four on one Ø162 circle (datasheet ±0.5)
 FAN_FLANGE_T = 3     # fan frame end-flange thickness (mm) carrying the Ø4.3 holes (4 per face) — datasheet side view
-FAN_A_EXT_FRAME = 380   # Fan A exterior louvre box frame: back flange, square (ventilation Sheet 4)
-# McMaster 5708N17 weather-resistant louvre (eng-specs/5708N17_Weather-Resistant Louvers for Enclosures.pdf): 10.308 × 8.998in
+FAN_A_EXT_FRAME = 380   # Fan A exterior louver box frame: back flange, square (ventilation Sheet 4)
+# McMaster 5708N17 weather-resistant louver (eng-specs/5708N17_Weather-Resistant Louvers for Enclosures.pdf): 10.308 × 8.998in
 # plate (0.072in), for a 7.75 × 6.25in opening; 6× 1/4in plate studs on an 8.75 × 7.44in pattern (+ a mid stud each side);
 # hood depth, stud length and filter depth scaled from its side view. Both fans.
-LOUVRE_W, LOUVRE_H, LOUVRE_T = 261.8, 228.6, 1.83   # plate (mm)
-LOUVRE_CUT_W, LOUVRE_CUT_H = 197, 159               # opening it covers (mm) — the 7¾ × 6¼in (196.9 × 158.8) opening cut to whole mm; the plate laps it
-LOUVRE_STUD_PX, LOUVRE_STUD_PZ = 222.25, 189.0      # stud pattern, horizontal × vertical (mm); mid studs at Z 0
-LOUVRE_STUD_D, LOUVRE_STUD_L = 6.35, 24             # stud Ø · length behind the plate (scaled)
-LOUVRE_HOOD = 7                                     # louvre hoods stand proud of the plate (scaled)
-LOUVRE_FILTER_D = 16                                # mesh filter + brackets behind the plate (scaled)
+LOUVER_W, LOUVER_H, LOUVER_T = 261.8, 228.6, 1.83   # plate (mm)
+LOUVER_CUT_W, LOUVER_CUT_H = 197, 159               # opening it covers (mm) — the 7¾ × 6¼in (196.9 × 158.8) opening cut to whole mm; the plate laps it
+LOUVER_STUD_PX, LOUVER_STUD_PZ = 222.25, 189.0      # stud pattern, horizontal × vertical (mm); mid studs at Z 0
+LOUVER_STUD_D, LOUVER_STUD_L = 6.35, 24             # stud Ø · length behind the plate (scaled)
+LOUVER_HOOD = 7                                     # louver hoods stand proud of the plate (scaled)
+LOUVER_FILTER_D = 16                                # mesh filter + brackets behind the plate (scaled)
 # Fan A box frame: hat section in 3mm 5052 aluminum — back flange (FAN_A_EXT_FRAME sq) on the corrugation crests, 25mm walls,
-# a 340mm square face carrying the louvre. Deep enough for the studs + nuts and the filter (1mm short of the wall).
+# a 340mm square face carrying the louver. Deep enough for the studs + nuts and the filter (1mm short of the wall).
 FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE = 25, 1/8 * 25.4, 340   # 1/8in 5052-H32 hat section (fan-grille-al-plate)
 FAN_A_BOX_TEK = 180     # #12 × 3/4in drilling-screw half-pitch through the back flange corners (mm)
-assert LOUVRE_STUD_L < FAN_A_BOX_D and LOUVRE_FILTER_D < FAN_A_BOX_D   # studs (from the face front) + filter stay inside the box
-# Fan B louvre on the hinge-panel ply band (ventilation Sheet 3, hingepanel Sheet 11): the louvre bolts to a
+assert LOUVER_STUD_L < FAN_A_BOX_D and LOUVER_FILTER_D < FAN_A_BOX_D   # studs (from the face front) + filter stay inside the box
+# Fan B louver on the hinge-panel ply band (ventilation Sheet 3, hingepanel Sheet 11): the louver bolts to a
 # 3mm 5052 adapter plate on the bench (studs trimmed, nuts behind the plate); the nuts drop into pockets routed
 # into the band and the plate screws to the ply at its corners — removable from outside, duct untouched.
-FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T = 320, 290, 1/8 * 25.4   # 1/8in 5052-H32 sheet (fan-b-louvre-adapter)
+FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T = 320, 290, 1/8 * 25.4   # 1/8in 5052-H32 sheet (fan-b-louver-adapter)
 FAN_ADAPTER_T = 3/16 * 25.4   # fan adapter plate on the duct mouth flange — 3/16in 6061-T6 (fan-adapter-plate): the M4×8 fan screws take its full 4.76mm of thread
-FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z = 145, 130       # #14 sheet-metal-screw half-pitch (outside the louvre plate)
+FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z = 145, 130       # #14 sheet-metal-screw half-pitch (outside the louver plate)
 FAN_B_ADAPT_SCR_L = SMS14_L                          # #14 × 3/4in: a 1in screw would come through the bare 18mm band
 assert FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T < PANEL_FAN_PLY_T - 1
-LOUVRE_STUD_TRIM = 14                                # Fan B studs cut to this length behind the louvre plate (mm)
+LOUVER_STUD_TRIM = 14                                # Fan B studs cut to this length behind the louver plate (mm)
 FAN_B_POCKET_D, FAN_B_POCKET_DEPTH = 14, 12          # nut pockets in the band (clear a 1/4-20 nut's corners)
-LOUVRE_NUT_AF, LOUVRE_NUT_H = 11.11, 5.56             # 1/4-20 hex nut: 7/16in across flats × 7/32in thick
-assert LOUVRE_NUT_AF / 0.866 < FAN_B_POCKET_D and FAN_B_ADAPT_T + LOUVRE_NUT_H <= LOUVRE_STUD_TRIM
-assert LOUVRE_STUD_TRIM - FAN_B_ADAPT_T < FAN_B_POCKET_DEPTH < PANEL_FAN_PLY_T   # the band is bare ply: the pocket stops inside it
-assert FAN_B_ADAPT_SCR_Y > LOUVRE_W / 2 + 5 and FAN_B_ADAPT_SCR_Z > LOUVRE_H / 2 + 5
-assert LOUVRE_STUD_PX / 2 - FAN_B_POCKET_D / 2 - LOUVRE_CUT_W / 2 >= 5   # ply web between a pocket and the cutout
+LOUVER_NUT_AF, LOUVER_NUT_H = 11.11, 5.56             # 1/4-20 hex nut: 7/16in across flats × 7/32in thick
+assert LOUVER_NUT_AF / 0.866 < FAN_B_POCKET_D and FAN_B_ADAPT_T + LOUVER_NUT_H <= LOUVER_STUD_TRIM
+assert LOUVER_STUD_TRIM - FAN_B_ADAPT_T < FAN_B_POCKET_DEPTH < PANEL_FAN_PLY_T   # the band is bare ply: the pocket stops inside it
+assert FAN_B_ADAPT_SCR_Y > LOUVER_W / 2 + 5 and FAN_B_ADAPT_SCR_Z > LOUVER_H / 2 + 5
+assert LOUVER_STUD_PX / 2 - FAN_B_POCKET_D / 2 - LOUVER_CUT_W / 2 >= 5   # ply web between a pocket and the cutout
 FAN_A_H     = round(XPORT_BOX_Z1 + XPORT_BOX_T + XPORT_BOX_FLANGE + 5 + FAN_A_EXT_FRAME / 2)   # 2153 — fan A center height AFF (mm): its exterior grille frame sits 5mm above the X-port recess box flange, on the sealed end wall in the clear plumbing corridor
 FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). Raised 600→700 (2026-08-31, +100mm).
 # Yd (width) positions — cross-ventilation diagonal: low intake (cargo-door

@@ -339,7 +339,7 @@ def band(add):
     y0, z1 = t.FAN_B_BAND_YC - t.FAN_B_BAND_W_CUT / 2, t.PANEL_FAN_BAND_Z
     y1, z0, T = y0 + t.FAN_B_BAND_W_CUT, z1 - t.FAN_B_BAND_H_CUT, t.PANEL_FAN_PLY_T
     yc, zc, X = t.FAN_B_YD, t.FAN_B_H, (1, 0, 0)
-    cuts = [K.box(-1, yc - t.LOUVRE_CUT_W / 2, zc - t.LOUVRE_CUT_H / 2, T + 2, t.LOUVRE_CUT_W, t.LOUVRE_CUT_H)]
+    cuts = [K.box(-1, yc - t.LOUVER_CUT_W / 2, zc - t.LOUVER_CUT_H / 2, T + 2, t.LOUVER_CUT_W, t.LOUVER_CUT_H)]
     for y, z in pockets():
         cuts += [hole((-1, y, z), X, t.FAN_B_POCKET_D, t.FAN_B_POCKET_DEPTH + 1), hole((-1, y, z), X, 7.2, T + 2)]
     cuts += [hole((-1, y, z), X, t.SMS14_PILOT_D, 16) for y, z in pilots()]
@@ -361,8 +361,8 @@ def band(add):
 
 
 def pockets():
-    """Louvre stud centers: a pair of columns, three high."""
-    return [(t.FAN_B_YD + s * t.LOUVRE_STUD_PX / 2, t.FAN_B_H + k * t.LOUVRE_STUD_PZ / 2) for s in (-1, 1) for k in (-1, 0, 1)]
+    """Louver stud centers: a pair of columns, three high."""
+    return [(t.FAN_B_YD + s * t.LOUVER_STUD_PX / 2, t.FAN_B_H + k * t.LOUVER_STUD_PZ / 2) for s in (-1, 1) for k in (-1, 0, 1)]
 
 
 def pilots():

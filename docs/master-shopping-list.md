@@ -166,11 +166,11 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Evaporative cooler](https://www.homedepot.com/p/321429692) (MC18MT) | 1 ea | Local fab | ventilation | pinhole-wall | $109 |
 | Fan adapter plate — 3/16 × 12 × 12in 6061-T6 aluminum plate, one per fan (Fan A + Fan B) | 2 ea | Steel service center | ventilation | whole-container | $30–$50 |
 | Fan wall plate — 3/16 × 12 × 12in 6061-T6 aluminum plate, one per fan (Fan A wall bracket, Fan B duct mounting flange) | 2 ea | Steel service center | ventilation | whole-container | $30–$50 |
-| Fan-A louvre box frame — 1/8 × 24 × 24in 5052-H32 aluminum sheet, folded hat section over the corrugated wall | 1 ea | Steel service center | ventilation | right | $20–$40 |
-| Fan-B louvre adapter plate — 1/8 × 12 × 24in 5052-H32 aluminum sheet, cut 320 × 290mm | 1 ea | Steel service center | ventilation | left | $10–$20 |
+| Fan-A louver box frame — 1/8 × 24 × 24in 5052-H32 aluminum sheet, folded hat section over the corrugated wall | 1 ea | Steel service center | ventilation | right | $20–$40 |
+| Fan-B louver adapter plate — 1/8 × 12 × 24in 5052-H32 aluminum sheet, cut 320 × 290mm | 1 ea | Steel service center | ventilation | left | $10–$20 |
 | [Hose clamp (cooler flex → push-in coupling)](https://www.mcmaster.com/4866N35/) (4866N35) | 1 ea | McMaster-Carr | ventilation | pinhole-wall | $7 |
 | [Orion Fans OD172SAP-12HHB 12V DC axial fan, 172×150×51mm](https://www.onlinecomponents.com/en/productdetail/orion-fans/od172sap12hhb-49233505.html) (OD172SAP-12HHB) | 2 ea | Onlinecomponents | ventilation | whole-container | $186 |
-| [Weather-resistant louvre with aluminum mesh filter, McMaster 5708N17 (Fan A + Fan B exterior vents)](https://www.mcmaster.com/5708N17/) (5708N17) | 2 ea | McMaster-Carr | ventilation | whole-container | $188 |
+| [Weather-resistant louver with aluminum mesh filter, McMaster 5708N17 (Fan A + Fan B exterior vents)](https://www.mcmaster.com/5708N17/) (5708N17) | 2 ea | McMaster-Carr | ventilation | whole-container | $188 |
 | **ducting-ventilation subtotal** | | | | | **$677–$767** |
 
 ### electrical-distribution
@@ -434,7 +434,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [1/8" 18-8 SS blind rivets — housing skin → rivet ring + bay mouth edges (100-pack)](https://www.mcmaster.com/97525A435/) (97525A435) | 1 pack-100 | McMaster-Carr | lightlock | left | $15 |
 | [1/8" 18-8 SS blind rivets, grip 0.376–0.500in (McMaster 97525A440, 50-pack ×2) — rim angle → cap, drum opening channels + end brush holders, H-mullion L-clips](https://www.mcmaster.com/97525A440/) (97525A440) | 2 pack-50 | McMaster-Carr | lightlock | left | $28 |
 | [1/8" 18-8 SS blind rivets, grip 0.251–0.312in (McMaster 97525A430, 100-pack ×2) — shell→cap lap, H-mullion flanges](https://www.mcmaster.com/97525A430/) (97525A430) | 2 pack-100 | McMaster-Carr | lightlock | left | $31 |
-| [1/4-20 hex nut, zinc steel (100-pack) — 5708N17 louvre plate studs](https://www.mcmaster.com/95462A029/) (95462A029) | 1 pack-100 | McMaster-Carr | ventilation | whole-container | $4 |
+| [1/4-20 hex nut, zinc steel (100-pack) — 5708N17 louver plate studs](https://www.mcmaster.com/95462A029/) (95462A029) | 1 pack-100 | McMaster-Carr | ventilation | whole-container | $4 |
 | Misc. conversion hardware (contingency buffer) | 1 lot | Local fab | interior | whole-container | $80–$130 |
 | [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 86 ea | McMaster-Carr | clamp | far-walkway | $482 |
 | [Two-arm knob, M6 × 1 female thread (McMaster 65035K26)](https://www.mcmaster.com/65035K26/) (65035K26) | 86 ea | McMaster-Carr | clamp | far-walkway | $155 |
@@ -447,7 +447,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [12" round pull handle — McMaster 1871A65 (same as the drum handle) + M6 screws into rivnuts, matte-black](https://www.mcmaster.com/1871A65/) (1871A65) | 1 ea | McMaster-Carr | panel | left | $6 |
 | [M6 × 25 pan-head machine screws (ISO 7045 / ISO 7380 button), zinc — ply-mount joints](https://www.mcmaster.com/92005A430/) (92005A430) | 12 ea | McMaster-Carr | front-board, water | pinhole-wall | $10 |
 | [1/8" 18-8 SS blind rivets, grip 0.188–0.250in — HDPE surround + corner-skin ribs (100-pack ×4)](https://www.mcmaster.com/97525A425/) (97525A425) | 4 pack | McMaster-Carr | panel | left | $55 |
-| [#14 × 3/4in Phillips rounded-head sheet-metal screw, zinc (McMaster 90190A313) — pipe + cable clips on ply, rear-panel brackets (RP1), Fan-B louvre plate](https://www.mcmaster.com/90190A313/) (90190A313) | 183 ea | McMaster-Carr | electrical, panel, water | pinhole-wall, left, right | $28 |
+| [#14 × 3/4in Phillips rounded-head sheet-metal screw, zinc (McMaster 90190A313) — pipe + cable clips on ply, rear-panel brackets (RP1), Fan-B louver plate](https://www.mcmaster.com/90190A313/) (90190A313) | 183 ea | McMaster-Carr | electrical, panel, water | pinhole-wall, left, right | $28 |
 | [M6 flat washer, 18-8 SS, 4× (under the mount-bolt heads)](https://www.mcmaster.com/93475A250/) (93475A250) | 4 ea | McMaster-Carr | front-board | pinhole-wall | $1 |
 | [Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack](https://www.mcmaster.com/3225T27/) (3225T27) | 4 25-pack | McMaster-Carr | water | right | $62 |
 | [Cushioned loop clamp, 1-1/8in ID (3/4in pipe), 304 SS / EPDM — 5-pack](https://www.mcmaster.com/3225T251/) (3225T251) | 1 5-pack | McMaster-Carr | water | right | $10 |

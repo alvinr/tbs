@@ -2961,7 +2961,7 @@ The fixes belong on `tidy-up`.
 | E28 | `tbs_constants.py:1841`, `:2283` comments | Say 1512kg and 11; the values are 907 and 12 |
 | E29 | `parts.py:690` | Backing plate given as 60 × 205mm; it is 63.5 × 205.8mm. Corrected 2026-12-27, with the bolt's length (M12×75) |
 | E30 | Walkway model label | Prints "40×500.475×4.762499999999999mm" for the transition plate; the size needs rounding |
-| E31 | Hinged Panel Sheet 11 (`generate_hingepanel_diagram.py:2303`, `:2379`) | **A part cut from it comes out mirrored:** titled as seen from outside, but drawn from inside, and the louvre opening is off center |
+| E31 | Hinged Panel Sheet 11 (`generate_hingepanel_diagram.py:2303`, `:2379`) | **A part cut from it comes out mirrored:** titled as seen from outside, but drawn from inside, and the louver opening is off center |
 | E32 | Hinged Panel Sheet 20 (`:3929`) | Exterior elevations are mirrored the same way |
 | E33 | Hinged Panel Sheet 20 note 3 | Says the skin grows both ways from mid-height; the near rib's fixed rivet is 150mm above the middle |
 | E34 | Hinged Panel Sheet 5 (`:1528`, `:1534`) | Handle "centered on the jamb" is 8.4mm off center; "pan-head screws (ISO 4017 hex head)" contradicts itself |

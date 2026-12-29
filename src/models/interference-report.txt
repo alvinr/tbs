@@ -1,4 +1,4 @@
-routing-sources-sha: 4b9c54f0dce7
+routing-sources-sha: 28c2309f5311
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
 model=TBS-001 Construction Sequence (offline .rb)  pipes=3756 solids=2569  interferences=0
 pipe-on-pipe crossings=0

@@ -100,8 +100,8 @@ def sheet2():
     a = s.view(x, y, 88, 100, k, X(D.U0) - 16, yc + 62, "DETAIL A — WALL SIDE (1:1)", look="top")
     a.cut(z, fasteners=False)
     pins(a, "Bracket screw", "Louver box screw")
-    for u in ((X(-t.END_WALL_T - t.FAN_A_BOX_D + t.FAN_A_BOX_T), yc + t.LOUVRE_STUD_PX / 2),):
-        a.lead(*u, x + 100, y + 58, "6× 1/4in louver studs →\nØ7 holes in the face, nuts\n" + f"inside the box (stud ends\n{fmt_mm(t.FAN_A_BOX_D - t.LOUVRE_STUD_L)} short of the wall)", fs=6.2)
+    for u in ((X(-t.END_WALL_T - t.FAN_A_BOX_D + t.FAN_A_BOX_T), yc + t.LOUVER_STUD_PX / 2),):
+        a.lead(*u, x + 100, y + 58, "6× 1/4in louver studs →\nØ7 holes in the face, nuts\n" + f"inside the box (stud ends\n{fmt_mm(t.FAN_A_BOX_D - t.LOUVER_STUD_L)} short of the wall)", fs=6.2)
     a.lead(X(2.5), yc + 90, x - 8, y + 24, f"Wall mounting BRACKET,\n{fmt_in(D.LEG_T)} plate: wraps around\nthe hole edge", ha="right", fs=6.2)
     a.lead(X(9), yc + D.CORNER, x - 8, y + 66, "4× #12 × 3/4in drilling\nscrews into the wall\n(NO through-bolt)", ha="right", fs=6.2)
     a.lead(X(-20), yc + D.BORE + 3, x + 100, y + 14, "lip through the wall hole,\n" + f"so the hole is cut {fmt_dia(round(t.FAN_DIAM + 2 * D.LEG_T))}", fs=6.2)
@@ -155,13 +155,13 @@ def sheet3():
     s.text(x + 236, y + 90, "INTO\nCONTAINER", fs=7, color=C_OUT, bold=True, ha="center")
     v.text((b1 + b2) / 2, yc - 30, "BAFFLE DUCT\nFLAT BLACK\n(light-tight\nS-path)", color="#707070", fs=6.4, bg=True, style="italic")
     v.lead(ply / 2, yc + 178, x + 40, y + 186, f"{fmt_mm(ply)} exterior PLYWOOD band, bare — edges sealed + painted\n(Fan-B mount — hingepanel Sheet 11)")
-    v.lead(-8.6, yc + 90, L, y + 178, "McMaster 5708N17 louver\n" + f"({fmt_num(t.LOUVRE_W)}mm × {fmt_stock(t.LOUVRE_H)}, mesh\nfilter behind the hoods) bolted on the\nbench to the adapter plate", ha="right")
+    v.lead(-8.6, yc + 90, L, y + 178, "McMaster 5708N17 louver\n" + f"({fmt_num(t.LOUVER_W)}mm × {fmt_stock(t.LOUVER_H)}, mesh\nfilter behind the hoods) bolted on the\nbench to the adapter plate", ha="right")
     v.lead(X(q.u2) + 25, yc + 74, R, y + 176, f"{t.FAN_FRAME_W}×{fmt_mm(t.FAN_FRAME_H)} AXIAL FAN\n(Orion OD172SAP-12HHB) — Fan B\n(intake), INSIDE, on the adapter plate\nat the duct mouth (4× M4 into taps)\nSAME joint as Fan A · Cct B · {t.FAN_DRAW_W:g}W")
     v.lead(X(2.5), yc - 122, x + 58, y + 20, "duct MOUNTING FLANGE\n(on the ply interior face)")
     v.lead(-t.FAN_B_ADAPT_T - 3, yc - t.FAN_B_ADAPT_SCR_Y, L, y + 34, f"4× #14 × {fmt_in(t.FAN_B_ADAPT_SCR_L)} zinc rounded-head\nsheet-metal screw, plate corners\n({fmt_dia(t.SMS14_CLR_D)}) → ply — louver\nremovable from outside", ha="right")
     s.text(x - 60, y + 6, "EXTERIOR", fs=8, color=C_DIM, bold=True)
     s.text(x + 130, y + 20, "INTERIOR (container)", fs=8, color=C_DIM, bold=True)
-    v.dv(x - 8, yc - t.LOUVRE_CUT_W / 2, yc + t.LOUVRE_CUT_W / 2, f"{fmt_mm(t.LOUVRE_CUT_W)}\nlouver opening", ref=0)
+    v.dv(x - 8, yc - t.LOUVER_CUT_W / 2, yc + t.LOUVER_CUT_W / 2, f"{fmt_mm(t.LOUVER_CUT_W)}\nlouver opening", ref=0)
     v.dh(X(D.U0), X(q.u1), y - 4, f"{fmt_mm(q.depth)} (baffle duct)", ref=yc - 100, above=False)
     v.dh(X(q.u2), X(q.u3), y - 4, f"{fmt_mm(t.FAN_BODY_D)}\n(fan body)", ref=yc - 86, above=False)
     v.dh(0, ply, y - 4, f"{fmt_mm(ply)} ply", ref=yc - 184, above=False)
@@ -176,15 +176,15 @@ def sheet3():
     w.cl(-16, z, X(q.u3) + 12, z)
     w.lead(X(D.LEG_T) + 6, z + D.CORNER, x + 60, y + 128, "2× M8×20 + washer from the interior →\ncaptive TEE-NUT in the ply, flange let in flush")
     w.dv(x - 26, z - D.CORNER, z + D.CORNER, f"{fmt_mm(2 * D.CORNER)}\nM8 pair", ref=0)
-    w.dv(x - 8, z - t.LOUVRE_CUT_H / 2, z + t.LOUVRE_CUT_H / 2, f"{fmt_mm(t.LOUVRE_CUT_H)}\nopening", ref=0)
+    w.dv(x - 8, z - t.LOUVER_CUT_H / 2, z + t.LOUVER_CUT_H / 2, f"{fmt_mm(t.LOUVER_CUT_H)}\nopening", ref=0)
     w.text(X(D.U0 + 60), z + 45, "baffles, full height:\nwelded top + bottom", fs=6.2, color=C_DIM, bg=True)
     # detail
     k, x, y = 1.5, 416, 160
     d = s.view(x, y, 74, 150, k, -16, yc + 78, "DETAIL — LOUVER ON THE BAND (1.5:1)", look="top")
     d.cut(z, fasteners=False)
     pins(d, "Adapter plate screw")
-    py = yc + t.LOUVRE_STUD_PX / 2
-    d.lead(10.5, py + 1, x + 84, y + 70, f"LOUVER STUD — 6× 1/4in, fixed\nin the louver flange, cut to {fmt_mm(t.LOUVRE_STUD_TRIM)};\npasses through the adapter\nplate (mid pair shown)", fs=6.2)
+    py = yc + t.LOUVER_STUD_PX / 2
+    d.lead(10.5, py + 1, x + 84, y + 70, f"LOUVER STUD — 6× 1/4in, fixed\nin the louver flange, cut to {fmt_mm(t.LOUVER_STUD_TRIM)};\npasses through the adapter\nplate (mid pair shown)", fs=6.2)
     d.lead(4, py - 5, x + 84, y + 36, f"1/4-20 HEX NUT tightened on the\nplate's ply side, sunk in a\n{fmt_dia(t.FAN_B_POCKET_D)} × {fmt_mm(t.FAN_B_POCKET_DEPTH)} POCKET drilled in\nthe band — so the plate lies\nflat on the ply", fs=6.2)
     d.lead(-t.FAN_B_ADAPT_T / 2, yc + 157, x - 6, y + 142, f"{fmt_stock(t.FAN_B_ADAPT_T)} 5052 ADAPTER\nPLATE {t.FAN_B_ADAPT_W}×{fmt_mm(t.FAN_B_ADAPT_H)}", ha="right", fs=6.2)
     d.lead(12, yc + t.FAN_B_ADAPT_SCR_Y, x + 84, y + 104, "#14 screw into the ply", fs=6.2)
@@ -227,8 +227,8 @@ def sheet4():
     s.MONO = True
     q, z, yc, k = D.FAN_A, t.FAN_A_H, t.FAN_A_YD, 1 / 1.5
     fl, fc, bd, bt = t.FAN_A_EXT_FRAME / 2, t.FAN_A_BOX_FACE / 2, t.FAN_A_BOX_D, t.FAN_A_BOX_T
-    cw, ch = t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_H / 2
-    px, pz, tek = t.LOUVRE_STUD_PX / 2, t.LOUVRE_STUD_PZ / 2, t.FAN_A_BOX_TEK
+    cw, ch = t.LOUVER_CUT_W / 2, t.LOUVER_CUT_H / 2
+    px, pz, tek = t.LOUVER_STUD_PX / 2, t.LOUVER_STUD_PZ / 2, t.FAN_A_BOX_TEK
     x, y = 90, 100
     v = s.view(x, y, 262, 262, k, yc - 196.5, z - 196.5, None, look="left")
     s.title(x + 131, y + 284, "FRONT VIEW — EXTERIOR FACE (1:1.5)")
@@ -267,7 +267,7 @@ def sheet4():
     d.dh(wall, wall + bt, y3 - 4, fmt_stock(bt), ref=z + fc, above=False)
     s.notes([f"Material: {fmt_stock(bt)} 5052-H32 aluminum sheet, hat section — {fmt_mm(2 * fl)} sq. back flange, {fmt_mm(bd)} walls, {fmt_mm(2 * fc)} sq. face. Deburr all edges.",
              f"Face: {fmt_num(2 * cw)} × {fmt_mm(2 * ch)} opening for the McMaster 5708N17 louver (its mesh filter sits in the box behind it); 6× Ø7 for the louver's 1/4in studs, nuts inside.",
-             f"The studs ({fmt_mm(t.LOUVRE_STUD_L)}) end {fmt_mm(bd - t.LOUVRE_STUD_L)} short of the wall; the filter ({fmt_mm(t.LOUVRE_FILTER_D)} deep) clears it by {fmt_mm(bd - t.LOUVRE_FILTER_D)}.",
+             f"The studs ({fmt_mm(t.LOUVER_STUD_L)}) end {fmt_mm(bd - t.LOUVER_STUD_L)} short of the wall; the filter ({fmt_mm(t.LOUVER_FILTER_D)} deep) clears it by {fmt_mm(bd - t.LOUVER_FILTER_D)}.",
              "BOX → WALL: 4× #12 × 3/4in 410 SS flanged-hex drilling screws (#3 point) through the back flange corners into the corrugation crests; silicone bead over the valleys.",
              "Seen from outside the end wall: Yd increases to the right."])
     return s
@@ -452,8 +452,8 @@ def sheet6():
     v.lead(yc + side + 1.5, z, x + w + 22, y + w / 2 + 8, "4× M4 tapped right through,\nØ3.3 drill, on a\n" + f"{fmt_dia(2 * side)} circle")
     v.lead(yc + D.BORE * 0.7071, z - D.BORE * 0.7071, x + w + 22, y + 30, f"{fmt_dia(2 * D.BORE)} THROUGH")
     a, b = t.FAN_B_ADAPT_W / 2, t.FAN_B_ADAPT_H / 2
-    cw, ch, sy, sz = t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_H / 2, t.FAN_B_ADAPT_SCR_Y, t.FAN_B_ADAPT_SCR_Z
-    px, pz = t.LOUVRE_STUD_PX / 2, t.LOUVRE_STUD_PZ / 2
+    cw, ch, sy, sz = t.LOUVER_CUT_W / 2, t.LOUVER_CUT_H / 2, t.FAN_B_ADAPT_SCR_Y, t.FAN_B_ADAPT_SCR_Z
+    px, pz = t.LOUVER_STUD_PX / 2, t.LOUVER_STUD_PZ / 2
     x, w, h, y = 334, 2 * a * k, 2 * b * k, 132
     v = s.view(x, y, w, h, k, yc + a, z - b, None, look="right")
     s.title(x + w / 2, y + h + 34, "LOUVER ADAPTER PLATE — 1 OFF, FAN B")

@@ -43,7 +43,7 @@ from tbs_constants import APRON_BRUSH_YD, APRON_PACK_T, APRON_PACK_W, HEADER_PLA
 from tbs_constants import LT_SIDE_SEAL_Z0, LT_WIPER_Z, bay_cap_rivets, LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING
 from tbs_constants import LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD
 from tbs_constants import LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT
-from tbs_constants import FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVER_CUT_W, LOUVER_CUT_H
 from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, tray_gutter_floor_z, tray_rim_top_z, LT_DRUM_CHAN_LAP, LT_DRUM_CHAN_R_OUT, LT_DRUM_CHAN_R_IN, LT_DRUM_FILL_T, LT_DRUM_FILL_W, LT_DRUM_FILL_L, LT_WIPER_END_DEG, LT_RIM_GAP_HALF_DEG, LT_RIM_SEG_DEG
 from tbs_constants import LT_HBAR_D, LT_HBAR_WEB, LT_HBAR_FACE_R, LT_HBAR_CLIP_L, LT_PANEL_INSET, LT_TIE_LEG, LT_TIE_T, LT_TIE_X0, LT_TIE_X1, LT_TIE_YD1, LT_TIE_BOLT_X, LT_TIE_BOLT_YD, LT_TIE_RIVET_DX, LT_TIE_RIVET_DYD
 from tbs_constants import lt_tie_yd, LT_DRUM_CHAN_COPE
@@ -1146,8 +1146,8 @@ def fan_b_mount_panel(alpha=0.5):
     y0 = FAN_B_BAND_YC - FAN_B_BAND_W_CUT / 2
     y1, z1 = y0 + FAN_B_BAND_W_CUT, PANEL_FAN_BAND_Z
     z0 = z1 - FAN_B_BAND_H_CUT
-    cy0, cy1 = FAN_B_YD - LOUVRE_CUT_W / 2, FAN_B_YD + LOUVRE_CUT_W / 2      # louvre opening cut through the band
-    cz0, cz1 = FAN_B_H - LOUVRE_CUT_H / 2, FAN_B_H + LOUVRE_CUT_H / 2
+    cy0, cy1 = FAN_B_YD - LOUVER_CUT_W / 2, FAN_B_YD + LOUVER_CUT_W / 2      # louvre opening cut through the band
+    cz0, cz1 = FAN_B_H - LOUVER_CUT_H / 2, FAN_B_H + LOUVER_CUT_H / 2
     out = [ruby_box(f"Fan B mount band (18mm ply) {nm}", 0, a, b, PANEL_FAN_PLY_T, w, h, color=C_PLY, alpha=alpha)
            for nm, a, b, w, h in (("below", y0, z0, y1 - y0, cz0 - z0), ("above", y0, cz1, y1 - y0, z1 - cz1),
                                   ("left", y0, cz0, cy0 - y0, cz1 - cz0), ("right", cy1, cz0, y1 - cy1, cz1 - cz0))]

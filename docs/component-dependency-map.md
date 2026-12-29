@@ -182,7 +182,7 @@ full-height clear channel past the 1,000L direct-stack. Fan B —
 identical fan, mounted on hinged panel (near corner zone by the pinhole wall,
  so its conduit runs along the pinhole wall near the pivot side), intake,
 Circuit B, low position. Fan A mounts on interior face of a <!-- BEGIN fact:fan_a_duct_mm -->300<!-- END fact:fan_a_duct_mm -->mm deep light-safe baffle duct with 2 offset
-steel baffles (65% height each, horizontal S-path); exterior face has a passive weatherproof louvre grille.
+steel baffles (65% height each, horizontal S-path); exterior face has a passive weatherproof louver grille.
 Fan B's duct is <!-- BEGIN fact:fan_b_duct_mm -->225<!-- END fact:fan_b_duct_mm -->mm deep, on the panel's interior face — draws fresh air from the
 open doorway during operation. Fan B swings with the panel about the pivot; a coiled cable from
 its box on the pinhole wall is unplugged before the swing (Circuit B).*

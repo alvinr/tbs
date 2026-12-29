@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """panel_draw.py — what the hinged panel's sheets share: the built panel, plans with the door at the foot of the page, the
-strip brush, slotted-hole and weld marks, and the fan and louvre that hang on the band."""
+strip brush, slotted-hole and weld marks, and the fan and louver that hang on the band."""
 import functools
 import math
 

@@ -138,7 +138,7 @@ container so the cargo doors close. Decisions and rationale:
    clips + a weight/2-person handling check on the ~2.2 m rails.)*
 4. ~~**Fan B** — confirm intake/duct routing still works on the swinging part.~~ **RESOLVED** —
    Fan B (Yd365, outboard of the Yd180 cut) is on the **swinging part** and is a **self-contained
-   wall fan** (exterior louvre + light baffle + fan + flange all in the panel) — there is no fixed
+   wall fan** (exterior louver + light baffle + fan + flange all in the panel) — there is no fixed
    duct to disconnect, so the swing carries the whole intake path intact. It runs in **camera mode
    only** (panel shut at the door, drawing outside air through the open cargo doors); in transit it
    swings to **X≈1838** (deep inboard, off). Verified through the full 0→56° sweep: never overlaps

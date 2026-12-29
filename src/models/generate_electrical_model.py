@@ -62,10 +62,10 @@ from tbs_constants import M5_PAN_HEAD_D, M5_PAN_HEAD_H, M5_WASHER_OD, M5_WASHER_
 from tbs_constants import RELAY_TAB_W, RELAY_TAB_HOLE_D, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_TAB_T, RELAY_PACKER_N, RELAY_CX, RELAY_SCREW_L, RELAY_SCREW_HEAD_D, RELAY_SCREW_HEAD_H
 from tbs_constants import IBC_BC_SCREW_D, IBC_BC_SCREW_L, SMS14_D
 from tbs_constants import DUCT_SHEET_T, DUCT_LIP_W, DUCT_LIP_HALF, DUCT_LIP_NOTCH, DUCT_LIP_SCR_R, DUCT_LIP_SCR_P, DUCT_LIP_WASHER_N
-from tbs_constants import END_WALL_T, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
+from tbs_constants import END_WALL_T, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVER_STUD_TRIM
 from tbs_constants import (PWR_HOOD_CAP_AF, PWR_HOOD_CAP_H, PWR_HOOD_NUT_H, PWR_HOOD_ROD_D, PWR_HOOD_ROD_HOLE, PWR_HOOD_ROD_IN, PWR_HOOD_ROD_L,
                            PWR_HOOD_ROD_Y0, PWR_HOOD_SEAL_OD, PWR_HOOD_SEAL_T, PWR_HOOD_WASHER_T)
-from tbs_constants import FAN_B_DUCT_DEPTH, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_POST_Z, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_ESTOP_XY, PP_DUPLEX, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, INV_TERM_DX, INV_TERM_UP, INV_TERM_W, INV_TERM_YD, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLES, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
+from tbs_constants import FAN_B_DUCT_DEPTH, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVER_W, LOUVER_H, LOUVER_T, LOUVER_CUT_W, LOUVER_CUT_H, LOUVER_STUD_PX, LOUVER_STUD_PZ, LOUVER_STUD_D, LOUVER_STUD_L, LOUVER_HOOD, LOUVER_FILTER_D, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_POST_Z, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_ESTOP_XY, PP_DUPLEX, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, INV_TERM_DX, INV_TERM_UP, INV_TERM_W, INV_TERM_YD, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLES, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_COUPLING_L, PULL_CORD_BOTTOM_Z, EVAP_BOX_FLANGE, EVAP_BOX_YD0, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, CONTAINER_CORRUGATION_DEPTH
 from tbs_constants import (OUTLET_D, OUTLET_FACE, OUTLET_GASKET, OUTLET_L, OUTLET_SCREW_PITCH, OUTLET_STRAP_L, OUTLET_STRAP_T, OUTLET_STRAP_W, OUTLET_W, PP_DUPLEX_COVER_D,
                            PP_DUPLEX_COVER_T, PV_BUS_BASE_H, PV_BUS_BODY_L, PV_BUS_BOLT_HOLE, PV_BUS_COVER_L, PV_BUS_COVER_T, PV_BUS_H, PV_BUS_L, PV_BUS_MOUNT, PV_BUS_TERM,
                            PV_BUS_W, PV_CABLE_OD, PV_HOOD_HOLE, PV_PIGTAIL_SCREW, PV_PLUG_D, PV_PLUG_L, RING8_D)
@@ -1302,7 +1302,7 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
                                      ("left", yc - bf, zc - hi, bt, 2 * hi), ("right", yc + hi, zc - hi, bt, 2 * hi)):
                 out.append(draw.ruby_box(f"{tag} louvre box wall {nm}", min(xo + ext * bt, xo + ext * (bd_ - bt)), y0, z0,
                                          bd_ - 2 * bt, w, h, color=draw.C_ALUM))
-            cw, ch = LOUVRE_CUT_W / 2, LOUVRE_CUT_H / 2
+            cw, ch = LOUVER_CUT_W / 2, LOUVER_CUT_H / 2
             for nm, y0, z0, w, h in (("top", yc - bf, zc + ch, 2 * bf, bf - ch), ("bottom", yc - bf, zc - bf, 2 * bf, bf - ch),
                                      ("left", yc - bf, zc - ch, bf - cw, 2 * ch), ("right", yc + cw, zc - ch, bf - cw, 2 * ch)):
                 out.append(draw.ruby_box(f"{tag} louvre box face {nm}", min(xo + ext * (bd_ - bt), xo + ext * bd_), y0, z0,
@@ -1322,7 +1322,7 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
                 out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 flange", min(xo, tn), yc, z, TEENUT_M8_FLANGE_D / 2, TEENUT_M8_FLANGE_T,
                                               color=C_TEE, axis="x", n=16))
             aw, ah, at = FAN_B_ADAPT_W / 2, FAN_B_ADAPT_H / 2, FAN_B_ADAPT_T   # louvre adapter plate on the exterior skin
-            cw, ch = LOUVRE_CUT_W / 2, LOUVRE_CUT_H / 2
+            cw, ch = LOUVER_CUT_W / 2, LOUVER_CUT_H / 2
             for nm, y0, z0, w, h in (("top", yc - aw, zc + ch, 2 * aw, ah - ch), ("bottom", yc - aw, zc - ah, 2 * aw, ah - ch),
                                      ("left", yc - aw, zc - ch, aw - cw, 2 * ch), ("right", yc + cw, zc - ch, aw - cw, 2 * ch)):
                 out.append(draw.ruby_box(f"{tag} louvre adapter plate {nm}", min(xo, xo + ext * at), y0, z0, at, w, h, color=draw.C_ALUM))
@@ -1331,24 +1331,24 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
                     hex_screw(f"{tag} adapter screw #14 sheet-metal", xo + ext * at, -ext, yc + sy * FAN_B_ADAPT_SCR_Y,
                               zc + sz * FAN_B_ADAPT_SCR_Z, SMS14_D / 2, FAN_B_ADAPT_SCR_L)
             g_face = xo + ext * at
-        plate_t, stud_l = (FAN_A_BOX_T, LOUVRE_STUD_L) if mount == "bracket" else (FAN_B_ADAPT_T, LOUVRE_STUD_TRIM)
-        lw2, lh2 = LOUVRE_W / 2, LOUVRE_H / 2           # McMaster 5708N17 louvre: plate, hoods, 6 studs + nuts, filter
-        out.append(draw.ruby_box(f"{tag} louvre plate (5708N17)", min(g_face, g_face + ext * LOUVRE_T), yc - lw2, zc - lh2,
-                                 LOUVRE_T, LOUVRE_W, LOUVRE_H, color="#8E9296"))
-        hood_x = g_face + ext * LOUVRE_T
+        plate_t, stud_l = (FAN_A_BOX_T, LOUVER_STUD_L) if mount == "bracket" else (FAN_B_ADAPT_T, LOUVER_STUD_TRIM)
+        lw2, lh2 = LOUVER_W / 2, LOUVER_H / 2           # McMaster 5708N17 louvre: plate, hoods, 6 studs + nuts, filter
+        out.append(draw.ruby_box(f"{tag} louvre plate (5708N17)", min(g_face, g_face + ext * LOUVER_T), yc - lw2, zc - lh2,
+                                 LOUVER_T, LOUVER_W, LOUVER_H, color="#8E9296"))
+        hood_x = g_face + ext * LOUVER_T
         for col in (-1, 1):
             for k in range(7):
-                hz = zc - lh2 + 40 + k * (LOUVRE_H - 80) / 6
-                out.append(draw.ruby_box(f"{tag} louvre hood", min(hood_x, hood_x + ext * LOUVRE_HOOD), yc + col * 50 - 40, hz - 4,
-                                         LOUVRE_HOOD, 80, 8, color="#8E9296"))
-        out.append(draw.ruby_box(f"{tag} louvre mesh filter", min(g_face, g_face - ext * LOUVRE_FILTER_D), yc - LOUVRE_CUT_W / 2 + 2,
-                                 zc - LOUVRE_CUT_H / 2 + 2, LOUVRE_FILTER_D, LOUVRE_CUT_W - 4, LOUVRE_CUT_H - 4,
+                hz = zc - lh2 + 40 + k * (LOUVER_H - 80) / 6
+                out.append(draw.ruby_box(f"{tag} louvre hood", min(hood_x, hood_x + ext * LOUVER_HOOD), yc + col * 50 - 40, hz - 4,
+                                         LOUVER_HOOD, 80, 8, color="#8E9296"))
+        out.append(draw.ruby_box(f"{tag} louvre mesh filter", min(g_face, g_face - ext * LOUVER_FILTER_D), yc - LOUVER_CUT_W / 2 + 2,
+                                 zc - LOUVER_CUT_H / 2 + 2, LOUVER_FILTER_D, LOUVER_CUT_W - 4, LOUVER_CUT_H - 4,
                                  color="#B8BCC0", alpha=0.6))
         for sy in (-1, 1):
             for sz in (-1, 0, 1):
-                y, z = yc + sy * LOUVRE_STUD_PX / 2, zc + sz * LOUVRE_STUD_PZ / 2
+                y, z = yc + sy * LOUVER_STUD_PX / 2, zc + sz * LOUVER_STUD_PZ / 2
                 out.append(draw.ruby_cylinder(f"{tag} louvre stud 1/4in", min(g_face, g_face - ext * stud_l), y, z,
-                                              LOUVRE_STUD_D / 2, stud_l, color=C_FIX, axis="x"))
+                                              LOUVER_STUD_D / 2, stud_l, color=C_FIX, axis="x"))
                 nb = g_face - ext * plate_t             # nut on the stud, against the back of the box face / adapter plate
                 out.append(draw.ruby_cylinder(f"{tag} louvre stud nut", min(nb, nb - ext * 5.6), y, z, 5.6, 5.6,
                                               color=C_FIX, axis="x", n=6))

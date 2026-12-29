@@ -22,7 +22,7 @@ LEG_T, OVER = t.FAN_WALL_LEG_T, 30                                       # wall 
 BAFFLE_W, GAP = 125, t.DUCT_HEIGHT - 125                  # baffle width across the duct · the air gap it leaves
 TEK_D, STUD_HOLE = cl.SCREW_CLR, 7                        # #12 drilling-screw and louver-stud clearance holes in the wall bracket and louver box
 BEAD = 5                                                  # Sikaflex bead over the stub's gap, each way
-HOODS = [(c, -t.LOUVRE_H / 2 + 40 + k * (t.LOUVRE_H - 80) / 6) for c in (-50, 50) for k in range(7)]
+HOODS = [(c, -t.LOUVER_H / 2 + 40 + k * (t.LOUVER_H - 80) / 6) for c in (-50, 50) for k in range(7)]
 
 DW, BORE = t.DUCT_HEIGHT, t.FAN_DIAM / 2
 FLANGE = DW + 2 * OVER                                    # mouth flange, adapter plate and wall-side leg: one square
@@ -31,7 +31,7 @@ A_X, B_X = t.C_LEN, t.PANEL_FAN_PLY_T                     # inside faces of the 
 GALV, BLACK, DARK, GREY = "#C4C9CE", "#2A2A2A", "#3A3A42", "#8E9296"
 RHO.setdefault("galvanized", 7850)
 RHO.setdefault("5052", 2680)
-P.CATALOG.setdefault("95462A029", dict(kind="nut", d=t.LOUVRE_STUD_D, af=t.LOUVRE_NUT_AF, h=t.LOUVRE_NUT_H))
+P.CATALOG.setdefault("95462A029", dict(kind="nut", d=t.LOUVER_STUD_D, af=t.LOUVER_NUT_AF, h=t.LOUVER_NUT_H))
 
 
 class Stack:
@@ -96,24 +96,24 @@ def _fan(s):
 
 def _louver(s, seat, stud):
     """McMaster 5708N17 on the face at u = seat: plate with two columns of hoods, six studs, mesh filter behind the opening."""
-    w, h, T = t.LOUVRE_W / 2, t.LOUVRE_H / 2, t.LOUVRE_T
+    w, h, T = t.LOUVER_W / 2, t.LOUVER_H / 2, t.LOUVER_T
     out = seat - T
     plate = s.box(out, seat, -w, w, -h, h)
     slots = [s.box(out - 1, seat + 1, c - 38, c + 38, z - 5, z + 3) for c, z in HOODS]
-    r = t.LOUVRE_HOOD
+    r = t.LOUVER_HOOD
     hoods = []
     for c, z in HOODS:
         prof = [s.at(out, c - 40, z - 8), s.at(out - r, c - 40, z - 8), s.at(out - r + 1.2, c - 40, z - 2), s.at(out, c - 40, z + 6)]
         inner = [s.at(out + 0.5, c - 38.8, z - 9), s.at(out - r + 1.2, c - 38.8, z - 9), s.at(out - r + 2.2, c - 38.8, z - 2.5), s.at(out + 0.5, c - 38.8, z + 4)]
         hoods.append(K.cut(K.bar(prof, (0, 80, 0)), K.bar(inner, (0, 77.6, 0))))
-    studs = [s.rod(seat - T / 2, seat + stud, y, z, t.LOUVRE_STUD_D / 2) for y, z in stud_places()]
+    studs = [s.rod(seat - T / 2, seat + stud, y, z, t.LOUVER_STUD_D / 2) for y, z in stud_places()]
     body = K.join(K.cut(plate, *slots), *hoods, *studs)
-    a, b = t.LOUVRE_CUT_W / 2 - 2, t.LOUVRE_CUT_H / 2 - 2
-    return body, s.box(seat, seat + t.LOUVRE_FILTER_D, -a, a, -b, b)
+    a, b = t.LOUVER_CUT_W / 2 - 2, t.LOUVER_CUT_H / 2 - 2
+    return body, s.box(seat, seat + t.LOUVER_FILTER_D, -a, a, -b, b)
 
 
 def stud_places():
-    return [(a * t.LOUVRE_STUD_PX / 2, b * t.LOUVRE_STUD_PZ / 2) for a in (-1, 1) for b in (-1, 0, 1)]
+    return [(a * t.LOUVER_STUD_PX / 2, b * t.LOUVER_STUD_PZ / 2) for a in (-1, 1) for b in (-1, 0, 1)]
 
 
 def corners(y, z=None):
@@ -161,8 +161,8 @@ def fan(tag, s, side, leg):
 
 def nuts(tag, s, face):
     """The louver's six nuts, tight on the inside face at u = face."""
-    return [Part(f"{tag}-nut-{k}", "Louver stud nut 1/4-20", K.cut(K.hexagon(s.at(face, y, z), s.d(1), t.LOUVRE_NUT_AF, t.LOUVRE_NUT_H),
-                                                                  s.rod(face - 1, face + 9, y, z, t.LOUVRE_STUD_D / 2)), "steel", "louvre-stud-nut", DARK, make="bought", plain=True)
+    return [Part(f"{tag}-nut-{k}", "Louver stud nut 1/4-20", K.cut(K.hexagon(s.at(face, y, z), s.d(1), t.LOUVER_NUT_AF, t.LOUVER_NUT_H),
+                                                                  s.rod(face - 1, face + 9, y, z, t.LOUVER_STUD_D / 2)), "steel", "louver-stud-nut", DARK, make="bought", plain=True)
             for k, (y, z) in enumerate(stud_places())]
 
 
@@ -180,12 +180,12 @@ def fan_a():
     add("bracket", "Wall bracket with its lip through the hole", K.cut(leg, s.rod(LEG_T + 1, -wall - 1, 0, 0, BORE)), "6061", "fan-wall-plate", AL)
     lo, face = -wall, t.FAN_A_BOX_FACE / 2
     box = K.join(s.square(lo, lo - T, t.FAN_A_EXT_FRAME / 2), s.square(lo, lo - D, face))
-    cut = s.box(lo - D - 1, lo + 1, -t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_W / 2, -t.LOUVRE_CUT_H / 2, t.LOUVRE_CUT_H / 2)
+    cut = s.box(lo - D - 1, lo + 1, -t.LOUVER_CUT_W / 2, t.LOUVER_CUT_W / 2, -t.LOUVER_CUT_H / 2, t.LOUVER_CUT_H / 2)
     holes = [s.rod(lo - D - 1, lo - D + T + 1, y, z, STUD_HOLE / 2) for y, z in stud_places()]
     add("box", "Louver box frame, 1/8in 5052 hat section", K.cut(box, s.square(lo + 1, lo - D + T, face - T), cut, *holes), "5052", "fan-grille-al-plate", AL)
-    louver, mesh = _louver(s, lo - D, t.LOUVRE_STUD_L)
-    add("louver", "Louver 5708N17", louver, None, "fan-louvre-grille", GREY, make="bought")
-    add("mesh", "Louver mesh filter", mesh, None, "fan-louvre-grille", "#C8CCD0", make="bought", alpha=0.6, plain=True)
+    louver, mesh = _louver(s, lo - D, t.LOUVER_STUD_L)
+    add("louver", "Louver 5708N17", louver, None, "fan-louver-grille", GREY, make="bought")
+    add("mesh", "Louver mesh filter", mesh, None, "fan-louver-grille", "#C8CCD0", make="bought", alpha=0.6, plain=True)
     out += nuts(tag, s, lo - D + T)
     P.bolt_row(J, [s.at(LEG_T, y, z) for y, z in corners(CORNER)], "Bracket screw", "90822A580", "ibcf-bc-screws", s.d(-1), ["a-bracket"], LEG_T, "endwall", hole=TEK_D, wall=t.CONTAINER_END_WALL_SHEET_T, tap=t.CONTAINER_END_WALL_SHEET_T)
     P.bolt_row(J, [s.at(lo - T, y, z) for y, z in corners(t.FAN_A_BOX_TEK)], "Louver box screw", "90822A580", "ibcf-bc-screws", s.d(1), ["a-box"], T, hole=TEK_D)
@@ -200,11 +200,11 @@ def fan_b():
     add("flange", "Duct mounting flange", K.cut(s.square(0, LEG_T, FLANGE / 2), s.rod(-1, LEG_T + 1, 0, 0, BORE)), "6061", "fan-wall-plate", AL)
     a, b = t.FAN_B_ADAPT_W / 2, t.FAN_B_ADAPT_H / 2
     holes = [s.rod(-ply - T - 1, -ply + 1, y, z, STUD_HOLE / 2) for y, z in stud_places()]
-    add("adapter", "Louver adapter plate", K.cut(s.box(-ply - T, -ply, -a, a, -b, b), s.box(-ply - T - 1, -ply + 1, -t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_W / 2,
-        -t.LOUVRE_CUT_H / 2, t.LOUVRE_CUT_H / 2), *holes), "5052", "fan-b-louvre-adapter", AL)
-    louver, mesh = _louver(s, -ply - T, t.LOUVRE_STUD_TRIM)
-    add("louver", "Louver 5708N17", louver, None, "fan-louvre-grille", GREY, make="bought")
-    add("mesh", "Louver mesh filter", mesh, None, "fan-louvre-grille", "#C8CCD0", make="bought", alpha=0.6, plain=True)
+    add("adapter", "Louver adapter plate", K.cut(s.box(-ply - T, -ply, -a, a, -b, b), s.box(-ply - T - 1, -ply + 1, -t.LOUVER_CUT_W / 2, t.LOUVER_CUT_W / 2,
+        -t.LOUVER_CUT_H / 2, t.LOUVER_CUT_H / 2), *holes), "5052", "fan-b-louver-adapter", AL)
+    louver, mesh = _louver(s, -ply - T, t.LOUVER_STUD_TRIM)
+    add("louver", "Louver 5708N17", louver, None, "fan-louver-grille", GREY, make="bought")
+    add("mesh", "Louver mesh filter", mesh, None, "fan-louver-grille", "#C8CCD0", make="bought", alpha=0.6, plain=True)
     out += nuts(tag, s, -ply)
     P.bolt_row(J, [s.at(LEG_T, 0, z) for z in (-CORNER, CORNER)], "Duct flange bolt", "91280A083", "ll-mullion-bolt-m8", s.d(-1), ["b-flange"], LEG_T, "band",
                nut="98965A106", wall=ply, sink=t.TEENUT_M8_FLANGE_T, under=("91166A270",))
@@ -217,7 +217,7 @@ def band(margin=25):
     """The part of the hinged panel's ply band that carries Fan B, with the opening and nut pockets of hinged-panel Sheet 11."""
     s, ply = FAN_B, t.PANEL_FAN_PLY_T
     a, b = t.FAN_B_ADAPT_W / 2 + margin, t.FAN_B_ADAPT_H / 2 + margin
-    solid = K.cut(s.box(-ply, 0, -a, a, -b, b), s.box(-ply - 1, 1, -t.LOUVRE_CUT_W / 2, t.LOUVRE_CUT_W / 2, -t.LOUVRE_CUT_H / 2, t.LOUVRE_CUT_H / 2),
+    solid = K.cut(s.box(-ply, 0, -a, a, -b, b), s.box(-ply - 1, 1, -t.LOUVER_CUT_W / 2, t.LOUVER_CUT_W / 2, -t.LOUVER_CUT_H / 2, t.LOUVER_CUT_H / 2),
                   *(s.rod(-ply - 1, -ply + t.FAN_B_POCKET_DEPTH, y, z, t.FAN_B_POCKET_D / 2) for y, z in stud_places()))
     return Part("band", "Hinged panel's ply band", solid, "plywood", "panel-fanb-ply", P.PLY, make="context")
 

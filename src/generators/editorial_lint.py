@@ -84,6 +84,7 @@ _BRITISH = [
     (r"\btyres?\b", "tire"),
     (r"\bdraught\w*", "draft"),
     (r"\bgrey\b", "gray"),
+    (r"\blouvre\w*", "louver"),
 ]
 
 

@@ -739,7 +739,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | 7 | HDPE surround joins | Detail A: cap → frame and housing-skin butt with caulk bead; Detail B: surround → cage rivet lap (rivet, drill, pitch, DP8010) |
 | 8 | Swinging-panel steel frame (interior) | Front elevation, zone widths, member schedule with cut lengths, corner and cage welds |
 | 9 | Swinging-panel steel frame (exterior) | Mirror elevation from outside the door: the fastener/hardware face |
-| 11 | Fan-B mount band | 18mm ply band: louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes |
+| 11 | Fan-B mount band | 18mm ply band: louver opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes |
 | 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: header plate bolted to the container's door header, with the top seal |
 | 13 | Fan-B ply band → frame + near skin bottom edge | Detail B: flat tab welded to the stile / jamb, M8 into a captive tee-nut. Detail C: the near skins' bottom channels bonded to the ply face and its top cleat |
 | 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile; the plate welded into each end of that stile |
@@ -767,7 +767,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 **Sheet 9 — Steel Frame General Arrangement (exterior mirror): fastener/hardware face**
 ![TBS-001 Hinged Panel — Sheet 9: Steel Frame GA (exterior mirror)](assets/hingepanel-sheet9.png)
 
-**Sheet 11 — Fan-B Mount Band: Fabrication (louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes)**
+**Sheet 11 — Fan-B Mount Band: Fabrication (louver opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes)**
 ![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
 
 **Sheet 12 — Door-Frame Hardware: cam-latch keeper + header plate (two details)** — the transport lock is drawn on Sheet 17, its plates on Sheet 18.

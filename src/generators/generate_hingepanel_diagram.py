@@ -38,7 +38,7 @@ from tbs_constants import TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D, TEENUT_M8_BARR
 from tbs_constants import FAN_B_BAND_H_CUT, PANEL_FAN_BAND_Z, FAN_B_BAND_YC, FAN_B_BAND_W_CUT, HP_CORNER_BAYS, hp_skin_gap, HP_RIB_W, HP_RIB_T, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF, HP_FIXED_BOX_T, HP_FIXED_PLY_T, HP_FIXED_BOX_YD1, HP_STILE_YD0
 from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM, LT_CAP_TOP_T, LT_CAP_BOT_T, PANEL_FLOOR_GAP, LT_DRUM_Z_BOT
 from tbs_constants import SMS14_PILOT_D
-from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_ADAPT_SCR_L, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
+from tbs_constants import LOUVER_CUT_W, LOUVER_CUT_H, LOUVER_STUD_PX, LOUVER_STUD_PZ, LOUVER_W, LOUVER_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_ADAPT_SCR_L, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
 from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D,
     HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, HP_FIXED_BOX_T, HP_FIXED_PLY_T,
@@ -212,18 +212,18 @@ def sheet1():
             f"BOTTOM STEPPED UP {fmt_mm(STEP)} AT BOTH CORNER ZONES — clears the bare walkway cantilever legs (walkway removed for transport, Sheet 15)",
             ha="center", va="center", fontsize=6.4, color="#B00", fontweight="bold", **FONT, zorder=15)
 
-    # ── Fan B intake — weatherproof louvre on the panel exterior (near corner) ──
+    # ── Fan B intake — weatherproof louver on the panel exterior (near corner) ──
     from tbs_constants import FAN_B_YD as _FBY, FAN_B_H as _FBH
-    fb_w, fb_h = LOUVRE_W, LOUVRE_H
+    fb_w, fb_h = LOUVER_W, LOUVER_H
     ax.add_patch(Rectangle((_FBY - FAN_B_ADAPT_W / 2, _FBH - FAN_B_ADAPT_H / 2), FAN_B_ADAPT_W, FAN_B_ADAPT_H,
                            fc=C_ALUM, ec=C_OUT, lw=1.0, zorder=5.5))
     ax.add_patch(Rectangle((_FBY - fb_w / 2, _FBH - fb_h / 2), fb_w, fb_h,
                            fc="#8090A0", ec=C_OUT, lw=1.3, zorder=6))
     for i in range(1, 7):
-        yy = _FBH - LOUVRE_CUT_H / 2 + i * LOUVRE_CUT_H / 7
-        ax.plot([_FBY - LOUVRE_CUT_W / 2, _FBY + LOUVRE_CUT_W / 2], [yy, yy], color=C_OUT, lw=0.6, zorder=7)
+        yy = _FBH - LOUVER_CUT_H / 2 + i * LOUVER_CUT_H / 7
+        ax.plot([_FBY - LOUVER_CUT_W / 2, _FBY + LOUVER_CUT_W / 2], [yy, yy], color=C_OUT, lw=0.6, zorder=7)
     _leader(ax, _FBY - FAN_B_ADAPT_W / 2, _FBH, -400, _FBH + 170,
-           "FAN B (intake) louvre,\nMcMaster 5708N17 on its\nadapter plate (Sheet 11;\npanel exterior, swings\nwith the panel)", color="#506070", fs=6)
+           "FAN B (intake) louver,\nMcMaster 5708N17 on its\nadapter plate (Sheet 11;\npanel exterior, swings\nwith the panel)", color="#506070", fs=6)
 
     # ── Revolving drum ────────────────────────────────────────────────────────
     DX = DRUM_CX - DRUM_R   # drum left edge in panel
@@ -2346,7 +2346,7 @@ def sheet10():
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 11  —  Fan-B mount band: FABRICATION (fan cutout + frame-tab holes)
-#   The band as a fabricated piece: the louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts + the frame-tab
+#   The band as a fabricated piece: the louver opening, nut pockets, adapter-plate pilots, duct tee-nuts + the frame-tab
 #   tee-nut edge pattern, dimensioned. The STOCK + CUT NESTING is single-sourced on the
 #   Plywood Cut Sheets doc (not re-drawn here); the fan-mount assembly is Ventilation
 #   Sheet 3; the ply→frame welded-tab + captive tee-nut is Sheet 13.
@@ -2369,14 +2369,14 @@ def sheet11():
             ha="center", fontsize=6.6, color=C_DIM, **FONT)
     # the band (drawn to scale, standalone — NOT the 4'×8' cut sheet)
     ax.add_patch(Rectangle((0, 0), BW, BH, fc=C_WOOD, ec=C_OUT, lw=1.5, alpha=0.55, zorder=3))
-    # louvre opening on the fan CL, located from the band's lower-left corner as it sits in the bay
+    # louver opening on the fan CL, located from the band's lower-left corner as it sits in the bay
     fcx, fcy = FAN_B_YD - by0, FAN_B_H - bz0
-    cw, ch = LOUVRE_CUT_W / 2, LOUVRE_CUT_H / 2      # louvre opening, cut through (the filter sits in it)
+    cw, ch = LOUVER_CUT_W / 2, LOUVER_CUT_H / 2      # louver opening, cut through (the filter sits in it)
     ax.add_patch(Rectangle((fcx - cw, fcy - ch), 2 * cw, 2 * ch, fc=BG, ec=C_OUT, lw=1.3, zorder=6))
-    ax.text(fcx + 12, fcy - 25, "louvre opening\n(thru, on fan CL)", ha="center", va="center",
+    ax.text(fcx + 12, fcy - 25, "louver opening\n(thru, on fan CL)", ha="center", va="center",
             fontsize=5.8, color=C_DIM, **FONT, zorder=7)
     WL = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
-    studs = [(fcx + sy * LOUVRE_STUD_PX / 2, fcy + sz * LOUVRE_STUD_PZ / 2) for sy in (-1, 1) for sz in (-1, 0, 1)]
+    studs = [(fcx + sy * LOUVER_STUD_PX / 2, fcy + sz * LOUVER_STUD_PZ / 2) for sy in (-1, 1) for sz in (-1, 0, 1)]
     for x, y in studs:                               # nut pockets, blind from the exterior face
         ax.add_patch(Circle((x, y), FAN_B_POCKET_D / 2, fc="white", ec=C_OUT, lw=0.9, zorder=7))
         ax.add_patch(Circle((x, y), 3.6, fc=BG, ec=C_OUT, lw=0.6, zorder=7.5))
@@ -2390,7 +2390,7 @@ def sheet11():
     ax.add_patch(Rectangle((fcx - FAN_B_ADAPT_W / 2, fcy - FAN_B_ADAPT_H / 2), FAN_B_ADAPT_W, FAN_B_ADAPT_H,
                            fill=False, ec=C_DIM, lw=0.7, ls=(0, (6, 3)), zorder=6))
     sx0, sy0 = studs[0]; tx0, ty0 = screws[0]
-    _leader(ax, fcx + LOUVRE_STUD_PX / 2, fcy + LOUVRE_STUD_PZ / 2, BW + 150, fcy + 300,
+    _leader(ax, fcx + LOUVER_STUD_PX / 2, fcy + LOUVER_STUD_PZ / 2, BW + 150, fcy + 300,
            f"6× {fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} DEEP nut pocket\n(exterior face) + Ø7.2 THRU", color=C_OUT, fs=6.0)
     _leader(ax, fcx + FAN_B_ADAPT_SCR_Y, fcy - FAN_B_ADAPT_SCR_Z, BW, fcy - 400,
            f"4× {fmt_dia(SMS14_PILOT_D)} × {fmt_mm(int(FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T))} DEEP pilot\n(#14 × {fmt_in(FAN_B_ADAPT_SCR_L)} zinc sheet-metal screw, adapter plate)", color=C_OUT, fs=6.0)
@@ -2399,24 +2399,24 @@ def sheet11():
     ax.text(fcx, fcy - FAN_B_ADAPT_H / 2 - 12, f"adapter plate {fmt_num(FAN_B_ADAPT_W)} × {fmt_mm(FAN_B_ADAPT_H)} (ref.)", ha="center",
             va="top", fontsize=5.8, color=C_DIM, **FONT, zorder=7)
     # opening located by its lower-left corner; hole patterns by center pitch (witness lines to the features)
-    draw_dim_h(ax, fcx - cw, fcx + cw, fcy + ch - 25, fmt_mm(LOUVRE_CUT_W), fs=6.0, font=FONT, above=False)
-    draw_dim_v(ax, fcx - cw + 25, fcy - ch, fcy + ch, fmt_mm(LOUVRE_CUT_H), fs=6.0, font=FONT, right=True)
+    draw_dim_h(ax, fcx - cw, fcx + cw, fcy + ch - 25, fmt_mm(LOUVER_CUT_W), fs=6.0, font=FONT, above=False)
+    draw_dim_v(ax, fcx - cw + 25, fcy - ch, fcy + ch, fmt_mm(LOUVER_CUT_H), fs=6.0, font=FONT, right=True)
     yt = fcy + FAN_B_ADAPT_H / 2 + 20
-    draw_dim_h(ax, fcx - LOUVRE_STUD_PX / 2, fcx + LOUVRE_STUD_PX / 2, yt, f"{fmt_stock(LOUVRE_STUD_PX)} (pockets)", fs=6.0, font=FONT)
+    draw_dim_h(ax, fcx - LOUVER_STUD_PX / 2, fcx + LOUVER_STUD_PX / 2, yt, f"{fmt_stock(LOUVER_STUD_PX)} (pockets)", fs=6.0, font=FONT)
     draw_dim_h(ax, fcx - FAN_B_ADAPT_SCR_Y, fcx + FAN_B_ADAPT_SCR_Y, yt + 40, f"{2 * FAN_B_ADAPT_SCR_Y}mm (pilots)", fs=6.0, font=FONT)
-    for x in (fcx - LOUVRE_STUD_PX / 2, fcx + LOUVRE_STUD_PX / 2):
-        ax.plot([x, x], [fcy + LOUVRE_STUD_PZ / 2, yt], **WL)
+    for x in (fcx - LOUVER_STUD_PX / 2, fcx + LOUVER_STUD_PX / 2):
+        ax.plot([x, x], [fcy + LOUVER_STUD_PZ / 2, yt], **WL)
     for x in (fcx - FAN_B_ADAPT_SCR_Y, fcx + FAN_B_ADAPT_SCR_Y):
         ax.plot([x, x], [fcy + FAN_B_ADAPT_SCR_Z, yt + 40], **WL)
     xr = fcx + FAN_B_ADAPT_W / 2 + 25
-    draw_dim_v(ax, xr - 10, fcy - LOUVRE_STUD_PZ / 2, fcy + LOUVRE_STUD_PZ / 2, f"{fmt_mm(LOUVRE_STUD_PZ)} (pockets, mid pair on CL)", fs=6.0, font=FONT, right=True)
+    draw_dim_v(ax, xr - 10, fcy - LOUVER_STUD_PZ / 2, fcy + LOUVER_STUD_PZ / 2, f"{fmt_mm(LOUVER_STUD_PZ)} (pockets, mid pair on CL)", fs=6.0, font=FONT, right=True)
     draw_dim_v(ax, xr + 45, fcy - FAN_B_ADAPT_SCR_Z, fcy + FAN_B_ADAPT_SCR_Z, f"{2 * FAN_B_ADAPT_SCR_Z}mm (pilots)", fs=6.0, font=FONT, right=True)
     xl = fcx - FAN_B_ADAPT_W / 2 - 25
     draw_dim_v(ax, xl + 10, fcy - tn_off, fcy + tn_off, f"{fmt_mm(2 * tn_off)} (tee-nuts,\non CL)", fs=6.0, font=FONT, right=True, lbl_bg=True)
     for y in (fcy - tn_off, fcy + tn_off):
         ax.plot([xl, fcx], [y, y], **WL)
-    for y in (fcy - LOUVRE_STUD_PZ / 2, fcy + LOUVRE_STUD_PZ / 2):
-        ax.plot([fcx + LOUVRE_STUD_PX / 2, xr], [y, y], **WL)
+    for y in (fcy - LOUVER_STUD_PZ / 2, fcy + LOUVER_STUD_PZ / 2):
+        ax.plot([fcx + LOUVER_STUD_PX / 2, xr], [y, y], **WL)
     for y in (fcy - FAN_B_ADAPT_SCR_Z, fcy + FAN_B_ADAPT_SCR_Z):
         ax.plot([fcx + FAN_B_ADAPT_SCR_Y, xr + 45], [y, y], **WL)
     # frame-tab tee-nut holes along the two vertical edges (stile + jamb tabs, Sheet 13 Detail B)
@@ -2445,13 +2445,13 @@ def sheet11():
         "• Set into the near corner bay (stile → near jamb, on the bottom beam), exterior face flush with the frame's; top edge at the skins' datum.",
         "• Fan/duct → Ventilation Sheet 3; ply→frame tabs + the top cleat → Sheet 13.",
         "• Bare exterior ply: seal the edges + paint; matte black on the interior face.",
-        f"• Viewed from the EXTERIOR face; louvre on a {fmt_stock(FAN_B_ADAPT_T)} adapter plate → Ventilation Sheet 3.",
+        f"• Viewed from the EXTERIOR face; louver on a {fmt_stock(FAN_B_ADAPT_T)} adapter plate → Ventilation Sheet 3.",
     ], -320, -150, spacing=24, fs=6.4, title_fs=7.0, width=1250, wrap=96,
        color=C_OUT, title_color=C_OUT, border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 11 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="FAN-B SWINGING MOUNT PANEL — FABRICATION\nlouvre opening, pockets, tee-nuts + frame-tab holes",
+                subtitle="FAN-B SWINGING MOUNT PANEL — FABRICATION\nlouver opening, pockets, tee-nuts + frame-tab holes",
                 scale_note="DRAWN TO SCALE · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet11.png"), dpi=DIAGRAM_DPI,

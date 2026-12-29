@@ -98,7 +98,7 @@ def panel():
     add("cross", "MPPT cross-member (18mm ply, spans EP sides, rebated)", K.cut(cross, *yholes(FACE - T18, FACE, em.MPPT_XM_HOLES)), ply)
     px, pz, pw, ph = t.MPPT_PLATE
     add("mppt-plate", "MPPT aluminum sheet (1/8in)", K.cut(K.box(px, FACE, pz, pw, t.MPPT_PLATE_T, ph), *yholes(FACE, FACE + t.MPPT_PLATE_T, [(x, z, t.SMS14_CLR_D / 2) for x, z in t.MPPT_SCREWS])),
-        "fan-b-louvre-adapter", "#C8D8E8", "5052", alpha=1.0)
+        "fan-b-louver-adapter", "#C8D8E8", "5052", alpha=1.0)
     add("fan-cross", "Fan converter cross-member (18mm ply, spans EP sides, rebated)", fans, ply)
     sx0, sx1, sy0, sy1 = t.BA_SHELF_FUSE_SLOT
     add("shelf", "Battery shelf (18mm ply, carries pack 2)", K.cut(K.box(t.BA_X, T18, t.BA_STACK_Z2 - t.BA_SHELF_T, t.BA_PACK_W, t.BA_D, t.BA_SHELF_T),

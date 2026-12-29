@@ -254,7 +254,7 @@ def sheet3():
     v.see(["X-port", *[p.key for p in ports]], fasteners=False, lw=0.6, zorder=6)
     f = t.FAN_A_EXT_FRAME / 2
     v.rect(t.FAN_A_YD - f, t.FAN_A_H - f, 2 * f, 2 * f, fc="none", ec=C_DIM, lw=0.8, ls=(0, (2, 2)), zorder=5)
-    v.text(t.FAN_A_YD - f - 130, t.FAN_A_H + 60, "Fan A louvre\n(ventilation)", fs=6, color=C_DIM)
+    v.text(t.FAN_A_YD - f - 130, t.FAN_A_H + 60, "Fan A louver\n(ventilation)", fs=6, color=C_DIM)
     for y, z0, q, c in ((NEAR_Y, t.IBC_Z0_BOT, "IBC-3\nBROWN", RECYCLE), (NEAR_Y, t.IBC_Z0_TOP, "IBC-1\nBLUE", BLUE), (FAR_Y, t.IBC_Z0_BOT, "IBC-4\nWASTE", "#666666"), (FAR_Y, t.IBC_Z0_TOP, "IBC-2\nBLUE", BLUE)):
         v.text(y + t.IBC_D / 2, z0 + 560, q, fs=7, color=c, bold=True)
     s.title(210, 398, "SEALED END WALL — EXTERIOR VIEW")

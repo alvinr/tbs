@@ -139,8 +139,8 @@ Each rule was also given a part made wrong on purpose, and reported it.
 5. **Done 2026-12-29: second rivet row on the drum's two end brush holders** (decision 116, option A): 15 each through the inner flange, 97525A425 with a washer inside, midway between the
    channel's 16. In the definition, Light Trap Sheets 3, 4 and 7, `parts.py` and the hinged panel report. `light_check.py --region door` is dark at all 8 drum positions.
 6. Read each page's captions and sheet references against the new sheets, then check the whole site with a local build.
-7. **"Louvre" to "louver", one sweep:** the British spelling stands in 162 places in the reports, both sets of scripts, `parts.py` and `costing.py`, sheet labels among them (hinged panel Sheet 1), and in the
-   14 `LOUVRE_*` constants. Change words and names together, inject and redraw, and add the word to `editorial_lint.py`'s spelling gate so it cannot come back.
+7. **Done 2026-12-29: "louver" everywhere** (it stood the British way in 162 places), with the 14 `LOUVER_*` constants, and `editorial_lint.py`'s spelling gate holds it.
+   The part names inside the old SketchUp scripts keep the old spelling, as a change there would alter the generated Ruby; they go with the scripts. `docs/TODO.md` has two lines left.
 
 ### After the merge
 

@@ -200,7 +200,7 @@ The switches are positioned near the electrical panel, accessible from the near 
 An **18mm plywood backing panel** on the interior pinhole-wall face is the mounting surface for every component — cut from the chem-shelf UV-white sheet (sealed, wipeable; [Plywood Cut Sheets](plywood-cut-sheets.md) sheet E), not bought separately. Its bottom edge (and the right side lip) is notched over the Near 4 walkway cantilever's wall plate, so the plate bolts flat to the wall. The DC-distribution terminals (fuse block + busbars) sit in a small **IP65 enclosure** bolted to the plywood (splash/dust seal from the water system); the MPPT, main disconnect, battery, and inverter mount on the plywood outside it. It carries:
 
 - **Solar charger (Victron MPPT)** — on its own forward cross-member, clear of the fuse-stack risers, upright with its terminals underneath. Victron asks for a surface that can't burn, 100mm of free air above and below, and guarded terminals ([manual](https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_100-30__100-50/en/installation.html)), so:
-    - it sits on a 198 × 144mm sheet of 1/8in aluminum, cut from the left-over of Fan B's louvre plate;
+    - it sits on a 198 × 144mm sheet of 1/8in aluminum, cut from the left-over of Fan B's louver plate;
     - the fuse box below it and the fan converters above it each stand 100mm or more away. Keep that space empty;
     - a [WireBox-M](https://www.victronenergy.com/upload/documents/Quick-Install-Guide-MPPT-Wire-Box-M.pdf) covers the terminals. Fix its steel base to the charger before hanging it. The cover hangs 37mm into the space below, which leaves 63mm under it;
     - four #14 × 3/4in screws go through its slots and the sheet into the plywood;

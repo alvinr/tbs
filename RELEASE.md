@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- Corridor rear board: the X4 drain hose passes in a notch open to the edge, like X3's, in place of a hole with 1.1mm of wood at the back face.
 - Hinged panel Sheet 19: the header and tie bolt holes and the wall tabs are drawn at their true size, with the end bolt's 16mm and the tie bolt's 15mm to the plate's edges.
 - **Spray bar arm:** a spring pin holds the arm tube, and the feed hose runs behind the arm straight onto the center tee, so both pass the walkway slit, now 48mm wide. The pool pole slides over the arm tube with a spring clip, and three reusable straps hold the hose to it. The bar's whole travel is in the sweep check. The operating manual gives the pole's lean at both ends.
 - **Shop drawings:** Film plane Sheets F2 and F3 and Hinged panel Sheet 19 now place the last holes that had no dimension.

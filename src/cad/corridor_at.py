@@ -522,7 +522,7 @@ SHIRT_HOLES = [(IBC4_DRAW_YD, X4_WRAP_Z, RPH),    # X4 Waste (P-03) pickup
                (DSW_LINE_YD["P-05"], DSW_PANEL_Z["P-05"], CBH),   # Cct-C line -> S-05
                (DSW_LINE_YD["P-03"], DSW_PANEL_Z["P-03"], CBH),   # Cct-C line -> S-03
                (CTR_Y, 705, CBH)]    # Cct-C pump bus (P-01 elbow tap)
-REAR_CUTS = [(COL_R, YD_NEAR + S + YW_CUT, EXT_DRAIN_3_H - X3_HOLE_R, EXT_DRAIN_3_H + X3_HOLE_R)]   # the X3 hole opened to the board's far edge: a ring of 2.8mm would not hold
+REAR_CUTS = [(COL_R, YD_NEAR + S + YW_CUT, z - r, z + r) for z, r in ((EXT_DRAIN_3_H, X3_HOLE_R), (EXT_DRAIN_4_H, RPH))]   # the X3 and X4 holes opened to the board's far edge: rings of 2.8 and 7.1mm would not hold
 REAR_OUTLINE = [(BACK_X, YD_NEAR + S), (BACK_X + EQT - W7_PLY_CHAMFER, YD_NEAR + S), (BACK_X + EQT, YD_NEAR + S + W7_PLY_CHAMFER),
                 (BACK_X + EQT, YD_NEAR + S + YW_CUT - W7_PLY_CHAMFER), (BACK_X + EQT - W7_PLY_CHAMFER, YD_NEAR + S + YW_CUT), (BACK_X, YD_NEAR + S + YW_CUT)]   # both back edges chamfered over the W7 bracket fillets
 REAR_HOLES = [(DV01_WASTE_YD, MOUTH_WASTE_Z, RPH),      # DV-01 -> IBC-4 merge

@@ -29,8 +29,9 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   down in wind. The choices, wind loads and parts are in `docs/build123d-decisions.md`, section 104; error E85 stays open with it.
 - [ ] **At the merge:** point the container, tote and receipt measuring lists in `docs/TODO.md` at `docs/build-checkpoints.md`, which replaces them.
 - [ ] **Answer the rest of the decisions** in `docs/build123d-decisions.md`, then fix its list of errors in today's drawings and models on `tidy-up`.
-- [ ] **Fan holes at the merge** (decision 32): `tidy-up` has the fix, uncommitted until its SketchUp re-send. Point `FAN_SCREW` in
-  `src/cad/vent_def.py` at its new `FAN_HOLES` constant; `FAN_HOLE_SP_V` is gone there.
+- [x] **Fan holes at the merge** (decision 32): `src/cad/vent_def.py` reads the shared `FAN_HOLES` (`4da61e7f4`).
+- [ ] **Copyright year** (owner, 2026-12-29): visible credits read "© 2026-2027". Done: the 3D viewer, the site footer, the licensing page and the README. Still to do when
+  all sheets are redrawn into `docs/assets`: `tbs_title_block.py`, then the brochure (`generate_brochure.py`, `generate_proposal_images.py`). File headers stay as they are.
 - [ ] **Own viewer at the merge** (decision 46): pack all 11 models with `viewer.py --site` from the merged tree, swap each Sketchfab embed for the
   viewer embed as `hinged-panel-report.md` does, then check every page with a local build.
 - [ ] **`bd_warehouse` behind our fastener layer** (decision 1): starts when a release accepts build123d 0.15. The layer stays the interface; its

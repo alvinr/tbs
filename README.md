@@ -255,5 +255,5 @@ The full checklist is in `CLAUDE.md`.
 
 ---
 
-*© 2026 Alvin Richards — released under the [GNU AGPLv3](docs/licensing.md). Live site:
+*© 2026-2027 Alvin Richards — released under the [GNU AGPLv3](docs/licensing.md). Live site:
 <https://thebigshoebox.org/>*

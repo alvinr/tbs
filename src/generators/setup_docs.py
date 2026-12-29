@@ -410,7 +410,7 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/alvinr/tbs
 
-copyright: "© 2026 Alvin Richards — Released under <a href=\\"../licensing/\\">GNU AGPLv3</a>"
+copyright: "© 2026-2027 Alvin Richards — Released under <a href=\\"../licensing/\\">GNU AGPLv3</a>"
 """
 
 INDEX_MD = """\
@@ -502,7 +502,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Daily Consumption](daily-consumption-report.md) | One day of printing: power by month (solar/battery balance) and the clean-water and waste limits that bound a deployment |
 | [Ventilation & Cooling](ventilation-report.md) | Fan system, evaporative cooler, light-safe baffle ducts, shade canopy, and operating modes |
 | [Master Shopping List](master-shopping-list.md) | All components consolidated by build area — electrical, water, chemistry, light trap, cooling |
-| [License](licensing.md) | GNU AGPLv3 — © 2026 Alvin Richards |
+| [License](licensing.md) | GNU AGPLv3 — © 2026-2027 Alvin Richards |
 | [Light Trap Selection](light-trap-selection.md) | Revolving light trap requirements and the commercial-vs-custom comparison |
 | [Engineering Diagrams](engineering-diagrams.md) | All TBS-001 construction drawings — assembly overview, fabrication, subsystems |
 | [Film Plane Distortion](distortion-renders.md) | How tilt and swing change the image: projection geometry and ray-traced renders |

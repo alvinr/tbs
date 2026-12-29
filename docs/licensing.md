@@ -4,7 +4,7 @@
 
 ## The Big Shoebox Project — TBS-001
 
-**Copyright © 2026 Alvin Richards.**
+**Copyright © 2026-2027 Alvin Richards.**
 
 This project is released as open-source software under the **[GNU Affero General Public License, Version 3](https://www.gnu.org/licenses/agpl-3.0.html)** (GNU AGPLv3).
 

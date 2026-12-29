@@ -161,7 +161,9 @@ def sheet6():
     well = t.PROC_TRAY_SHEET_T
     v.rect(near + 2, well * EXAG, t.PROC_TRAY_SUMP_D - 4, t.PROC_TRAY_WELL_DEPTH * EXAG, fc=WATER, ec="none", zorder=3)
     c = dict(fs=6.8, **BOX)
-    v.lead(near + 50, (well + 3) * EXAG, X(190), Z(56), f"pickup WELL at the gutter low point — pressed {fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below the gutter,\nbottom rests ON the container floor (Z0)", color="#1E7A55", relpos=(0, 0.3), **c)
+    edge = near + t.PROC_TRAY_GUTTER_W
+    v.lead(edge, tray_sheet_z(xd, edge + 1e-6) * EXAG * 0.7, X(250), Z(36), f"ONE FOLDED SHEET: the floor turns down {fmt_mm(round(tray_sheet_z(xd, edge + 1e-6) - well, 1))} into the well\n({fmt_mm(t.PROC_TRAY_GUTTER_OFFSET)} gutter offset + {fmt_mm(t.PROC_TRAY_WELL_DEPTH)} well). No lip and no open edge", relpos=(0, 0.5), **c)
+    v.lead(near + 50, (well + 3) * EXAG, X(110), Z(49), f"pickup WELL at the gutter low point — pressed {fmt_mm(t.PROC_TRAY_WELL_DEPTH)} below the gutter,\nbottom rests ON the container floor (Z0)", color="#1E7A55", relpos=(0.05, 0), **c)
     v.lead(1000, (tray_sheet_z(xd, 1000) / 2) * EXAG, X(900), Z(56), f"tapered HDPE shim ramp (carries the pan):\n{t.PROC_TRAY_SHIM_N} strips {fmt_mm(t.PROC_TRAY_SHIM_W)} wide; the nearest is cut here", color=C_DIM, relpos=(0.3, 0), **c)
     v.lead(1900, tray_sheet_z(xd, 1900) * EXAG, X(1650), Z(66), f"304-SS pan floor plane rises\nZ{fmt_num(t.PROC_TRAY_FLOOR_Z_LOW)} (near rim) → Z{fmt_num(tray_floor_z(xd, far))} (far)", color=TRAY_INK, relpos=(0.6, 0), **c)
     for y, side in ((near, -1), (far, 1)):

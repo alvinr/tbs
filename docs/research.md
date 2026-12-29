@@ -32,8 +32,8 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [x] **Fan holes at the merge** (decision 32): `src/cad/vent_def.py` reads the shared `FAN_HOLES` (`4da61e7f4`).
 - [ ] **Copyright year** (owner, 2026-12-29): visible credits read "© 2026-2027". Done: the 3D viewer, the site footer, the licensing page and the README. Still to do when
   all sheets are redrawn into `docs/assets`: `tbs_title_block.py`, then the brochure (`generate_brochure.py`, `generate_proposal_images.py`). File headers stay as they are.
-- [ ] **Own viewer at the merge** (decision 46): pack all 11 models with `viewer.py --site` from the merged tree, swap each Sketchfab embed for the
-  viewer embed as `hinged-panel-report.md` does, then check every page with a local build.
+- [x] **Own viewer** (decision 46), 2026-12-29: all 11 models are packed in `docs/models3d/`, and the 11 pages that held a Sketchfab embed open them, checked in a local
+  build. After the merge run `lint.py --verify-web`; rebuild any model it names with `viewer.py <model> --site`.
 - [ ] **`bd_warehouse` behind our fastener layer** (decision 1): starts when a release accepts build123d 0.15. The layer stays the interface; its
   parts are replaced one by one.
 - [ ] **After the merge:** move the bought parts and pipes from the 3D scripts to definitions, and the `src/cad` fastener catalog into the constants.
@@ -62,7 +62,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - The light-trap model's steel scene means to hide the corner skins, but its name test looks for "corner" and the parts are "Corner skin".
     The web model hides them; the SketchUp generator still shows them.
 - [ ] **Web models need a build environment.** `docs/models3d/*.bin` is built with build123d, which is not in the shared `.venv`.
-  `lint.py` warns when one falls behind the definitions or the constants it is built from, so whoever changes the light trap has to rebuild it with `viewer.py lighttrap --site`.
+  `lint.py` warns when one falls behind the definitions or the constants it is built from, so whoever changes a part has to rebuild its models with `viewer.py <model> --site`. `lint.py --verify-web` runs the same check alone, and a deploy stops on it.
 - [x] Light-trap Sheet 1 drew three walls that are not on its section plane: redrawn on `tidy-up` in `dba27b29a` as a true section. The same
   commit cuts a 48mm gap in each rolled rim angle at the pull-handle stile. When `main` is next merged in, rebuild
   `docs/models3d/lighttrap.bin` and compare the drum trial's derived section with the new sheet.
@@ -108,8 +108,8 @@ Each rule was also given a part made wrong on purpose, and reported it.
 
 | Today | What it does | Replaced by |
 |---|---|---|
-| 11 Sketchfab embeds, one in each of 11 pages (`project-summary`, `engineering-diagrams` and nine reports) | 3D on the site | `docs/models3d/`: `viewer.html`, `viewer.js` and one `.bin` a model. The hinged-panel report already uses it |
-| `strip_embeds()` in `generate_brochure.py`; `publish.sh` lines 58–64 and 642–646 | Drop embeds from the PDF; check the `.rb` before a deploy | The same, for the viewer's embed and the `.bin` files |
+| 11 Sketchfab embeds, one in each of 11 pages (`project-summary`, `engineering-diagrams` and nine reports) | 3D on the site | Done 2026-12-29: `docs/models3d/`, with `viewer.html`, `viewer.js` and one `.bin` a model |
+| `strip_embeds()` in `generate_brochure.py`; the two publish gates in `publish.sh` | Drop embeds from the PDF; check the models before a deploy | Done for the viewer's embed and the `.bin` files (`lint.py --verify-web`). The older gate, `lint.py --verify-all`, still compares the SketchUp models and stops a deploy while any `.skp` is out of date |
 | `dependencies.yml` `models:` (`uid`, `embed_files`, `source_hash`), `manifest.py`, `deps.py` | Sketchfab address, pages and a hash that shows a `.skp` is out of date | The same list with the `.bin` as the output and the hash taken from the definition; no `uid` |
 | `lint.py`: send guard, interference-report gate, aggregate and one-owner checks, `part_views:` | Stop drift between Ruby, `.skp` and sheets | Most go: one definition feeds both. Keep the clash report, now from the solids |
 | `src/requirements.txt` | Shared environment | Add `src/cad/requirements.txt` to it |
@@ -242,7 +242,7 @@ minute on 4 processes. With two blocks added (`--control`), it reports the one s
 
 ### Publishing the 3D models on the site (2026-12-24)
 
-`viewer.py` writes a `web/` folder that a report page embeds with an iframe, as it does Sketchfab today:
+`viewer.py` writes a `web/` folder that a report page embeds with an iframe:
 `<iframe src="viewer.html?m=lighttrap&scene=Labeled&embed">`. It has scenes, labels, tags, part names on click, a section cut, and a
 button and slider for each motion. The files are static, so no server process is
 needed beyond the site's own hosting. Tested in a local MkDocs build at desktop and phone width; not on GitHub Pages.

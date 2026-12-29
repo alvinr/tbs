@@ -65,6 +65,15 @@ if [[ "$MODE" == "deploy" ]]; then
     fi
 fi
 
+# ── Publish gate: the 3D models on the site are current, and every page's viewer opens one that exists. Reads the
+#    hashes packed in docs/models3d/*.bin, so it needs neither SketchUp nor build123d. ──
+if ! python3 "$SCRIPT_DIR/src/generators/lint.py" --verify-web; then
+    if [[ "$MODE" == "deploy" ]]; then
+        error "3D models out of date (above) — rebuild with src/cad/viewer.py <model> --site and commit, then re-run."
+    fi
+    warn "3D models out of date (above) — a deploy would stop here."
+fi
+
 # ── Sync markdown files ───────────────────────────────────────────────────────
 info "Syncing markdown files to published/..."
 
@@ -640,9 +649,6 @@ if [[ "$MODE" != "local" ]]; then
     fi
 fi
 
-# Note: the 3D-model -> Sketchfab push lives in the model workflow, not here.
-# It needs SketchUp open (to export .dae) and must rewrite the embed UID *before*
-# the site builds, so run it as part of updating the model:
-#   python3 src/models/generate_sketchup_model.py --save --send   (then File>Save in SketchUp)
-#   python3 src/models/push_sketchfab.py overview
-# then `bash scripts/publish.sh` deploys the updated embed (project-summary.md).
+# Note: the 3D models on the pages are docs/models3d/*.bin, built from src/cad with
+#   python src/cad/viewer.py <model> --out DIR --bundle three-bundle.js --site   (needs build123d; docs/research.md, Run it)
+# and committed. This script only checks and copies them.

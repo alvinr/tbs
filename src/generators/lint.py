@@ -478,22 +478,38 @@ def warn_deps_valid() -> tuple[bool, list[str]]:
 
 
 def warn_web_models() -> tuple[bool, list[str]]:
-    """Each docs/models3d/<name>.bin was built from the src/cad definitions and the constants as they are now."""
+    """Each docs/models3d/<name>.bin was built from the src/cad definitions and the constants as they are now, and every page's
+    viewer opens a model and a scene that exist."""
     import glob
     import gzip
     import hashlib
     import json
     import struct
-    issues, n = [], 0
+    from urllib.parse import unquote
+    issues, n, scenes = [], 0, {}
     for p in sorted(glob.glob(os.path.join(ROOT, "docs", "models3d", "*.bin"))):
         n += 1
         name = os.path.splitext(os.path.basename(p))[0]
         d = gzip.open(p).read()
         head = json.loads(d[4:4 + struct.unpack("<I", d[:4])[0]])
+        scenes[name] = set(head["scenes"])
         now = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else None
         for f in [f for f, was in head.get("defs", {}).items() if now(os.path.join(ROOT, "src", f)) != was]:
             issues.append(f"docs/models3d/{name}.bin was built before src/{f} changed — rebuild: cad/viewer.py {name} --site (run commands in docs/research.md)")
-    return (not issues), (issues or [f"{n} web model(s) match their definitions"])
+    shown = set()
+    for p in (os.path.join(ROOT, "docs", rel) for rel in _published_docs()):
+        for m in re.finditer(r'<iframe[^>]*src="([^"]*)"', open(p, encoding="utf-8").read()):
+            got, page = re.search(r"models3d/viewer\.html\?m=([\w-]+)(?:&amp;scene=([^&\"]+))?", m[1]), os.path.relpath(p, ROOT)
+            if not got:
+                issues.append(f"{page}: embeds {m[1][:60]}, not the project's own viewer")
+            elif got[1] not in scenes:
+                issues.append(f"{page}: its 3D model docs/models3d/{got[1]}.bin does not exist")
+            elif got[2] and unquote(got[2]) not in scenes[got[1]]:
+                issues.append(f"{page}: 3D model {got[1]} has no scene {unquote(got[2])!r}")
+            else:
+                shown.add(got[1])
+    issues += [f"docs/models3d/{name}.bin is on no page" for name in sorted(set(scenes) - shown)]
+    return (not issues), (issues or [f"{n} web model(s) match their definitions, each on a page"])
 
 
 def _changed_constants(staged) -> set:
@@ -2313,6 +2329,10 @@ def main() -> int:
         return _ratchet_baseline_cmd(sys.argv[i + 1:])
     if "--verify-all" in sys.argv:
         return _verify_all_report("--diagrams" in sys.argv)
+    if "--verify-web" in sys.argv:
+        ok, lines = warn_web_models()
+        print("\n".join(lines))
+        return 0 if ok else 1
     print("TBS-001 drift linter — GATES (block on failure):")
     gate_fail = _run(GATES)
     print("\nTBS-001 drift linter — WARNINGS (advisory):")

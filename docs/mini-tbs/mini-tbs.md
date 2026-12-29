@@ -7,14 +7,12 @@
 A classroom-ready design for teaching **pinhole photography** — its process and its craft — to students from elementary school through college. TBS-002 is the hands-on companion to [The Big Shoebox Project](../index.md) (TBS-001): the same optics, the same cyanotype chemistry, the same light-to-image process, scaled from a 20-foot shipping container down to two cardboard moving boxes. In one class period plus a sunny afternoon, a class builds a working camera and every student takes home a real photograph — a deep Prussian-blue cyanotype print on watercolor paper, about 10 × 14 inches. No darkroom, no enlarger, no film.
 
 <!-- brochure:skip -->
-**Interactive 3D model** — the two ghosted cardboard boxes joined with grey tape, the pinhole and its light cone, and three clickable parts: the **shutter** (lifts to expose), the **film-plane panel** (folds down to coat / up to expose), and the **prep-box top flaps** (open to remove the print). Drag to orbit, scroll to zoom.
+**Interactive 3D model** — the two ghosted cardboard boxes joined with grey tape, the pinhole and its light cone, and three parts that move with the buttons beside the model or a double-click: the **shutter** (lifts to expose), the **film-plane panel** (folds down to coat / up to expose), and the **prep-box top flaps** (open to remove the print). Drag to orbit, scroll to zoom.
 
-<div class="sketchfab-embed-wrapper">
-  <div style="position:relative;width:100%;padding-bottom:56.25%;">
-    <iframe title="TBS-002 Mini-TBS Classroom Camera" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/4dc2aa302f884cb192da7c57725d4bf2/embed" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
-  </div>
-  <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;"><a href="https://sketchfab.com/3d-models/tbs-002-4dc2aa302f884cb192da7c57725d4bf2?utm_medium=embed&utm_campaign=share-popup&utm_content=4dc2aa302f884cb192da7c57725d4bf2" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">TBS-002</a> by <a href="https://sketchfab.com/alvin91403?utm_medium=embed&utm_campaign=share-popup&utm_content=4dc2aa302f884cb192da7c57725d4bf2" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">alvin91403</a> on <a href="https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=4dc2aa302f884cb192da7c57725d4bf2" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a></p>
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-002 classroom camera, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../../models3d/viewer.html?m=mini-tbs&amp;scene=Assembled&amp;embed"></iframe>
 </div>
+<p style="font-size:13px;margin:5px"><a href="../../models3d/viewer.html?m=mini-tbs&amp;scene=Assembled" target="_blank">Open the model full screen</a></p>
 <!-- brochure:endskip -->
 
 ![TBS-002 design — two-box camera with a hinged film-plane panel cut from the box wall, plan view, and pinhole face](../assets/mini-tbs-sheet1.png)

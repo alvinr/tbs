@@ -98,6 +98,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **The 3D models on the site are the project's own.** The 11 pages that showed a Sketchfab model now open the same model in the viewer in `docs/models3d/`, on the same scene, with a full-screen link; moving parts have a button and a slider. The brochure leaves the new frames out. `lint.py --verify-web` checks that every model matches its definitions and that every page opens a model and a scene that exist; `publish.sh` runs it and stops a deploy on a fault.
 - **Old drawing scripts trimmed:** the electrical, film plane, IBC frame, plywood and water scripts keep only the seven sheets with no part geometry, 9,200 lines fewer. Electrical Sheets 1 and 7 now count 14 sheets in the set.
 - **Checks follow the new drawing scripts:** the map of scripts and sheets names `src/cad` for the sheets drawn from the part definitions, `lint.py --cascade` follows a constant into them, and the redraw at a release skips the old scripts they replace.
 - **Container pictures and 3D share one pose:** the spray bar stands on the tray's slope and the bath fills the tray down to its floor in both. **Shore charger:** the black lead's last bend beside the 5026 block is eased from 7.3mm to 7.5mm radius, its least; it runs 1mm nearer the cargo doors there. No part or price changed.

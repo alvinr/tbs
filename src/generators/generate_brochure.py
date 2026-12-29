@@ -493,11 +493,12 @@ def figure_info(html):
 
 
 def strip_embeds(html):
-    """Remove interactive 3D-model (Sketchfab) embeds — they can't render in a
-    static PDF, and their iframe `src=".../embed"` otherwise trips the image
-    resolver ('[warn] image not found: embed'). Drops the whole embed wrapper,
+    """Remove interactive 3D-model embeds (docs/models3d/viewer.html) — they can't render in a
+    static PDF. Drops the frame round the viewer with its 'Open the model full screen' line,
     any stray iframes, and the 'Interactive 3D model — …' lead-in line."""
-    html = re.sub(r'<div class="sketchfab-embed-wrapper">.*?Sketchfab</a></p>\s*</div>',
+    html = re.sub(r'<div[^>]*>\s*<iframe[^>]*models3d/viewer\.html[^>]*>\s*</iframe>\s*</div>',
+                  "", html, flags=re.DOTALL | re.IGNORECASE)
+    html = re.sub(r'<p[^>]*>\s*<a[^>]*models3d/viewer\.html[^>]*>[^<]*</a>\s*</p>',
                   "", html, flags=re.DOTALL | re.IGNORECASE)
     html = re.sub(r'<iframe\b.*?</iframe>', "", html,
                   flags=re.DOTALL | re.IGNORECASE)

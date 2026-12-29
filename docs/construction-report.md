@@ -170,21 +170,19 @@ as the Overview 3D model, staged by install order:
 
 - **One scene per built phase** (Phases 1, 3, 4, 5) — the model shown at the end of that phase. Phase 2
   (re-measure) adds no geometry, so it has no scene; its state is the Phase-1 scene (what you measure).
-- **Click-to-build within a scene** — a Dynamic Component reveals each step's geometry in
-  order on click, so the assembly can be watched building up and the sequence checked for
+- **Click-to-build within a scene** — **Next step** adds each step's parts in
+  install order, so the assembly can be watched building up and the sequence checked for
   trapped work / access conflicts before the real build.
 
-With the Interact tool, each phase scene opens showing only its first step; each click reveals the
+Each phase scene opens showing only its first step; **Next step** or the slider brings in the
 next in install order (drag to orbit, scroll to zoom). Model-generation internals are documented in
 [component-dependency-map.md](component-dependency-map.md) §3.1 (the `construction` model row).
 
 <!-- brochure:skip -->
-<div class="sketchfab-embed-wrapper">
-  <div style="position:relative;width:100%;padding-bottom:56.25%;">
-    <iframe title="TBS-001 Construction Sequence" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/dcc54fb3d02e46c3ab070dd49adc5d1e/embed" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
-  </div>
-  <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;"><a href="https://sketchfab.com/3d-models/tbs-001-construction-sequence-dcc54fb3d02e46c3ab070dd49adc5d1e?utm_medium=embed&utm_campaign=share-popup&utm_content=dcc54fb3d02e46c3ab070dd49adc5d1e" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">TBS-001 Construction Sequence</a> by <a href="https://sketchfab.com/alvin91403?utm_medium=embed&utm_campaign=share-popup&utm_content=dcc54fb3d02e46c3ab070dd49adc5d1e" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">alvin91403</a> on <a href="https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=dcc54fb3d02e46c3ab070dd49adc5d1e" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a></p>
+<div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
+  <iframe title="TBS-001 build sequence, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=construction&amp;scene=Phase%205%20%E2%80%94%20Photo%20System&amp;embed"></iframe>
 </div>
+<p style="font-size:13px;margin:5px"><a href="../models3d/viewer.html?m=construction&amp;scene=Phase%205%20%E2%80%94%20Photo%20System" target="_blank">Open the model full screen</a></p>
 <!-- brochure:endskip -->
 
 

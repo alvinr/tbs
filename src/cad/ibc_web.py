@@ -15,7 +15,8 @@ from part import Part
 from water_labels import LABEL_POINTS
 from webmodel import Model, pick
 
-TAGS = ["Context", "IBC Tanks", "IBC Frame", "Plumbing & Panel", "Walkway Cantilever", "Labels"]
+TAGS = ["Context", "IBC Tanks", "IBC Frame", "Plumbing & Panel", "Walkway Cantilever", "Tote Straps", "Labels"]
+STRAPS = r"strap-|dr-|w4e-|End-wall"                          # the straps and the end-wall rings they hook to
 X0 = 4300                                                     # the floor and the far wall are shown from here to the sealed end
 SHELL = "#EFEDE4"
 
@@ -32,7 +33,11 @@ def model():
     m.add("Pinhole Wall (ghost)", "Context", [wall("near", "Side Wall near (context)", 0, -T, 0, L, T, H, alpha=0.16)])
     m.add("IBC Tanks", "IBC Tanks", TOTE.totes(alpha=0.25))
     for comp in ("Corridor Frame (deep box)", "IBC Tote Restraint"):
-        m.add(comp, "IBC Frame", *part_of(comp), RHO)
+        P, J = part_of(comp)
+        for tag, held in (("IBC Frame", False), ("Tote Straps", True)):
+            p, j = [q for q in P if bool(re.match(STRAPS, q.key)) == held], [q for q in J if bool(re.match(STRAPS, q.name)) == held]
+            if p or j:
+                m.add(comp, tag, p, j, RHO)
     for comp in (*WATER, "Wall backing (ply)"):
         m.add(comp, "Plumbing & Panel", *part_of(comp), RHO)
     m.add("Right Walkway Support", "Walkway Cantilever", *pick(*W.build(corner=False), r"rb-|rc-|arm-|cj-|w8-|es-\w+-right", "Beam lock screw, cleat"), RHO, {W.REINF: "#B0B0B8"})
@@ -41,7 +46,7 @@ def model():
     at, d = [(a + b) / 2 for a, b in zip(lo, hi)], (0.5, 0.72, 0.45)
     far = 1.45 * sum((b - a) ** 2 for a, b in zip(lo, hi)) ** 0.5 / sum(q * q for q in d) ** 0.5
     eye = [c + far * q for c, q in zip(at, d)]
-    for name, on in (("Overview", TAGS[:-1]), ("IBC Tanks", ["Context", "IBC Tanks"]), ("IBC Frame", ["Context", "IBC Frame", "Walkway Cantilever"]), ("Plumbing & Panel", ["Context", "Plumbing & Panel"]), ("Labeled", TAGS)):
+    for name, on in (("Overview", TAGS[:-1]), ("IBC Frame", ["Context", "IBC Frame", "Walkway Cantilever"]), ("Plumbing & Panel", ["Context", "Plumbing & Panel"]), ("Labeled", TAGS)):
         m.scene(name, on, eye, at, 38)
     m.label((t.RWK_X_L + t.RWK_BEARER_W / 2, 400, t.RWK_ARM_TOP), "RIGHT-WALKWAY SUPPORT\n(2 cantilever arms off the IBC\ncorridor uprights + inner/outer\nbeams the ribbon pipes cross)", (-350, -900, 700), "Labels")
     tote_labels(m)

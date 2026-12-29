@@ -9,13 +9,13 @@ from tbs_constants import (DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE
                            LT_BEAM_NOTCH_DEG, LT_BEAM_NOTCH_GAP, LT_BEAM_NOTCH_SEAL_COMP_CUT, LT_BEAM_NOTCH_W, LT_BRG_BORE, LT_BRG_CHAMFER_R, LT_BRG_OD,
                            LT_BRG_PLATE_BORE_UP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BRG_PLATE_WELD_L, LT_BRG_W, LT_CAGE_BOT, LT_CAGE_TOP, LT_CAP_BOT_T,
                            LT_CAP_OD, LT_CAP_TOP_T, LT_CLIP_STACK, LT_COLLAR_BOLT_ENGAGE, LT_COLLAR_BOLT_L, LT_COLLAR_OD, LT_DRUM_CHAN_COPE, LT_DRUM_CHAN_LEG,
-                           LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_END, LT_DRUM_CHAN_RIVET_PITCH, LT_DRUM_CHAN_T, LT_DRUM_CHAN_W, LT_DRUM_FILL_L, LT_DRUM_HEIGHT,
+                           LT_DRUM_CHAN_N, LT_DRUM_CHAN_R_OUT, LT_DRUM_CHAN_RIVET_END, LT_DRUM_CHAN_RIVET_PITCH, LT_DRUM_CHAN_T, LT_DRUM_CHAN_W, LT_DRUM_FILL_L, LT_DRUM_HEIGHT,
                            LT_DRUM_OR, LT_DRUM_T, LT_DRUM_Z_BOT, LT_END_SEAL_R, LT_END_SEAL_STRIPS, LT_END_SEAL_T, LT_END_SEAL_W, LT_FRAME_MOUNT_BOLT_BOT,
                            LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_WELD, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_T, LT_HANDLE_STILE_W,
                            LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_HBAR_END_BOLT, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_STACK, LT_HEADER_H,
                            LT_HOLDER_END_RIVET_N, LT_HOLDER_RIVET_STEP, LT_HOLDER_WASHER_T, LT_HOUSING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_LEG,
                            LT_HOUSING_RING_N, LT_HOUSING_RING_R, LT_HOUSING_RING_T, LT_HOUSING_RING_WELD, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N,
-                           LT_HOUSING_RIVET_PITCH, LT_HOUSING_T, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_HUB_RUN_GAP, LT_LAP_H, LT_LSTUB_BOLT_N, LT_LSTUB_LIG,
+                           LT_HOUSING_T, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_HUB_RUN_GAP, LT_LAP_H, LT_LSTUB_BOLT_N, LT_LSTUB_LIG,
                            LT_LSTUB_PCD, LT_LSTUB_SPIGOT_D, LT_LSTUB_SPIGOT_L, LT_OPENING_DEG, LT_PANEL_INSET, LT_RETAINER_CLR, LT_RETAINER_OD,
                            LT_RETAINER_SCREW_L, LT_RETAINER_T, LT_RETAINER_TAP_D, LT_RETAINER_TAP_DRILL, LT_RIM_LEG, LT_RIM_SEG_DEG, LT_RIM_STILE_CLR,
                            LT_RIM_STILE_GAP, LT_RIM_T, LT_RING_BOLT_PCD, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_N, LT_RIVET_PITCH, LT_RUN_GAP, LT_SEAT_BOLT_CLR_D,
@@ -39,6 +39,7 @@ RIM_R, RHS, R = LT_CAP_OD / 2, LT_FRAME_RHS, LT_HOUSING_R
 # developed blanks, cut to whole mm (Sheets 2 and 3)
 PANEL_DEG = 180 - LT_OPENING_DEG
 PW, BW = (round(math.radians(a) * R - 2 * LT_PANEL_INSET) for a in (PANEL_DEG, LT_OPENING_DEG))
+RING_PITCH = fmt_mm(round(math.radians(PANEL_DEG) * R / LT_HOUSING_RIVETS_PER_ARC, 1))   # skin → rivet ring, along the arc
 EXT_BOT, EXT_TOP, FULL_H = LT_HOUSING_Z_BOT - LT_CAGE_BOT, LT_CAGE_TOP - LT_HOUSING_Z_TOP, LT_CAGE_TOP - LT_CAGE_BOT
 SILL_H, HEADER_H, ntw = LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_W
 W_SHELL, SHELL_H = round(math.radians(LT_SHELL_ARC) * LT_DRUM_OR), LT_DRUM_HEIGHT
@@ -203,7 +204,7 @@ def sheet13():
         f"2. Rivet-ring arc is measured on the heel (R{fmt_num(LT_HOUSING_RING_R)}); roll long and trim each segment to {LT_HOUSING_RING_ARC:.1f}° — "
         f"the ring ends stop {fmt_mm(LT_HOUSING_RING_END_CLR)} clear of the H-mullion flanges (Sheet 9).",
         "3. H-mullions, ties and L-clips (Sheet 14): drill the M8 end bolts and the 1/8in rivet lines at assembly, matched to "
-        f"the arc panels (rivet pitch {LT_HOUSING_RIVET_PITCH}mm nominal along each arc, Sheet 9).",
+        f"the arc panels (rivet pitch {RING_PITCH} along each arc, Sheets 2 + 9).",
         "4. HDPE skins and the drum shell are cut from Sheets 2 and 3; the caps and stubs are machined to Sheet 6.",
     ]
 
@@ -213,5 +214,5 @@ def sheet14():
         "MULLION TIES · L-CLIPS · CHANNEL · FILLER",
         f"7. Ties: cut {LT_TIE_N} from one 8 ft stick with the {LT_TIE_N} clips; miter one end {LT_OPENING_DEG // 2}° off square. Clamp each tie to its rail {fmt_mm(LT_TIE_MITER_CLR)} off the mullion and drill the rail through it.",
         "8. Clips: drill the M8 hole, clamp the clip to the mullion under (top end: over) the tie, then drill the mullion and the panel or band through its two rivet holes.",
-        f"9. Channel, {fmt_mm(LT_DRUM_HEIGHT)}: saw the inner leg off flush with the shell bore for {fmt_mm(LT_DRUM_CHAN_COPE)} at both ends; the outer leg and the web stay full length. Filler strip: {fmt_mm(round(LT_DRUM_FILL_L, 1))}, between the two cuts. Match-drill both from the shell (Sheet 3): the sizes here are where the holes should fall.",
+        f"9. Channel, {fmt_mm(LT_DRUM_HEIGHT)}: saw the inner leg off flush with the shell bore for {fmt_mm(LT_DRUM_CHAN_COPE)} at both ends; the outer leg and the {fmt_mm(round(LT_DRUM_CHAN_R_OUT - LT_DRUM_OR + LT_DRUM_T, 1))} of web beside it stay full length. Filler strip: {fmt_mm(round(LT_DRUM_FILL_L, 1))}, between the two cuts. Match-drill both from the shell (Sheet 3): the sizes here are where the holes should fall.",
     ]

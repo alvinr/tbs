@@ -301,7 +301,7 @@ def sheet9(parts, js):
     v.lead(352, B1 + 1.5, 66, 398, f"TOP AXLE BEAM\n{fmt_tube(t.LT_AXLE_BEAM_W, t.LT_AXLE_BEAM_H, t.LT_AXLE_BEAM_T)}\nSHS (Sheet 8) — runs radially\nthrough the skin notch (EPDM\nlight-seal, note 2)", ha="right")
     v.lead(HB - L + 4, B1 - T, 66, 330, f"RIVET RING\n{fmt_in(L)}×{fmt_in(L)}×{fmt_in(T)} A36\nangle, rolled LEG-IN,\nheel R{fmt_num(t.LT_HOUSING_RING_R)}", ha="right")
     v.lead(HB - L - 1.2, B1 - 1, 66, 354, f"{fmt_mm(W)} FILLET flat leg →\nbeam, both beam sides + toe", ha="right", color=WELD)
-    v.lead(HR + 1, zr, 262, 318, f"{fmt_in(t.LT_RIVET_D)} SS BLIND RIVET 97525A435\n@ ~{fmt_mm(t.LT_HOUSING_RIVET_PITCH)} thru skin + ring leg\n(grip {r1(ring.grip)}) · set from outside\n(turned {fmt_num(round(100 / t.LT_HOUSING_RIVETS_PER_ARC / 2, 1))}° into this cut)")
+    v.lead(HR + 1, zr, 262, 318, f"{fmt_in(t.LT_RIVET_D)} SS BLIND RIVET 97525A435\n@ {N.RING_PITCH} thru skin + ring leg\n(grip {r1(ring.grip)}) · set from outside\n(turned {fmt_num(round(100 / t.LT_HOUSING_RIVETS_PER_ARC / 2, 1))}° into this cut)")
     v.lead(HR, B1 - 34, 262, 284, f"FIXED HOUSING SKIN {fmt_mm(t.LT_HOUSING_T)} (3/16in) UV-HDPE —\nnotched here; beside the notch it runs on up\nto the beam top face (Sheet 2)")
     s.text(155, 236, f"(bottom end mirrored: the ring sits ON the bottom beam, rivet row {r1(t.LT_HOUSING_RIVET_Z_BOT - B0)} above it)", fs=6.2, color=C_DIM, ha="center")
     s.scale_bar(12, 256, 20, 2.5, "20 mm  (SECTION 5:2)")
@@ -337,7 +337,7 @@ def sheet9(parts, js):
     rr = HB - L / 2
     p.lead(rr * math.cos(e), rr * math.sin(e), 366, 258, f"RIVET RING — {t.LT_HOUSING_RING_N} segments × {t.LT_HOUSING_RING_ARC:.1f}°\n(ends {fmt_mm(t.LT_HOUSING_RING_END_CLR)} clear of the H-mullion flange)", ha="right")
     p.lead(t.LT_AXLE_BEAM_W / 2, 410, 484, 258, "AXLE BEAM\n(ring welded under it)")
-    s.text(447, 104, f"RIVET PATTERN — {t.LT_HOUSING_RIVET_N}× {fmt_in(t.LT_RIVET_D)} per edge @ ~{fmt_mm(t.LT_HOUSING_RIVET_PITCH)}\n(top + bottom · {2 * t.LT_HOUSING_RIVET_N} rivets total)", ha="center", fs=6.8)
+    s.text(447, 104, f"RIVET PATTERN — {t.LT_HOUSING_RIVET_N}× {fmt_in(t.LT_RIVET_D)} per edge @ {N.RING_PITCH}\n(top + bottom · {2 * t.LT_HOUSING_RIVET_N} rivets total)", ha="center", fs=6.8)
     s.notes(N.sheet9())
     return s
 

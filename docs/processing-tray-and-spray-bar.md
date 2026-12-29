@@ -196,7 +196,7 @@ manifold with their slots down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->
 
 - Carriage top must clear walkway grating underside — no contact during travel
 - Wheels must fit within the 50mm tray rim height, rolling on the tray floor beneath walkways
-- Single-operator use — push/pull from the near walkway via telescoping pole through a 30mm slit
+- Single-operator use — push/pull from the near walkway via telescoping pole through a <!-- BEGIN fact:spray_bar_slit_w_mm -->48<!-- END fact:spray_bar_slit_w_mm -->mm slit
 - Must travel 2,200mm (tray depth, near rim to far rim)
 - Tray rim walls provide lateral guidance — no separate guide rails required
 - Must accommodate a flexible water connection that follows the bar as it moves
@@ -209,8 +209,7 @@ manifold with their slots down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->
 | Side spray manifold | 3/4" LDPE irrigation poly pipe, DripDepot 3552 (OD <!-- BEGIN fact:spray_manifold_od_mm -->23.9<!-- END fact:spray_manifold_od_mm -->mm, ID <!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm), cut <!-- BEGIN fact:spray_manifold_cut_mm -->4,246<!-- END fact:spray_manifold_cut_mm -->mm | 1 | Water distribution; tied to the beam's inboard side face, ending <!-- BEGIN fact:spray_manifold_end_in_mm -->73.5<!-- END fact:spray_manifold_end_in_mm -->mm in from each beam end |
 | Half-circle jets | [DripWorks MSBL180-10](https://www.dripworks.com/mini-jet-black-10-pack) "Mini-Jet, Black, 180°", one piece: 10-32 thread into the manifold's outboard side at 3 o'clock, slot straight down | <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> | Screwed into the manifold by hand until the collar meets the pipe (<!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch) |
 | Jet hole punch | DIG Deluxe Hole Punch 16-035R (Home Depot) — for 1/4in barbed drip fittings | 1 | Tried first for the jet holes. If its hole doesn't hold the 10-32 thread, drill Ø<!-- BEGIN fact:spray_jet_hole_d_mm -->4<!-- END fact:spray_jet_hole_d_mm -->. The bench test settles which ([Build Checkpoints §4](build-checkpoints.md#4-checkpoint-3-as-parts-arrive)) |
-| Center-feed inlet | 3/4 × 3/4 × 1/2" PVC reducing barbed tee (DripDepot 14683), spliced into the manifold at the beam center, branch level | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
-| Feed elbow | 1/2 × 1/2" barbed 90° elbow + a 40mm stub of the 1/2" supply hose | 1 | Turns the supply hose, coming down from the arm, into the tee branch |
+| Center-feed inlet | 3/4 × 3/4 × 1/2" PVC reducing barbed tee (DripDepot 14683), spliced into the manifold at the beam center, branch up | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
 | Figure-8 end clamps | DripDepot 1533, for the 3/4" LDPE fold-back closure | 2 | Hold the fold-back shut at each manifold end |
 | Manifold ties | UV-black nylon cable ties, 11in (280mm) | <!-- BEGIN fact:spray_manifold_ties -->16<!-- END fact:spray_manifold_ties --> | Hold the manifold to the beam, every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm, plus one at each end between the end jet and the fold-back clamp |
 | [Acetal (Delrin) roller wheels](https://www.mcmaster.com/products/acetal-round-stock/) | Ø32 × 20mm wide, Ø10 plain bore, flat tread | 4 | Low-profile, roll on tray floor beneath walkway grating (2 per carriage, 200mm Yd spacing) |
@@ -224,12 +223,14 @@ manifold with their slots down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->
 | Cheek-to-wing bolts | M5 × 16mm 18-8 flat head, countersunk flush in the wing's underside, nyloc on the cheek leg | 8 (2 per wing) | Fix each wing to its cheek |
 | Ball joint | igus igubal GFSM-10-AG-ES: 38mm square 4-hole flange, igumid G housing, M10 stainless ball stud, 40° pivot | 1 | Multi-axis arm articulation on beam top face |
 | Self-drilling screws | #10 × 1in 18-8 SS, into the 1.6mm (0.062in) beam top wall (no internal access for nuts) | 4 | Fasten the ball-joint flange to the beam (26mm square pattern) |
-| Arm tube | 6061-T6 AL round tube, 1in OD × 0.065in wall (25.4 × 1.65mm), <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm cut from a 4 ft stick (the rest a spare arm), slit at the bottom (Sheet 14) | 1 | Vertical arm from ball joint to pole |
+| Arm tube | 6061-T6 AL round tube, 1in OD × 0.065in wall (25.4 × 1.65mm), <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm cut from a 4 ft stick (the rest a spare arm), a cross hole at each end (Sheet 14) | 1 | Vertical arm from ball joint to pole |
 | Arm adapter | Turned 6061-T6 AL: M10 female bore (onto the stud + M10 jam nut) → Ø22 male spigot (Sheet 14) | 1 | Reduces the M10 stud to the Ø22.1 tube bore |
-| Clamp collar | 25mm/1" bore clamp-style shaft collar (SS), integral clamp screw | 1 | Pinches the slit arm-tube bottom onto the adapter spigot |
-| Push pole | Telescoping aluminum pool pole, 1.2–2.4 m | 1 | Operator controls bar position from walkway |
+| Spring pin | Slotted spring pin 5 × 24mm, 18-8 stainless, inside the tube's outside | 1 | Holds the arm tube on the adapter spigot |
+| Push pole | Telescoping aluminum pool pole, 1.2–2.4 m, with its own grip; sizes assumed until it is measured | 1 | Operator controls bar position from walkway |
+| Pole spring clip | Double-button spring clip, stainless; sized once the pole is in hand | 1 | Holds the arm tube in the pole's lower end; pressed in to take the pole off |
 | Flexible hose | 1/2" ID × 3/4" OD reinforced braided PVC, one continuous ~4 m run (bought as a 20 ft coil) | 1 | Connects BV-06 to the manifold center inlet |
-| Zip ties | UV-black nylon, 200mm | ~6 | Secure flex hose to arm tube |
+| Cable ties | UV-black nylon, 200mm | 2 | Hold the hose to the arm tube |
+| Hose straps | Hook-and-loop, 1/2 × 8in, reusable | 3 | Hold the hose to the pole; undone to take the pole off |
 
 ### 3.3 Beam / Spray Pipe
 
@@ -295,8 +296,7 @@ fit inside the <!-- BEGIN fact:spray_nozzle_end_inset_mm -->60<!-- END fact:spra
 ![Sheet 4 — Detail A: Manifold End](assets/spray-bar-sheet4.png)
 
 - **Feed point (1, at the beam center):** A single 3/4 × 3/4 × 1/2" reducing barbed tee is spliced into the
-  manifold at the beam center, its 1/2" branch level and pointing away from the beam. A 90° barbed elbow on a
-  40mm stub of the supply hose turns the hose, coming down from the arm, into that branch (Sheet 7). The
+  manifold at the beam center, its 1/2" branch pointing up. The supply hose pushes straight down onto it (Sheet 7). The
   over-bored 3/4" manifold distributes the supply evenly along the pipe with no multi-point feeding needed.
 - **Both ends (X=366 and X=4,542):** LDPE fold-back with a figure-8 clamp — fully sealed.
 
@@ -553,8 +553,11 @@ The jets sit at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:sp
 
 BV-06 (1/2" ball valve, spray-bar on/off) is mounted on the pinhole wall, at waist height from the walkway deck,
 directly above the Blue/Brown selector BV-05. A 1/2" PVC riser runs up from BV-05 to BV-06. A 4 m length of 1/2"
-reinforced braided PVC hose runs from BV-06 down the arm, over the beam top and down into a 90° barbed elbow,
-which turns it into the branch of the center tee at the ball joint. The hose coils when the bar is near the pinhole wall and extends as the bar is
+reinforced braided PVC hose runs from BV-06 to the pole, down behind the pole and the arm, and straight onto the top barb
+of the center tee beside the ball joint. It lies on the far side of the arm, in line with the walkway slit, so it takes no width in the slit.
+The first tie is <!-- BEGIN fact:spray_feed_hose_tie_mm -->440<!-- END fact:spray_feed_hose_tie_mm -->mm up the arm, with <!-- BEGIN fact:spray_feed_hose_loop_mm -->480<!-- END fact:spray_feed_hose_loop_mm -->mm of hose loose below it: enough for the arm to lean 40° toward the pinhole wall
+or 15° away from it. The curve is worked out, not measured; the real hose is tried before the ties are fixed
+([Build Checkpoints §4](build-checkpoints.md#4-checkpoint-3-as-parts-arrive)). The hose coils when the bar is near the pinhole wall and extends as the bar is
 pushed toward the far wall. The hose trails along the near tray rim, staying clear of
 the print surface.
 
@@ -573,7 +576,7 @@ P-01 → ACC-01 (Blue)      P-02 → ACC-02 (Brown)
                    │
           coiled flexible hose (4 m)
                    │
-       90° barbed elbow → center tee (single feed)
+       center tee, branch up (single feed)
                    │
       over-bored 3/4" manifold bore
                    │
@@ -583,9 +586,11 @@ P-01 → ACC-01 (Blue)      P-02 → ACC-02 (Brown)
 ### 4.3 Walkway Slit
 
 The operator controls the spray bar position from the near walkway using a telescoping
-aluminum pool pole (1.2–2.4 m). The pole passes through a 30mm wide slit cut into the
+aluminum pool pole (1.2–2.4 m). The arm passes through a <!-- BEGIN fact:spray_bar_slit_w_mm -->48<!-- END fact:spray_bar_slit_w_mm -->mm wide slit cut into the
 walkway grating at the beam centerline. A matching slit is cut into the far
-walkway grating at the same X position. The slit positions are shown on the
+walkway grating at the same X position. At the far end the arm must lean 30 to 40° back toward the operator for the last
+30mm of travel, or it meets the uncut deck behind the slit. With the bar within 900mm of the pinhole wall, a pole
+leaning back more than 20° would strike the pinhole carrier. The slit positions are shown on the
 [walkway plan view](all-diagrams.md#12-perimeter-walkway).
 
 ![Sheet 3 — Plan View: Walkways & Slit Positions](assets/spray-bar-sheet3.png)
@@ -601,8 +606,13 @@ arm articulates freely in every direction. The joint is rated 600 N in compressi
 tension along the stud, so the bar is eased along with the pole, not yanked.
 
 A 1in OD × 0.065in wall (25.4 × 1.65mm) aluminum round tube, <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm long (Sheet 14), connects from the ball joint
-stud to the telescoping pole. Because the M10 stud is too small to pinch inside the Ø22.1 tube bore, a **turned aluminum adapter** reduces the M10 stud to a **Ø22 spigot**, turned to a slip fit on the measured tube bore (threaded onto the stud, locked with an M10 jam nut); the tube bottom is **slit ~30mm** and a **25mm clamp-style shaft collar** pinches the tube onto the spigot — rotationally adjustable, and it lifts off for transport. The
-1/2" flexible hose is zip-tied to the arm tube at ~200mm intervals.
+stud to the telescoping pole. Because the M10 stud is too small to pinch inside the Ø22.1 tube bore, a **turned aluminum adapter** reduces the M10 stud to a **Ø22 spigot**, turned to a slip fit on the measured tube bore (threaded onto the stud, locked with an M10 jam nut); a **5 × 24mm stainless spring pin** through both holds it. The pin's ends stay inside the tube's outside, so nothing stands out in the walkway slit.
+
+The arm tube's upper end slides <!-- BEGIN fact:spray_pole_lap_mm -->100<!-- END fact:spray_pole_lap_mm -->mm into the pool pole's lower end. A spring clip inside the tube holds it there, its two buttons
+out through both. The operator holds the pole by its own grip. Two cable ties hold the hose to the arm tube and stay on. Three reusable
+hook-and-loop straps hold it to the pole, so the pole comes off without cutting anything. No size for the pole is confirmed: poles sold for
+pools are commonly 1-1/4in outside. It is measured before the arm tube is drilled
+([Build Checkpoints §4](build-checkpoints.md#4-checkpoint-3-as-parts-arrive)).
 
 ---
 
@@ -615,8 +625,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Subsystem | Cost Range |
 |-----------|-----------|
 | Processing tray | <!-- BEGIN costing:tray-low -->$2,905<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,741<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$592<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$617<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,497<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,358<!-- END costing:tray-spray-total-high -->** |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$586<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$611<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,491<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,352<!-- END costing:tray-spray-total-high -->** |
 
 ---
 
@@ -653,7 +663,7 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 | 11 | Processing-tray pan | 16 ga 316/304 SS, 3 panels from 60 × 120in sheets: blanks, gutter offset, rim folds + dog-ear corners, pressed well, seam bolt patterns, gutter wheel bridges |
 | 12 | Carriage cheeks (4 req) + crush tubes (4 req) | 304 SS angle 1 × 1 × 1/8in cut to the wing width, 2 through-bolt + 2 wing-bolt holes; 304 tube 5/16in, 34.8mm |
 | 13 | Carriage small parts | Axle saddle (8 req): formed section + flat blank with bend lines and holes; acetal wheel (4 req): turning; axle pin + cotter: the cotter-hole limit |
-| 14 | Spray arm | Arm tube: OD, slit, cut length (open); turned arm adapter: body, spigot, M10 thread; assembly on the ball stud |
+| 14 | Spray arm | Arm tube: OD, cut length, pin and clip holes; turned arm adapter: body, spigot, M10 thread, pin hole; assembly on the ball stud; pole joint |
 
 ![Spray Beam + Manifold — Sheet 9: full-length station layout (cut lengths, manifold ends, nozzle + tie stations, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
 
@@ -665,4 +675,4 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 
 ![Carriage Small Parts — Sheet 13: axle saddle (formed + flat blank), acetal wheel, axle + cotter pin](assets/spray-bar-sheet13.png)
 
-![Spray Arm — Sheet 14: arm tube (cut + slit) and turned arm adapter](assets/spray-bar-sheet14.png)
+![Spray Arm — Sheet 14: arm tube (cut + cross holes), turned arm adapter and pole joint](assets/spray-bar-sheet14.png)

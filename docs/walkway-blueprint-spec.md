@@ -54,7 +54,7 @@ model *before* dimensioning, because you cannot blueprint geometry that is about
 | Wall cleat (left corners of right walkway ×2) | 8 mm back-plate + exterior plate + shelf; M12 through-bolt |
 | Floor-leg cantilever bracket (left walkway ×5) | 2×2×1/4in SHS post for the 2 std legs, 4×2×1/4in for the 3 punch-out legs (99 mm, `LEFT_WK_CANT_POST`, `LEFT_WK_CANT_POST_WIDE`), a 1/4in plate let into the open top (`LEFT_WK_CANT_CAP_T`) + arm (`LEFT_WK_CANT_ARM_*`): **2×1×0.120in** for the 2 std legs (reach X580, SF 2.06) / **4×1×0.120in** for the 3 drum-exit punch-out legs (reach X880, IBC/OSHA SF 1.99) + 5/16in foot plate, 165×80 or 165×127 mm (`left_wk_leg()`); **4× M12** each into a continuous floor-anchor **sub-plate** (self-tapped to the sill + cross-members; §5.1a) (`LEFT_WK_CANT_FOOT_BOLT_N`) |
 | Grate retention | 316 SS Type M saddle clips (near/far/right, one at each piece corner, `WALKWAY_GRATE_CLIP_N` = 28; the pipe cover's screws hold the other 4 corners), each a zinc 8.8 M6×40 into an M6 rivet nut in the support tube top wall (tapped M6 at solid bars / bearing plates); gravity lift-out (left) |
-| Grate cut features | spray-bar slits (30 mm, near+far), left drum-exit punch-out (600 mm, Yd800–1560), near bump-out (500 mm, X1055–3083), muslin notches (100×150, left+right) |
+| Grate cut features | spray-bar slits (48 mm, near+far, `SPRAY_BAR_SLIT_W`), left drum-exit punch-out (600 mm, Yd800–1560), near bump-out (500 mm, X1055–3083), muslin notches (100×150, left+right) |
 
 ## Load basis — IBC 2021 / ASCE 7 / OSHA 1910.22
 

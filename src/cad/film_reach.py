@@ -33,7 +33,7 @@ POSES.append((f"tilt {T}°, swing 0°", T, 0, MID))
 # --way: the order the manual gives, tilt set first and then swung out to each limit
 WAY = [(f"on the way: tilt {k * a}°", k * a, 0, MID) for k in (1, -1) for a in (x * 2.5 for x in range(1, int(T / 2.5) + 1)) if (k * a, 0) not in {p[1:3] for p in POSES}]
 WAY += [(f"on the way: tilt {tilt}°, swing {math.copysign(b, swing):.0f}°", tilt, math.copysign(b, swing), MID) for _, tilt, swing, _ in POSES[4:] for b in range(2, abs(swing), 2)]
-LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pole T-handle|Hose cable tie|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
+LAID_BY = re.compile(r"^(Arm tube|Telescoping pool pole|Pool pole's own grip|Pole spring clip|Hose cable tie|Hose strap|Feed hose|Spray-bar supply hose)")      # the spray bar's pole and hose are moved out of the plane's way
 WAITING = [(r"^(X \(swing\) carriage|Hanger plate|Carriage plate)", r"^Container top side rail|^Combined corner plate", "decision 89")]
 TIGHT = 1                                                     # mm: closer than this is a fault, as no build is that exact
 CLOSE = []

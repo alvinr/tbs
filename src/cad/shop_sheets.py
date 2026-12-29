@@ -35,7 +35,7 @@ MIXED = {                                                   # sheet: its black a
     "hingepanel-sheet20": {"NEAR corner", "FAR corner", "fitting 1 to 3", "fitting 4 and 5"},
     "walkway-sheet10": {"standard plate", "wide plate", "foot plates", "top plates", "gusset blanks", "rib blank", "cleat plate"},
     "spray-bar-sheet11": {"plan", "section A-A"},
-    "spray-bar-sheet14": {"arm tube", "arm tube end", "slit", "adapter"},
+    "spray-bar-sheet14": {"arm tube", "arm tube end", "adapter"},
     "ibc-frame-sheet5": {"view A", "plan", "end plate"},
     "ibc-frame-sheet8": {"detail A", "near bar", "detail B"},
     "ibc-plate-schedule-sheet2": {"bc-fp-n-3 right", "plate 5 end", "rpb-n-2 left", "plate 6 end", "sp-angle far", "sp-angle left"},

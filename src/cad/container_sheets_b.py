@@ -160,7 +160,7 @@ def floor_plan():
     v.text(3760, 262, f"WALKWAY {fmt_mm(t.WALKWAY_W)}", fs=6, **WHITE)
     v.text(2780, 380, "WIDENED\n500mm", fs=6, **WHITE)
     v.text(430, 800, f"EGRESS PATH\n{fmt_mm(W)} CLEAR\n(FULL WIDTH)", fs=6, color=GREEN, rotation=90, **WHITE)
-    v.lead(2500, 640, px(2780), py(620), "Spray bar's pole and handle", fs=6, **WHITE)
+    v.lead(2500, 640, px(2780), py(620), "Spray bar's arm and pole", fs=6, **WHITE)
     v.lead(WD.SLIT[0], 440, px(2230), py(440), "Slit for the pole,\nnear and far deck", ha="right", fs=6, **WHITE)
     v.text(730, 1720, f"DRUM-EXIT\nPUNCH-OUT\n{fmt_mm(t.WALKWAY_LEFT_WIDE_W)}", fs=6, **WHITE)
     # transport pose
@@ -211,7 +211,7 @@ def floor_plan():
 ITEMS = {"Light trap drum": ("Light Trap/",), "Hinged panel, pivot": ("Pivot Axle/", "Light Seal/"), "Electrical panel": ("Electrical/EP plywood", "Electrical/EP access", "Electrical/Plywood side", "Electrical/MPPT", "Electrical/Cct E Inverter"), "Battery bank": ("Electrical/Battery 1", "Electrical/Battery 2", "Electrical/Battery shelf"), "Chemistry prep shelf": ("Shelf/",),
          "Evap duct box": ("Evap Cooler/Cooler b",), "Filter panel": ("Plumbing Panel/Filter", "Plumbing Panel/Wall", "Plumbing Panel/Pump P-04"), "Pump manifold": ("Plumbing Panel/Pump P-01", "Plumbing Panel/Pump P-02", "Plumbing Panel/Pump P-03", "Plumbing Panel/Pump P-05", "Plumbing Panel/Pump-mount", "Plumbing Panel/Rear"), "Blue IBC #1 over\nBrown IBC": ("IBC Stack/IBC Blue #1", "IBC Stack/IBC Brown"),
          "Blue IBC #2 over\nWaste IBC-4": ("IBC Stack/IBC Blue #2", "IBC Stack/IBC Waste"), "Recycled-water pipe, ACC-02 to BV-05": ("Plumbing Panel/ACC-02 -> BV-05",), "IBC frame + bars": ("IBC Rack/",), "Processing tray": ("Processing Tray/",), "Walkways": ("Walkways/",), "Spray bar, pole off": ("Spray Bar/",)}
-WASH = ("Telescoping pool pole", "Pole T-handle", "Spray-bar supply hose", "Feed hose", "Hose cable tie")            # up in the light only while washing
+WASH = ("Telescoping pool pole", "Pool pole's own grip", "Pole spring clip", "Spray-bar supply hose", "Feed hose", "Hose cable tie", "Hose strap")            # up in the light only while washing
 
 
 def in_cone(parts, margin=0.0):

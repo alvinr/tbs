@@ -553,7 +553,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.1.8 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
 
 #### A4.2 Development in Water
-- [ ] A4.2.1 — Attach the **telescoping pole** to the arm tube.
+- [ ] A4.2.1 — Attach the **telescoping pole**: slide it over the arm tube until both buttons of the spring clip click out through its holes, then fasten the three **hook-and-loop straps** round the pole and the hose.
 - [ ] A4.2.2 — Check **BV-01** and **BV-03** are open.
 - [ ] A4.2.3 — Set **BV-05** to Brown.
 - [ ] A4.2.4 — Set **3W-DV-02** to **Waste** (pass 1 always drains to IBC-4). ◆
@@ -561,7 +561,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.2.6 — Put the spray-mist control in place (P.2). ◆
 - [ ] A4.2.7 — Switch ON the **master pump switch** (P-02 and P-04 run).
 - [ ] A4.2.8 — First print after a resupply (IBC-3 empty): use Blue instead — **BV-05** to Blue, run **P-01**, not P-02.
-- [ ] A4.2.9 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **6 minutes**.
+- [ ] A4.2.9 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **6 minutes**. Far end: lean the pole back 30 to 40° toward you for the last 30mm. Near end: hold it upright or leaning away from the pinhole wall. With the bar within 900mm of that wall, never lean the pole back more than 20°: it would strike the pinhole carrier.
 - [ ] A4.2.10 — Switch to **white light** (Circuit F).
 - [ ] A4.2.11 — If the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
 - [ ] A4.2.12 — **Pass 2:** set **BV-05** to Blue.
@@ -698,7 +698,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.1.7 — Seal the wipes, gloves and any spent liner in a waste bag (§6.6). ◆
 - [ ] A5.1.8 — Wash hands and face (§6.2). ◆
 - [ ] A5.1.9 — Park the **spray bar** at the **near (pinhole-wall) end** of its travel — empty, the beam's arch stands highest, and the near end has the most room under the walkway arms ([Processing Tray & Spray Bar §3.4](processing-tray-and-spray-bar.md)).
-- [ ] A5.1.10 — Detach the **telescoping pole** and stow it.
+- [ ] A5.1.10 — Undo the three **hook-and-loop straps**, press in both buttons of the spring clip, pull the **telescoping pole** off the arm tube and stow it with its straps.
 - [ ] A5.1.11 — Check **fans A and B** are running (circuits A and B).
 - [ ] A5.1.12 — Ventilate at least **30 minutes** after development (longer when hot).
 

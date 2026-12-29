@@ -504,14 +504,14 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.1.8 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
 
 ### 4.2 Development in Water
-- [ ] 4.2.1 — Attach the **telescoping pole** to the arm tube.
+- [ ] 4.2.1 — Attach the **telescoping pole**: slide it over the arm tube until both buttons of the spring clip click out through its holes, then fasten the three **hook-and-loop straps** round the pole and the hose.
 - [ ] 4.2.2 — Check **BV-01** and **BV-03** are open.
 - [ ] 4.2.3 — Set **BV-05** to Brown.
 - [ ] 4.2.4 — Set **3W-DV-02** to Brown.
 - [ ] 4.2.5 — Open **BV-06**.
 - [ ] 4.2.6 — Switch ON the **master pump switch** (P-02 and P-04 run).
 - [ ] 4.2.7 — First print after a resupply (IBC-3 empty): use Blue instead — **BV-05** to Blue, run **P-01**, not P-02.
-- [ ] 4.2.8 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **6 minutes**.
+- [ ] 4.2.8 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **6 minutes**. Far end: lean the pole back 30 to 40° toward you for the last 30mm. Near end: hold it upright or leaning away from the pinhole wall. With the bar within 900mm of that wall, never lean the pole back more than 20°: it would strike the pinhole carrier.
 - [ ] 4.2.9 — Switch to **white light** (Circuit F).
 - [ ] 4.2.10 — If the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
 - [ ] 4.2.11 — **Pass 2:** set **BV-05** to Blue.
@@ -636,7 +636,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.1.4 — Run **P-04** to drain it.
 - [ ] 5.1.5 — Rinse the **roller trays**, rollers and brushes in the tray right away.
 - [ ] 5.1.6 — Park the **spray bar** at the **near (pinhole-wall) end** of its travel — empty, the beam's arch stands highest, and the near end has the most room under the walkway arms ([Processing Tray & Spray Bar §3.4](processing-tray-and-spray-bar.md)).
-- [ ] 5.1.7 — Detach the **telescoping pole** and stow it.
+- [ ] 5.1.7 — Undo the three **hook-and-loop straps**, press in both buttons of the spring clip, pull the **telescoping pole** off the arm tube and stow it with its straps.
 - [ ] 5.1.8 — Check **fans A and B** are running (circuits A and B).
 - [ ] 5.1.9 — Ventilate at least **30 minutes** after development (longer when hot).
 
@@ -796,7 +796,7 @@ for disposal.
 | Spray nozzles | Monthly | Slide the figure-8 clamp off one manifold end, unfold it and flush the manifold with clean water; refold and re-clamp. Unscrew the nozzles and soak them in vinegar to clear mineral deposits. Screw them back in by hand until the collar meets the pipe, slot straight down |
 | Spray-bar cheek bolts | Monthly | Check the spray-bar cheek through-bolts and cheek-to-wing bolts are tight (2 + 4 per carriage) |
 | Wheel inspection | Quarterly | Check for flat spots, debris in tread, axle pin retention |
-| Hose inspection | Quarterly | Check for kinks and abrasion; check the hose is pushed fully onto the 90° feed elbow and the tee branch |
+| Hose inspection | Quarterly | Check for kinks and abrasion; check the hose is pushed fully onto the center tee's top barb |
 | Tray panel flange | Annually | Inspect silicone gasket, retighten flange bolts if needed |
 
 For deep cleaning or nozzle service, lift out the right walkway grate and extract the beam through that opening.

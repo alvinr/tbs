@@ -66,8 +66,8 @@ WASTE_HOSE_ZS = (934, 725)                         # DV-02's waste: off the boar
 SV01_X  = PWP_SV01_X                            # 4250 — SV-01: 300mm left toward F-3, then 300mm back toward the IBC totes
 SV01_CZ = PWP_SV01_Z                            # 1610 — valve center = filtered-line in-line height (single-sourced)
 
-# The coiled spray hose after the riser-top elbow: forward and low to the pole area (below the pinhole, Z1024), a long droop for slack, up beside the pole to its top feed
-SPRAY_HOSE_PTS = [(2380, 480, 720), (2410, 660, 440), (2420, 633, 1303)]
+# The coiled spray hose after the riser-top elbow: forward and low to the pole area (below the pinhole, Z1024), a long droop for slack, up beside the pole and over to the top of the hose behind it
+SPRAY_HOSE_PTS = [(2380, 480, 720), (2330, 660, 440), (2330, 640, 1370), (2380, 625, 1430), (2438, 634, 1382), (2454, 672, 1291)]
 
 PUMP_WIRE_R = 4                                                      # a pump's own 2-core cable, and P-04's two cores in their loom: radius
 PUMP_TAP_X = cp.PXC + cp.PVB_R - 10                                  # 5024 — tap tip, 10mm into each pump's back

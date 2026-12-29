@@ -52,7 +52,7 @@ The body of the report covers what the walkway is and why; the shop drawings for
 | Brackets (near/far) | 8 per wall, each on an inner flat of the wall corrugation: 556mm (two pitches) apart, 278mm at the two ends |
 | Wall corrugation pitch | <!-- BEGIN fact:container_corr_pitch_mm -->278<!-- END fact:container_corr_pitch_mm -->mm assumed, one flat centered on the pinhole — not set by ISO; measured on the purchased container |
 | Near walkway widened section | <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm -->mm at X≈<!-- BEGIN fact:walkway_near_wide_x_l_mm -->1,052<!-- END fact:walkway_near_wide_x_l_mm -->–<!-- BEGIN fact:walkway_near_wide_x_r_mm -->3,276<!-- END fact:walkway_near_wide_x_r_mm -->mm (5 widened brackets) |
-| Spray bar slit width | 30mm (near and far walkways) |
+| Spray bar slit width | <!-- BEGIN fact:spray_bar_slit_w_mm -->48<!-- END fact:spray_bar_slit_w_mm -->mm (near and far walkways) |
 | Total walkway sections | 4 (all removable) |
 
 **Width.** The 300mm standard width follows the AS 1657 minimum (Australian). US guidance is wider:
@@ -159,9 +159,9 @@ tapped through the bearing plate and the arm wall 17.1mm either side of the join
 
 ### 3.3 Spray Bar Slit
 
-A 30mm wide slot is cut through both near and far walkway grating at the beam
-center X position, providing clearance for the spray bar telescoping pole to
-pass through the walkway during processing operations.
+A slot <!-- BEGIN fact:spray_bar_slit_w_mm -->48<!-- END fact:spray_bar_slit_w_mm -->mm wide is cut through both near and far walkway grating at the beam
+center X position. The spray bar's arm passes through it. The arm is 25.4mm across, with its feed hose behind it in line
+with the slot. That leaves 11.3mm on each side, because the bar can stand 11 to 12mm off center between the tray's rims.
 
 On both walkways, the slit extends from the inner walkway edge inward only to
 the processing tray lip — not the full walkway depth. The remaining grating
@@ -170,8 +170,8 @@ continuity across the slit.
 
 | Walkway | Inner edge (Yd) | Tray lip (Yd) | Slit depth | Solid remaining |
 |---------|----------------|---------------|-----------|----------------|
-| Near (widened) | 500mm | 80mm | 420mm | 80mm |
-| Far (standard) | 2,062mm | 2,280mm | 218mm | 82mm |
+| Near (widened) | <!-- BEGIN fact:walkway_near_edge_yd_mm -->510<!-- END fact:walkway_near_edge_yd_mm -->mm | 80mm | <!-- BEGIN fact:spray_slit_near_l_mm -->430<!-- END fact:spray_slit_near_l_mm -->mm | <!-- BEGIN fact:spray_slit_near_rest_mm -->70<!-- END fact:spray_slit_near_rest_mm -->mm |
+| Far (standard) | <!-- BEGIN fact:walkway_far_edge_yd_mm -->2,052<!-- END fact:walkway_far_edge_yd_mm -->mm | 2,280mm | <!-- BEGIN fact:spray_slit_far_l_mm -->228<!-- END fact:spray_slit_far_l_mm -->mm | <!-- BEGIN fact:spray_slit_far_rest_mm -->72<!-- END fact:spray_slit_far_rest_mm -->mm |
 
 See [Processing Tray & Spray Bar](processing-tray-and-spray-bar.md) for pole
 assembly details.
@@ -469,7 +469,7 @@ so they cannot drift from the geometry.
 |---------|---------------|----------|----|-------|
 | Grate — uniform | 60 psf | 390 psf max-rec | 6.5 | Fibergrate 1" deep, 1-1/2" mesh, 24" row; longest span 556 mm |
 | Grate — concentrated | 300 lbf | 2.0 mm defl | — | midspan, 24" row (L/300) |
-| Grate — beside the pole slit | 1596 N·mm/mm | 3959 N·mm/mm ultimate | 2.5 | 300 lbf at the slit edge, 275 mm past its bracket, on the 300 mm deck; SF on ultimate |
+| Grate — beside the pole slit | 1543 N·mm/mm | 3959 N·mm/mm ultimate | 2.6 | 300 lbf at the slit edge, 266 mm past its bracket, on the 300 mm deck; SF on ultimate |
 | Deck end seat, on the floor-leg arm | 147 MPa | 250 MPa | 1.70 | 300 lbf at the seat's far corner: 355 mm bending + 110 mm torsion |
 | Deck end seat → inner long beam | 17 N/mm | 1018 N/mm | 61 | 5 mm flare-bevel along 160 mm, top + bottom |
 | Wall bracket STD arm | 414 N·m | 838 N·m | 2.03 | 2×1×0.120 tube, 310 mm; tip defl 1.6 mm (L/199) |

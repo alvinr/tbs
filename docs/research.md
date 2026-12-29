@@ -123,6 +123,7 @@ Each rule was also given a part made wrong on purpose, and reported it.
    - Hinged panel 21 to 23: pivot post and hub, frame fittings and fixed boxes, apron.
    - Light trap 14: drum fittings. IBC stacking 6 and 7: the second is the X-port recess box. Ventilation 6 and 7: adapter plates, fan ducts.
    - Walkway 11 and 12: floor plates; arms, beams and posts. Support detail 4 and 5: pinhole backings; corridor boards.
+     Walkway 11 and 12, Support detail 3 to 5 and Plywood 2 were signed off on 2026-12-28.
    Add all 17 to
    `DIAG_FILES` in `scripts/publish.sh`, `DIAG_IMAGE_FILES` in `src/generators/setup_docs.py`, `docs/all-diagrams.md` after the set's
    last sheet, and the set's report where it describes them.

@@ -2,6 +2,7 @@
 # © 2026 Alvin Richards
 """spray_sheets_a.py — spray bar assembly sheets 1–7, from spray_def.py and spray_tray_def.py."""
 import math
+from dataclasses import replace
 
 import kernel as K
 import part as P
@@ -139,24 +140,24 @@ def sheet2():
     jy, jz = GY + D.PY + t.SPRAY_JET_Y_OFF, D.PZ + UP
     fan(b, jy, jz, FM, edge=True)
     ball = D.BALL_Z + UP
-    tip = P.move((CX, GY, ball), D.U, t.SPRAY_ARM_STUD_TIP)
+    pin = P.move((CX, GY, ball), D.U, D.S_PIN)
     b.dv(x + 28, bt, bt + t.SPRAY_JOINT_H, f"{fmt_mm(t.SPRAY_JOINT_H)}\nJOINT", ref=GY - 10)
     clr = t.WALKWAY_H - t.WALKWAY_GRATE_T - (D.ZT)
     b.dv(x + 122, FM, jz, f"{fmt_mm(t.SPRAY_JET_TIP_RISE + FL - FM)}\nSLOT", ref=jy, right=True)
     L, R = x - 24, x + 124 + 8
-    b.lead(GY - 38, 170, L, y + 166, "1in OD AL TUBE\n(0.065in WALL)", ha="right")
-    b.lead(GY - 42, 146, L, y + 150, "½in WIDE CLAMP COLLAR, 1in BORE\n(pinches slit tube\nonto the spigot)", ha="right", color=GRAY)
+    b.lead(*P.move(P.move((CX, GY, ball), D.U, 88), (0, D.U[2], -D.U[1]), -11.9)[1:], L, y + 166, "1in OD AL TUBE\n(0.065in WALL)", ha="right")
+    b.lead(*pin[1:], L, y + 150, f"{t.SPRAY_ARM_PIN_D} × {t.SPRAY_ARM_PIN_L}mm SPRING PIN\nthrough tube and spigot\n(Sheet 14)", ha="right", color=GRAY)
     b.lead(GY - 19, 124, L, y + 122, "TURNED AL ADAPTER\nM10 female → Ø22 spigot\n+ M10 jam nut", ha="right")
     b.lead(GY - 11, bt + 15, L, y + 94, "igus GFSM-10-AG-ES\nFLANGE BALL JOINT (M10 SS stud)", ha="right")
     b.lead(GY - 14, bt + 9, L, y + 74, "4× #10 SELF-DRILLING SCREW\n(FLANGE → BEAM TOP WALL)", ha="right", color=GRAY)
-    b.lead(GY + 40, bt + 28, R, y + 150, f"1/2\" FLEX HOSE, {fmt_dia(t.SPRAY_FEED_HOSE_OD)} (ZIP-TIED)\nbeside the arm, toward the viewer:\ndown the arm and over the beam", color=HOSE)
+    b.lead(GY + 40, bt + 28, R, y + 150, f"1/2\" FLEX HOSE, {fmt_dia(t.SPRAY_FEED_HOSE_OD)} from\nthe center tee's top barb,\nup behind the arm (Sheet 7)", color=HOSE)
     b.lead(GY + 10, bt - 1, R, y + 116, BEAM)
     b.lead(GY + D.PY + 6, D.PZ + UP + 10, R, y + 92, "3/4\" LDPE POLY MANIFOLD\n(SIDE-MOUNTED)")
     b.lead(jy + 3, jz + 2, R, y + 70, f"HALF-CIRCLE JET ×{t.SPRAY_BAR_N_NOZZLES}\n(SCREWED INTO THE PIPE)", color=GREEN)
     b.lead(jy + 1, FM + 30, R + 6, y + 46, "SPRAY FAN\n(ON EDGE)", color=WATER)
     e = P.move((CX, GY, ball), D.U, 62)
     arrow(b, GY - 42, ball + 40, GY + 12, ball + 60, color=WARN, style="<->", rad=-0.35)
-    b.text(GY + 34, ball + 62, "MULTI-AXIS\nARTICULATION", color=WARN, bg=True)
+    b.text(GY + 11, ball + 45, "MULTI-AXIS\nARTICULATION", color=WARN, fs=6)
     q = P.move((CX, GY, ball), D.U, 112)
     arrow(b, q[1] + 22, 168, q[1] + 14, 185)
     b.text(q[1] + 44, 178, "ARM CONTINUES\nTO THE OPERATOR", bg=True)
@@ -171,7 +172,7 @@ def sheet2():
     c.dh(g, g + t.WALKWAY_W, y + 34, f"{t.WALKWAY_W}mm WALKWAY", ref=t.WALKWAY_H)
     c.dv(x + 88, 0, t.WALKWAY_H, f"{t.WALKWAY_H}mm\nDECK HGT", ref=520, right=True)
     c.lead(400, 130, x + 60, y + 58, f"NEAR WALKWAY\n(widened to {t.WALKWAY_NEAR_WIDE_W}mm here)", color=GRAY)
-    c.lead(900, 740, x + 112, y + 120, "ARM + POLE\nto the operator's hand", ha="left")
+    c.lead(872, 740, x + 86, y + 112, "ARM + POLE\nto the operator's hand", ha="right")
     c.text(50, 1000, "PINHOLE WALL", rotation=90)
     c.lead(80, 60, x + 24, y + 12, "RIM", fs=6)
     s.notes(["CROSS SECTION:", f"1. Beam rides on Ø{t.SPRAY_BAR_WHEEL_DIA} acetal wheels through slots in the wings; the axle bears on the wing underside, a saddle each side retains it.",
@@ -210,9 +211,9 @@ def sheet1():
     v.dh(TUBE0, x0, y - 6, f"{fmt_mm(t.SPRAY_BEAM_TUBE_L)} BEAM (CONTINUES →, TOWARD THE IBC END)", ref=(35, 20), above=False)
     v.text(CX, v.Z(y - 11), "CL BEAM CENTER", color=S.C_CL)
     v.lead(op - 60, 1100, x + 238, y + 214, "1780mm\noperator\n(shoes)", color=WATER)
-    v.lead(CX, 1060, x + 6, y + 214, "TELESCOPING POLE\n(THROUGH WALKWAY SLIT)", color="#8A6A00", ha="left")
+    v.lead(CX + 12, 1450, x + 6, y + 240, "ARM + POLE\n(THROUGH WALKWAY SLIT)", color="#8A6A00", ha="left")
     v.lead(t.BV05_X, t.BV06_Z + 20, x + 108, y + 196, f"BV-06 @ Z={t.BV06_Z}mm\n(1/2\" BALL VALVE)\nWAIST HEIGHT", color=WATER)
-    v.lead(CX - 60, 520, x + 121, y + 104, "1/2\" FLEX HOSE\n→ CENTER FEED\n(4m COILED)", color=HOSE)
+    v.lead(CX - 124, 475, x + 121, y + 104, "1/2\" FLEX HOSE\n→ CENTER FEED\n(4m COILED)", color=HOSE)
     v.lead(1100, z - 14, x + 246, y + 48, f"NEAR WALKWAY (PROJECTED, BEHIND THE BAR)", color=GRAY)
     v.lead(430, z - 6, x + 392, y + 48, "LEFT WK", color=GRAY)
     v.lead(-t.WALL_T / 2, 1500, x + 452, y + 270, "CONTAINER\nWALL (X=0)", ha="right", color=GRAY)
@@ -239,7 +240,7 @@ def sheet1():
     for q in D.JETS[18:22]:
         fan(c, q, D.PZ + UP, FM)
     c.lead(CX + 14, z - 10, dx - 6, dy + 72, f"{t.SPRAY_BAR_SLIT_W}mm SLIT (NEAR WALKWAY\nAT POLE POSITION)", ha="right")
-    c.lead(CX - 10, D.PZ + UP, dx + 128, dy + 22, "SINGLE CENTER\nFEED (TEE +\n1/2in ELBOW)", color=GREEN)
+    c.lead(CX - 10, D.PZ + UP, dx + 128, dy + 22, "SINGLE CENTER\nFEED (TEE,\nBRANCH UP)", color=GREEN)
     s.notes(["GANTRY ELEVATION — SECTION THROUGH NEAR WALKWAY:", f"1. {BEAM} beam, {fmt_mm(t.SPRAY_BEAM_TUBE_L)} long, open ends flush with the carriages. 3/4\" LDPE poly SIDE-mounted.",
              f"2. {t.SPRAY_BAR_SLIT_W}mm slit in walkway at beam center X for pole passage."],
             ["WATER:", f"3. BV-06 on pinhole wall above the BV-05 selector, 150mm toward the EP of the pinhole centerline, waist height → flex hose → single center feed into the side poly manifold.",
@@ -316,39 +317,29 @@ def sheet3():
 def sheet7():
     parts, js = bar(skip=("feed-stripe",))
     base, tj = tray("panel-m", "shim-slope-3")
-    up = (0.0, 0.0, 1.0)
-    foot, top = (CX, 0, 0), t.SPRAY_ARM_TUBE_L
-    pole = top + math.dist(D.on(D.S_TOP), D.HAND) * 0.55
-    hx = D.HOSE_X
-    straight = [P.Part("up-tube", "", D.arm_tube(foot, up, (0.0, 1.0, 0.0)), "6061", "", P.AL), P.Part("up-pole", "", K.rod((CX, 0, top), up, D.POLE_D / 2, pole - top), None, "", "#E3E9EE"),
-                P.Part("up-handle", "", K.rod((CX - D.HANDLE_L / 2, 0, pole), (1, 0, 0), D.HANDLE_D / 2, D.HANDLE_L), None, "", P.ST),
-                P.Part("up-hose", "", K.hose([(hx, 0, 6), (hx, 0, top + 40), (hx + 60, 0, top + 110), (hx + 150, 0, top + 128)], t.SPRAY_FEED_HOSE_OD / 2, 40), None, "", WATER),
-                *(P.Part(f"up-tie{i}", "", D.hose_tie((CX, 0, q), up, (0.0, 1.0, 0.0)), None, "", D.TIE) for i, q in enumerate((D.S_TOP * (i + 0.5) / 3 - D.S_SH for i in range(3)))),
-                P.Part("up-collar", "", D.sleeve((CX, 0, D.S_COL - D.S_SH), up, t.SPRAY_ARM_COLLAR_OD, t.SPRAY_ARM_TUBE_OD, t.SPRAY_ARM_COLLAR_W), None, "", "#7C8088")]
+    straight = [replace(p, key=f"up-{p.key}", solid=K.shift(p.solid, (0, 0, UP))) for p in D.arm(0) + D.feed(0) if not p.key.startswith("feed-stripe")]
     s = Sheet(7, "DETAIL B — CENTER FEED · NOZZLE · ARM-TUBE HOSE BUNDLING", "FEED 1.5:1 · NOZZLE 2:1 · ARM 1:4", [*parts, *base, *straight], js + tj)
     bz, bt, cz, my = D.ZB + UP, D.ZT + UP, D.PZ + UP, GY + D.PY
 
     x, y, k = 60, 196, 1.5
     v = s.view(x, y, 184 * k, 128 * k, k, GY - 60, 21, "CENTER FEED CONNECTION (×1) — SECTION AT THE BEAM CL, LOOKING ALONG X (1.5:1; fitting sizes est.)", look="left")
-    v.see(["feed-hose"], past=CX + 60, fasteners=False, faint=True)
     v.see(["tie-08"], fasteners=False, faint=True)
-    v.see(["arm-tube", "arm-collar", "arm-jamnut", "arm-adapter", "joint"], zorder=2.6)
-    v.cut(CX, ["beam", "feed-tee", "feed-stub", "feed-elbow", "feed-hose"], fasteners=False)
+    v.see(["arm-tube", "arm-pin", "arm-jamnut", "arm-adapter", "joint"], zorder=2.6)
+    v.cut(CX, ["beam", "feed-tee", "feed-hose"], fasteners=False)
     v.line([GY - 60, GY + 124], [FM, FM], lw=1.2)
-    ey = my + t.SPRAY_FEED_ELBOW_Y
-    for a in (((ey, cz + 46), (ey, cz + 8)), ((ey - 4, cz), (my + 4, cz))):
-        arrow(v, *a[0], *a[1], color="#7FC4F0", lw=1.6)
-    v.dh(my, ey, y - 3, f"{fmt_mm(t.SPRAY_FEED_ELBOW_Y)}", ref=cz, above=False)
+    tip = cz + t.SPRAY_FEED_TEE_BRANCH
+    arrow(v, my + 0.5, tip + 34, my, tip + 4, color="#7FC4F0", lw=1.6)
+    v.dv(x + 176, cz, tip, f"{fmt_mm(t.SPRAY_FEED_TEE_BRANCH)}", ref=my, right=True)
     L, R = x - 6, x + 184 * k + 4
     v.lead(GY - 32, 146, L, y + 184, "ARM (SHEET 14)", ha="right")
+    pin = P.move((CX, GY, D.BALL_Z + UP), D.U, D.S_PIN)
+    v.lead(pin[1] - 2, pin[2], L, y + 158, f"{t.SPRAY_ARM_PIN_D} × {t.SPRAY_ARM_PIN_L}mm\nSPRING PIN", ha="right")
     v.lead(GY - 21, cz + 8, L, y + 84, "NYLON TIE BEYOND\n(±104mm OFF CL)", ha="right")
     v.lead(GY - 19, bz + 6, L, y + 40, "1½×1½×0.062in\n304-SS square", ha="right")
     v.lead(GY - 14, bt + 8, L, y + 120, "igus GFSM-10\nBALL JOINT\n4× #10 SELF-DRILLERS\n→ BEAM TOP", ha="right")
-    v.lead(ey + 8, cz + 40, R, y + 160, "1/2in BRAIDED SUPPLY\nHOSE (FROM BV-06,\nDOWN THE ARM)", color=HOSE)
-    v.lead(ey + 7, cz + 4, R, y + 84, "1/2 × 1/2in 90°\nBARBED ELBOW")
-    v.lead(my + 50, cz + 9, x + 186, y + 104, "1/2in HOSE STUB, 40mm\n(CUT FROM THE\nSUPPLY HOSE)", color=HOSE)
-    v.lead(my + 8, cz - 13, x + 186, y + 26, "3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH +Yd")
-    v.text(GY + 110, FM + 3, "TRAY FLOOR", color=GRAY)
+    v.lead(my + 12, tip + 30, x + 186, y + 160, "1/2in BRAIDED SUPPLY HOSE (FROM BV-06),\nSTRAIGHT DOWN ONTO THE TEE", color=HOSE)
+    v.lead(my + 8, cz - 13, x + 186, y + 26, "3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH UP")
+    v.text(GY + 100, FM + 3, "TRAY FLOOR", color=GRAY)
 
     x, y, k = 112, 44, 2
     n = s.view(x, y, 88 * k, 62 * k, k, GY - 24, FL - 5, "NOZZLE CONNECTION — SECTION AT A JET, LOOKING ALONG X (2:1; TYP. ×40; JET SIZES FROM ITS PHOTO)", look="left")
@@ -370,21 +361,23 @@ def sheet7():
     n.lead(GY - 14, FM - 0.3, x - 8, y + 4, f"MIDDLE PANEL'S FLOOR;\nEND PANELS' {fmt_mm(FL - FM)} HIGHER", ha="right", color=GRAY)
 
     x, y, k = 440, 44, 0.25
-    a = s.view(x, y, 75, 344, k, CX - 105, -60, None, look="far")
-    s.title(x + 34, y + (pole + 90) * k + 8, "ARM TUBE — HOSE BUNDLING (1:4)\n(zip-tie loops @ ~200mm · arm shown straight)")
+    a = s.view(x, y, 75, 332, k, GY - 60, 0, None, look="left")
+    s.title(x + 34, y + 346, "ARM, POLE AND HOSE (1:4)\n(seen along X · shown upright)")
+    a.see(["beam", "manifold", "jet"], fasteners=False)
     a.see(["up-"], fasteners=False)
-    a.rect(CX - 30, -46, 60, 46, fc=D.JOINT, zorder=2)
-    a.dv(x - 4, 0, t.SPRAY_ARM_TUBE_L, f"ARM {fmt_mm(t.SPRAY_ARM_TUBE_L)} (SHEET 14)", ref=CX - 12)
-    zs = [D.S_TOP * (i + 0.5) / 3 - D.S_SH for i in range(3)]
-    a.dv(x + 8, zs[0], zs[1], "~200mm", ref=CX - 14)
-    q = x + 60
-    a.lead(CX + 60, pole, x - 4, y + (pole + 60) * k - 2, "T-HANDLE", ha="right")
-    a.lead(CX - 8, top + 160, x - 4, y + (top + 230) * k, "TELESCOPING\nPOOL POLE", ha="right")
-    a.lead(CX + 6, 520, q, y + 156, "1in OD\n(Ø25.4) 6061 AL\nARM TUBE")
-    a.lead(hx + 4, 380, q, y + 120, "1/2\" FEED HOSE\n(BESIDE THE ARM)", color=HOSE)
-    a.lead(hx + 6, zs[1], q, y + 92, "UV-BLACK ZIP-TIE\nLOOP (@ ~200mm)")
-    a.lead(hx + 110, top + 128, q - 8, y + (top + 250) * k, "TO BV-06", color=HOSE)
-    a.lead(CX + 20, -20, q, y + 14, "BALL JOINT +\nMANIFOLD\n(BEAM TOP)")
+    at = lambda q: D.BALL_Z + UP + q                       # noqa: E731
+    top = at(1238)
+    zigzag(a, [(GY - 24, top), (GY - 2, top), (GY + 2, top + 12), (GY + 8, top - 12), (GY + 12, top), (GY + 46, top)])
+    a.dv(x - 4, at(D.S_SH), at(D.S_TOP), f"ARM {fmt_mm(t.SPRAY_ARM_TUBE_L)} (SHEET 14)", ref=GY - 12)
+    a.dv(x + 6, at(D.S_POLE), at(D.S_TOP), f"{fmt_mm(t.SPRAY_POLE_LAP)}", ref=GY - 14)
+    q, r = x + 52, GY + D.ON_POLE
+    a.lead(GY - 10, at(1100), x - 4, y + 306, "TELESCOPING\nPOOL POLE", ha="right")
+    a.lead(GY - 14, at(D.S_TOP - t.SPRAY_POLE_CLIP_IN), x - 4, y + 200, "SPRING CLIP\nTHROUGH BOTH", ha="right")
+    a.lead(r + 8, at(D.STRAPS[1]), q, y + 268, "HOOK-AND-LOOP\nSTRAP ×3, ON\nTHE POLE")
+    a.lead(r + 6, at(900), q, y + 234, "1/2\" FEED HOSE\n(BEHIND THE ARM)", color=HOSE)
+    a.lead(GY + D.ON_ARM + 8, at(D.TIES[1]), q, y + 176, "UV-BLACK CABLE\nTIE ×2, ON THE\nARM TUBE")
+    a.lead(GY + 128, at(210), q, y + 84, f"{fmt_mm(t.SPRAY_FEED_HOSE_LOOP_L)} OF HOSE\nFREE BELOW THE\nFIRST TIE", color=HOSE)
+    a.lead(GY + 14, at(-44), q, y + 8, "BALL JOINT +\nMANIFOLD")
     return s
 
 

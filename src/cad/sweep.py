@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """sweep.py — swept clearance of the hinged panel's swing, on the defined parts.  The drum's own turn is turn.py's.
+Then the spray bar's whole travel with its arm and hose, which is bar_travel.py's.
 
 Conservative advancement: at angle a the two solids are d apart; no point of the mover travels more than r·Δa, so the
 pair cannot meet before a + d/r.  Stepping by that bound leaves no angle unchecked, unlike
@@ -20,6 +21,7 @@ import time
 import numpy as np
 
 import container_all  # noqa: F401 — first: it sets the path to the constants
+import bar_travel
 import clash
 from contact_rules import _RUN_NOT_A_PART, _pair_reason
 
@@ -167,6 +169,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "sweep-control.csv" if a.control else "sweep.csv"), "w", newline="") as f:
         csv.writer(f).writerows([("case", "clearance_mm", "at_deg", "verdict", "moving", "fixed_component", "fixed"), *rows])
+    bad += bar_travel.run(a.out, a.jobs, a.control)
     raise SystemExit(bool(bad))
 
 

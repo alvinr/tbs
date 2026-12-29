@@ -53,8 +53,9 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Strip brush", r"^(H-mullion|Header band|Sill band|Housing arc|Cage (post|rail)|Center-zone jamb|Jamb foot cap|Apron)", "bristles bent by what they brush on"),
     (r"^Toggle clamp", r"^Toggle clamp", "one bought clamp"),
     (r"^Half-circle jet", r"^Water in", "the water in the jet"),
-    (r"cable tie", r"^(Feed hose|Side manifold)", "the tie round its own pipe"),
-    (r"^Pole T-handle", r"^Telescoping pool pole", "the handle clamped on its own pole"),
+    (r"cable tie|^Hose strap", r"^(Feed hose|Side manifold)", "the tie round its own pipe"),
+    (r"^Pool pole's own grip", r"^Telescoping pool pole", "the grip on its own pole"),
+    (r"^Pole spring clip", r"^(Arm tube|Telescoping pool pole)", "its buttons stand in the holes of both"),
     (r"^Gutter wheel bridge", r"^Tray panel", "lies on the tray; a flat bridge drawn on a floor that slopes"),
     (r"^Seam lap silicone", r"^Tray panel", "the sealant bed in its own lap"),
     (r"^ACC-0\d Accumulator", r"^ACC-0\d band clamp", "the band round its own body"),
@@ -69,6 +70,7 @@ CONTACTS = [                                                  # (part, part, why
     (r"^X\d .*camlock adapter", r"^X\d .*dust cap", "the dust cap closes over the camlock adapter"),
     (r"^Casting foam pad", r"^(Leaf top rail|EPDM strip, leaf top)", "the pad's edge, past the casting, squeezed against the end of the rail and its seal"),
     (r"^BV-05 -> BV-06 .*stripe$", r"^BV-05 -> BV-06 \(up the pinhole wall\)$", "the brown marking on the blue pipe"),
+    (r"^Feed hose", r"^Spray-bar supply hose", "one hose, drawn in two lengths that meet at the pole"),
     (r"^BV-05 -> BV-06", r"^Spray-bar supply hose", "the hose starts in the outlet of the riser's top elbow"),
     (r"^Circuit [AB] ", r"^Cable (riser )?[Tt]runking", "carried inside the trunking, which is drawn solid"),
     (r"^(Charge line \(MPPT|PV-? feed)", r"^MPPT terminal cover", "through the terminal cover's own cable entries"),
@@ -79,10 +81,10 @@ CCT = {"A": r"^Circuit A", "B": r"^Circuit B", "C": r"^Cct C (feed|branch P-04)"
 WAITING = [                                                   # (part, part, decision)
     (r"^Solar Panel", r"^Tilt Frame", "decision 104: what the solar panels stand on"),
     (r"^Crush sleeve", r"^Container (near|far) side wall", "decision 53: bolts move to a flat once the container is measured"),
+    (r"^Arm spring pin", r"^Arm (tube|adapter)", "pressed into its hole through both"),
     (r"^Center feed barbed tee", r"^Spray beam", "decision 7: the real tee is measured first"),
     (r"^(Channel-support strip|H-mullion|Opening-edge channel|Channel → shell)", r"^(Cage rail|H-mullion|Housing arc|Sill band|Header band|Rim angle|Brush holder|Strip brush [14]\b)", MERGE),
     (r"^Brush holder → shell", r"^Opening-edge channel", MERGE),
-    (r"^Pole T-handle", r"^Spray-bar supply hose", MERGE),
 ]
 S = []
 

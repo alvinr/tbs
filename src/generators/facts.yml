@@ -1373,6 +1373,63 @@ spray_feed_tee_d_mm:
   constant: SPRAY_FEED_TEE_D
   unit: mm
   owner: build-checkpoints.md
+spray_bar_slit_w_mm:
+  constant: SPRAY_BAR_SLIT_W
+  unit: mm
+  owner: walkway-report.md
+walkway_near_edge_yd_mm:
+  constant: WALKWAY_NEAR_EDGE_YD
+  unit: mm
+  owner: walkway-report.md
+walkway_far_edge_yd_mm:
+  constant: WALKWAY_FAR_EDGE_YD
+  unit: mm
+  owner: walkway-report.md
+  display: comma
+spray_slit_near_l_mm:
+  constant: SPRAY_SLIT_NEAR_L
+  unit: mm
+  owner: walkway-report.md
+spray_slit_far_l_mm:
+  constant: SPRAY_SLIT_FAR_L
+  unit: mm
+  owner: walkway-report.md
+spray_slit_near_rest_mm:
+  constant: SPRAY_SLIT_NEAR_REST
+  unit: mm
+  owner: walkway-report.md
+spray_slit_far_rest_mm:
+  constant: SPRAY_SLIT_FAR_REST
+  unit: mm
+  owner: walkway-report.md
+spray_pole_od_mm:
+  constant: SPRAY_POLE_OD
+  unit: mm
+  owner: build-checkpoints.md
+spray_pole_bore_mm:
+  constant: SPRAY_POLE_BORE
+  unit: mm
+  owner: build-checkpoints.md
+spray_pole_clip_in_mm:
+  constant: SPRAY_POLE_CLIP_IN
+  unit: mm
+  owner: build-checkpoints.md
+spray_pole_clip_hole_d_mm:
+  constant: SPRAY_POLE_CLIP_HOLE_D
+  unit: mm
+  owner: build-checkpoints.md
+spray_pole_lap_mm:
+  constant: SPRAY_POLE_LAP
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+spray_feed_hose_loop_mm:
+  constant: SPRAY_FEED_HOSE_LOOP_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+spray_feed_hose_tie_mm:
+  constant: SPRAY_FEED_HOSE_TIE_S
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
 spray_manifold_clip_wall_mm:
   constant: SPRAY_MANIFOLD_CLIP_WALL
   unit: mm

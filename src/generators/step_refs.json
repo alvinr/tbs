@@ -14,6 +14,7 @@
   "2.6.4": "Switch OFF fans A and B at their switches: they stay off for the exposure.",
   "4.1.2": "Switch ON the safelight (circuit D). Red only.",
   "4.2.17": "Let P-04 run ~30 seconds to clear the sump.",
+  "4.2.8": "Pass 1: traverse the spray bar across the whole surface with the pole (~50mm/s, ~44s a pass) for 6 minutes. Far end: lean the pole back 30 to 40° toward you for the last 30mm. Near end: hold it upright or leaning away from the pinhole wall. With the bar within 900mm of that wall, never lean the pole back more than 20°: it would strike the pinhole carrier.",
   "5.2.4": "Switch OFF fans A and B at their switches.",
   "5.5.7": "Fold up the chemistry prep shelf and turn its latch handle a quarter turn, until the handle and the cam behind it point down."
  },

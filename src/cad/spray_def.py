@@ -10,6 +10,7 @@ import math
 
 import kernel as K
 import part as P
+import spray_hose
 import tbs_constants as t
 from part import AL, RHO, SS, Joint, Part                                   # noqa: F401  (the viewer reads RHO here)
 
@@ -26,14 +27,14 @@ AXLE_Z = FLOOR + t.SPRAY_BAR_AXLE_RISE
 BALL_Z = ZT + t.SPRAY_JOINT_BALL_Z
 _U = (0.0, t.SPRAY_POLE_HAND_YD - GY, t.SPRAY_POLE_HAND_Z - BALL_Z)
 U = tuple(v / math.hypot(*_U) for v in _U)                # arm axis, ball center → operator's hand
-WY = (0.0, U[2], -U[1])                                   # across the arm, in the Yd-Z plane
 
 # Drawn sizes no datasheet or constant gives
 BALL_D, STUD_HOLE = 16, 24                                # ball of the igus joint; mouth of its housing
 JET_BORE, TEE_BORE, FEED_BORE = 2, 15, 9                  # passages of the jet, the tee's run and the 1/2in barbs
 JET_POINT, JET_SLIT = 3, 1                                                  # length of the jet tail's point, width of the opening the water leaves by
 TIE_HEAD = (8, 5, 8)                                      # X × Yd × Z
-POLE_D, HANDLE_D, HANDLE_L = 22, 18, 180
+GRIP_D, GRIP_L = 36, 130                                  # the pole's own grip
+HOSE_TOP = 21.6                                           # end of the arm's hose, short of the hand
 BLACK, TIE, NOZZLE, FITTING, DELRIN, JOINT = "#4B4F54", "#1E1E1E", "#3B7A3B", "#9A9AA2", "#4A4B52", "#3A3A40"
 
 P.CATALOG.setdefault("90415A129", dict(kind="flange_hex", d=t.SPRAY_JOINT_SCREW_D, L=t.SPRAY_JOINT_SCREW_L, head_d=t.SPRAY_JOINT_SCREW_HEAD_D, head_h=t.SPRAY_JOINT_SCREW_HEAD_H))
@@ -192,10 +193,13 @@ def carriage_joints(end, xend, din):
 S_ADP = t.SPRAY_ARM_STUD_TIP - t.SPRAY_ARM_STUD_ENGAGE    # adapter's lower face, on the jam nut
 S_NUT = S_ADP - t.SPRAY_ARM_JAMNUT_H
 S_SH = S_ADP + t.SPRAY_ARM_ADAPTER_BODY_L                 # adapter's shoulder = lower end of the tube
-S_COL = S_SH + (t.SPRAY_ARM_ADAPTER_SPIGOT_L - t.SPRAY_ARM_COLLAR_W) / 2
-S_TOP = S_SH + t.SPRAY_ARM_TUBE_L                         # upper end of the tube = pole joint
+S_PIN = S_SH + t.SPRAY_ARM_PIN_IN
+S_TOP = S_SH + t.SPRAY_ARM_TUBE_L                         # upper end of the tube
+S_POLE = S_TOP - t.SPRAY_POLE_LAP                         # lower end of the pole, over the tube
 BALL = (CX, GY, BALL_Z)
 HAND = (CX, t.SPRAY_POLE_HAND_YD, t.SPRAY_POLE_HAND_Z)
+REST = math.dist(BALL, HAND) - S_TOP                      # arm tube's upper end → the hand
+LEAN = round(math.degrees(math.atan2(U[1], U[2])), 4)     # of the arm as drawn, degrees from upright
 
 
 def on(s, p=BALL, u=U):
@@ -208,15 +212,32 @@ def adapter(p, u):
     sd, sl = t.SPRAY_ARM_ADAPTER_SPIGOT_D / 2, t.SPRAY_ARM_ADAPTER_SPIGOT_L
     rows = [K.cone(p, u, bd - c, bd, c), K.rod(P.move(p, u, c), u, bd, bl - 2 * c), K.cone(P.move(p, u, bl - c), u, bd, bd - c, c),
             K.rod(P.move(p, u, bl), u, sd, sl - c), K.cone(P.move(p, u, bl + sl - c), u, sd, sd - c, c)]
-    return K.cut(K.join(*rows), K.rod(P.move(p, u, -1), u, t.SPRAY_ARM_TAP_DRILL_D / 2, t.SPRAY_ARM_TAP_L + 1))
+    return K.cut(K.join(*rows), K.rod(P.move(p, u, -1), u, t.SPRAY_ARM_TAP_DRILL_D / 2, t.SPRAY_ARM_TAP_L + 1), across(P.move(p, u, bl + t.SPRAY_ARM_PIN_IN), t.SPRAY_ARM_PIN_D))
 
 
-def arm_tube(p, u, across):
-    """Tube from its slit end at p; the slit is on the -X side, away from the hose."""
-    r, w, n = t.SPRAY_ARM_TUBE_OD / 2, t.SPRAY_ARM_SLIT_W / 2, t.SPRAY_ARM_SLIT_L
-    q = P.move(p, u, -1)
-    slot = [P.move((q[0] + a, q[1], q[2]), across, b) for a, b in ((-r - 2, -w), (-r / 2, -w), (-r / 2, w), (-r - 2, w))]
-    return K.cut(K.rod(p, u, r, t.SPRAY_ARM_TUBE_L), K.rod(q, u, t.SPRAY_ARM_TUBE_ID / 2, t.SPRAY_ARM_TUBE_L + 2), K.bar(slot, [c * (n + 1) for c in u]))
+def across(p, d, length=2 * t.SPRAY_POLE_OD):
+    """Rod of diameter d along X, its middle at p: the holes of the arm all run this way, clear of the hose behind the arm."""
+    return K.rod((p[0] - length / 2, *p[1:]), (1, 0, 0), d / 2, length)
+
+
+def arm_tube(p, u):
+    """Tube from its lower end at p, with the pin's hole and the spring clip's."""
+    L = t.SPRAY_ARM_TUBE_L
+    return K.cut(sleeve(p, u, t.SPRAY_ARM_TUBE_OD, t.SPRAY_ARM_TUBE_ID, L), across(P.move(p, u, t.SPRAY_ARM_PIN_IN), t.SPRAY_ARM_PIN_D),
+                 across(P.move(p, u, L - t.SPRAY_POLE_CLIP_IN), t.SPRAY_POLE_CLIP_HOLE_D))
+
+
+def pole(p, u, length=t.SPRAY_POLE_L):
+    """Pool pole from its lower end at p, over the arm tube."""
+    return K.cut(sleeve(p, u, t.SPRAY_POLE_OD, t.SPRAY_POLE_BORE, length), across(P.move(p, u, t.SPRAY_POLE_CLIP_IN), t.SPRAY_POLE_CLIP_HOLE_D))
+
+
+def spring_clip(p, u, v):
+    """V-shaped spring clip inside the arm tube, its two buttons at p out through the tube and the pole; v = across the arm, not along X."""
+    r, w, th, out = t.SPRAY_ARM_TUBE_ID / 2 - 0.4, 8, 0.8, t.SPRAY_POLE_OD / 2 + 2.5
+    spot = lambda a, b: (p[0] + b, *P.move(P.move(p, u, a), v, -w / 2)[1:])                       # noqa: E731
+    strip = [(-34, -1.5), (8, -r), (8, th - r), (-32, 0), (8, r - th), (8, r), (-34, 1.5)]
+    return K.join(K.bar([spot(*q) for q in strip], [w * c for c in v]), *(K.rod((p[0] + s * (r - th), *p[1:]), (s, 0, 0), t.SPRAY_POLE_CLIP_D / 2, out - r + th) for s in (-1, 1)))
 
 
 def sleeve(p, u, od, bore, length):
@@ -229,43 +250,58 @@ def joint_body():
     return K.cut(K.join(K.box(CX - f / 2, GY - f / 2, ZT, f, f, ft), dome), K.ball(BALL, BALL_D / 2), K.cone(BALL, (0, 0, 1), 0, STUD_HOLE / 2 * 1.25, STUD_HOLE / 2 * 1.1))
 
 
-def hose(pts, bend=t.SPRAY_FEED_HOSE_OD):
-    return K.cut(K.hose(pts, t.SPRAY_FEED_HOSE_OD / 2, bend), K.hose(pts, t.SPRAY_FEED_HOSE_ID / 2, bend))
+LIE = 0.7                                                  # drawn gap between the hose and what it lies on, wider than its stripe
+ON_ARM = t.SPRAY_ARM_TUBE_OD / 2 + t.SPRAY_FEED_HOSE_OD / 2 + LIE                 # hose center off the arm's axis: behind it, in line with the slit
+ON_POLE = t.SPRAY_POLE_OD / 2 + t.SPRAY_FEED_HOSE_OD / 2 + LIE
+TIES = (t.SPRAY_FEED_HOSE_TIE_S, S_POLE - 55)                                     # cable ties, on the arm tube
+STRAPS = tuple(round(S_TOP + (i + 0.5) * REST / 3) for i in range(3))             # hook-and-loop straps, on the pole
 
 
-HOSE_X = CX + t.SPRAY_ARM_COLLAR_OD / 2 + t.SPRAY_FEED_HOSE_OD / 2                # clear of the clamp collar
-ELBOW_Y = GY + PY + t.SPRAY_FEED_ELBOW_Y                                          # corner of the 90° elbow
+def feed_tee(y=GY + PY):
+    n, L = t.SPRAY_FEED_BARB_IN, t.SPRAY_FEED_TEE_L
+    core, up = L / 2 - n, t.SPRAY_FEED_TEE_BRANCH
+    tee = K.join(K.rod((CX - core, y, PZ), (1, 0, 0), t.SPRAY_FEED_TEE_D / 2, 2 * core), K.rod((CX - L / 2, y, PZ), (1, 0, 0), ID / 2, L),
+                 barb((CX, y, PZ + up - n), (0, 0, 1), n), K.rod((CX, y, PZ), (0, 0, 1), t.SPRAY_FEED_HOSE_ID / 2, up))
+    return K.cut(tee, K.rod((CX - L, y, PZ), (1, 0, 0), TEE_BORE / 2, 2 * L), K.rod((CX, y, PZ), (0, 0, 1), FEED_BORE / 2, L))
 
 
-def feed():
-    """Hose down the arm and over the beam, 90° elbow, hose stub and the reducing tee spliced into the manifold."""
-    out, y = [], GY + PY
-    add = lambda *a, **k: out.append(Part(*a, **{"make": "bought"} | k))
-    n, leg, h = t.SPRAY_FEED_BARB_IN, t.SPRAY_FEED_ELBOW_LEG, t.SPRAY_FEED_HOSE_ARM_DY
-    r, L = t.SPRAY_FEED_TEE_D / 2, t.SPRAY_FEED_TEE_L
-    core = L / 2 - n
-    tee = K.join(K.rod((CX - core, y, PZ), (1, 0, 0), r, 2 * core), K.rod((CX - L / 2, y, PZ), (1, 0, 0), ID / 2, L),
-                 barb((CX, y + t.SPRAY_FEED_TEE_BRANCH - n, PZ), (0, 1, 0), n), K.rod((CX, y, PZ), (0, 1, 0), t.SPRAY_FEED_HOSE_ID / 2, t.SPRAY_FEED_TEE_BRANCH))
-    tee = K.cut(tee, K.rod((CX - L, y, PZ), (1, 0, 0), TEE_BORE / 2, 2 * L), K.rod((CX, y, PZ), (0, 1, 0), FEED_BORE / 2, L))
-    add("feed-tee", "Center feed barbed tee 3/4 × 3/4 × 1/2in", tee, None, "spray-brass-barb", FITTING)
-    c, e = (CX, ELBOW_Y, PZ), t.SPRAY_FEED_ELBOW_D / 2
-    elbow = K.join(K.ball(c, e), K.rod(c, (0, -1, 0), e, leg - n), K.rod(c, (0, 0, 1), e, leg - n), barb((CX, ELBOW_Y - leg + n, PZ), (0, -1, 0), n), barb((CX, ELBOW_Y, PZ + leg - n), (0, 0, 1), n))
-    elbow = K.cut(elbow, K.ball(c, FEED_BORE / 2), K.rod(c, (0, -1, 0), FEED_BORE / 2, 2 * leg), K.rod(c, (0, 0, 1), FEED_BORE / 2, 2 * leg))
-    add("feed-elbow", "Center feed 90° barbed elbow 1/2in", elbow, None, "spray-feed-elbow", FITTING)
-    y0 = y + t.SPRAY_FEED_TEE_BRANCH - n
-    blue = t.C_PIPE_FRESH
-    add("feed-stub", "Feed hose stub", K.cut(sleeve((CX, y0, PZ), (0, 1, 0), t.SPRAY_FEED_HOSE_OD, t.SPRAY_FEED_HOSE_ID, t.SPRAY_FEED_STUB_L), tee, elbow), None, "spray-braided-hose", blue)
-    M, O, z = on(S_TOP), HAND, BALL_Z + t.SPRAY_FEED_HOSE_RISE
-    top = on(-HANDLE_D * 1.2, O)
-    pts = [(HOSE_X, *top[1:]), (HOSE_X, *M[1:]), (HOSE_X, GY - h, z), (HOSE_X, GY + 5, z), (CX, GY + 5 + HOSE_X - CX, z), (CX, ELBOW_Y, z), (CX, ELBOW_Y, PZ + leg - n)]
-    add("feed-hose", "Feed hose 1/2in, from BV-06", K.cut(hose(pts), elbow), None, "spray-braided-hose", blue)
-    for k in range(5):                                                        # striped blue and brown: it carries either, after the BV-05 selector
-        add(f"feed-stripe-{k}", "Feed hose, brown stripe", sleeve(P.move((HOSE_X, *O[1:]), U, -110 - 240 * k), U, t.SPRAY_FEED_HOSE_OD + 1, t.SPRAY_FEED_HOSE_OD, 60), None, "spray-braided-hose", t.C_PIPE_RECYCLE)
+def feed_path(lean=LEAN):
+    """The hose from the tee to its end short of the hand, as runs of (point, direction), and its least bend radius."""
+    a, ball = math.radians(lean), BALL
+    u, v = (0.0, math.sin(a), math.cos(a)), (0.0, math.cos(a), -math.sin(a))
+    start = (PY, round(PZ + t.SPRAY_FEED_TEE_BRANCH - BALL_Z, 2))
+    pts, r = spray_hose.curve(start, t.SPRAY_FEED_HOSE_TIE_S, ON_ARM, t.SPRAY_FEED_HOSE_LOOP_L, lean)
+    foot = [((CX, GY + start[0], PZ + t.SPRAY_FEED_TEE_BRANCH - t.SPRAY_FEED_BARB_IN), (0.0, 0.0, 1.0))]
+    loop = [((CX, ball[1] + y, ball[2] + z), (0.0, math.sin(q), math.cos(q))) for (y, z), q in pts[::2]]
+    beside = lambda s, off: (P.move(P.move(ball, u, s), v, off), u)                   # noqa: E731
+    loop[0], loop[-1] = (loop[0][0], foot[0][1]), beside(t.SPRAY_FEED_HOSE_TIE_S, ON_ARM)
+    foot.append(((*foot[0][0][:2], loop[0][0][2]), foot[0][1]))
+    loop[0] = foot[1]
+    q = [beside(S_POLE - 45, ON_ARM), beside(S_POLE - 2, ON_POLE), beside(S_TOP + REST - HOSE_TOP, ON_POLE)]
+    return [foot, loop, [loop[-1], q[0]], q[:2], q[1:]], r
+
+
+def feed_line(lean=LEAN):
+    """The hose's center line as close points, (point, direction): the free loop at every point worked out, then its straights."""
+    ball, (foot, _, *rest) = BALL, feed_path(lean)[0]
+    pts, _ = spray_hose.curve((PY, round(PZ + t.SPRAY_FEED_TEE_BRANCH - BALL_Z, 2)), t.SPRAY_FEED_HOSE_TIE_S, ON_ARM, t.SPRAY_FEED_HOSE_LOOP_L, lean)
+    return foot[:1] + [((CX, ball[1] + y, ball[2] + z), (0.0, math.sin(q), math.cos(q))) for (y, z), q in pts] + [run[-1] for run in rest]
+
+
+def feed(lean=LEAN):
+    """The center tee, spliced into the manifold with its branch up, and the hose from there to the arm and up behind it and the pole."""
+    path, _ = feed_path(lean)
+    tee, blue = feed_tee(), t.C_PIPE_FRESH
+    out = [Part("feed-tee", "Center feed barbed tee 3/4 × 3/4 × 1/2in", tee, None, "spray-brass-barb", FITTING, make="bought"),
+           Part("feed-hose", "Feed hose 1/2in, from BV-06", K.cut(K.cord(path, t.SPRAY_FEED_HOSE_OD / 2), K.cord(path, t.SPRAY_FEED_HOSE_ID / 2), tee), None, "spray-braided-hose", blue, make="bought")]
+    a, u = path[-1][-1]
+    for k in range(3):                                                        # striped blue and brown: it carries either, after the BV-05 selector
+        out.append(Part(f"feed-stripe-{k}", "Feed hose, brown stripe", sleeve(P.move(a, u, -110 - 240 * k), u, t.SPRAY_FEED_HOSE_OD + 1, t.SPRAY_FEED_HOSE_OD, 60), None, "spray-braided-hose", t.C_PIPE_RECYCLE, make="bought"))
     return out
 
 
-def arm_head(ball=BALL, u=U, across=WY):
-    """Ball stud, jam nut, adapter, tube and collar on any axis."""
+def arm_head(ball=BALL, u=U):
+    """Ball stud, jam nut, adapter, tube and pin on any axis."""
     out, on = [], lambda s: P.move(ball, u, s)
     add = lambda *a, **k: out.append(Part(*a, **k))
     stud = K.join(K.ball(ball, BALL_D / 2 - 0.05), K.rod(ball, u, t.SPRAY_JOINT_STUD_D / 2, t.SPRAY_ARM_STUD_TIP))
@@ -273,38 +309,38 @@ def arm_head(ball=BALL, u=U, across=WY):
     nut = K.cut(K.hexagon(on(S_NUT), u, t.SPRAY_ARM_JAMNUT_AF, t.SPRAY_ARM_JAMNUT_H), K.rod(on(S_NUT - 1), u, t.SPRAY_JOINT_STUD_D / 2, t.SPRAY_ARM_JAMNUT_H + 2))
     add("arm-jamnut", "M10 jam nut", nut, None, "spray-arm-jamnut", "#8A8D95", make="bought", plain=True)
     add("arm-adapter", "Arm adapter, turned", adapter(on(S_ADP), u), "6061", "spray-arm-adapter", "#8E9CB0")
-    add("arm-tube", "Arm tube 1in", arm_tube(on(S_SH), u, across), "6061", "spray-arm-tube", AL)
-    add("arm-collar", "Clamp collar Ruland CL-16", sleeve(on(S_COL), u, t.SPRAY_ARM_COLLAR_OD, t.SPRAY_ARM_TUBE_OD, t.SPRAY_ARM_COLLAR_W), None, "spray-arm-collar", "#7C8088", make="bought")
+    add("arm-tube", "Arm tube 1in", arm_tube(on(S_SH), u), "6061", "spray-arm-tube", AL)
+    add("arm-pin", "Arm spring pin 5 × 24mm", K.cut(across(on(S_PIN), t.SPRAY_ARM_PIN_D, t.SPRAY_ARM_PIN_L), across(on(S_PIN), t.SPRAY_ARM_PIN_D - 2)), None, "spray-arm-pin", "#C9CDD3", make="bought")
     return out
 
 
-def arm():
-    out = arm_head()
+def arm(lean=LEAN):
+    a = math.radians(lean)
+    u, v = (0.0, math.sin(a), math.cos(a)), (0.0, math.cos(a), -math.sin(a))
+    out, spot = arm_head(BALL, u), lambda s: on(s, BALL, u)
     add = lambda *a, **k: out.append(Part(*a, **k))
     add("joint-body", "Ball joint housing igus GFSM-10-AG-ES", joint_body(), None, "spray-ball-joint", JOINT, make="bought")
-    rest = math.dist(on(S_TOP), HAND)
-    add("arm-pole", "Telescoping pool pole", K.rod(on(S_TOP), U, POLE_D / 2, rest), None, "spray-pool-pole", AL, make="bought", plain=True)
-    add("arm-handle", "Pole T-handle", K.rod((CX - HANDLE_L / 2, *HAND[1:]), (1, 0, 0), HANDLE_D / 2, HANDLE_L), None, "spray-pool-pole", P.ST, make="bought", plain=True)
-    n = 0
-    for a, b in ((S_TOP, S_TOP + rest), (0, S_TOP)):                          # hose ties about every 200mm along the pole and the arm
-        k = max(1, round((b - a) / 200))
-        for i in range(k):
-            n += 1
-            out.append(Part(f"arm-hosetie-{n}", "Hose cable tie", hose_tie(on(a + (i + 0.5) * (b - a) / k)), None, "spray-zip-ties", TIE, make="bought"))
+    add("arm-pole", "Telescoping pool pole", pole(spot(S_POLE), u), None, "spray-pool-pole", AL, make="bought", plain=True)
+    add("arm-grip", "Pool pole's own grip", sleeve(spot(S_POLE + t.SPRAY_POLE_L - GRIP_L), u, GRIP_D, t.SPRAY_POLE_OD, GRIP_L), None, "spray-pool-pole", BLACK, make="bought", plain=True)
+    add("arm-clip", "Pole spring clip", spring_clip(spot(S_TOP - t.SPRAY_POLE_CLIP_IN), u, v), None, "spray-pole-clip", "#C9CDD3", make="bought", plain=True)
+    for n, s in enumerate(TIES, 1):
+        add(f"arm-hosetie-{n}", "Hose cable tie", round_both(spot(s), u, v, t.SPRAY_ARM_TUBE_OD, t.SPRAY_MANIFOLD_TIE_W, t.SPRAY_MANIFOLD_TIE_T), None, "spray-zip-ties", TIE, make="bought")
+    for n, s in enumerate(STRAPS, 1):
+        add(f"arm-strap-{n}", "Hose strap, hook-and-loop", round_both(spot(s), u, v, t.SPRAY_POLE_OD, t.SPRAY_HOSE_STRAP_W, t.SPRAY_HOSE_STRAP_T), None, "spray-hose-straps", TIE, make="bought")
     return out
 
 
-def hose_tie(c, u=U, across=WY):
-    """Cable tie round the arm (or pole) and the hose beside it, at the point c of the arm's axis."""
-    w, th = t.SPRAY_MANIFOLD_TIE_W, t.SPRAY_MANIFOLD_TIE_T
-    r1, r2, d = t.SPRAY_ARM_TUBE_OD / 2, t.SPRAY_FEED_HOSE_OD / 2, HOSE_X - CX
+def round_both(c, u, v, od, w, th):
+    """Tie or strap, w wide and th thick, round the arm or pole (its outside od) and the hose behind it, at the point c of the arm's axis."""
+    r1, r2 = od / 2, t.SPRAY_FEED_HOSE_OD / 2
+    d = r1 + r2 + LIE
+    a = math.acos((r1 - r2) / d)                                              # tangent points of the two circles
 
-    def loop(e):
-        a = math.acos((r1 - r2) / d)                                          # tangent points of the two circles
-        arc = lambda x, r, a0, a1: [(x + r * math.cos(a0 + (a1 - a0) * i / 12), r * math.sin(a0 + (a1 - a0) * i / 12)) for i in range(13)]
-        return arc(0, r1 + e, a, 2 * math.pi - a) + arc(d, r2 + e, -a, a)
-    band = lambda e, s0, w: K.bar([P.move((q[0] + c[0], *P.move(c, u, s0)[1:]), across, q[1]) for q in loop(e)], [v * w for v in u])
-    return K.cut(band(th + 0.3, 0, w), band(0.3, -1, w + 2))
+    def band(e, s0, wide):
+        arc = lambda y, r, a0, a1: [(y + r * math.cos(a0 + (a1 - a0) * i / 12), r * math.sin(a0 + (a1 - a0) * i / 12)) for i in range(13)]       # noqa: E731
+        ring = arc(0, r1 + e, a, 2 * math.pi - a) + arc(d, r2 + e, -a, a)
+        return K.bar([(c[0] + x, *P.move(P.move(c, u, s0 - wide / 2), v, y)[1:]) for y, x in ring], [q * wide for q in u])
+    return K.cut(band(th + 0.3, 0, w), band(0.3, 0, w + 2))
 
 
 def bar():
@@ -373,5 +409,5 @@ SWAP = {"old": r"Spray Beam |Side Poly Manifold|Water in Manifold|Manifold (Fold
                r"Pole Mount Flange|Flange S|Ball-Joint (Housing|Stud)|Arm (M10|Adapter|Tube|Clamp)|Telescoping Pole|Pole Handle|Feed Hose|Center Feed|Zip Tie",
         "anchor": ("Spray Beam ", "beam"),
         "like": {"cl-": "Carriage Wing L", "L ": "Carriage Wing L", "cr-": "Carriage Wing R", "R ": "Carriage Wing R", "joint-": "Pole Mount Flange", "Ball-joint": "Pole Mount Flange",
-                 "arm-": "Arm Tube", "feed-tee": "Center Feed Barbed Tee", "feed-elbow": "Center Feed 90deg", "feed-": "Feed Hose", "manifold": "Side Poly", "water": "Water in Manifold",
+                 "arm-": "Arm Tube", "feed-tee": "Center Feed Barbed Tee", "feed-": "Feed Hose", "manifold": "Side Poly", "water": "Water in Manifold",
                  "clamp-": "Manifold Figure-8", "jet-": "Nozzle Body Collar", "tie-": "Manifold Tie"}}

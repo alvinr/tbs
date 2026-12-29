@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Spray bar arm:** a spring pin holds the arm tube, and the feed hose runs behind the arm straight onto the center tee, so both pass the walkway slit, now 48mm wide. The pool pole slides over the arm tube with a spring clip, and three reusable straps hold the hose to it. The bar's whole travel is in the sweep check. The operating manual gives the pole's lean at both ends.
 - **Shop drawings:** Film plane Sheets F2 and F3 and Hinged panel Sheet 19 now place the last holes that had no dimension.
 - **Corridor rear board:** the X3 drain hose passes in a notch open to the board's edge, in place of a 36mm hole that left 2.8mm of wood beside it.
 - **Support detail Sheets 4 and 5, shop sheets:** the pinhole backing boards with every hole in a table; the corridor's rear board, pump-mount shirt, spines, mouth board, cleats and blocks. Sheet 3 now gives each window's size and place, and Plywood cut Sheet 2 draws the electrical boards finished and names the sheet that dimensions each board.

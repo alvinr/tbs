@@ -86,6 +86,17 @@ def hose(pts, r, bend):
     return Solid.sweep(ring, Wire(edges))
 
 
+def cord(runs, r):
+    """Round bar of radius r along smooth runs, each [(point, direction), …] and going on from the one before; two points in line make a straight."""
+    edges = []
+    for run in runs:
+        pts, dirs = [Vector(*p) for p, _ in run], [Vector(*d) for _, d in run]
+        straight = len(run) == 2 and (pts[1] - pts[0]).normalized().dot(dirs[0]) > 1 - 1e-9
+        edges.append(Edge.make_line(*pts) if straight else Edge.make_spline(pts, tangents=(dirs[0], dirs[-1])))
+    ring = Face(Wire([Edge.make_circle(r, Plane(origin=edges[0] @ 0, z_dir=edges[0] % 0))]))
+    return Solid.sweep(ring, Wire(edges))
+
+
 def tube(curves, r):
     """Round bar of radius r along cubic curves, each [start, handle, handle, end] and going on from the one before."""
     a, b = (Vector(*p) for p in curves[0][:2])

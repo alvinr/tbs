@@ -83,7 +83,7 @@ def sheet8():
 def sheet9():
     parts, js = D.build()
     s = Fab(9, "SPRAY BEAM + MANIFOLD LAYOUT", "FULL-LENGTH STATION LAYOUT (X ALONG BEAM)", "PLAN 1:5 (BROKEN AT CL) · END 1:2 · SECTION 1:1", parts, js)
-    keep = ["beam", "manifold", "jet", "tie", "clamp", "cl-", "feed-tee", "feed-elbow", "joint-body"]
+    keep = ["beam", "manifold", "jet", "tie", "clamp", "cl-", "feed-tee", "joint-body"]
     a0, k = t.SPRAY_BEAM_TUBE_X_L, 0.2
     x, y = 54, 292
     v = s.view(x, y, 452, 56, k, a0 - 10, GY - 140, None, look="top", shop="stations")
@@ -100,7 +100,7 @@ def sheet9():
     v.dh(D.JETS[8], D.JETS[9], y + 50, f"{fmt_mm(t.SPRAY_BAR_NOZZLE_PITCH)}  (NOZZLE PITCH — TYP, {t.SPRAY_BAR_N_NOZZLES} NOZZLES)", ref=GY + 50)
     v.dh(ties[7], CX, y + 2, f"{fmt_mm(t.SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)", ref=GY - 20, above=False)
     v.lead(CX - 14, GY - 12, x + 396, y - 14, "BALL-JOINT MOUNT @ CL (beam center)\nigus GFSM-10 38mm flange ·\n4× #10 SS self-drill, 26mm square", ha="right")
-    v.lead(CX - 4, GY + 72, x + 400, y + 68, "SINGLE CENTER FEED — barbed tee, branch +Yd,\n90° barbed elbow + 1/2in hose (Sheet 7)", ha="right", color=HOSE)
+    v.lead(CX - 4, GY + 72, x + 400, y + 68, "SINGLE CENTER FEED — barbed tee, branch up,\n1/2in hose onto its barb (Sheet 7)", ha="right", color=HOSE)
 
     x, y, k = 90, 62, 0.5
     w = s.view(x, y, 176, 136, k, a0 - 12, GY - 136, None, look="top", shop="left end")
@@ -515,56 +515,70 @@ def hatch_wheel(v, xc):
 
 def sheet14():
     u, o = (0.0, -1.0, 0.0), (0.0, 0.0, 0.0)
-    parts = D.arm_head(o, u, (0.0, 0.0, 1.0))
-    lone = [P.Part("lone-tube", "", D.arm_tube(o, u, (0.0, 0.0, 1.0)), "6061", "", P.AL), P.Part("lone-adapter", "", D.adapter(o, u), "6061", "", "#C9D2DE")]
-    s = Fab(14, "SPRAY ARM", "FABRICATION — ARM TUBE (CUT + SLIT) · TURNED ARM ADAPTER", "A 1:1 · B, C, D 2:1 — ALL DIMS IN mm", [*parts, *lone], [])
+    parts = D.arm_head(o, u)
+    lone = [P.Part("lone-tube", "", D.arm_tube(o, u), "6061", "", P.AL), P.Part("lone-adapter", "", D.adapter(o, u), "6061", "", "#C9D2DE")]
+    clip = P.move(o, u, D.S_TOP - t.SPRAY_POLE_CLIP_IN)
+    top = [P.Part("top-pole", "", D.pole(P.move(o, u, D.S_POLE), u), None, "", "#E3E9EE"), P.Part("top-clip", "", D.spring_clip(clip, u, (0.0, 0.0, 1.0)), None, "", "#C9CDD3")]
+    s = Fab(14, "SPRAY ARM", "FABRICATION — ARM TUBE (CUT + CROSS HOLES) · TURNED ARM ADAPTER", "A, E 1:1 · B, D 2:1 · C 3:1 — ALL DIMS IN mm", [*parts, *lone, *top], [])
     s.MONO, s.HATCHED = False, True
-    r, L, sl, sw = t.SPRAY_ARM_TUBE_OD / 2, t.SPRAY_ARM_TUBE_L, t.SPRAY_ARM_SLIT_L, t.SPRAY_ARM_SLIT_W
+    r, L, pn, cl = t.SPRAY_ARM_TUBE_OD / 2, t.SPRAY_ARM_TUBE_L, t.SPRAY_ARM_PIN_IN, t.SPRAY_POLE_CLIP_IN
+    pin = f"Ø{t.SPRAY_ARM_PIN_D} (+0.12/0)"
     x, y = 40, 296
     a = s.view(x, y, 200, 34, 1, 6, -17, None, look="right", shop="arm tube")
     a.see(["lone-tube"], fasteners=False)
+    s.given["lone-tube", 0] = s.given["lone-tube", 2] = {0.0}                   # bore and cross holes: on the tube's own axis
+    a.cl(9, 0, -186, 0)
+    a.circle(-pn, 0, t.SPRAY_ARM_PIN_D / 2, fill=True, fc="white", lw=1)
+    a.cl(-pn, -7, -pn, 7)
     b = s.view(x + 214, y, 110, 34, 1, -(L - 104), -17, None, look="right", shop="arm tube end")
     b.see(["lone-tube"], fasteners=False)
-    s.title(x + 162, y + 52, "A  ARM TUBE ×1 — ELEVATION (1:1, broken; slit end left)")
+    b.cl(-(L - 96), 0, -L - 3, 0)
+    b.circle(-L + cl, 0, t.SPRAY_POLE_CLIP_HOLE_D / 2, fill=True, fc="white", lw=1)
+    b.cl(-L + cl, -8, -L + cl, 8)
+    s.title(x + 162, y + 52, "A  ARM TUBE ×1 — ELEVATION (1:1, broken; adapter end left, pole end right)")
     broken(a, -194, -r - 3, r + 3)
     broken(b, -(L - 104), -r - 3, r + 3)
     s.text(x + 207, y + 32, "BREAK", ha="center", fs=6)
-    a.dh(0, -sl, y - 1, "30mm SLIT", ref=0, above=False)
-    a.lead(-sl + 4, 0.4, x + 60, y + 44, "1.5mm WIDE (one hacksaw kerf), on the tube axis")
+    a.dh(0, -pn, y - 1, fmt_mm(pn), ref=(-r, 0), above=False)
+    a.lead(-pn - 2, 1, x + 60, y + 40, f"{pin} THROUGH BOTH WALLS, ON THE AXIS,\nDRILLED WITH THE ADAPTER IN (NOTE 3)")
+    b.dh(-L + cl, -L, y - 1, fmt_mm(cl), ref=(0, -r), above=False)
+    b.lead(-L + cl + 2.5, 2, x + 256, y + 40, f"{fmt_dia(t.SPRAY_POLE_CLIP_HOLE_D)} THROUGH BOTH WALLS, IN LINE\nWITH THE PIN HOLE (NOTE 4)")
     py = y - 12
-    ends = (a.X(x + 6), b.X(x + 318))
     s.ax.annotate("", xy=(x + 6, py), xytext=(x + 318, py), arrowprops=dict(arrowstyle="<->", color=S.C_DIM, lw=0.8), zorder=20)
     s.text(x + 162, py - 1.5, f"{fmt_mm(L)} CUT LENGTH", fs=6.4, ha="center", color=S.C_DIM)
     b.dv(x + 330, -r, r, fmt_stock(2 * r), ref=-L, right=True)
     s.text(x + 162, y - 20, "6061-T6 1in OD × 0.065in wall (spray-arm-tube, 4 ft stick, 9056K756) · bore Ø22.1 nominal — measure it, the adapter spigot is turned to it", fs=6.4, ha="center")
 
     x, y, k = 430, 288, 2
-    c = s.view(x, y, 60, 60, k, -15, -15, "B  TUBE SECTION AT THE SLIT (2:1)", look="far", shop="slit")
-    c.cut(-10, ["lone-tube"], fasteners=False)
+    c = s.view(x, y, 60, 60, k, -15, -15, "B  SECTION AT THE PIN (2:1)", look="far")
+    c.cut(-D.S_PIN, ["arm-tube", "arm-adapter", "arm-pin"], fasteners=False)
     c.cl(-17, 0, 17, 0)
-    c.cl(0, -17, 0, 17)
-    c.dh(-r, r, y - 3, "1in (25.4mm) OD", ref=0, above=False)
+    c.cl(0, -15, 0, 14)
+    c.dh(-t.SPRAY_ARM_PIN_L / 2, t.SPRAY_ARM_PIN_L / 2, y - 3, f"{fmt_mm(t.SPRAY_ARM_PIN_L)} PIN", ref=0, above=False)
     c.lead(8, 7.6, x + 66, y + 56, "Ø22.1 BORE (nom.)")
-    c.lead(-11.8, 0, x - 8, y + 40, "SLIT", ha="right")
+    c.lead(9, -1, x + 66, y + 22, "PIN ENDS INSIDE\nTHE TUBE'S OUTSIDE")
 
-    x, y = 70, 130
+    x, y = 50, 130
     bl, spl, tap = t.SPRAY_ARM_ADAPTER_BODY_L, t.SPRAY_ARM_ADAPTER_SPIGOT_L, t.SPRAY_ARM_TAP_L
     k = 3
     d = s.view(x, y, 46 * k, 30 * k, k, 3, -15, None, look="right", shop="adapter")
     s.title(x + 69, y + 112, "C  ARM ADAPTER ×1 — SECTION (3:1; turned 6061-T6, anodized)")
     d.cut(0, ["lone-adapter"], fasteners=False)
     d.cl(3, 0, -44, 0)
+    d.cl(-bl - pn, -7, -bl - pn, 7)
     d.thread((0, 0), (-tap, 0), 10, hole=True, zorder=8)
     d.dh(0, -bl, y + 92, f"{fmt_mm(bl)} BODY", ref=r)
     d.dh(-bl, -bl - spl, y + 92, f"{fmt_mm(spl)} SPIGOT", ref=(r, 11))
     d.dh(0, -bl - spl, y + 101, f"{fmt_mm(bl + spl)} OVERALL", ref=(r, 11))
     d.dv(x - 4, -r, r, fmt_stock(2 * r), ref=0)
     d.dh(0, -tap, y + 2, f"{fmt_mm(tap)} THREAD", ref=-5, above=False)
+    d.dh(-bl, -bl - pn, y + 2, fmt_mm(pn), ref=(-r, 0), above=False)
     d.lead(-bl - spl + 1, 7, x + 144, y + 72, "Ø22 SLIP FIT\non the MEASURED tube bore")
+    d.lead(-bl - pn - 2, 1, x + 144, y + 52, f"{pin} THROUGH,\nDRILLED WITH THE TUBE ON")
     d.lead(-tap + 1, -4.6, x + 84, y - 12, f"M10×1.5 × {fmt_mm(tap)} FULL THREAD (tap drill Ø8.5)")
     d.lead(-bl - spl, -10.8, x + 144, y + 14, "0.5mm × 45° all edges")
 
-    x, y, k = 330, 120, 2
+    x, y, k = 286, 120, 2
     g = s.view(x, y, 78 * k, 50 * k, k, 10, -25, None, look="right")
     s.title(x + 78, y + 118, "D  ASSEMBLY ON THE BALL STUD (2:1)")
     g.cut(0, ["arm", "joint"], fasteners=False)
@@ -572,16 +586,28 @@ def sheet14():
     tip = t.SPRAY_ARM_STUD_TIP
     g.thread((-tip, 0), (-D.S_ADP - tap, 0), 10, hole=True)
     g.thread((16 - tip, 0), (-tip, 0), 10)
-    cw = t.SPRAY_ARM_COLLAR_W
-    g.dh(-D.S_SH, -D.S_COL, y + 101, fmt_mm(D.S_COL - D.S_SH + 0.01), ref=(r, 22))
-    g.dh(-D.S_COL, -D.S_COL - cw, y + 109, "½in (12.7mm) COLLAR", ref=22)
+    g.dh(-D.S_SH, -D.S_PIN, y + 101, fmt_mm(pn), ref=(r, 0))
     g.dh(-D.S_ADP, -t.SPRAY_ARM_STUD_TIP, y + 90, f"{fmt_mm(t.SPRAY_ARM_STUD_ENGAGE)} STUD IN", ref=(12, 3))
     g.lead(-D.S_NUT - 2.5, -7, x + 40, y + 10, "M10 JAM NUT (5mm)", ha="right")
     g.lead(-8, 3, x + 12, y + 84, "igus M10 BALL STUD\n(16mm thread)", ha="right")
-    g.lead(-D.S_SH - 0.6, -12, 420.37, 139.2, "ARM TUBE butts the shoulder;\nslit over the spigot", ha="right")
-    s.notes(["SPRAY ARM — FABRICATION NOTES:", "1. TUBE: cut 640mm from the 4 ft stick (the rest is a spare arm), square and deburr both ends; saw the 30mm slit on the axis at the bottom end.",
+    g.lead(-D.S_SH - 0.6, -12, x + 90, y + 8, "ARM TUBE butts the shoulder")
+    g.lead(-D.S_PIN - 1.5, 1.5, x + 118, y + 84, f"{t.SPRAY_ARM_PIN_D} × {t.SPRAY_ARM_PIN_L}mm SPRING PIN,\nend on")
+
+    x, y = 478, 118
+    e = s.view(x, y, 42, 130, 1, -21, -D.S_TOP - 15, None, look="top")
+    s.title(x + 21, y + 144, "E  POLE JOINT, SECTION\n(1:1; pole and clip sizes assumed)")
+    e.cut(0, ["arm-tube", "top"], fasteners=False)
+    e.dv(x - 3, -D.S_TOP, -D.S_POLE, f"{fmt_mm(t.SPRAY_POLE_LAP)} IN THE POLE", ref=-13)
+    e.dv(x + 46, -D.S_TOP, -D.S_TOP + cl, fmt_mm(cl), ref=17, right=True)
+    e.lead(17, -D.S_TOP + cl + 1, x + 46, y + 84, "SPRING CLIP'S\nBUTTONS")
+    e.lead(15, -D.S_TOP - 6, x + 46, y + 4, "POOL POLE")
+    e.lead(12, -D.S_POLE + 8, x + 46, y + 122, "ARM TUBE")
+    s.notes(["SPRAY ARM — FABRICATION NOTES:", "1. TUBE: cut 640mm from the 4 ft stick (the rest is a spare arm), square and deburr both ends.",
              "2. ADAPTER: turn the spigot 0.05–0.15mm under the measured bore (slip fit); tap M10×1.5 14mm full thread; anodize (Type II clear).",
-             "3. ASSEMBLE: jam nut on the stud, adapter on (11mm of thread), lock the nut; tube over the spigot to the shoulder; clamp collar (spray-arm-collar) over the slit, centered on the spigot."])
+             f"3. PIN: tube over the spigot to the shoulder, clamp, drill Ø{t.SPRAY_ARM_PIN_D} through both in one pass, {fmt_mm(pn)} from the tube's end, and mark which way round they go. Jam nut on the stud, adapter on (11mm of thread), lock the nut; "
+             "tube on; press the pin in until both ends are inside the tube's outside."],
+            ["POLE JOINT:", f"4. MEASURE THE POOL POLE FIRST: its outside, its bore, and the size and place of its clip holes. The Ø{t.SPRAY_POLE_CLIP_HOLE_D} holes {fmt_mm(cl)} from the end, the clip and the pole on this sheet are assumed. "
+             f"At the assumed {fmt_dia(t.SPRAY_POLE_BORE)} bore the tube is {t.SPRAY_POLE_BORE - 2 * r:.1f}mm loose, {t.SPRAY_POLE_BORE / 2 - r:.1f}mm all round: sleeve it to suit."])
     return s
 
 

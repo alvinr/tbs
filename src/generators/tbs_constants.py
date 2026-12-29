@@ -3860,6 +3860,9 @@ WALKWAY_WIDE_BRACKET_H = 200            # widened bracket vertical leg height (m
 # and the wall arms reach the gap further so the grate inner edge stays supported; the left/right decks run wall to
 # wall in Yd and are trimmed.
 WALKWAY_GRATE_WALL_GAP = math.ceil(WALKWAY_WIDE_BRACKET_T)       # 10 — whole mm, at least the widest wall plate
+WALKWAY_NEAR_EDGE_YD, WALKWAY_FAR_EDGE_YD = WALKWAY_GRATE_WALL_GAP + WALKWAY_NEAR_WIDE_W, C_WID - WALKWAY_GRATE_WALL_GAP - WALKWAY_W      # inner edges of the decks at the spray bar's slit
+SPRAY_SLIT_NEAR_L, SPRAY_SLIT_FAR_L = WALKWAY_NEAR_EDGE_YD - PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR - WALKWAY_FAR_EDGE_YD                  # = 430, 228 — edge to tray lip
+SPRAY_SLIT_NEAR_REST, SPRAY_SLIT_FAR_REST = WALKWAY_NEAR_WIDE_W - SPRAY_SLIT_NEAR_L, WALKWAY_W - SPRAY_SLIT_FAR_L      # = 70, 72 — deck left whole behind it
 WALKWAY_DECK_BEVEL     = 6    # 45° bevel under the wall edge of the near and far decks and the transition plates, over the weld on top of each bracket arm (mm)
 WALKWAY_LR_GRATE_L     = C_WID - 2 * WALKWAY_GRATE_WALL_GAP      # 2342 — left/right deck length (Yd) between the plates
 WALKWAY_ARM_REACH      = WALKWAY_GRATE_WALL_GAP + WALKWAY_W            # 310 — standard near/far wall-arm reach from the wall face (tip = grate inner edge)
@@ -4202,7 +4205,7 @@ SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
 SPRAY_BAR_NOZZLE_PITCH = 104       # jet center-to-center pitch along the beam (mm) — the 40 jets' fans span the muslin edge to edge (SPRAY_NOZZLE_EDGE_*) with the end jets clear of the fold-back tails
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
 SPRAY_BAR_FEED_Z     = RWK_PIPE_Z_WALL - PVC40_EL90_PAIR   # = 36.75mm — the blue trunk along the pinhole wall, one elbow pair below its lane under the right walkway
-SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
+SPRAY_BAR_SLIT_W     = 48          # slit in both decks for the arm: 11.3mm each side of the tube, the bar's side play between the rims is 11 to 12mm; under 2in
 # Spray-arm joint — igus igubal GFSM-10-AG-ES 4-hole flange bearing with a stainless M10 ball stud
 # (eng-specs/IGU_DATA_GFSM-10-AG-ES_EN.pdf): flange h 38 square (= the 1.5in beam top), A1 6.5 thick, holes N Ø5.3 on an
 # m 26 square (#10 self-drillers into the beam top wall), Ag 43.5 flange-bottom → stud tip, thread l6 16, 40° max pivot.
@@ -4393,9 +4396,8 @@ SPRAY_MANIFOLD_TIE_LOOP = _around(spray_tie_loop(0, 0))              # = 179mm
 SPRAY_MANIFOLD_TIE_LOOP_END = _around(spray_tie_loop(0, 0, bow=spray_manifold_bow(SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_TIE_END)))   # = 184mm — the two end ties
 assert SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 - SPRAY_MANIFOLD_TAIL >= 5 and SPRAY_NOZZLE_END_INSET - SPRAY_JET_HEAD_D / 2 - SPRAY_MANIFOLD_TIE_END - SPRAY_MANIFOLD_TIE_W / 2 >= 5, "end tie: 5mm to the tail and to the jet"
 # Center feed (Sheet 7): the manifold is cut at the beam CL and the 3/4×3/4×1/2in reducing barbed tee (spray-brass-barb)
-# spliced in, its 1/2in branch pointing +Yd, level with the manifold. A short stub of the 1/2in braided supply hose
-# joins it to a 1/2in × 1/2in 90° barbed elbow (spray-feed-elbow) that turns the supply hose coming DOWN into the
-# branch. No drawing is on file for either fitting — the body sizes below are estimates (confirm at fit-up).
+# spliced in, its 1/2in branch pointing up; the 1/2in braided supply hose pushes straight down onto it.
+# No drawing is on file for the tee — the body sizes below are estimates (confirm at fit-up).
 SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID = 19.05, 12.7                 # 1/2in ID × 3/4in OD braided PVC (spray-braided-hose, UDP T12006003)
 SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D = 64, 30                          # tee run length × body Ø (est.)
 SPRAY_FEED_TEE_BRANCH  = 36                                          # manifold CL → 1/2in branch barb tip (est.)
@@ -4463,14 +4465,14 @@ SPRAY_CARRIAGE_COTTER_L    = 19.05      # 1/8 × 3/4in zinc-plated cotter pin, 0
 SPRAY_CARRIAGE_AXLE_OVER   = round(SPRAY_CARRIAGE_AXLE_L / 2 - SPRAY_CARRIAGE_SADDLE_DX - SPRAY_CARRIAGE_STRAP_W / 2, 2)  # = 5.15mm
 SPRAY_CARRIAGE_COTTER_MAX  = round(SPRAY_CARRIAGE_AXLE_OVER - SPRAY_CARRIAGE_COTTER_D / 2, 2)   # = 3.55mm — tip → cotter-hole CL, max
 assert SPRAY_CARRIAGE_COTTER_MAX > SPRAY_CARRIAGE_COTTER_D / 2, "no room for the cotter hole outside the saddle"
-# Spray arm (Sheet 14): 6061-T6 1in × 0.065in tube (spray-arm-tube) slit at the bottom and pinched by the 1in clamp
-# collar (spray-arm-collar, Ruland CL-16: 0.500in wide) onto the spigot of a turned adapter threaded onto the igus
+# Spray arm (Sheet 14): 6061-T6 1in × 0.065in tube (spray-arm-tube) held by a 5 × 24mm spring pin (spray-arm-pin)
+# on the spigot of a turned adapter threaded onto the igus
 # M10 ball stud and locked with the M10 jam nut (spray-arm-jamnut, 90710A125: 17mm A/F × 5mm). Along the arm axis, from
 # the ball center: the stud tip at SPRAY_ARM_STUD_TIP, the adapter on its last SPRAY_ARM_STUD_ENGAGE of thread with the
 # jam nut under it, the tube over the spigot butting the shoulder (generate_spraybar_model.build_feed_pole, Sheet 14).
 SPRAY_FEED_HOSE_ARM_DY = 24     # supply hose leaves the arm this far -Yd of the ball center, then runs level over the beam (mm)
 SPRAY_FEED_HOSE_RISE   = 20     # that level run's centerline above the ball center (mm)
-SPRAY_POLE_HAND_YD     = 640    # operator's hand on the pole T-handle, Yd (mm) — pole raised ~25° steeper for coil separation
+SPRAY_POLE_HAND_YD     = 640    # operator's hand on the pole, Yd (mm) — pole raised ~25° steeper for coil separation
 SPRAY_POLE_HAND_Z      = 1300   # operator's hand height (mm); the arm + pole axis runs ball center → this point
 SPRAY_ARM_TUBE_OD      = 25.4
 SPRAY_ARM_TUBE_WALL    = 1.65
@@ -4478,6 +4480,25 @@ SPRAY_ARM_TUBE_ID      = round(SPRAY_ARM_TUBE_OD - 2 * SPRAY_ARM_TUBE_WALL, 1)  
 SPRAY_ARM_TUBE_STOCK_L = 1219.2     # 4 ft stick as purchased (spray-arm-tube, 9056K756 — the 4 ft costs less than the 3 ft)
 SPRAY_ARM_TUBE_L       = 640        # arm cut length, ball-joint adapter shoulder → pole joint (the 3D arm; Sheets 7, 14)
 assert SPRAY_ARM_TUBE_L <= SPRAY_ARM_TUBE_STOCK_L, "arm tube longer than the stock stick"
+# The pole (spray-pool-pole) has no data sheet: every size is assumed until it is measured (build-checkpoints §4).
+SPRAY_POLE_OD          = 31.75      # 1-1/4in, the usual size
+SPRAY_POLE_BORE        = 28.6       # 1-1/8in, the usual inner section
+SPRAY_POLE_L           = 1219       # pushed right in (4 ft)
+SPRAY_POLE_LAP         = 100        # arm tube inside the pole's lower end
+SPRAY_POLE_CLIP_IN     = 50         # spring clip's hole from the arm tube's upper end, and from the pole's lower end
+SPRAY_POLE_CLIP_D      = 6.35       # the clip's button
+SPRAY_POLE_CLIP_HOLE_D = 6.6
+assert SPRAY_POLE_CLIP_IN * 2 == SPRAY_POLE_LAP, "the two clip holes don't meet"
+assert SPRAY_POLE_BORE > SPRAY_ARM_TUBE_OD, "the arm tube doesn't enter the pole"
+SPRAY_ARM_PIN_D, SPRAY_ARM_PIN_L = 5, 24       # spring pin through tube and adapter (spray-arm-pin), inside the tube's outside
+SPRAY_ARM_PIN_IN       = 11         # its hole from the tube's lower end: the middle of the spigot
+assert SPRAY_ARM_PIN_L < SPRAY_ARM_TUBE_OD, "the pin stands out of the tube, into the slit's room"
+SPRAY_FEED_HOSE_TIE_S  = 440        # first tie on the arm, from the ball center along the arm
+SPRAY_FEED_HOSE_LOOP_L = 480        # hose between the tee's barb and that tie: slack for every lean
+SPRAY_HOSE_STRAP_W, SPRAY_HOSE_STRAP_T, SPRAY_HOSE_STRAP_L = 12.7, 2, 203       # hook-and-loop strap, 1/2 × 8in (thickness est.)
+SPRAY_LEAN_BACK, SPRAY_LEAN_FWD = 40, 15     # degrees from upright, toward the pinhole wall (the joint's limit) and away from it (the hose stays off the arm)
+SPRAY_BAR_YD_NEAR, SPRAY_BAR_YD_FAR = 208, 2152  # the bar's center line at the two ends of its travel
+# Only the old drawing scripts still use the next lines down to SPRAY_ARM_COLLAR_OD, and SPRAY_FEED_STUB_L, _ELBOW_*, _HOSE_ARM_DY and _HOSE_RISE.
 SPRAY_ARM_SLIT_L       = 30         # pinch slit up from the tube bottom
 SPRAY_ARM_SLIT_W       = 1.5        # one hacksaw kerf
 SPRAY_ARM_COLLAR_W     = 12.7       # Ruland CL-16 width 0.500in (eng-specs/OF-CL-16-A.pdf)

@@ -238,7 +238,7 @@ def sheet9():
     v.dv(px - 6, G, G + W, fmt_mm(W), right=False, fs=5.8)
     v.dv(X(wr + ear) + 5, G, G + WW, fmt_mm(WW), fs=5.8, lbl_bg=True)
     v.dh(wl - ear, wr + ear, y + WW * k + 5, f"{fmt_mm(round(wr - wl + 2 * ear, 1))} (joint to joint {fmt_mm(wr - wl)} + 2 ears)", fs=5.8, ref=G + WW)
-    v.dv(X(s0) - 3, t.PROC_TRAY_YD_NEAR, G + WW, f"{fmt_mm(G + WW - t.PROC_TRAY_YD_NEAR)} SLIT", right=False, fs=5.6, lbl_bg=True)
+    v.dv(X(s0) - 1.8, t.PROC_TRAY_YD_NEAR, G + WW, f"{fmt_mm(G + WW - t.PROC_TRAY_YD_NEAR)} SLIT", right=False, fs=5.6, lbl_bg=True)
     chain(v, (x0, wl, s0, s1, wr, x1), y - 6, G)
     chain(v, (wl, *(q[0] for q in t.NEAR_GRATE_HOLES)), y - 13, G)
 

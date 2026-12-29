@@ -54,7 +54,7 @@ def labels(m, tag="Labels"):
     say((t.SPRAY_BEAM_X_R, S.GY, 60), "WHEEL CARRIAGE", (700, -350, 600))
     say((950, S.GY, 18), f"SPRAY NOZZLES\n({t.SPRAY_BAR_N_NOZZLES} half-circle jets @ {t.SPRAY_BAR_NOZZLE_PITCH}mm)", (250, -950, 380))
     say(m.middle_of("Ball joint housing"), "FEED POLE + BALL JOINT\n(igus GFSM-10, M10)", (700, -250, 800))
-    say(m.middle_of("Center feed 90"), "CENTER FEED\n(barbed tee + 90-deg barbed elbow)", (-600, -700, 650))
+    say(m.middle_of("Center feed barbed tee"), "CENTER FEED\n(barbed tee, branch up)", (-600, -700, 650))
     say(m.middle_of("Manifold cable tie"), f"MANIFOLD TIES\n({t.SPRAY_MANIFOLD_TIES} nylon @ {t.SPRAY_MANIFOLD_TIE_PITCH}mm)", (-300, -600, 500))
     say(m.middle_of("Figure-8 end clamp"), "FOLD-BACK END\n(figure-8 clamp)", (300, 500, 400))
     say((4550, 80, 0), "DRAIN SUMP", (200, -600, 450))

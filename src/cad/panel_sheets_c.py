@@ -129,17 +129,19 @@ def sheet16():
     a.dv(147, t.FLOOR_PLATE_T, B, r1(B - t.FLOOR_PLATE_T), ref=AX + AT, right=True)
     a.dv(147, B, ZS, fmt_mm(ZS - B), ref=AX + AT, right=True)
     # detail F, the span latch
-    f = s.view(270, 205, 78, 112, 1, -22, 190, "DETAIL F — exterior span latch (B1↔B2) (1:1)")
+    f = s.view(270, 205, 78, 112, 1, -22, 182, "DETAIL F — exterior span latch (B1↔B2) (1:1)")
     f.see(["al-bail"], past=far[0], fasteners=False)
     f.cut(far[0], keys, skip=("ap-lip-fixed",), fasteners=False)
     f.pin("Latch screw", at=far[0])
     jt = D.B2_1 + t.APRON_LATCH_GAP
     arrow(f, (AX - AT - 8, jt - 22), (AX - AT - 8, jt + 16), color=GREEN)
     G = 354
+    low = jt - t.APRON_LATCH_GAP - t.APRON_LATCH_BODY_H + 4
+    f.dv(262, D.B2_0, low, fmt_mm(low - D.B2_0), ref=AX - AT)
     f.text(AX - 9, 276, "B1", bold=True, color=LIP, ha="center", bg=True)
     f.text(AX - 9, 212, "B2", bold=True, color=LIP, ha="center", bg=True)
     f.text(AX + 9, 204, "strip", bold=True, color=PLY, ha="center", bg=True)
-    f.text(R / 2 + 4, 297, "leaf", bold=True, color="#204060", ha="center", bg=True)
+    f.text(R / 2 + 4, 289, "leaf", bold=True, color="#204060", ha="center", bg=True)
     f.lead(AX - AT - 11, jt - 10, G, 226, "keeper on B1 (leaf), body on B2 (strip);\nthrown, the bail draws the strip UP against\nthe lip", color=GREEN)
     f.lead(AX, 262, G, 292, "B1 + B2 COPLANAR on the door side — the\nspan latch needs no shim and no\ndarkroom reach", color=LIP)
     s.text(G, 262, "exterior-operated (cargo doors open in use);\nnothing projects past the darkroom face →\nclears the film beam", fs=6, color="#555555")

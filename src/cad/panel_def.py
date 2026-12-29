@@ -675,7 +675,7 @@ def joints():
         y1 = B2_END[k]
         n = math.ceil((y1 - y0 - 50) / t.APRON_BRUSH_SCREW_PITCH - 0.01) + 1
         for i in range(n):
-            add("Batten screw", "90031A201", "wood-screw-8x1-25", (AX - AT, y0 + 25 + (y1 - y0 - 50) * i / (n - 1), (B2_0 + B2_1) / 2), X, [f"ap-b2-{k}"], AT, f"ap-strip-{k}", tap=15)
+            add("Batten screw", "90031A201", "wood-screw-8x1-25", (AX - AT, y0 + 25 + (y1 - y0 - 50) * i / (n - 1), B2_1 - t.APRON_B2_SCREW_DN), X, [f"ap-b2-{k}"], AT, f"ap-strip-{k}", tap=15)
         for i, y in enumerate(LATCH_YDS[k]):
             for w, x, s, jt, up, low, high in (("in", AX + AT, 1, t.APRON_BASE_TOP, 1, "ap-base", f"ap-strip-{k}"), ("ex", AX - AT, -1, B2_1 + t.APRON_LATCH_GAP, -1, f"ap-lip-{k}", f"ap-b2-{k}")):
                 if w == "ex" and k == "near" and y < FY:

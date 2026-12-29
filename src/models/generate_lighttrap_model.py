@@ -1508,7 +1508,7 @@ def apron_draw_latch(yl, jt, keeper_below):
 
 
 _B2_TOP = APRON_STRIP_TOP - APRON_LIP_DROP - APRON_B2_GAP   # 242 — strip batten (B2) top, under the lip batten bottom (Z246)
-_B2_H   = APRON_B2_H               # strip batten height (Z196..242)
+_B2_H   = APRON_B2_H               # strip batten height (Z188..242)
 
 
 def apron_span_latch(yl):

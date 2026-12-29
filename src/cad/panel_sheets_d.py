@@ -161,7 +161,7 @@ APRON_FOR = {"Latch screw": "draw latch", "Batten screw": "batten to strip", "Ho
 
 def made(s, key, n, at, way):
     """hole_table.made(), with the side a hole is made from when it is not the one shown."""
-    what, use = HT.made(s, key, n, at, way, APRON_FOR)
+    what, use = HT.made(s, key, n, at, way, APRON_FOR, HT.PILOT | {3.51: ("#6", round(t.WS6_PILOT_D, 1))})
     j = next(j for j in s.js if key in (*j.through, j.into) and all(abs(j.at[a] - c) < 0.15 for a, c in at.items()))
     return what.removesuffix(" behind") + ("" if j.d[n] * way > 0 else ", door side" if n == 0 else ", from below"), use
 
@@ -217,6 +217,6 @@ def sheet23():
         s.table(30 + 130 * i, 196, [0, 9, 47, 64, 82], ["HOLE", "DRILL", "FROM LEFT", "FROM BELOW", "FOR"], rows, pitch=4, fs=5, w=124)
     s.notes(["NOTES", "1. Every piece is seen from the room, the near wall on the left. A dashed ring is a hole's countersink. The upper views of F, G and H look down on them. 'Door side' and 'from below': drill from there.",
              "2. J, K, L and M: 1 off each, J to L in the same 18mm ply. Plywood: standard exterior grade, cut edges sealed, room side flat black."],
-            ["PLACE", "3. Sheet 16 shows each piece in place, with its seals, latches and brush. Drill the latch screws' holes from the latches themselves.",
+            ["PLACE", "3. Sheet 16 shows each piece in place, with its seals, latches and brush. Drill the latch screws' pilots through the latches' own holes: a pilot for every screw.",
              "4. Cut A to the measured inside width of the container (checkpoint 2)."])
     return s

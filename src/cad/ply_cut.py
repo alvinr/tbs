@@ -5,7 +5,7 @@ import math
 
 import corridor_at as cp
 import electrical_at as em
-from tbs_constants import (APRON_BASE_BLANK, APRON_FAR_BLANK, APRON_LIP_DROP, APRON_NEAR_BLANK, APRON_PIVOT_FIXED_BLANK, APRON_PIVOT_LAP,
+from tbs_constants import (APRON_B2_H, APRON_BASE_BLANK, APRON_FAR_BLANK, APRON_LIP_DROP, APRON_NEAR_BLANK, APRON_PIVOT_FIXED_BLANK, APRON_PIVOT_LAP,
                            APRON_PIVOT_LEAF, APRON_PIVOT_LEAF_BLANK, APRON_STRIP_FAR, BA_D, BA_H_LO, BA_PACK_W, BA_SHELF_FUSE_SLOT, BV05_Z,
                            CONTACTOR_BLOCK, CPANEL_CORNER_CUT, EP_COL_W, EP_FASCIA_CLR, EP_H_HI, EP_LIP_TOP_L, EP_LIP_TOP_R, EP_TONGUE_YD, EQPANEL_T,
                            FAN_B_BAND_H_CUT, FAN_B_BAND_W_CUT, FAN_SW_WINDOW_H, FAN_SW_WINDOW_W, FAN_XM_CUT_X, FAN_XM_H, HP_FIXED_BOX_YD1,
@@ -41,7 +41,7 @@ APR_LIP_FAR_W = _r5up(APRON_PIVOT_LEAF[1] - APRON_STRIP_FAR[0])   # 575 — far 
 APR_B2_FAR_W  = _r5up(APRON_FAR_BLANK[0] - APRON_PIVOT_LAP)  # 420 — far batten, short of the pivot corner's backing
 APR_PIV_LEAF  = tuple(_r5up(v) for v in APRON_PIVOT_LEAF_BLANK)    # (125, 150) — pivot-corner plate on the leaf
 APR_PIV_FIXED = tuple(_r5up(v) for v in APRON_PIVOT_FIXED_BLANK)   # (70, 155) — pivot-corner fixed plate + its cleat
-APR_B2_H    = 46                                        # strip batten B2 height (Z196–242; coplanar with B1, carries the span latches)
+APR_B2_H    = _r5up(APRON_B2_H)                         # 55 — strip batten B2 height (54, Z188–242; coplanar with B1, carries the span latches)
 
 # ── corridor plumbing-panel pieces — DERIVED from the 3D corridor water-panel model (single source:
 #    the cut sizes TRACK the model and can't drift). yw = corridor clear Yd width; bw = board X length.
@@ -154,7 +154,7 @@ GROUPS = [
 ]
 
 # dims that DERIVE from a tbs_constants value (shown with a ᴰ marker in the schedule)
-_DERIVED = {APR_LIP_FAR_W, APR_B2_FAR_W, *APR_PIV_LEAF, *APR_PIV_FIXED, PINHOLE_W, PINHOLE_L, PINHOLE_R, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
+_DERIVED = {APR_LIP_FAR_W, APR_B2_FAR_W, APR_B2_H, *APR_PIV_LEAF, *APR_PIV_FIXED, PINHOLE_W, PINHOLE_L, PINHOLE_R, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
             SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H, em.EP_SPLASH_D, EP_LIP_L, EP_LIP_R, FAN_XM_H, em.EP_LIP_D, em.EP_XM_W, em.EP_FASCIA_W, em.EP_FASCIA_H, *CONTACTOR_BLOCK[2:], MPPT_XM_H,
             BA_PACK_W, BA_D,
             _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H, LOWSP_W, LOWSP_H,

@@ -2678,6 +2678,7 @@ BA_SHELF_SIDE = (EP_FACE_YD + 10, 200)            # battery shelf's side angle: 
 BA_SHELF_BACK = (BA_X + 30, 100)                  # battery shelf's back angle: start X, length
 # Gear on the EP boards. #6 × 5/8in + M5 washer through each foot into 18mm ply (inverter, MPPT); feet ASSUMED where no drawing dimensions them.
 WS6_L = 5 / 8 * 25.4                              # 15.9 — #6 × 5/8in rounded head (91070A252)
+WS6_PILOT_D = 1 / 16 * 25.4                       # 1.6 — its drill in plywood (91070A252 datasheet)
 INV_FOOT_T, MPPT_FOOT_T = 2, 3                    # ASSUMED foot thicknesses
 INV_SCREWS = tuple((INVERTER_X + INVERTER_W / 2 + sx * 83, INVERTER_Z + INVERTER_H / 2 + sz * 83) for sx in (-1, 1) for sz in (-1, 1))   # 5mm slots, 166 × 166mm centers (Victron drawing)
 # The solar charger, terminals down, on a sheet of aluminum over its cross-member: it wants a surface that can't burn, and 100mm of free air above and below.
@@ -3737,7 +3738,8 @@ APRON_BRUSH_SCREW_Z = (APRON_HOLDER_Z0 + APRON_BRUSH_Z0 - APRON_HOLDER_WALL) / 2
 APRON_CHAM          = APRON_STRIP_T             # 18 — 45° base↔strip chamfer across the thickness
 APRON_LIP_DROP      = 36     # lip batten B1 downstand below the corner leaf bottom (the strip-top register)
 APRON_B2_GAP        = 4      # strip batten B2 top sits this far under the lip downstand bottom
-APRON_B2_H          = 46     # strip batten B2 height
+APRON_B2_H          = 54     # strip batten B2 height: the span latch's lower screw 12mm in from its lower edge
+APRON_B2_SCREW_DN   = 23     # its screws to the strip, below its top edge
 # Pivot corner (hingepanel Sheet 16): the far pull-out strip stops APRON_FIX_W short of the far wall, clear of the pivot post.
 # A ply plate on the leaf and one on the fixed base close the rest, a 6mm EPDM strip between them and under the leaf plate.
 # A thin backing on the leaf plate laps the strip's end joint from outside, so the strip still pulls out into the darkroom.

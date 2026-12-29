@@ -80,14 +80,14 @@ def drilled(s, v, key, tag, first=1, use=None, fs=5, mark=0, place=None):
     return rows
 
 
-def made(s, key, n, at, way, use):
-    """(the hole in words, what it is for) at `at`, {axis: coordinate}, of a hole along axis n seen looking `way` along it. use: {fastener: what it holds}."""
+def made(s, key, n, at, way, use, bits=PILOT):
+    """(the hole in words, what it is for) at `at`, {axis: coordinate}, of a hole along axis n seen looking `way` along it. use: {fastener: what it holds}. bits: {screw size: (its name, its drill)}."""
     here = lambda q: all(abs(q[a] - c) < 0.15 for a, c in at.items())
     j = next((j for j in s.js if key in (*j.through, j.into) and here(j.at)), None)
     if j and key in j.through:
         return fmt_dia(round(j.hole or j.cat["d"] + 0.5, 1)) + (", countersunk" + ("" if j.d[n] * way > 0 else " behind") if j.cat["kind"] == "flat" else ""), use[j.name]
     if j:
-        name, d = min(PILOT.items(), key=lambda q: abs(q[0] - j.cat["d"]))[1]
+        name, d = min(bits.items(), key=lambda q: abs(q[0] - j.cat["d"]))[1]
         return f"{fmt_dia(d)} × {fmt_mm(int(j.cat['L'] - j.grip))} pilot, {name}", use[j.name]
     return fmt_dia(round(next(2 * r for c, r in K.holes(s.by[key].solid, n) if here(c)), 1)), ""
 

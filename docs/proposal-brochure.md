@@ -16,7 +16,7 @@ The Big Shoebox is a pinhole camera built inside a standard 20-foot shipping con
 
 The picture is a cyanotype. The muslin is coated with iron salts, exposed for 30 to 45 minutes in full sun, and developed in water inside the camera. The container is camera, darkroom and transport case in one. It carries its own water and makes its own power, so it can work where there is neither.
 
-It is the largest portable example we have found, measured by the picture it makes.
+It is the largest portable pinhole camera we have found that makes cyanotypes, and the only one with a film plane that tilts and swings.
 
 ![The whole camera, with the near walls removed. The scene is on the left; the image forms, upside down, on the muslin along the far wall.](proposal-1-whole-camera.jpg "full")
 
@@ -24,14 +24,7 @@ It is the largest portable example we have found, measured by the picture it mak
 
 Artists have built room-sized cameras before, and this project learns from them.
 
-| Camera | What it is | Can it travel? |
-|---|---|---|
-| [The Great Picture](https://en.wikipedia.org/wiki/The_Great_Picture) (2006) | An aircraft hangar turned into a pinhole camera for one very large photograph | No |
-| [Liminal Camera](https://massmoca.org/event/liminal-camera/) | A 20-foot container camera and darkroom carried on a truck | Yes |
-| [Cameratruck](https://coolhunting.com/tech/cameratruck/) | A delivery van turned into a camera | Yes |
-| **The Big Shoebox** | A 20-foot container with a <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> picture and a film plane that tilts and swings | Yes |
-
-The Big Shoebox keeps the mobility of the last two and makes a larger picture than the published print sizes we found for either. It also adds something we found in no description of the three: a film plane that moves. Tilting or swinging the whole <!-- BEGIN fact:film_plane_width_feet -->14<!-- END fact:film_plane_width_feet -->-foot sheet of fabric changes the perspective of the picture as it is being made.
+<!-- proposal:value funding-proposal.md | camera-comparison -->
 
 ## Where the project is now
 
@@ -534,7 +527,7 @@ The design is recorded in more than 150 drawing sheets, enough for a shop to mak
 - U.S. EPA. [40 CFR 261.24, Toxicity Characteristic](https://www.law.cornell.edu/cfr/text/40/261.24).
 - State of California. [22 CCR 66261.24, Characteristic of Toxicity](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24).
 - American Boat and Yacht Council. [E-11, AC and DC Electrical Systems on Boats](https://abycinc.org/), the nearest standard for low-voltage power in a wet metal enclosure.
-- [The Great Picture](https://en.wikipedia.org/wiki/The_Great_Picture), [Liminal Camera](https://massmoca.org/event/liminal-camera/) and [Cameratruck](https://coolhunting.com/tech/cameratruck/): earlier room-sized cameras.
+- [The Great Picture](https://en.wikipedia.org/wiki/The_Great_Picture), [Vera Lutter interview, BOMB](https://bombmagazine.org/articles/vera-lutter/), [Cameratruck, NPR](https://www.npr.org/sections/pictureshow/2009/11/the_worlds_largest_camera_is_o.html), [Liminal Camera, MASS MoCA](https://massmoca.org/event/liminal-camera/) and [Container Camera, Japan Camera Hunter](https://www.japancamerahunter.com/2019/07/camera-geekery-brendan-barrys-shipping-container-camera/): earlier room-sized cameras.
 
 Each technical report on the site lists the sources for its own figures.
 

@@ -37,8 +37,8 @@ One thing up front. This isn't an installation that resembles a camera. It's a c
 | f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> |
 | Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun — no reciprocity correction) |
 | Process | Cyanotype (Ware formula) — water-based, non-toxic, no silver |
-| Per-print cost | ~<!-- BEGIN costing:summary-perprint -->$30<!-- END costing:summary-perprint --> |
-| 50-print run | ~<!-- BEGIN costing:summary-50run -->$1,480<!-- END costing:summary-50run --> |
+| Per-print cost | ~<!-- BEGIN costing:summary-perprint -->$50<!-- END costing:summary-perprint --> |
+| 50-print run | ~<!-- BEGIN costing:summary-50run -->$2,510<!-- END costing:summary-50run --> |
 
 ---
 

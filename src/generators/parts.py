@@ -2505,10 +2505,10 @@ def _chem_parts() -> list[Part]:
                         "chemistry", t.ferri_kg, "kg", costing.PRICE_FERRI_PER_KG, costing.PRICE_FERRI_PER_KG,
                         "Artcraft Chemicals", url="https://artcraftchemicals.com/products/potassium-ferricyanide-part-1275",
                         spec="Part B (Ware New Cyanotype). $104.12/4.5 lb (Artcraft Chemicals, firm 2026-07-26) = $51.01/kg.", tier=t.key))
-    out.append(Part("muslin", 'Unbleached muslin, 60" wide', "substrate-fabric",
-                    "chemistry", costing.MUSLIN_ROLLS, "roll", costing.MUSLIN_ROLL_PRICE, costing.MUSLIN_ROLL_PRICE,
-                    "Fabric Direct", url="https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/",
-                    spec=f"150-yd roll; ~{costing.MUSLIN_YARDS} yd for {costing.PRINTS} prints (+15% waste). Alternative: Fabric Wholesale Direct unbleached muslin 60in ($3.59/yd at 90–179 yd; search listing 2026-12-11)"))
+    out.append(Part("muslin", f'Unbleached muslin, {costing.MUSLIN_ROLL_W_IN}" wide', "substrate-fabric",
+                    "chemistry", costing.MUSLIN_ROLLS, "bolt", costing.MUSLIN_ROLL_PRICE, costing.MUSLIN_ROLL_PRICE,
+                    "Marshall Dry Goods", url="https://marshalldrygoods.com/product/90-vintage-muslin-natural-1-bolt-15-yards-4-50-yd/",
+                    spec=f"Natural 100% cotton, {costing.MUSLIN_ROLL_YD}-yd bolt; ~{costing.MUSLIN_YARDS} yd for {costing.PRINTS} prints (+15% waste), {costing.MUSLIN_CUTS_PER_ROLL} one-piece prints per bolt. Listing showed 5 bolts in stock (2026-12-28): order ahead. Wider alternative: Marshall 120in unbleached, by the yard at $7.99."))
     return out
 
 
@@ -2673,7 +2673,7 @@ def emit_chemistry() -> str:
         rows.append(f"| {desc} | {sup} | " + " | ".join(cells) + " |")
     chem = [f"**{_money(costing.tier_costs(t)['chem_subtotal'])}**" for t in tiers]
     rows.append("| **Chemistry subtotal** | | " + " | ".join(chem) + " |")
-    rows.append(f"| Unbleached muslin (substrate) | Fabric Direct | "
+    rows.append(f"| Unbleached muslin (substrate) | {muslin.supplier} | "
                 + " | ".join(_money(line(muslin)[0]) for _ in tiers) + " |")
     tot = [f"**{_money(costing.tier_costs(t)['section_total'])}**" for t in tiers]
     rows.append("| **Total (50 prints)** | | " + " | ".join(tot) + " |")

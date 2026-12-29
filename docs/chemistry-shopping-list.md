@@ -45,22 +45,23 @@ The two reagents are the whole sensitizer: neither is classified as a carcinogen
 | Ferric ammonium oxalate | Artcraft Chemicals | 9.7 kg / $623 | 14.5 kg / $931 | 29 kg / $1,862 |
 | Potassium ferricyanide | Artcraft Chemicals | 3.2 kg / $163 | 4.8 kg / $245 | 9.7 kg / $495 |
 | **Chemistry subtotal** | | **$786** | **$1,176** | **$2,357** |
-| Unbleached muslin (substrate) | Fabric Direct | $300 | $300 | $300 |
-| **Total (50 prints)** | | **$1,086** | **$1,476** | **$2,657** |
-| **Per print** | | **$22** | **$30** | **$53** |
+| Unbleached muslin (substrate) | Marshall Dry Goods | $1,336 | $1,336 | $1,336 |
+| **Total (50 prints)** | | **$2,122** | **$2,512** | **$3,693** |
+| **Per print** | | **$42** | **$50** | **$74** |
 <!-- END parts:chemistry -->
 
 ## 4. Substrate — Unbleached Cotton Muslin
 
-The run needs ~<!-- BEGIN costing:csl-muslin-sqft -->4,945<!-- END costing:csl-muslin-sqft --> sq ft of muslin (50 prints plus 15% waste): ~<!-- BEGIN costing:pcb-muslin-yd -->330<!-- END costing:pcb-muslin-yd --> linear yards of
-60in fabric, bought as <!-- BEGIN costing:csl-muslin-rolls -->3<!-- END costing:csl-muslin-rolls --> × 150-yd rolls from
-[Fabric Direct](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/)
-(~$100/roll). [Fabric Wholesale Direct](https://fabricwholesaledirect.com/products/cotton-muslin-fabric-60-inches)
-sells the same width by the yard at ~$0.80–$1.20/yd as a fallback.
+Each print is one seamless piece, <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm (~<!-- BEGIN costing:csl-muslin-sqft-print -->86<!-- END costing:csl-muslin-sqft-print --> sq ft), cut with
+the picture's height across the bolt. A 60in or 63in fabric is too narrow; 90in leaves room for shrinkage.
 
-Each print's muslin is cut to the tray area, <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, which is
-taller than the 60in roll is wide, so two widths are joined with one horizontal seam per print.
-120in theatrical or backdrop muslin gives a single seamless panel instead.
+The run needs ~<!-- BEGIN costing:pcb-muslin-yd -->260<!-- END costing:pcb-muslin-yd --> linear yards (50 prints plus 15% waste), bought as <!-- BEGIN costing:csl-muslin-rolls -->18<!-- END costing:csl-muslin-rolls --> × 15-yd bolts of
+[90in natural cotton muslin from Marshall Dry Goods](https://marshalldrygoods.com/product/90-vintage-muslin-natural-1-bolt-15-yards-4-50-yd/)
+($74.25 a bolt), three prints to a bolt. Their [120in unbleached muslin](https://marshalldrygoods.com/product/120-unbleached-muslin/)
+($7.99 a yard) is the fallback.
+
+Wash and measure one bolt before buying the rest. Three prints fit only if the cloth shrinks less than about
+9% in length; more than that leaves two prints a bolt.
 
 The fabric is pre-washed twice in hot water without detergent and dried fully before coating, to
 remove the sizing (starch filler) that repels sensitizer.
@@ -77,6 +78,6 @@ the potassium ferricyanide is unchanged.
 
 1. [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — sensitizer formula and the 3:1 ratio (also Ware, M., *Cyanotype: The History, Science and Art of Photographic Printing in Prussian Blue*, Science Museum, 1999).
 2. [Artcraft Chemicals](https://artcraftchemicals.com) — ferric ammonium oxalate, potassium ferricyanide.
-3. Muslin: [Fabric Direct](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) (150-yd rolls) · [Fabric Wholesale Direct](https://fabricwholesaledirect.com/products/cotton-muslin-fabric-60-inches) (by the yard).
+3. Muslin: [Marshall Dry Goods, 90in natural](https://marshalldrygoods.com/product/90-vintage-muslin-natural-1-bolt-15-yards-4-50-yd/) (15-yd bolts) · [120in unbleached](https://marshalldrygoods.com/product/120-unbleached-muslin/) (by the yard).
 4. [Photographers' Formulary](https://stores.photoformulary.com/) — ferric ammonium citrate (fallback formula).
 5. [Process Comparison](process-comparison.md) — cost of the alternative processes.

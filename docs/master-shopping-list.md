@@ -22,15 +22,15 @@ All prices USD.
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,701 | $2,720 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $298 | $310 |
 | 8. Cooling & ventilation | $1,193 | $1,343 |
-| 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
+| 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $2,120 | $3,690 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$37,779** | **~$46,770** |
+| **TOTAL (base build + 50-print run)** | **~$38,809** | **~$47,800** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
 
-*Line 9 (printmaking chemistry) is the **Mike Ware New Cyanotype** recipe (ferric ammonium oxalate sensitizer) with the corrected ~$300 substrate, re-summed into the TOTAL: **Low = Lean ⅓-Ware (~<!-- BEGIN costing:run-lean -->$1,090<!-- END costing:run-lean -->), High = Rich full-Ware (~<!-- BEGIN costing:run-rich -->$2,660<!-- END costing:run-rich -->)**, working default Standard ½-Ware (~<!-- BEGIN costing:run-standard -->$1,480<!-- END costing:run-standard -->). The tier is pinned by the [Sensitizer Trials](sensitizer-trials.md); the TOTAL spans that Lean–Rich range (<!-- BEGIN costing:run-lean -->$1,090<!-- END costing:run-lean -->–<!-- BEGIN costing:run-rich -->$2,660<!-- END costing:run-rich -->), narrowing once a tier is locked.*
+*Line 9 (printmaking chemistry) is the **Mike Ware New Cyanotype** recipe (ferric ammonium oxalate sensitizer) with a seamless 90in muslin substrate, summed into the TOTAL: **Low = Lean ⅓-Ware (~<!-- BEGIN costing:run-lean -->$2,120<!-- END costing:run-lean -->), High = Rich full-Ware (~<!-- BEGIN costing:run-rich -->$3,690<!-- END costing:run-rich -->)**, working default Standard ½-Ware (~<!-- BEGIN costing:run-standard -->$2,510<!-- END costing:run-standard -->). The tier is pinned by the [Sensitizer Trials](sensitizer-trials.md); the TOTAL spans that Lean–Rich range (<!-- BEGIN costing:run-lean -->$2,120<!-- END costing:run-lean -->–<!-- BEGIN costing:run-rich -->$3,690<!-- END costing:run-rich -->), narrowing once a tier is locked.*
 
 ---
 
@@ -55,10 +55,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 154 | $6,641–$7,251 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 134 | $10,752–$12,452 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 99 | $5,796–$6,552 |
-| far-walkway | the film-plane wall, up to the far walkway | 82 | $4,913–$5,626 |
+| far-walkway | the film-plane wall, up to the far walkway | 82 | $5,950–$6,663 |
 | center | the processing tray + spray bar, print tools + process consumables | 68 | $4,119–$4,980 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 60 | $6,331–$9,250 |
-| **Total** | | **597** | **$38,553–$46,111** |
+| **Total** | | **597** | **$39,589–$47,147** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -645,8 +645,8 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| [Unbleached muslin, 60" wide](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) | 3 roll | Fabric Direct | chemistry | far-walkway | $300 |
-| **substrate-fabric subtotal** | | | | | **$300** |
+| [Unbleached muslin, 90" wide](https://marshalldrygoods.com/product/90-vintage-muslin-natural-1-bolt-15-yards-4-50-yd/) | 18 bolt | Marshall Dry Goods | chemistry | far-walkway | $1,336 |
+| **substrate-fabric subtotal** | | | | | **$1,336** |
 
 ### timber-ply
 
@@ -741,6 +741,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 16 | plastics-sheet, plumbing-fittings | $2,313 |
 | Amazon | 42 | adhesives-finishes, aluminum, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,109–$2,124 |
+| Marshall Dry Goods | 1 | substrate-fabric | $1,336 |
 | Renogy | 5 | electrical-distribution, electrical-power | $1,167–$1,305 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,176 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
@@ -755,7 +756,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
 | Zoro | 3 | electrical-distribution, fasteners-hardware | $354–$364 |
 | Local powder coater | 3 | adhesives-finishes | $100–$300 |
-| Fabric Direct | 1 | substrate-fabric | $300 |
 | igus | 2 | bearings-motion | $288 |
 | Waytek Wire | 16 | electrical-distribution, electrical-power | $243 |
 | Digi-Key | 1 | ducting-ventilation | $234 |
@@ -817,7 +817,7 @@ its own product page; the **Supplier consolidation** table above gives every sup
 | **[Inverter Supply](https://www.invertersupply.com)** | Victron Phoenix inverter, Blue Sea ML-RBS battery switch | Online |
 | **[Metals Depot](https://www.metalsdepot.com)** | Stainless square tube, aluminum angle | Online |
 | **[Super Bright LEDs](https://www.superbrightleds.com)** | COB LED strip, connectors, dimmers | Online |
-| **[Fabric Direct](https://www.fabricdirect.com)** | Unbleached cotton muslin, 60in | Online |
+| **[Marshall Dry Goods](https://marshalldrygoods.com/fabrics/muslin/)** | Natural cotton muslin, 90in | Online |
 | **[Lenox Laser](https://lenoxlaser.com)** | Laser-drilled precision pinholes | Glen Arm, MD |
 
 ## 4. See Also

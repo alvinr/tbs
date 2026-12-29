@@ -13,11 +13,11 @@ A standard shipping container sits in a field. Inside, an <!-- BEGIN fact:image_
 
 The container is a camera.
 
-Not a reference to a camera. Not a metaphor. A working, optically precise, transportable pinhole camera. The largest portable example we have found, measured by the picture it makes. Built to produce full-contact-scale cyanotype photographs of whatever landscape, cityscape, or architectural space it is placed in front of.
+Not a reference to a camera. Not a metaphor. A working, optically precise, transportable pinhole camera. The largest portable one we have found that makes cyanotypes, and the only one with a film plane that tilts and swings. Built to produce full-contact-scale cyanotype photographs of whatever landscape, cityscape, or architectural space it is placed in front of.
 
 **The Big Shoebox Project** is the design, fabrication, and operation of that camera.
 
-It follows other room-scale cameras. [The Great Picture](https://en.wikipedia.org/wiki/The_Great_Picture) (2006) turned an aircraft hangar into a camera that could not move. The [Liminal Camera](https://massmoca.org/event/liminal-camera/) works inside a 20-foot container carried on a truck, and Shaun Irving's [Cameratruck](https://coolhunting.com/tech/cameratruck/) inside a delivery van. The Big Shoebox keeps their mobility, makes a larger picture than the published print sizes we found for either, and adds a film plane that tilts and swings.
+Artists have built room-sized cameras before, in a hangar, in delivery trucks and in shipping containers. [Section 3](#where-it-stands-among-room-sized-cameras) compares them.
 
 ## 2. Project Overview
 
@@ -36,6 +36,22 @@ The history of large-format photography is a history of increasing precision in 
 
 ## 3. Technical Innovation
 The project pairs a fixed, quick-change pinhole front board with a fully articulated film plane — the rear standard of a view camera, operating at pinhole focal lengths. No camera of this type is known to exist.
+
+### Where It Stands Among Room-Sized Cameras
+<!-- BEGIN camera-comparison -->
+| Camera | Camera and optics | Process | What it makes | Largest picture | Mobile |
+|---|---|---|---|---|---|
+| [The Great Picture](https://en.wikipedia.org/wiki/The_Great_Picture) (2006) | Aircraft hangar, pinhole | Silver gelatin on muslin | One unique negative | 111 × 32 ft | No |
+| [Vera Lutter](https://bombmagazine.org/articles/vera-lutter/), Frankfurt Airport (2001) | Rented shipping container, pinhole | Silver gelatin paper | Unique paper negatives | 14 × 7 ft, in three sheets | Set up at each site |
+| [Cameratruck](https://www.npr.org/sections/pictureshow/2009/11/the_worlds_largest_camera_is_o.html) (2009) | Delivery truck, [surplus lenses](https://gizmodo.com/cameratruck-takes-shots-3000x-the-size-of-35mm-5166683) | Photographic paper | Paper negatives | 8 × 4 ft sheets | Yes |
+| [Liminal Camera](https://massmoca.org/event/liminal-camera/) (2011) | 20-foot container on a truck, pinhole | Silver gelatin paper | Paper negatives | 12 × 6 ft | Yes |
+| [Container Camera](https://www.japancamerahunter.com/2019/07/camera-geekery-brendan-barrys-shipping-container-camera/), Brendan Barry (2019) | Shipping container, lens | Paper negative, contact-printed | Positive prints | Not stated | Set up in a city park |
+| **The Big Shoebox** | 20-foot container, pinhole, film plane that tilts and swings | Cyanotype on muslin: iron salts, no silver | Unique negatives in Prussian blue, each on one piece of cloth | <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> | Yes |
+
+Two things set The Big Shoebox apart. The others that name their process use silver; it uses iron and develops in water. It is also the only one described with a film plane that tilts and swings, which changes the perspective of the picture as it is being made.
+
+Lutter's container pictures are larger overall, assembled from three sheets of paper side by side. The Big Shoebox records on a single piece of fabric.
+<!-- END camera-comparison -->
 
 ### Front Board: Quick-Change Pinhole Disc Holder
 The interchangeable pinhole disc is clamped against a neoprene light-seal washer by a circular retaining ring on four star knobs, so a disc swaps in about 30 seconds with no tools — a different pinhole diameter (from the Rayleigh optimum Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm to sharper or brighter apertures), or a large-format **lens board** (Copal/Compur 0/1/3) on the same Ø80 carrier to run the instrument as a lens optic.
@@ -73,7 +89,7 @@ frame takes 30 to 45 minutes in full sun. In a landscape, clouds drift and leave
 ### Chemistry
 Cyanotype uses the **Mike Ware New Cyanotype formula** — ferric ammonium oxalate and potassium ferricyanide. Neither requires DEA registration or hazmat shipping, and no compound in the process is classified as a carcinogen. The collected wash water is non-hazardous and leaves through a liquid-waste hauler. Development is plain cold water. The chemistry is mixed on-site; the substrate (unbleached cotton muslin) is coated by brush or roller in two wet-on-wet coats, dried, and loaded in darkness. The Ware formula is 4–8× more UV-sensitive than the classical Herschel formula, reducing baseline exposure from ~2 hours to ~30–45 minutes in full sun.
 
-Per-print cost: approximately <!-- BEGIN costing:fund-perprint -->$30<!-- END costing:fund-perprint --> (chemistry + fabric + water) at the Standard sensitizer strength — ranging <!-- BEGIN costing:fund-perprint-range -->$22–53<!-- END costing:fund-perprint-range --> by tier, to be pinned by post-build sensitizer trials. A 50-print run costs approximately <!-- BEGIN costing:fund-50run -->$1,480<!-- END costing:fund-50run -->. By comparison, the next cheapest alternative (gum bichromate) costs ~$103 per print and depends on bulk dichromate as its primary sensitizer, with full hazmat handling and disposal.
+Per-print cost: approximately <!-- BEGIN costing:fund-perprint -->$50<!-- END costing:fund-perprint --> (chemistry + fabric + water) at the Standard sensitizer strength — ranging <!-- BEGIN costing:fund-perprint-range -->$42–74<!-- END costing:fund-perprint-range --> by tier, to be pinned by post-build sensitizer trials. A 50-print run costs approximately <!-- BEGIN costing:fund-50run -->$2,510<!-- END costing:fund-50run -->. By comparison, the next cheapest alternative (gum bichromate) costs ~$103 per print and depends on bulk dichromate as its primary sensitizer, with full hazmat handling and disposal.
 
 ### Water System
 A self-contained three-circuit water system — Blue (wash), Brown (recycle), and Black (waste) — provides off-grid processing capability. Four 1,000L IBC totes in a 2×2 stack, 12V DC pumps, check valves on all external lines, and a 3-stage filtration skid. Capacity: ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full prints between resupply. Water recycling: the three-stage filter train extends usable supply by approximately <!-- BEGIN fact:recycle_supply_gain_pct -->50<!-- END fact:recycle_supply_gain_pct -->%. Power: 12V DC from a 100Ah LiFePO4 battery (expandable to 200Ah with an optional second pack; ~2–3 prints per charge), with a 600W solar array for field recharging — the system is solar-positive in sun, so it runs indefinitely — plus shore-power input for overnight top-up.
@@ -86,8 +102,8 @@ The container moves by commercial hire tilt-bed truck. No CDL is required for th
 ## 6. Budget and Use of Funds
 All figures are drawn from the [full cost breakdown](project-cost-breakdown.md). Per-item procurement details with supplier URLs are in the [master shopping list](master-shopping-list.md). Three funding levels are presented to allow partial or phased support.
 
-### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$45,776<!-- END costing:fund-l1-total -->, Standard scenario)
-Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$37,000–$55,000<!-- END costing:fund-scenario-span -->.
+### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$46,906<!-- END costing:fund-l1-total -->, Standard scenario)
+Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$39,000–$57,000<!-- END costing:fund-scenario-span -->.
 
 <!-- BEGIN costing:funding-level1 -->
 | Item | Cost |
@@ -105,9 +121,9 @@ Everything required to operate the camera for a first deployment. Figures are th
 | Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,644 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,710 |
 | Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $305 |
-| Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $1,480 |
-| Contingency (10%) | ~$4,160 |
-| **Level 1 total** | **~$45,776** |
+| Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $2,510 |
+| Contingency (10%) | ~$4,260 |
+| **Level 1 total** | **~$46,906** |
 <!-- END costing:funding-level1 -->
 
 ### Level 2 — Three Public Deployments (+<!-- BEGIN costing:fund-l2-total -->$3,075–8,250<!-- END costing:fund-l2-total -->)
@@ -133,7 +149,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$50,851–59,026<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation. Waste-water collection is still to be confirmed (TBC) and is not in this total.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$51,981–60,156<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation. Waste-water collection is still to be confirmed (TBC) and is not in this total.
 
 ## 7. Timeline
 A 12-month build and deployment program:

@@ -76,7 +76,7 @@ def sheet1():
     v.circle(T.WX, t.PROC_TRAY_PICKUP_YD, 22, fill=True, fc="white", zorder=5)
     for a, b in T.SEAMS:
         v.poly([(a, T.YN), (b, T.YN), (b, T.YF), (a, T.YF)], fc="none", ec=S.C_DIM, hatch="////", lw=0.6, zorder=6)
-    v.see(["beam", "manifold", "jet", "cl-", "cr-"], fasteners=False, zorder=7)
+    v.see(["beam", "manifold", "feed-tee", "jet", "cl-", "cr-"], fasteners=False, zorder=7)
     for p in deck:
         lo, hi = K.bounds(p.solid)
         for loops in K.section_level(p.solid, (lo[2] + hi[2]) / 2):

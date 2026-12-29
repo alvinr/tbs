@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- Tray slope Sheet 1 and the spray bar model's beam scenes show the center tee between the two halves of the pipe. The fit check knows the spring pin and the pool pole's grip as tight on purpose, and reports Fan A's #12 screw holes as question 153.
 - Spray bar manifold: the pipe bows 3mm off the beam round the center tee, and the first ties sit 208mm each side of it instead of 104mm, as on main.
 - Spray bar supply hose: the coil is drawn at its true 19mm, its lowest point 30mm further into the room so the hose clears itself; the length stated is the drawn one, 5.1m, not about 4m. The clash check tests every coiled hose and cord against itself.
 - Corridor rear board: the X4 drain hose passes in a notch open to the edge, like X3's, in place of a hole with 1.1mm of wood at the back face.

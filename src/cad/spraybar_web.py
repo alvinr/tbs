@@ -23,11 +23,11 @@ def floor_strip():
 def model():
     m = Model("Spraybar Model", TAGS)
     P, J = S.build()
-    m.add("Spray Beam", "Beam", *pick(P, J, r"beam|manifold|water|clamp-|jet-|tie-"), S.P.RHO)
+    m.add("Spray Beam", "Beam", *pick(P, J, r"beam|manifold|water|clamp-|jet-|tie-|feed-tee"), S.P.RHO)
     m.add("Wheel Carriage L", "Carriage L", *pick(P, J, r"cl-"), S.P.RHO)
     m.add("Wheel Carriage R", "Carriage R", *pick(P, J, r"cr-"), S.P.RHO)
     m.add("Tray Floor Ref", "Tray Ref", [floor_strip()])
-    m.add("Feed & Push Pole", "Feed & Pole", *pick(P, J, r"joint-|arm-|feed"), S.P.RHO)
+    m.add("Feed & Push Pole", "Feed & Pole", *pick(P, J, r"joint-|arm-|feed(?!-tee)"), S.P.RHO)
     P, J = TR.build()
     m.add("Processing Tray", "Tray", [TR.bath(GHOST), *P], J, TR.P.RHO, alpha=GHOST)
 

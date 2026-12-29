@@ -50,6 +50,8 @@ TIGHT = [                                                     # (inner, outer, w
     (r"^(Load|Keeper) axle", r"^(Axle spacer sleeve|Circlip)", "clamped on the axle"),
     (r"stub shaft|^Internal retaining ring", r"retaining ring|^Upper bearing ring", "the ring sits in its groove"),
     (r"^Arm tube", r"^Clamp collar", "the collar clamps the tube"),
+    (r"^Arm spring pin", r"^Arm (tube|adapter)", "a spring pin: sprung in its hole"),
+    (r"^Telescoping pool pole", r"^Pool pole's own grip", "one bought pole"),
     (r"^Side manifold", r"end clamp", "the clamp on its tube"),
     (r"^Moving hub tube", r"^Hinge bracket", "welded"),
     (r"[Ff]illet weld|^Rivet ring", r"^Rivet ring|^Housing arc|^(Header|Sill) band|[Ff]illet weld", "welded or riveted together"),
@@ -58,7 +60,7 @@ TIGHT = [                                                     # (inner, outer, w
     (r"", r"foam seal|EPDM|^Neoprene|boot \(neoprene\)", "rubber or foam, pressed on"),
     (r"^Pressure gauge 0-60 PSI", r"^Pressure gauge tee", "a taper pipe thread, sealed with tape"),
     (r"^Water in|^Half-circle jet|barbed tee|^Feed hose", r"^Side manifold|^Feed hose", "a pipe, its barb, its stripe or the water in it"),
-    (r"stud M\d|^Hood rod|^Louver|spindle|^Rod end|^Ball stud|^Encased ceramic magnet", r"nut|washer|^Louver box frame|hold-down arm|^Two-arm knob", "a thread, or a nut's or washer's own part"),
+    (r"stud M\d|^Hood rod|^Louver(?! box screw)|spindle|^Rod end|^Ball stud|^Encased ceramic magnet", r"nut|washer|^Louver box frame|hold-down arm|^Two-arm knob", "a thread, or a nut's or washer's own part"),
     (r"^Press-fit nut", r"^Film frame angle", "pressed in"),
     (r"bushing \(2in MNPT|^IBC-\d dip tube", r"top cap \(Cary|cap draw bushing", "a pipe thread in its port"),
     (r"hose barb$", r" (port|reducer|valve)$", "a pipe thread in its port"),
@@ -68,6 +70,7 @@ TIGHT = [                                                     # (inner, outer, w
 ]
 WAITING = [
     (r"^Fixed pivot post", r"^(Moving hub tube|iglide bushing|Thrust bearing)", "decision 119"),
+    (r"^(Bracket|Louver box) screw", r"^(Wall bracket|Louver box frame)", "question 153"),
 ]
 PAD_TOL = 0.0125 * 25.4                                       # UHMW strip 4196A14 is 0.125 ±0.0125in thick
 FLAT = [                                                      # (what slides, gap, least it needs, why, decision it waits for)

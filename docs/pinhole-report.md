@@ -24,6 +24,10 @@ Corrugated steel cannot seat a machined plate, so a flat **Ø240 × 1/4in A36 st
 - a **Ø120 aperture**, wider than the light the holder passes, and
 - the flat face the front plate's neoprene gasket seals against.
 
+The hole is cut and the adapter welded on at the end of construction Phase 3, once the image center is settled on the built rails and before
+any electrics go in ([Construction Report §6](construction-report.md#6-phase-3-framing), step 3.10). A 180 × 180mm aluminum blank plate then closes it,
+on the adapter's own gasket and M6 holes, until the front board goes on in Phase 5.
+
 The adapter is drawn with the through-wall section on Disc Holder Sheet 3:
 
 ![Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)

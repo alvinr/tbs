@@ -60,7 +60,7 @@ Asked for on every sheet:
 | `pinhole-disc-holder` | Signed off by the owner | 2026-12-28 | Nothing for this model |  | None |
 | `mini-tbs` | Signed off by the owner | 2026-12-28 | Nothing for this model |  | None |
 | `overview` | Signed off by the owner | 2026-12-28 | Nothing for this model |  | Decisions 142 and 143, 2026-12-28, approved: the taller strip battens and the weld under the pivot post's thrust collar |
-| `construction` | Signed off by the owner | 2026-12-28 | "adjust ment of build sequence in phase 3 1. film plane top beams go in before the processign tray 2. film plare bottom beams go into phase 5 after the pinhole is put in" (2026-12-28); "roate the starting scheme 180, so that you are looking into the container at the pinhole wall" | `e25e3ffff`, `b03649315` | Decisions 142 and 143, 2026-12-28, approved: the taller strip battens and the weld under the pivot post's thrust collar |
+| `construction` | Signed off by the owner | 2026-12-28 | "adjust ment of build sequence in phase 3 1. film plane top beams go in before the processign tray 2. film plare bottom beams go into phase 5 after the pinhole is put in" (2026-12-28); "roate the starting scheme 180, so that you are looking into the container at the pinhole wall" | `e25e3ffff`, `b03649315` | Decisions 142 and 143, 2026-12-28, approved: the taller strip battens and the weld under the pivot post's thrust collar. Decision 144, approved: new step 3.10, the wall hole with its adapter; 5.1 keeps the rest of the pinhole mechanism |
 
 All eleven: "review all the 3d, they have been all approved" (2026-12-28), and on every model "the label on the leaders has a whire background. Can that be transparent?": done, `4b9f6a990`. A change beyond what is already approved goes to the owner first.
 
@@ -179,6 +179,7 @@ Each has a before/after picture; the path is under *Details*.
 | 140 | Tray pickup: the strainer can't come out by hand, as the report promised. It stands 3mm off the well's bottom, and a screwed clip holds the pipe above it | A clip the pipe snaps into, in place of that one screwed clip | "Change to snap clip" (2026-12-28). **Built 2026-12-28** |
 | 142 | Strip battens: the outside latches' lower screws stand 4mm from the batten's edge (`panel-bottom-apron`) | Both battens 8mm taller at the lower edge, 46 to 54mm; screws where they are, 12mm in; a pilot hole for every latch screw | "Battens: make both 8mm taller, as in the picture? yes" (2026-12-28). **Built 2026-12-28** |
 | 143 | Pivot post: nothing said how the thrust collar is held on the post (`sp-thrust-collar`) | Weld it on: a 5mm fillet all round its underside, none on the bearing face | "Thrust collar on the pivot post: weld it on with a 5mm weld all round its underside? yes" (2026-12-28). **Built 2026-12-28** |
+| 144 | Pinhole wall hole: when to cut it and weld on the adapter (`wall-frame-adapter`) | As the last step of Phase 3 (3.10), before any electrics; a blank plate closes the hole until the pinhole goes in at 5.1 | "Pinhole wall hole: cut it and weld on the adapter plate at the end of Phase 3, before any electrics go in? yes" (2026-12-28). **Built 2026-12-28** |
 
 ### Adopting build123d
 
@@ -2849,6 +2850,15 @@ stand 1mm off a bend.
 - **Height:** three equal spacers, 106mm long, stood on the floor plate until the collar is tacked.
 - **Bearing face:** no weld. Checked square to the post after welding, within 0.1mm across the bearing. The 0.1mm is a working figure, not from a data sheet: ask the machinist.
 - **Sheets:** Hinged panel 10 and 21. The collar can be made and welded while decision 119 is open: neither hub choice moves it.
+
+### 144. The pinhole wall hole, as step 3.10
+
+- **Why:** at step 5.1 the electrical panel's plywood stands 112mm from the adapter's rim, with the wiring behind it, and the weld would be hot work beside both.
+- **Answer 2026-12-28:** "Pinhole wall hole: cut it and weld on the adapter plate at the end of Phase 3, before any electrics go in? yes".
+- **Built 2026-12-28:** step 3.10 in the [Construction Report](construction-report.md#6-phase-3-framing) with its order of work, after Checkpoint 5's image center row. The model shows the adapter from 3.10 on; the pinhole mechanism stays at 5.1.
+- **Beside the weld:** the nearest pipe is 168mm from the rim, the spray hose 190mm, the filter board 249mm. The hose and filter cartridges come out; the rest is covered with welding blankets.
+- **Blank plate:** 180 × 180mm of 0.190in aluminum, from the offcut of the spray bar's wing sheet, on the adapter's own gasket and M6 bolts. $0. It isn't in the 3D model or on a sheet: its size and four holes are in the report and the parts list.
+- **Decision 2 comes in here:** the two closure strips at the adapter's sides are welded in at the same step. They reach the drawings and the parts list at the merge.
 
 ## Errors found in today's drawings and models
 

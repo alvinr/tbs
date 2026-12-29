@@ -22,7 +22,7 @@ ventilation-sheet4 ventilation-sheet6 ventilation-sheet7
 
 MIXED = {                                                   # sheet: its black and white views, by the name in s.view(shop=…)
     "film-plane-f2": {"BR rail", "TR rail", "TL removable", "TL stub", "detail N", "detail F", "detail K", "stop face", "stop plan"},
-    "film-plane-f3": {"LOAD axle", "KEEPER axle", "LOAD roller", "KEEPER roller", "C1", "C2", "C3 end", "C3 face", "carriage plate"},
+    "film-plane-f3": {"LOAD axle", "KEEPER axle", "LOAD roller", "KEEPER roller", "C1", "C2", "C3 end", "C3 face", "carriage plate", "guide bracket"},
     "film-plane-f8": {"frame", "corner", "member section"},
     "shelf-sheet4": {"top view"},
     "lighttrap-sheet3": {"flat pattern"},

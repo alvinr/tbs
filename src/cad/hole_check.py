@@ -56,6 +56,7 @@ ELSEWHERE = [                                             # (start of the PNG na
     ("electrical-sheet1", r"^clip-[2-7]$", 6.8),         # seven clips alike: the first is drawn, Sheet 14
     ("electrical-sheet1", r"^Cct E inlet plate", None),   # the inverter outlet's plate, Sheet 9
     ("electrical-sheet1", r"^hood-shore charger$", None), # the screen's own blank, Sheet 12
+    ("shelf-sheet5", r"^leaf-wall$", 6.55),               # the bought hinge's own pin bore, not drilled
     ("spray-bar-sheet13", r"^cl-saddle-", 6.6),           # across the strap on the blank, View B; 32mm apart on View A
 ]
 POINT = {                                                 # {sheet: {the sheet it points to: the words that say so}}; itself when a view stands for its mirror image
@@ -63,6 +64,7 @@ POINT = {                                                 # {sheet: {the sheet i
     "ibc-frame-sheet8.png": {"ibc-frame-sheet4.png": "on Sheet 4", "ibc-plate-schedule-sheet1.png": "Plate Schedule Sheet 1", "ibc-plate-schedule-sheet2.png": "Plate Schedule Sheet 2"},
     "support-detail-sheet1.png": {"support-detail-sheet3.png": "set out on Sheet 3"},
     "hingepanel-sheet20.png": {"hingepanel-sheet11.png": "(Sheet 11)"},
+    "hingepanel-sheet12.png": {"hingepanel-sheet19.png": "bolt holes: Sheet 19"},
     "electrical-sheet9.png": {"electrical-sheet8.png": "cutouts: Sheet 8"},
     **{f"electrical-sheet{n}.png": {f"electrical-sheet{m}.png": "Sheets 13 and 14" for m in (13, 14)} for n in (10, 11, 12)},
     "ibc-plate-schedule-sheet1.png": {"ibc-plate-schedule-sheet3.png": "PLATE 7 (Sheet 3)"},

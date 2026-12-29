@@ -501,6 +501,7 @@ def sheet19():
     for p, q_, txt in ((0, bz[0], fmt_mm(bz[0])), (bz[0], bz[3], row(bz[:4])), (bz[3], bz[4], fmt_mm(bz[4] - bz[3]))):
         v.dv(x + (2200 + 20) * k, p, q_, txt, ref=by, right=False)
     v.dh(by, Y1, y0 + (bz[0] - 110 + 50) * k, fmt_in(Y1 - by), ref=bz[0], above=False, shift=7)
+    v.dh(Y0, t.HP_BOX_BOLT_YD, y0 + (bz[0] - 110 + 50) * k, fmt_in(t.HP_BOX_BOLT_YD - Y0), ref=bz[0], above=False, shift=7)
     v.dh(Y0, t.DOOR_TIE_YD, y0 + (2190 + 50) * k, fmt_mm(t.DOOR_TIE_YD - Y0), ref=t.DOOR_TIE_Z, above=False, shift=3)
     v.dv(G, 0, z0, fmt_mm(z0), ref=20, right=True)
     v.dv(G, z0, z1, f"{fmt_mm(z1 - z0)} TABS", ref=20, right=True)
@@ -570,6 +571,8 @@ def sheet19():
     s.title(X + 23, y + 86, "SILL SCREW (section X–Z)")
     a.cut(ss[2], ["df-sill", "ctx-sill"])
     a.dv(X - 4, 0, FW, fmt_stock(FW), ref=-44, right=False)
+    lo, hi = K.bounds(s.by["df-sill"].solid)
+    a.dh(lo[0], (lo[0] + hi[0]) / 2, y - 3, fmt_stock((hi[0] - lo[0]) / 2), ref=0, above=False)
     G = X + 50
     a.lead(-22, FW + 4, G, y + 76, "#14 × 3½in self-drilling\n(90822A536); drill both\nthreshold walls Ø7 first")
     a.lead(-15, 20, G, y + 50, "threshold")

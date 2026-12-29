@@ -309,7 +309,7 @@ def sheet12():
     b.lead(-7, bz, 451, 291, f"8× M10×50 (91280A642) + washer into\nM10 rivet nuts 95105A207, @{t.HEADER_PLATE_BOLT_P}mm\n({t.HEADER_PLATE_BOLT_P - t.HEADER_PLATE_BOLT_IN}mm at the ends); heads 17mm above the leaf top")
     b.lead(-6, 2294, 441, 279, "1½ × ¾in (38.1 × 19.1mm) EPDM\non the leaf top rail, compressed\nto 15mm on the plate, full width", color=D.SEAL)
     b.lead(24, 2272, G, 262, f"leaf top rail (2×1 RHS on edge)\npanel top Z{ZT}")
-    b.lead(-22, 2220, G, 222, "stile beyond, top end capped", color=C_DIM)
+    b.lead(-22, 2220, G, 222, "stile beyond, top end capped;\nits bolt holes: Sheet 19", color=C_DIM)
     b.lead(16, 2232.5, G, 196, "near bay top beam", color=C_DIM)
     s.notes(["TOP SEAL", f"The header must stop at least {round(-t.DOOR_HEADER_X_MAX + 0.5)}mm outboard of the panel plane (X0): MEASURE. Bed the plate in Sikaflex-1a.",
              f"The plate clears the drum cage top (Z{t.LT_CAGE_TOP}) by {whole(zp - t.LT_CAGE_TOP)}; the bottom edge seals on the pull-out apron (Sheet 16)."])

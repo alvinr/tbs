@@ -32,7 +32,7 @@ def f2():
         v = s.view(x, y, (hi[1] - lo[1]) * k + 4, 18, k, lo[1] - 10, c.zb - 5, look="left", shop=f"{tag} {key}")
         v.see([g], fasteners=False)
         s.text(12, y + 14, f"{name}\n{count} OFF", bold=True, fs=6.4)
-        v.dh(lo[1], hi[1], y - 15 if both or key == "stub" else y - 3, f"CUT {fmt_mm(hi[1] - lo[1])}", ref=c.zb, above=False)
+        v.dh(lo[1], hi[1], y - 15 if both or key == "stub" else y - 12, f"CUT {fmt_mm(hi[1] - lo[1])}", ref=c.zb, above=False)
         v.dv(x - 5, c.zb, c.zt, fmt_stock(t.FP_RAIL_WEB), ref=lo[1])
         ends = [(lo[1], 1), (hi[1], -1)] if both else [(hi[1], -1)] if key == "stub" else []
         for e, q in ends:
@@ -44,6 +44,9 @@ def f2():
         elif key == "removable":
             v.text((lo[1] + hi[1]) / 2, (c.zb + c.zt) / 2, "holes: see DETAIL N (near end) + DETAIL F (cut end) below", bg=True)
             v.cl(hi[1] + t.FP_LIFT_THUMB_YD, c.zb - 9, hi[1] + t.FP_LIFT_THUMB_YD, c.zb + 16)
+            ys = sorted({j.at[1] for j in J if j.name == "TL lip screw" and j.at[1] < hi[1]})
+            v.dh(lo[1], ys[0], y - 3, fmt_mm(ys[0] - lo[1]), ref=c.zb, above=False, fs=5.8)
+            v.dh(ys[0], ys[-1], y - 3, f"{len(ys) - 1}× {fmt_mm((ys[-1] - ys[0]) / (len(ys) - 1))} = {fmt_mm(ys[-1] - ys[0])}, lip screw holes, both flanges (DETAIL L)", ref=c.zb, above=False, fs=5.8)
         else:
             for m, d in enumerate((c0, c1)):
                 v.cl(lo[1] + d, c.zb - 9, lo[1] + d, c.zb + 16)
@@ -119,13 +122,14 @@ def f2():
     # L: lips
     v = s.view(222, y - 30, 72, 84, 0.95, tl.wo - 8, zb - 6)
     s.title(210, y + 58, "DETAIL L — RAIL LIPS ×12 (2 per rail): section on a lip screw", ha="left")
-    at = next(j for j in J if j.name == "TL lip screw").at[1]
+    at_x, at, _ = next(j for j in J if j.name == "TL lip screw").at
     v.cut(at, ["TL-rl-removable", "TL-rl-lip"])
     gx = tl.cx + tl.cin * t.FP_GUIDE_X
     for z in (t.FP_GUIDE_Z_BOT, t.FP_GUIDE_Z_TOP):
         v.rect(gx - t.FP_GUIDE_OD / 2, tl.zc + z - t.FP_GUIDE_W / 2, t.FP_GUIDE_OD, t.FP_GUIDE_W, fc="none", ec=GUIDE, ls="--", zorder=9)
     v.dh(tl.toe - t.FP_LIP_BAR, tl.toe, y + 52, fmt_stock(t.FP_LIP_BAR), ref=zt)
     v.dh(tl.wi, tl.toe - t.FP_LIP_BAR, y - 31, f"{fmt_mm(round(tl.toe - t.FP_LIP_BAR - tl.wi, 3))} web → lip", ref=zb + 9, above=False)
+    v.dh(at_x, tl.toe, y - 31, fmt_mm(tl.toe - at_x), ref=zb, above=False)
     s.text(300, y + 50, N.lips(), fs=6.2)
     s.notes(N.f2())
     return s
@@ -271,6 +275,15 @@ def f3():
            f"the pin (Loctite 641) over a {t.FP_GUIDE_SHIM_T:g}mm 12 × 18 shim\n(98089A344; drill the ID to Ø12.2 if tight).\nSpine: 2× {fmt_dia(t.FP_GUIDE_SCREW_CLR_D)}, 90° csk {fmt_dia(t.FP_GUIDE_SCREW_CSK)} on the channel face;\n"
            f"M4×{t.FP_GUIDE_SCREW_L} flat-heads through the plate into the J1 spacer,\ntapped M4 {t.FP_GUIDE_SCREW_TAP}mm deep, drilled {t.FP_GUIDE_SCREW_DRILL}mm (F4 View F).\n"
            f"Bottom guide {t.FP_GUIDE_BOT_GAP:g}mm over the bottom flange, top guide\n{t.FP_GUIDE_TOP_GAP:g}mm under the top flange (E5 A-A).", fs=6.2)
+    v = s.view(406, y - 1, 60, 24, k, c.pin - 3, c.py - 10, look="top", shop="guide bracket")
+    s.title(406, y + 32, "THE BRACKET FROM ABOVE (1.2:1)", ha="left", fs=7)
+    v.see(["BR-sk-bracket"], fasteners=False, mono=True)
+    w = t.FP_GUIDE_ARM_W / 2
+    v.cl(c.pin - 3, c.py, end + 3, c.py)
+    v.dh(c.pin, gx, y - 5, f"{fmt_mm(round(gx - c.pin, 3))}", ref=(c.py - w, c.py), above=False)
+    v.dv(v.x + (end - v.x0) * k + 8, c.py - w, c.py, fmt_mm(w), ref=(end - w, gx), right=True)
+    v.dv(v.x + (end - v.x0) * k + 16, c.py - w, c.py + w, fmt_mm(2 * w), ref=end - w, right=True)
+    v.lead(gx - 4.2, c.py + 4.2, v.x + 5, y + 25, "Ø12 bore in both arms", ha="left")
     s.notes(N.f3())
     return s
 

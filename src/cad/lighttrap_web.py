@@ -172,7 +172,6 @@ def scenes(m):
     m.scene("Drum revolve", DRUM, *near, None, focus=DRUM, zoom=0.85)
     m.scene("Labeled", TAGS, *far, None, focus=doors_shown, zoom=0.8)
     m.scene("Drum only", ["Drum", "Drum shell", "Fasteners, drum"], *only, None, focus=DRUM, zoom=0.9)
-    m.scene("Drum fasteners only", ["Fasteners, drum", "Fasteners, housing"], *only, None, focus=DRUM, zoom=0.9)
     m.scene("Drum top hub", [q for q in DRUM if q != "Drum shell"], [cx - 700, cy - 900, 2750], [cx, cy, 2140], None)
 
 

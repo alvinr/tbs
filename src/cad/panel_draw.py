@@ -33,7 +33,7 @@ def built(drum=False):
 
 
 class Sheet(S.Sheet):
-    SHEETS, TITLE, DOC = 20, "HINGED LIGHT-TRAP PANEL", "TBS-001 · Hinged Light-Trap Panel"
+    SHEETS, TITLE, DOC = 23, "HINGED LIGHT-TRAP PANEL", "TBS-001 · Hinged Light-Trap Panel"
 
     def __init__(self, n, subtitle, scale_note, drum=False, extra=((), ()), **k):
         P, J = built(drum)

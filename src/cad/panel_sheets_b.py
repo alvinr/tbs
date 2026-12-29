@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """panel_sheets_b.py — hinged-panel Sheets 8 to 14. Outlines are cut and projected from the solids; only label positions are authored here."""
+import math
+
 import kernel as K
 import panel_def as D
 import tbs_constants as t
@@ -402,6 +404,16 @@ def sheet14():
     e.see(["hb-", "lf-pivot", "w-"], skip=("w-st", "w-tab", "w-beam", "w-jamb", "w-top", "w-la", "w-pe", "w-ear", "w-post", "w-df"), fasteners=False)
     e.dv(x + 196, t.HP_HINGE_BRKT_ZS[1], t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H, fmt_mm(t.HP_HINGE_BRKT_H), ref=100, right=True)
     e.lead(54, t.HP_HINGE_BRKT_ZS[1] + t.HP_HINGE_BRKT_H + 2, x + 206, 158, "W6 fillet welds along the\nbracket's top and bottom edges", color="#B03010")
+    # the block by itself
+    b, (lo, hi), x, y = s.by["hb-brk-0"], K.bounds(s.by["hb-brk-0"].solid), 482, 106
+    v = s.view(x - 1, y - 1, (hi[0] - lo[0]) / 2 + 2, (hi[1] - lo[1]) / 2 + 2, 0.5, hi[0] + 2, hi[1] + 2, look="turned", shop="bracket block")
+    v.see(["hb-brk-0"], fasteners=False)
+    v.dh(hi[0], lo[0], y - 6, r1(hi[0] - lo[0]), ref=hi[1], above=False)
+    v.dv(x + (hi[0] - lo[0]) / 2 + 6, lo[1], hi[1], r1(hi[1] - lo[1]), ref=lo[0], right=True)
+    q = PX - t.PIVOT_HUB_OD / 2 * math.cos(math.radians(38)), PY - t.PIVOT_HUB_OD / 2 * math.sin(math.radians(38))
+    v.lead(*q, x - 6, y + 5, f"R{fmt_num(t.PIVOT_HUB_OD / 2)}", ha="center", fs=6)
+    s.title(x + 25, y + 34, "BRACKET BLOCK, FROM ABOVE (1:2)", fs=7)
+    s.text(x + 25, y + 29.5, f"3 off, {fmt_mm(t.HP_HINGE_BRKT_H)} tall, 2 × 3in steel bar", fs=6, ha="center")
     # the plate in each end of the stile
     T, q, a, x, y = t.HP_STILE_CAP_T, t.HP_FRAME_WELD, t.HP_STILE_W - 2 * t.LT_FRAME_T, 236, 112
     s.title(x + 28, 172, "STILE END PLATE (1:1)", fs=8)

@@ -28,7 +28,7 @@ from tbs_constants import C_OUT, C_WID
 
 FAB = {
     "disc": ["holder-sheet2.", "holder-sheet5."], "film": ["plane-f"], "shelf": ["sheet4.", "sheet5."],
-    "drum": ["sheet2.", "sheet3.", "sheet6.", "sheet11.", "sheet14."], "panel": ["sheet6.", "sheet11.", "sheet12.", "sheet18.", "sheet19.", "sheet20."],
+    "drum": ["sheet2.", "sheet3.", "sheet6.", "sheet11.", "sheet14."], "panel": ["sheet6.", "sheet11.", "sheet12.", "sheet18.", "sheet19.", "sheet20.", "sheet21.", "sheet22.", "sheet23."],
     "walkway": ["cutsheets", "support-detail", "walkway-sheet9.", "walkway-sheet10.", "grp-cutplan"],
     "spray": ["bar-sheet10.", "bar-sheet11.", "bar-sheet12.", "bar-sheet13.", "bar-sheet14."], "ibc": ["frame-sheet4.", "frame-sheet5.", "frame-sheet8.", "plate-schedule", "stacking-sheet7."],
     "electrical": ["sheet8.", "sheet9.", "sheet10.", "sheet11.", "sheet12.", "sheet13.", "sheet14."], "vent": ["sheet3.", "sheet4.", "sheet5.", "sheet6.", "sheet7."],

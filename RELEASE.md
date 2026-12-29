@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- - **Hinged panel Sheets 21 to 23, shop sheets:** the pivot post, hub, collar and plug; the latch, tab and box plates; and the corner apron's twelve pieces with their 77 holes in a table. Sheet 14 shows the hinge bracket block by itself.
 - - **Water 3D model, Plumbing scene:** the screws, studs, brackets and welds that hold only plywood now disappear with it. Build checkpoint 3 has a new line: measure the X-port bulkhead fittings before cutting their holes.
 - - **Light trap Sheet 14, a shop sheet:** the drum-lock receiver block, handle stile with a hole table, stile end plugs and the upper bearing's end-retainer plate.
 - - **IBC stacking Sheet 7, a shop sheet:** the X-port recess box: back plate with its three 3in holes, walls, the four flange strips and the welded box in section.

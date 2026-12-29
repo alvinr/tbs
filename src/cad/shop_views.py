@@ -34,9 +34,10 @@ def chain(v, stops, line, ref, up=False, right=False, above=True, fs=5.4):
             v.dh(a, b, line, mm(abs(b - a)), ref=ref, above=above, fs=fs)
 
 
-def small(s, x, y, k, key, look, name, sub="", up=True, sizes=True):
-    """A small part with its size, and each hole's center from hole to hole and edge to edge; up=False: a note gives the holes' one line."""
-    v = face(s, x, y, k, key, look, None, under=13, side=14, sizes=sizes)
+def small(s, x, y, k, key, look, name, sub="", up=True, sizes=True, across=True, under=13):
+    """A small part with its size, and each hole's center from hole to hole and edge to edge; up=False: a note gives the holes' one line,
+    across=False: the sheet places the dimensions across itself."""
+    v = face(s, x, y, k, key, look, None, under=under, side=14, sizes=sizes)
     lo, hi = K.bounds(s.by[key].solid)
     h, u, n = v.look[0], v.look[2], v.look[4]
     at = {(round(c[h], 2), round(c[u], 2)): r for c, r in sorted(K.holes(s.by[key].solid, n), key=lambda q: -q[1])}
@@ -44,7 +45,8 @@ def small(s, x, y, k, key, look, name, sub="", up=True, sizes=True):
         v.circle(a, b, r, fc="white", ec=C_OUT, lw=0.8, zorder=9)
         s.given.setdefault((key, h), set()).add(a)
         s.given.setdefault((key, u), set()).add(b)
-    chain(v, sorted({lo[h], hi[h], *(q[0] for q in at)}, reverse=v.sx < 0), y - 6, lo[u] if v.sz > 0 else hi[u], above=False)
+    if across:
+        chain(v, sorted({lo[h], hi[h], *(q[0] for q in at)}, reverse=v.sx < 0), y - 6, lo[u] if v.sz > 0 else hi[u], above=False)
     ups, last = sorted({lo[u], hi[u], *(q[1] for q in at)}) if up else [], False
     for a, b in zip(ups, ups[1:]):                          # two short steps in a row: the second one's number goes to the other side
         far = last and (b - a) * k < 9

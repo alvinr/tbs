@@ -2,8 +2,11 @@
 # © 2026 Alvin Richards
 """hole_table.py — number a part's holes on a view and list where each one is, for boards with too many to dimension one by one."""
 import kernel as K
-from tbs_constants import C_DIM
-from tbs_drawing import fmt_mm
+import tbs_constants as t
+from tbs_constants import C_DIM, C_OUT
+from tbs_drawing import fmt_dia, fmt_mm
+
+PILOT = {4.17: ("#8", 3), 3.51: ("#6", 2.5), 4.83: ("#10", t.WS10_PILOT_D), 6.15: ("#14", t.SMS14_PILOT_D)}
 
 
 def spot(s, v, taken, x, z, r, wide, edge):
@@ -75,3 +78,34 @@ def drilled(s, v, key, tag, first=1, use=None, fs=5, mark=0, place=None):
                     + ([next((j.name for j in s.js if key in (*j.through, j.into) and abs(j.at[h] - q[0]) < 0.1 and abs(j.at[u] - q[1]) < 0.1), "")] if use else []))
     s.numbered = taken
     return rows
+
+
+def made(s, key, n, at, way, use):
+    """(the hole in words, what it is for) at `at`, {axis: coordinate}, of a hole along axis n seen looking `way` along it. use: {fastener: what it holds}."""
+    here = lambda q: all(abs(q[a] - c) < 0.15 for a, c in at.items())
+    j = next((j for j in s.js if key in (*j.through, j.into) and here(j.at)), None)
+    if j and key in j.through:
+        return fmt_dia(round(j.hole or j.cat["d"] + 0.5, 1)) + (", countersunk" + ("" if j.d[n] * way > 0 else " behind") if j.cat["kind"] == "flat" else ""), use[j.name]
+    if j:
+        name, d = min(PILOT.items(), key=lambda q: abs(q[0] - j.cat["d"]))[1]
+        return f"{fmt_dia(d)} × {fmt_mm(int(j.cat['L'] - j.grip))} pilot, {name}", use[j.name]
+    return fmt_dia(round(next(2 * r for c, r in K.holes(s.by[key].solid, n) if here(c)), 1)), ""
+
+
+def holes(s, v, key, tag, made, first=1, **k):
+    """Rows for the sheet's hole table, each hole drawn and numbered on the view: [number, drill, from the left end as drawn, from the lower edge, what it is for]. made: made() of this module, or the sheet's own."""
+    n, h, u = v.look[4], v.look[0], v.look[2]
+    lo, hi = K.bounds(s.by[key].solid)
+    rows = drilled(s, v, key, tag, first, **k)
+    left, out = lo[h] if v.sx > 0 else hi[h], []
+    small = 0.5 / v.k
+    for word, _, a, b in rows:
+        up = float(b[:-2].replace(",", ""))
+        at = {h: left + v.sx * float(a[:-2].replace(",", "")), u: lo[u] + up if v.sz > 0 else hi[u] - up}
+        *wide, r = sorted((q for c, q in K.holes(s.by[key].solid, n) if all(abs(c[i] - e) < 0.15 for i, e in at.items())), reverse=True)
+        v.circle(at[h], at[u], max(small, r), fc="white", ec=C_OUT, lw=0.7, zorder=9)
+        for q in wide:
+            v.circle(at[h], at[u], q, fc="none", ec="#555555", lw=0.6, ls=(0, (3, 1.5)), zorder=9)
+        what, use = made(s, key, n, at, v.look[5])
+        out.append([word, what, a, b, use])
+    return out

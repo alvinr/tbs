@@ -9,10 +9,8 @@ import tbs_constants as t
 from electrical_sheets_b import Sheet
 from part import CATALOG
 from shop_views import COLS, HEADS, chain, face, mm, small
-from tbs_constants import C_OUT
 from tbs_drawing import fmt_dia, fmt_mm, fmt_num
 
-PILOT = {4.17: ("#8", 3), 3.51: ("#6", 2.5), 4.83: ("#10", t.WS10_PILOT_D), 6.15: ("#14", t.SMS14_PILOT_D)}
 FOR = {"Lip screw": "backboard screw", "Shelf angle screw": "battery shelf angle", "Contactor block screw": "contactor block", "Inverter foot screw": "inverter foot",
        "Fuse block screw #8": "4-way fuse block", "Fuse block screw #10": "main fuse block", "Clip screw, lip": "cross-member clip", "Clip screw, cross-member": "clip to the lip",
        "Fascia screw, splash wall": "fascia screw", "Fascia screw, far lip": "fascia screw", "MPPT foot screw": "solar charger", "Relay tab screw": "relay tab", "Converter screw": "fan converter",
@@ -20,39 +18,17 @@ FOR = {"Lip screw": "backboard screw", "Shelf angle screw": "battery shelf angle
 
 
 def made(s, key, n, at, way):
-    """(the hole in words, what it is for) at `at`, {axis: coordinate}, of a hole along axis n seen looking `way` along it."""
+    """hole_table.made() for this board: what it cannot know is a tee-nut's seat, the wall studs, the screw tips' relief and a few plain openings."""
     here = lambda q: all(abs(q[a] - c) < 0.15 for a, c in at.items())
     j = next((j for j in s.js if key in (*j.through, j.into) and here(j.at)), None)
     if j and j.nut and key == j.into:
         return f"{fmt_dia(CATALOG[j.nut]['drill'])}, Ø{fmt_num(CATALOG[j.nut]['flange_d'] + 1)} × {mm(j.sink)} behind", "tee-nut, " + ("contactor" if "Contactor" in j.name else "fuse box")
-    if j and key in j.through:
-        return fmt_dia(round(j.hole or j.cat["d"] + 0.5, 1)) + (", countersunk" + ("" if j.d[n] * way > 0 else " behind") if j.cat["kind"] == "flat" else ""), FOR[j.name]
-    if j:
-        name, d = min(PILOT.items(), key=lambda q: abs(q[0] - j.cat["d"]))[1]
-        return f"{fmt_dia(d)} × {fmt_mm(int(j.cat['L'] - j.grip))} pilot, {name}", "fascia, FRONT edge" if key == "lip-r" and "far lip" in j.name else FOR[j.name]
-    if key == "back":
+    if not j and key == "back":
         tip = any(here((x, 0, z)) for x, z in t.CONTACTOR_HOLES)
         return (f"Ø8 × {mm(t.CONTACTOR_TIP_RELIEF)} deep, front", "contactor screw tips") if tip else ("Ø8", "wall stud")
-    lo, hi = K.bounds(s.by[key].solid)
-    d = next(2 * r for c, r in K.holes(s.by[key].solid, n) if here(c))
-    return fmt_dia(round(d, 1)), {"fascia": "battery switch", "cross": "solar cable"}.get(key, "")
-
-
-def holes(s, v, key, tag, first=1, **k):
-    n, h, u = v.look[4], v.look[0], v.look[2]
-    lo, hi = K.bounds(s.by[key].solid)
-    rows = HT.drilled(s, v, key, tag, first, **k)
-    left, out = lo[h] if v.sx > 0 else hi[h], []
-    small = 0.5 / v.k
-    for word, _, a, b in rows:
-        at = {h: left + v.sx * float(a[:-2].replace(",", "")), u: lo[u] + float(b[:-2].replace(",", ""))}
-        *wide, r = sorted((q for c, q in K.holes(s.by[key].solid, n) if all(abs(c[i] - e) < 0.15 for i, e in at.items())), reverse=True)
-        v.circle(at[h], at[u], max(small, r), fc="white", ec=C_OUT, lw=0.7, zorder=9)
-        for q in wide:
-            v.circle(at[h], at[u], q, fc="none", ec="#555555", lw=0.6, ls=(0, (3, 1.5)), zorder=9)
-        what, use = made(s, key, n, at, v.look[5])
-        out.append([word, what, a, b, use])
-    return out
+    what, use = HT.made(s, key, n, at, way, FOR)
+    front = j and key == "lip-r" == j.into and "far lip" in j.name
+    return what, "fascia, FRONT edge" if front else use or {"fascia": "battery switch", "cross": "solar cable"}.get(key, "")
 
 
 def sheet13():
@@ -74,7 +50,7 @@ def sheet13():
     for lo, hi in (straps[:2], straps[2:]):
         for q in (lo, hi):
             v.line([a1, b0], [q, q], color="#555555", lw=0.6, ls=(0, (4, 2.5)), zorder=8)
-    s.table(166, 380, COLS, HEADS, [["Backboard"], *holes(s, v, "back", "A", place={"A33": (-3.4, 0), "A35": (-3.4, 0), "A42": (-3.4, 0), "A43": (0.5, 2.2)})], pitch=4.55, fs=5.4, w=112)
+    s.table(166, 380, COLS, HEADS, [["Backboard"], *HT.holes(s, v, "back", "A", made, place={"A33": (-3.4, 0), "A35": (-3.4, 0), "A42": (-3.4, 0), "A43": (0.5, 2.2)})], pitch=4.55, fs=5.4, w=112)
 
     x = 314
     wide = K.bounds(s.by["lip-l"].solid)[1][1]
@@ -84,9 +60,9 @@ def sheet13():
     chain(v, [D.Z0, *straps, D.XM_Z0, D.XM_Z0 + D.XM_H, t.FAN_XM_Z0, t.EP_LIP_TOP_L], x - 8, D.T18, up=True)
     v.dv(x + 37.5 + 6, D.Z1, t.EP_LIP_TOP_L, mm(t.EP_LIP_TOP_L - D.Z1), ref=D.FACE, right=True, fs=5.4)
     v.dh(D.FACE - D.T18, D.FACE, y + (D.XM_Z0 - D.Z0) * k - 5, fmt_mm(D.T18), ref=D.XM_Z0, above=False, fs=5.4)
-    rows = holes(s, v, "lip-l", "B", place={f"B{i}": (-3, 0) for i in range(1, 7)})
+    rows = HT.holes(s, v, "lip-l", "B", made, place={f"B{i}": (-3, 0) for i in range(1, 7)})
     e = face(s, x + 54, y, k, "lip-l", "far", "BACK\nEDGE", sizes=False)
-    rows += holes(s, e, "lip-l", "B", len(rows) + 1)
+    rows += HT.holes(s, e, "lip-l", "B", made, len(rows) + 1)
 
     x = 402
     v = face(s, x, y, k, "lip-r", "right", "FAR LIP\nINSIDE FACE", under=16, side=16)
@@ -95,9 +71,9 @@ def sheet13():
     chain(v, [D.Z0, *n, D.XM_Z0, D.XM_Z0 + D.XM_H, t.FAN_XM_Z0, t.EP_LIP_TOP_R], x - 7, front, up=True)
     v.dh(front, front - D.em.EP_LIP_VALVE_NOTCH_D, y + (n[0] - D.Z0) * k - 5, mm(D.em.EP_LIP_VALVE_NOTCH_D), ref=n[0], above=False, fs=5.4, shift=8)
     v.dh(front, D.FACE - D.T18, y + (n[3] - D.Z0) * k + 5, mm(front - D.FACE + D.T18), ref=n[3], fs=5.4, shift=8)
-    r2 = holes(s, v, "lip-r", "C")
+    r2 = HT.holes(s, v, "lip-r", "C", made)
     e = face(s, x + 30, y, k, "lip-r", "far", "BACK\nEDGE", sizes=False)
-    r2 += holes(s, e, "lip-r", "C", len(r2) + 1, place={"C9": (3.9, 0)})
+    r2 += HT.holes(s, e, "lip-r", "C", made, len(r2) + 1, place={"C9": (3.9, 0)})
     s.table(444, 380, COLS, HEADS, [["Shelf-side lip"], *rows, ["Far lip"], *r2], pitch=4.55, fs=5.4, w=108)
     s.notes(["NOTES",
              "1. 18mm exterior plywood, one of each. Hole positions are to the hole's center, from the left end and the lower edge of the part as drawn here.",
@@ -117,10 +93,10 @@ def sheet14():
     k, x, table = 1 / 3, 62, []
     for key, y, tag, name in (("fascia", 286, "D", "FASCIA — FRONT (1:3)"), ("cross", 194, "E", "SOLAR CHARGER CROSS-MEMBER — FRONT (1:3)"), ("fan-cross", 104, "F", "FAN CONVERTER CROSS-MEMBER — FRONT (1:3)")):
         v = face(s, x, y, k, key, "near", name)
-        rows = holes(s, v, key, tag, place={"D21": (5.2, 0), "D30": (5.2, 0)})
+        rows = HT.holes(s, v, key, tag, made, place={"D21": (5.2, 0), "D30": (5.2, 0)})
         if key == "fascia":
             e = face(s, x + 147, y, k, key, "right", "EDGE", sizes=False)
-            rows += holes(s, e, key, tag, len(rows) + 1)
+            rows += HT.holes(s, e, key, tag, made, len(rows) + 1)
         table += [[name.split(" — ")[0].capitalize()], *rows]
     s.table(236, 384, COLS, HEADS, table, pitch=4.5, fs=5.4, w=112)
     toe = mm(t.STEEL_ANGLE_LEG - t.EP_CLIP_SCREW_IN)

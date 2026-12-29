@@ -12,7 +12,7 @@ pinhole-disc-holder-sheet2 pinhole-disc-holder-sheet5
 film-plane-f4 film-plane-f5 film-plane-f6 film-plane-f7 film-plane-f9 film-plane-f10 film-plane-f11 film-plane-f12
 shelf-sheet5
 lighttrap-sheet2 lighttrap-sheet14
-hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9
+hingepanel-sheet6 hingepanel-sheet8 hingepanel-sheet9 hingepanel-sheet21 hingepanel-sheet22 hingepanel-sheet23
 walkway-sheet9 plywood-cutsheets-sheet2 plywood-cutsheets-sheet3 support-detail-sheet3 grp-cutplan
 spray-bar-sheet10 spray-bar-sheet12 spray-bar-sheet13
 ibc-frame-sheet6 ibc-frame-sheet9 ibc-plate-schedule-sheet1 ibc-stacking-sheet7
@@ -43,7 +43,7 @@ MIXED = {                                                   # sheet: its black a
     "ventilation-sheet5": {"section A-A", "front"},
     "lighttrap-sheet4": {"developed rim"},
     "lighttrap-sheet8": {"elevation", "plan", "frame member", "mount plate"},
-    "hingepanel-sheet14": {"elevation", "bracket and welds", "end plate"},
+    "hingepanel-sheet14": {"elevation", "bracket and welds", "end plate", "bracket block"},
     "spray-bar-sheet9": {"stations", "left end"},
     "walkway-sheet3": {"cranked beam"},
     "electrical-sheet10": {"fascia", "far lip", "box floor", "box top", "contactor block", "battery shelf", "box back"},

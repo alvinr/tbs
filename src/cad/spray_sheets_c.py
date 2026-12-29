@@ -116,7 +116,7 @@ def sheet1():
 
 def sheet2():
     pan, js = T.build()
-    parts, bj = bar(skip=("feed-stripe",))
+    parts, bj = bar()
     s = Sheet(2, "SECTION A-A — YD SURFACE FALL INTO THE GUTTER + PICKUP WELL", "Yd 1:5, VERTICAL SCALE EXAGGERATED ×5 (HEIGHTS FULL SIZE) · TRUE-SCALE DETAIL 1:1", [*pan, *parts, pool(), ground(0, 5000)], js + bj)
     f, k = 5, 0.2
     z = lambda q: q * f

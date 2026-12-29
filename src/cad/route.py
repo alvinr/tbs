@@ -128,18 +128,28 @@ def clamp(key, name, od, at, back, side, foot=40.0, block=True):
     return out + bought.put("pipe-support-clips", key, name, at, x=side, y=away, od=od)
 
 
+BAND = 60                                                    # length of a colored band on a hose or pipe that carries either water
+
+
 def coil(name, pts, r, reg, color, stripe=None):
     """A coiled cord or hose of radius r: on every leg a helix between two straight ends, in short straight pieces; `stripe` = the color of every
-    second half turn. A part's key is its name."""
+    second half turn, and of every second BAND of its straight ends. A part's key is its name."""
     radius, pitch, per_turn, out = 5.6 * r, 18.0 * r, 8, []
 
     def piece(a, b, k=0):
         out.append(Part(name, name, K.rod(a, unit(sub(b, a)), r, math.dist(a, b)), None, reg, stripe if stripe and k // (per_turn // 2) % 2 else color, make="bought", plain=True))
+
+    def straight(a, b):
+        n = max(1, round(math.dist(a, b) / BAND)) if stripe else 1
+        at = [go(a, unit(sub(b, a)), math.dist(a, b) * k / n) for k in range(n + 1)]
+        for k in range(n):
+            piece(at[k], at[k + 1], k * (per_turn // 2))
+
     for a, b in zip(pts, pts[1:]):
         n, d = math.dist(a, b), unit(sub(b, a))
         end = min(max(0.10 * n, 3.0 * r), 0.30 * n)
         p, length = go(a, d, end), n - 2 * end
-        piece(a, p)
+        straight(a, p)
         if length > pitch / 2:
             u = unit(cross(d, (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0)))
             w, steps, last = cross(d, u), max(8, round(length / pitch * per_turn)), p
@@ -150,5 +160,5 @@ def coil(name, pts, r, reg, color, stripe=None):
                 last = at
             p = go(p, d, length)
             piece(last, p)
-        piece(p, b)
+        straight(p, b)
     return out

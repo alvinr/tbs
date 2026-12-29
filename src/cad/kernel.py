@@ -86,15 +86,34 @@ def hose(pts, r, bend):
     return Solid.sweep(ring, Wire(edges))
 
 
-def cord(runs, r):
-    """Round bar of radius r along smooth runs, each [(point, direction), …] and going on from the one before; two points in line make a straight."""
+def course(runs):
+    """Smooth runs as one line, each [(point, direction), …] and going on from the one before; two points in line make a straight."""
     edges = []
     for run in runs:
         pts, dirs = [Vector(*p) for p, _ in run], [Vector(*d) for _, d in run]
         straight = len(run) == 2 and (pts[1] - pts[0]).normalized().dot(dirs[0]) > 1 - 1e-9
         edges.append(Edge.make_line(*pts) if straight else Edge.make_spline(pts, tangents=(dirs[0], dirs[-1])))
-    ring = Face(Wire([Edge.make_circle(r, Plane(origin=edges[0] @ 0, z_dir=edges[0] % 0))]))
-    return Solid.sweep(ring, Wire(edges))
+    return Wire(edges)
+
+
+def cord(runs, r):
+    """Round bar of radius r along course(runs)."""
+    line = course(runs)
+    return Solid.sweep(Face(Wire([Edge.make_circle(r, Plane(origin=line @ 0, z_dir=line % 0))])), line)
+
+
+def spans(runs, first, long, pitch):
+    """The parts of course(runs) from `first` along it, `long` each and `pitch` apart, as runs of their own."""
+    line, out = course(runs), []
+    at = lambda s: (line @ (s / line.length), line % (s / line.length))                # noqa: E731
+    while first + long <= line.length:
+        run = [at(first + long * i / 4) for i in range(5)]
+        a, b = run[0][0], run[-1][0]
+        if (b - a).length > long - 1e-4:
+            run = [(a, (b - a).normalized()), (b, (b - a).normalized())]
+        out.append([(tuple(p), tuple(d)) for p, d in run])
+        first += pitch
+    return out
 
 
 def tube(curves, r):

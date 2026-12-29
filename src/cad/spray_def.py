@@ -294,9 +294,9 @@ def feed(lean=LEAN):
     tee, blue = feed_tee(), t.C_PIPE_FRESH
     out = [Part("feed-tee", "Center feed barbed tee 3/4 × 3/4 × 1/2in", tee, None, "spray-brass-barb", FITTING, make="bought"),
            Part("feed-hose", "Feed hose 1/2in, from BV-06", K.cut(K.cord(path, t.SPRAY_FEED_HOSE_OD / 2), K.cord(path, t.SPRAY_FEED_HOSE_ID / 2), tee), None, "spray-braided-hose", blue, make="bought")]
-    a, u = path[-1][-1]
-    for k in range(3):                                                        # striped blue and brown: it carries either, after the BV-05 selector
-        out.append(Part(f"feed-stripe-{k}", "Feed hose, brown stripe", sleeve(P.move(a, u, -110 - 240 * k), u, t.SPRAY_FEED_HOSE_OD + 1, t.SPRAY_FEED_HOSE_OD, 60), None, "spray-braided-hose", t.C_PIPE_RECYCLE, make="bought"))
+    r = t.SPRAY_FEED_HOSE_OD / 2
+    for k, run in enumerate(K.spans(path, 35, 60, 120)):                     # striped blue and brown: it carries either, after the BV-05 selector
+        out.append(Part(f"feed-stripe-{k}", "Feed hose, brown stripe", K.cut(K.cord([run], r + 0.5), K.cord([run], r)), None, "spray-braided-hose", t.C_PIPE_RECYCLE, make="bought"))
     return out
 
 

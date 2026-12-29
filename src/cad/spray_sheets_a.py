@@ -127,7 +127,7 @@ def sheet2():
     # B: at mid-beam, the manifold and a jet stepped forward to the jet's own plane
     x, y = 326, 184
     b = s.view(x, y, 124, 178, 1, GY - 62, 10, "B — STEPPED SECTION AT MID-BEAM: BALL JOINT + ARM ON THE\nBEAM CENTER, MANIFOLD AT A JET (1:1)", look="left")
-    b.see(["feed-hose"], past=CX + 60, fasteners=False, faint=True)
+    b.see(["feed-hose", "feed-stripe"], past=CX + 60, fasteners=False, faint=True)
     b.cut(CX, ["joint", "arm"], pull=14, leave=["Ball-joint screw"])
     jet = "jet-21"
     b.cut(D.JETS[20], ["beam", "manifold", "water", jet], fasteners=False)
@@ -146,11 +146,11 @@ def sheet2():
     b.dv(x + 122, FM, jz, f"{fmt_mm(t.SPRAY_JET_TIP_RISE + FL - FM)}\nSLOT", ref=jy, right=True)
     L, R = x - 24, x + 124 + 8
     b.lead(*P.move(P.move((CX, GY, ball), D.U, 88), (0, D.U[2], -D.U[1]), -11.9)[1:], L, y + 166, "1in OD AL TUBE\n(0.065in WALL)", ha="right")
-    b.lead(*pin[1:], L, y + 150, f"{t.SPRAY_ARM_PIN_D} × {t.SPRAY_ARM_PIN_L}mm SPRING PIN\nthrough tube and spigot\n(Sheet 14)", ha="right", color=GRAY)
+    b.lead(*pin[1:], L, y + 150, f"{t.SPRAY_ARM_PIN_D} × {t.SPRAY_ARM_PIN_L}mm\nSPRING PIN\n(Sheet 14)", ha="right", color=GRAY)
     b.lead(GY - 19, 124, L, y + 122, "TURNED AL ADAPTER\nM10 female → Ø22 spigot\n+ M10 jam nut", ha="right")
     b.lead(GY - 11, bt + 15, L, y + 94, "igus GFSM-10-AG-ES\nFLANGE BALL JOINT (M10 SS stud)", ha="right")
     b.lead(GY - 14, bt + 9, L, y + 74, "4× #10 SELF-DRILLING SCREW\n(FLANGE → BEAM TOP WALL)", ha="right", color=GRAY)
-    b.lead(GY + 40, bt + 28, R, y + 150, f"1/2\" FLEX HOSE, {fmt_dia(t.SPRAY_FEED_HOSE_OD)} from\nthe center tee's top barb,\nup behind the arm (Sheet 7)", color=HOSE)
+    b.lead(GY + 46, bt + 72, R, y + 150, f"1/2\" FLEX HOSE, {fmt_dia(t.SPRAY_FEED_HOSE_OD)} from\nthe center tee's top barb,\nup behind the arm (Sheet 7)", color=HOSE)
     b.lead(GY + 10, bt - 1, R, y + 116, BEAM)
     b.lead(GY + D.PY + 6, D.PZ + UP + 10, R, y + 92, "3/4\" LDPE POLY MANIFOLD\n(SIDE-MOUNTED)")
     b.lead(jy + 3, jz + 2, R, y + 70, f"HALF-CIRCLE JET ×{t.SPRAY_BAR_N_NOZZLES}\n(SCREWED INTO THE PIPE)", color=GREEN)
@@ -262,7 +262,7 @@ SLITS = ((t.PROC_TRAY_YD_NEAR, t.WALKWAY_GRATE_WALL_GAP + t.WALKWAY_NEAR_WIDE_W)
 
 
 def sheet3():
-    parts, js = bar(skip=("feed-stripe",))
+    parts, js = bar()
     pan, tj = tray("panel")
     deck = P.beside(W.build(), "deck")[0]
     for p in deck:
@@ -315,9 +315,9 @@ def sheet3():
 
 
 def sheet7():
-    parts, js = bar(skip=("feed-stripe",))
+    parts, js = bar()
     base, tj = tray("panel-m", "shim-slope-3")
-    straight = [replace(p, key=f"up-{p.key}", solid=K.shift(p.solid, (0, 0, UP))) for p in D.arm(0) + D.feed(0) if not p.key.startswith("feed-stripe")]
+    straight = [replace(p, key=f"up-{p.key}", solid=K.shift(p.solid, (0, 0, UP))) for p in D.arm(0) + D.feed(0)]
     s = Sheet(7, "DETAIL B — CENTER FEED · NOZZLE · ARM-TUBE HOSE BUNDLING", "FEED 1.5:1 · NOZZLE 2:1 · ARM 1:4", [*parts, *base, *straight], js + tj)
     bz, bt, cz, my = D.ZB + UP, D.ZT + UP, D.PZ + UP, GY + D.PY
 
@@ -325,7 +325,7 @@ def sheet7():
     v = s.view(x, y, 184 * k, 128 * k, k, GY - 60, 21, "CENTER FEED CONNECTION (×1) — SECTION AT THE BEAM CL, LOOKING ALONG X (1.5:1; fitting sizes est.)", look="left")
     v.see(["tie-08"], fasteners=False, faint=True)
     v.see(["arm-tube", "arm-pin", "arm-jamnut", "arm-adapter", "joint"], zorder=2.6)
-    v.cut(CX, ["beam", "feed-tee", "feed-hose"], fasteners=False)
+    v.cut(CX, ["beam", "feed-tee", "feed-hose", "feed-stripe"], fasteners=False)
     v.line([GY - 60, GY + 124], [FM, FM], lw=1.2)
     tip = cz + t.SPRAY_FEED_TEE_BRANCH
     arrow(v, my + 0.5, tip + 34, my, tip + 4, color="#7FC4F0", lw=1.6)

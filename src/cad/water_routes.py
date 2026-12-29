@@ -8,7 +8,7 @@ import bought
 import kernel as K
 import tbs_constants as t
 from part import Part
-from route import Route, dot, go, sub, unit
+from route import BAND, Route, dot, go, sub, unit
 
 HALF, Q3 = t.PUMP_PIPE_OD, t.TAP_PIPE_OD                     # 1/2in and 3/4in Sch 40
 UP, OUT = (0, 0, 1), (0, 1, 0)
@@ -36,7 +36,7 @@ def tap(swing=False):
 BV05 = (t.BV05_X, WALL_YD, t.BV05_Z)
 SPRAY_TOP_Z = 1000                                           # the riser's top elbow, where the coiled spray hose starts
 PIPE_IN = 33                                                 # a pipe's end from the selector's center, threaded into its port
-BAND, BAND_PITCH = 60, 120                                   # brown bands on a line that carries either water
+BAND_PITCH = 2 * BAND                                        # brown bands on a line that carries either water
 
 
 TEE = ("BV-05 trunk tee", (*BV05[:2], TRUNK_Z), (0, 0, 1), (1, 0, 0))      # name, where its bores cross, toward the branch, along the run

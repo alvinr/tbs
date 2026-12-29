@@ -517,8 +517,10 @@ def sheet14():
     u, o = (0.0, -1.0, 0.0), (0.0, 0.0, 0.0)
     parts = D.arm_head(o, u)
     lone = [P.Part("lone-tube", "", D.arm_tube(o, u), "6061", "", P.AL), P.Part("lone-adapter", "", D.adapter(o, u), "6061", "", "#C9D2DE")]
-    clip = P.move(o, u, D.S_TOP - t.SPRAY_POLE_CLIP_IN)
-    top = [P.Part("top-pole", "", D.pole(P.move(o, u, D.S_POLE), u), None, "", "#E3E9EE"), P.Part("top-clip", "", D.spring_clip(clip, u, (0.0, 0.0, 1.0)), None, "", "#C9CDD3")]
+    up = (0.0, 1.0, 0.0)                                                        # view E: the pole on top, as in use
+    clip = P.move(o, up, D.S_TOP - t.SPRAY_POLE_CLIP_IN)
+    top = [P.Part("top-tube", "", D.arm_tube(P.move(o, up, D.S_SH), up), "6061", "", P.AL), P.Part("top-pole", "", D.pole(P.move(o, up, D.S_POLE), up), None, "", "#E3E9EE"),
+           P.Part("top-clip", "", D.spring_clip(clip, up, (0.0, 0.0, 1.0)), None, "", "#C9CDD3")]
     s = Fab(14, "SPRAY ARM", "FABRICATION — ARM TUBE (CUT + CROSS HOLES) · TURNED ARM ADAPTER", "A, E 1:1 · B, D 2:1 · C 3:1 — ALL DIMS IN mm", [*parts, *lone, *top], [])
     s.MONO, s.HATCHED = False, True
     r, L, pn, cl = t.SPRAY_ARM_TUBE_OD / 2, t.SPRAY_ARM_TUBE_L, t.SPRAY_ARM_PIN_IN, t.SPRAY_POLE_CLIP_IN
@@ -594,14 +596,16 @@ def sheet14():
     g.lead(-D.S_PIN - 1.5, 1.5, x + 118, y + 84, f"{t.SPRAY_ARM_PIN_D} × {t.SPRAY_ARM_PIN_L}mm SPRING PIN,\nend on")
 
     x, y = 478, 118
-    e = s.view(x, y, 42, 130, 1, -21, -D.S_TOP - 15, None, look="top")
+    e = s.view(x, y, 42, 130, 1, -21, D.S_TOP - 115, None, look="top")
     s.title(x + 21, y + 144, "E  POLE JOINT, SECTION\n(1:1; pole and clip sizes assumed)")
-    e.cut(0, ["arm-tube", "top"], fasteners=False)
-    e.dv(x - 3, -D.S_TOP, -D.S_POLE, f"{fmt_mm(t.SPRAY_POLE_LAP)} IN THE POLE", ref=-13)
-    e.dv(x + 46, -D.S_TOP, -D.S_TOP + cl, fmt_mm(cl), ref=17, right=True)
-    e.lead(17, -D.S_TOP + cl + 1, x + 46, y + 84, "SPRING CLIP'S\nBUTTONS")
-    e.lead(15, -D.S_TOP - 6, x + 46, y + 4, "POOL POLE")
-    e.lead(12, -D.S_POLE + 8, x + 46, y + 122, "ARM TUBE")
+    e.cut(0, ["top"], fasteners=False)
+    e.cl(0, D.S_TOP - 115, 0, D.S_TOP + 12)
+    s.given["top-tube", 2] = s.given["top-pole", 2] = {0.0}                     # their clip holes: on the axis
+    e.dv(x - 3, D.S_POLE, D.S_TOP, f"{fmt_mm(t.SPRAY_POLE_LAP)} IN THE POLE", ref=-13)
+    e.dv(x + 46, D.S_TOP - cl, D.S_TOP, fmt_mm(cl), ref=17, right=True)
+    e.lead(17, D.S_TOP - cl - 1, x + 46, y + 48, "SPRING CLIP'S\nBUTTONS")
+    e.lead(15, D.S_TOP + 6, x + 46, y + 122, "POOL POLE")
+    e.lead(12, D.S_POLE - 8, x + 46, y + 4, "ARM TUBE")
     s.notes(["SPRAY ARM — FABRICATION NOTES:", "1. TUBE: cut 640mm from the 4 ft stick (the rest is a spare arm), square and deburr both ends.",
              "2. ADAPTER: turn the spigot 0.05–0.15mm under the measured bore (slip fit); tap M10×1.5 14mm full thread; anodize (Type II clear).",
              f"3. PIN: tube over the spigot to the shoulder, clamp, drill Ø{t.SPRAY_ARM_PIN_D} through both in one pass, {fmt_mm(pn)} from the tube's end, and mark which way round they go. Jam nut on the stud, adapter on (11mm of thread), lock the nut; "

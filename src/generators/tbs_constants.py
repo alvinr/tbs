@@ -702,6 +702,9 @@ assert 0.8 * 6 <= PDH_MOUNT_ENGAGE and PDH_MOUNT_ENGAGE_MAX <= PDH_ADAPT_T, f"M6
 # two neoprene layers compress, so a finer figure means nothing.
 PH_INBOARD = round(PDH_ADAPT_T + PDH_GASKET_T_INST + PDH_PLATE_T - PDH_DISC_SEAT_DEP + PDH_WASHER_T + PDH_DISC_T, 1)   # = 24.5mm
 PH_WALL_F = C_WID - PH_INBOARD                    # pinhole → far wall = 2337.5mm (geometry only; the film can't reach it)
+PH_RAIL_DX     = PH_X - RAIL_X_L                           # 2182 — pinhole to either pair of film rails along X (it stands halfway)
+PH_OVER_BOT_SEAT = PH_H - (FP_RAIL_ZC_BOT - FP_RAIL_WEB / 2)      # 1021.5 — pinhole above the bottom rails' seats
+PH_UNDER_TOP_RAIL = FP_RAIL_ZC_TOP - PH_H                  # 1046.5 — pinhole below the top rails' center line
 FP_F_MAX  = FP_Y - PH_INBOARD                     # pinhole → film surface with the plane racked to the far rail limit = 2237.5mm
 PH_F   = FP_F_MAX                                 # optical focal length (film at the far rail limit)
 PH_D   = 2.15                                     # pinhole Ø (mm) — design value

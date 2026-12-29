@@ -23,9 +23,9 @@ bought or steel is cut.
 |-------|------|------|-------------------------------|
 | **1** | Geometry set-out | Install the fixed masses that fix the datum | IBC frame + totes plumbed and square; hinge panel hung; left floor sub-plate laid |
 | **2** | Re-measure | Capture the **as-built** space before committing hard structure | Measured clearances reconciled against the model; refactor the design based on available space |
-| **3** | Framing | Fit the tray, cantilevers, plumbing, film-plane beams, walkway | Walkway + tray in; perimeter structure loaded |
+| **3** | Framing | Fit the cantilevers, plumbing, film-plane top beams, tray, walkway | Walkway + tray in; perimeter structure loaded |
 | **4** | Electrical | Panels, lights, and all wiring runs | Circuits A–F terminated + tested |
-| **5** | Photo system | Film plane, pinhole mechanism, light trap | Camera light-tight and operable |
+| **5** | Photo system | Pinhole mechanism, film-plane bottom beams, film plane, light trap, spray bar | Camera light-tight and operable |
 
 ---
 
@@ -39,7 +39,7 @@ bought or steel is cut.
   tray zone is open; the film plane / pinhole / light trap go in last to stay clean and true.
 - **Seal every exterior wall penetration.** Each through-bolt in the container skin — the IBC frame's wall
   hangers and end-wall D-ring plates (1.1), the film-plane far-left flanges and the transport-stay anchors (1.9),
-  the cantilever wall plates (3.2, 3.3) and the film-plane wall-seat saddles (3.8) — gets a Sikaflex-1a bead round
+  the cantilever wall plates (3.2, 3.3) and the film-plane wall-seat saddles (3.6, 5.2) — gets a Sikaflex-1a bead round
   the hole on the exterior skin before the outside plate goes on. After torquing, wipe Sikaflex primer (McMaster
   7442A31) on the zinc-plated head and washer, let it flash off, then run a second bead round them. Prime the
   galvanized cooler-inlet duct stub the same way before its bead. The painted skin takes the bead unprimed: Sika's
@@ -90,7 +90,7 @@ hard structure is committed.
 ## 6. Phase 3 — Framing
 
 **Goal:** fit the load-bearing perimeter structure, the processing tray, the remaining
-plumbing, the film-plane support, and the walkway.
+plumbing, the film-plane top beams, and the walkway.
 
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
@@ -99,12 +99,12 @@ plumbing, the film-plane support, and the walkway.
 | 3.3 | Install **cantilevers on the near wall** — *prime + seal the wall bolts (§3)* | 3.2 | ☐ |
 | 3.4 | Lay the **under-grate ribbons** (sump line + skid ribbon legs — tray-sump→P-04 suction, DV-02 waste out to its 1.4 in-frame end, P-02→ACC-02 — + pipe support beams) **and install the pinhole filter skid** (F-1..F-3 + the pressure gauge + P-04/SV-02/DV-02 + ACC-02 + skid-side plumbing; mounts to the 3.1 backing; connects to the recycle→IBC-3 + waste returns from 1.4) — *span the space, so after the beams and both cantilever sets, before the grate*. Test-fit the walkway before gluing, to locate the grating pass-through holes. | 3.1, 3.2, 3.3 | ☐ |
 | 3.5 | **Extend plumbing** to the pinhole-wall panel | 3.4 | ☐ |
-| 3.6 | Install the **processing tray** | 3.2 | ☐ |
-| 3.7 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.8 sub-plate) | 1.8, 3.4 | ☐ |
-| 3.8 | Install the **film-plane beams** (the left stubs screw to the far-left flanges fitted in 1.9; the right ends bolt to the combined corner plates of 3.2) — *prime + seal the wall bolts (§3)* | 1.9, 3.2 | ☐ |
-| 3.9 | Install the **walkway** (grating on all cantilevers) | 3.3, 3.4, 3.7, 3.8 | ☐ |
+| 3.6 | Install the **film-plane top beams** (TL, TR) before the tray is in the way: the TL stub screws to its far-left flange of 1.9; the other three ends stand on wall-seat saddles — *prime + seal the wall bolts (§3)* | Phase 2, 1.9 | ☐ |
+| 3.7 | Install the **processing tray** | 3.2, 3.6 | ☐ |
+| 3.8 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.8 sub-plate) | 1.8, 3.4 | ☐ |
+| 3.9 | Install the **walkway** (grating on all cantilevers) | 3.3, 3.4, 3.8 | ☐ |
 
-**Exit gate:** walkway decked, tray sealed, perimeter proof-loaded, [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) complete.
+**Exit gate:** top beams up, walkway decked, tray sealed, perimeter proof-loaded, [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) complete, except its rows for after 5.2 and 5.3.
 
 ---
 
@@ -130,12 +130,13 @@ plumbing, the film-plane support, and the walkway.
 
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
-| 5.1 | Install the **pinhole mechanism** (wall adapter + neoprene gasket + the two front plates + washer + carrier + ring) | Phase 3 | ☐ |
-| 5.2 | Install the **film plane + carriages** (screen + frame; the beams were 3.8). Set each **rack-back stop** with its skate at FP_Y, then file its packer to the space left at the wall and bond the packing in ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport), Sheet F2 Detail S) | Phase 3 (beams), 5.1 | ☐ |
-| 5.3 | Install the **light-trap drum support cage** + axle beams + SKF 6215 bearings + mount plates + the **housing rivet ring** (4 rolled segments welded to the axle beams) + floor HDPE | Phase 1 (panel), 5.2 | ☐ |
-| 5.4 | Hang the **light-trap HDPE skins** — rotating drum shell + fixed Ø800 housing panels (riveted to the rivet ring) + H-mullions | 5.3 | ☐ |
-| 5.5 | Fit the **light-trap outer HDPE surround / bay** (walls + roof) + cage rivets + the EPDM beam-notch seals (×4) + the **pull-out corner apron** (fixed base + 2 removable strips + draw latches) | 5.4 | ☐ |
-| 5.6 | Install the **spray bar** (over the processing tray; carriage build steps in [Processing Tray & Spray Bar §3.6](processing-tray-and-spray-bar.md)) | Phase 3 (tray) | ☐ |
+| 5.1 | Install the **pinhole mechanism** (wall adapter + neoprene gasket + the two front plates + washer + carrier + ring). Cut the wall hole only when the image center row of [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) is settled | Phase 3 | ☐ |
+| 5.2 | Install the **film-plane bottom beams** (BL, BR) — *prime + seal the wall bolts (§3)*. **Lift out the left deck first:** its edge stands 2.1mm in front of the BL saddle's back-plate. Fit the BL saddle on its marks, then the BL stub on its far-left flange of 1.9; put the deck back before the BL removable section drops in. Bring BR in tilted, high end at the far wall and low end at least 125mm off the pinhole wall, to pass the filter board's pipes; level it above the two combined corner plates of 3.2, then lower it onto them. Then do the [after-5.2 checks](build-checkpoints.md#61-after-the-bottom-beams-and-the-film-plane) | 1.9, 3.2, 5.1 | ☐ |
+| 5.3 | Install the **film plane + carriages** (screen + frame; the beams are 3.6 and 5.2). Set each **rack-back stop** with its skate at FP_Y, then file its packer to the space left at the wall and bond the packing in ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport), Sheet F2 Detail S) | 3.6, 5.2 | ☐ |
+| 5.4 | Install the **light-trap drum support cage** + axle beams + SKF 6215 bearings + mount plates + the **housing rivet ring** (4 rolled segments welded to the axle beams) + floor HDPE | Phase 1 (panel), 5.3 | ☐ |
+| 5.5 | Hang the **light-trap HDPE skins** — rotating drum shell + fixed Ø800 housing panels (riveted to the rivet ring) + H-mullions | 5.4 | ☐ |
+| 5.6 | Fit the **light-trap outer HDPE surround / bay** (walls + roof) + cage rivets + the EPDM beam-notch seals (×4) + the **pull-out corner apron** (fixed base + 2 removable strips + draw latches) | 5.5 | ☐ |
+| 5.7 | Install the **spray bar** (over the processing tray; carriage build steps in [Processing Tray & Spray Bar §3.6](processing-tray-and-spray-bar.md)) | Phase 3 (tray) | ☐ |
 
 **Exit gate:** plane travels through its full tilt/swing envelope; spray bar movement is free; camera confirmed light-tight.
 

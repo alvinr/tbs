@@ -1533,6 +1533,19 @@ rail_x_l_mm:
   constant: RAIL_X_L
   unit: mm
   owner: build-checkpoints.md
+ph_rail_dx_mm:
+  constant: PH_RAIL_DX
+  unit: mm
+  owner: build-checkpoints.md
+  display: comma
+ph_over_bot_seat_mm:
+  constant: PH_OVER_BOT_SEAT
+  unit: mm
+  owner: build-checkpoints.md
+ph_under_top_rail_mm:
+  constant: PH_UNDER_TOP_RAIL
+  unit: mm
+  owner: build-checkpoints.md
 fp_rail_zc_bot_mm:
   constant: FP_RAIL_ZC_BOT
   unit: mm

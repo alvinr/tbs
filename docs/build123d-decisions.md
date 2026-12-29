@@ -60,7 +60,7 @@ Asked for on every sheet:
 | `pinhole-disc-holder` | Not reviewed yet | | | | |
 | `mini-tbs` | Not reviewed yet | | | | |
 | `overview` | Not reviewed yet | | | | |
-| `construction` | Not reviewed yet | | | | |
+| `construction` | One change asked for and built; not signed off yet | | "adjust ment of build sequence in phase 3 1. film plane top beams go in before the processign tray 2. film plare bottom beams go into phase 5 after the pinhole is put in" (2026-12-28) | "Build order: the film plane's top beams before the tray" | |
 
 ## Decisions
 

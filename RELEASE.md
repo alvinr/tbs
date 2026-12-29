@@ -39,6 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Walkway Sheets 11 and 12, shop sheets:** the left floor plate with its 24 holes in a table, the exterior and bearing plates; the long beams with their notches, the drilled arms and end seats, and a cut list for the rest.
 - **Build order, new step 3.10:** the pinhole wall hole is cut and its adapter welded on at the end of Phase 3, before any electrics, with the order of work against sparks and heat. A blank plate from an offcut closes the hole until the pinhole goes in at 5.1 (decision 144).
 - Pivot post: the thrust collar is welded on, a 5mm fillet all round its underside. Hinged panel Sheets 10 and 21 and the report's assembly order say how its height is set and what to check (decision 143).
 - Corner apron: both strip battens 8mm taller, so the outside latches' lower screws stand 12mm from the edge; a 1/16in pilot for every latch screw (decision 142).

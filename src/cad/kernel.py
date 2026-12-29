@@ -302,7 +302,9 @@ def holes(body, n):
         got.setdefault((c, round(f.radius, 3)), []).append((f.area, min(along), max(along)))
     out = []
     for (c, r), faces in got.items():
-        long = max(b for _, _, b in faces) - min(a for _, a, _ in faces)
+        long, end = 0, -math.inf                                                       # through a tube's two walls, only the walls count
+        for _, a, b in sorted(faces, key=lambda q: q[1]):
+            long, end = long + max(0, b - max(a, end)), max(end, b)
         if sum(a for a, _, _ in faces) > 0.7 * 2 * math.pi * r * long:                # 0.7: a cross hole takes some of the wall away
             out.append((c[:n] + (0,) + c[n:], r))
     return out

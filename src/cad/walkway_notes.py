@@ -181,7 +181,7 @@ def w5():
         "6. grate + punch-out lift out together before panel transport; brackets stay floor-bolted."
         " No kerb. Bracket section on Sheet 4.",
         f"7. FLOOR PLATE SCREWS (WF4a): {len(LEFT_SUBPLATE_SCREW_YDS)} × {fmt_dia(LEFT_SUBPLATE_SCREW_HOLE_D)} on one line at X{FLOOR_PLATE_MEMBER_X}, at Yd " + ", ".join(str(y) for y in LEFT_SUBPLATE_SCREW_YDS)
-        + ". The line follows an ASSUMED cross-member: drill it after the real one is found.",
+        + ". The line follows an ASSUMED cross-member: drill it after the real one is found. The plate's shop drawing is Sheet 11.",
     ]
 
 

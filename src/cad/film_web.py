@@ -174,8 +174,9 @@ def model():
     m.add("Pinhole", "Pinhole", [Part("aperture", "Pinhole aperture", K.box(t.PH_X - 11, -18, t.PH_H - 11, 22, 22, 22), None, "", "#101014", make="context")])
     around = "Context (walkway + IBC cantilever/beams)"
     m.add(around, "Context", *W.build(), W.RHO, {W.REINF: STEEL})
-    P, J = I.build(with_arms=False)
-    m.add(around, "Context", [p for p in P if not p.name.startswith("Container ")], J, I.RHO)
+    P, J = I.build(pulled=False, with_arms=False)
+    straps = r"strap-|dr-|w4e-|End-wall"
+    m.add(around, "Context", [p for p in P if not p.name.startswith("Container ") and not re.match(straps, p.key)], [j for j in J if not re.match(straps, j.name)], I.RHO)
     for tag in ("BL", "TL", "BR", "TR"):
         corner_demo(m, tag)
     m.add("Container shell (no ceiling)", "Shell", [ghost("shell-floor", "Floor (reference)", -300, 0, -12, 5164, t.C_WID, 12, alpha=0.08), *full_rails()])

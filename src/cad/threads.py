@@ -36,7 +36,7 @@ NONE = [                                                      # sounds threaded,
     (r"X-port box|bulkhead flange|stud cover|charge fuse|\) elbow$", "named after what it serves"),
     (r"^Jaw end|^Turnbuckle body", "the stay's sheet is signed off without it: on the owner's list"),
 ]
-SOUNDS = re.compile(r"\bM\d|\bstud|shank|spindle|thread|NPT|\bport\b|\bjaw\b|turnbuckle|male adapter|bulkhead|gland|\bposts?\b.*(1/4|3/8|5/16)|hood rod", re.I)
+SOUNDS = re.compile(r"\bscrews?\b|\bbolts?\b|\bM\d|\bstud|shank|spindle|thread|NPT|\bport\b|\bjaw\b|turnbuckle|male adapter|bulkhead|gland|\bposts?\b.*(1/4|3/8|5/16)|hood rod", re.I)
 
 
 def of(name):

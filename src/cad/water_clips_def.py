@@ -130,8 +130,8 @@ def drops():
     return P
 
 
-def snap_on_ledge(name, x, z, yd):
-    """The snap clip on the wall, open side up: a back layer on the wall's stud, a ledge glued and screwed to it from behind, the clip's foot on top."""
+def snap_ledge(name="Wall-standoff pipe snap clip", x=t.CONTAINER_FLAT_X, z=t.SUMP_SUCTION_WALL_RUN_Z, yd=WALL):
+    """The snap clip on the wall, open side up: a back layer on the wall's stud, a ledge glued and screwed to it from behind, the clip's foot on top. → parts, joints"""
     c, w = t.SNAP_CLIP, t.SNAP_LEDGE_W
     top, back, ledge = z - c["B"], name + " back layer (18mm ply)", name + " ledge (18mm ply)"
     P = [Part(back, back, K.box(x - w / 2, 0, top - PLY, w, PLY, z + w / 2 - top + PLY), "plywood", "", WOOD),
@@ -140,12 +140,17 @@ def snap_on_ledge(name, x, z, yd):
     J = [Joint(f"{name} ledge screw", "90031A205", "wood-screw-8x2", (x + s * t.SNAP_LEDGE_SCREW, 0, top - PLY / 2), (0, 1, 0), [back], PLY, ledge, hole=t.WS8_D + 0.3) for s in (-1, 1)]
     J.append(Joint(f"{name} screw", "90190A313", "pclip-screws", (x, yd, top + c["F"]), (0, 0, -1), [], c["F"], ledge))
     P, J = build_joints(P, J)
-    return P + on_stud(P[0], x, 0, z) + [Part(f"{j.name} {i}", j.name, j.solid, "steel", j.reg, ST, make="bought", plain=True) for i, j in enumerate(J, 1)]
+    return P + on_stud(P[0], x, 0, z), J
+
+
+def snap_on_ledge():
+    P, J = snap_ledge()
+    return P + [Part(f"{j.name} {i}", j.name, j.solid, "steel", j.reg, ST, make="bought", plain=True) for i, j in enumerate(J, 1)]
 
 
 def bare_wall():
     """The clips on the container's own wall: the sump line beside the filter board, the Blue trunk, TAP-01 and the spray riser."""
-    lane, P = water_routes.WALL_YD, snap_on_ledge("Wall-standoff pipe snap clip", t.CONTAINER_FLAT_X, t.SUMP_SUCTION_WALL_RUN_Z, WALL)
+    lane, P = water_routes.WALL_YD, snap_on_ledge()
     P += on_wall("Wall-standoff riser P-clip", pw.BV05_DROP_X, pw.ACC2_DROP_CLIP_Z, 0, LANE, True)
     for x in pw.TRUNK_CLIP_XS:
         P += on_wall("Wall-standoff pipe P-clip", x, round(water_routes.TRUNK_Z), 0, lane, False)

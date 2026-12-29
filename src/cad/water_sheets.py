@@ -10,12 +10,13 @@ from dataclasses import replace
 import container_all as A
 import container_draw as M
 import kernel as K
+import part as P
 import spray_tray_def as T
 import tbs_constants as t
 import water_clips_def
 import water_routes
 from container_draw import BLUE, L, W, WHITE
-from sheet import C_OUT
+from sheet import C_OUT, symbol
 from spray_sheets_a import GRAY, WARN, WATER, arrow
 from tbs_drawing import fmt_mm, fmt_num
 
@@ -152,9 +153,15 @@ def snap_detail(s, x, y):
     z0 = top - t.EQPANEL_T - 14
     v = s.view(x, y, 92, 100, 1.0, -8, z0, look="left")
     s.title(x + 50, y + 106, f"DETAIL D — THE SNAP CLIP (cut at X={fmt_mm(X)}, looking toward the doors)")
-    v.cut(X, ["clip-", "c-near", "Plumbing Panel/Tray sump", "Spray Bar/Wall-standoff pipe"], fasteners=False)
+    held = [p.key for p in s.parts if re.search(r"snap clip (ledge )?screw", p.name)]
+    v.cut(X, ["clip-", "c-near", "Plumbing Panel/Tray sump", "Spray Bar/Wall-standoff pipe"], skip=held, fasteners=False)
     bore(v, lane, pipe)
-    v.hidden(next(p.key for p in s.parts if p.name.endswith("snap clip ledge screw")))
+    edge, _, foot = water_clips_def.snap_ledge()[1]
+    symbol(v, foot, foot.at[1:], foot.d[1:])
+    v.hidden(held[0])
+    n, r = edge.cat["L"], edge.cat["d"] / 2
+    for q in (-0.8 * r, 0.8 * r):                             # its thread, hidden: the root lines
+        v.line([n - P.THREAD[edge.spec][1] * 25.4, n - P.POINT[edge.spec][0] * 25.4], [edge.at[2] + q] * 2, color="#555555", lw=0.4, ls=(0, (4, 2.5)), zorder=8)
     Z = lambda q: y + q - z0        # noqa: E731
     v.lead(lane + 5, pipe + c["C"] - c["B"] - 2, R, Z(pipe + 27), "CATCH: open it with a screwdriver,\nthe pipe lifts straight up", color=GRAY)
     v.lead(lane + 9, pipe + 2, R, Z(pipe + 10), "SUCTION, 1/2in Sch 40 PVC", color=SUCTION)

@@ -39,7 +39,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
-- Sheets after review: Spray bar Sheet 2 has the bar standing on the sloped tray with all wheels down, and shows the hose's ties and free loop; Sheet 5's right-hand end has a break line and whole jets; Water system Sheet 4 shows the suction riser going through its hole in the walkway. No part changes.
+- Sheets after review: Spray bar Sheet 2 has the bar standing on the sloped tray with all wheels down, and shows the hose's ties and free loop; Sheet 5's right-hand end has a break line and whole jets; Water system Sheet 4 shows the suction riser going through its hole in the walkway, and the snap clip's wood screws with their threads; the sheet check now also reports any screw or bolt cut without its thread. No part changes.
 - Sheets after review: Spray bar Sheet 2 shows the center tee under the supply hose; Sheet 5 loses a stray hidden barb; Electrical Sheet 2 leaves the spray hose off; Walkway sections Sheet 6 and Water system Sheet 4 show the tray's laps sealed. No part changes.
 - Fan A: the eight holes for its #12 drilling screws, four in the wall bracket and four in the louver box flange, are 5.95mm (15/64in) in place of 5.5mm, the tote frame's size for the same screw. No cost.
 - Tray slope Sheet 1 and the spray bar model's beam scenes show the center tee between the two halves of the pipe. The fit check knows the spring pin and the pool pole's grip as tight on purpose, and reports Fan A's #12 screw holes as question 153.

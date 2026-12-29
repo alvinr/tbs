@@ -539,4 +539,4 @@ The 3D views are drawn from the project's own design model. The landscape shown 
 
 ## License
 
-The project is © 2026 Alvin Richards and is published under the GNU Affero General Public License, version 3. The design may be copied, built and changed by anyone, provided that changes are shared under the same terms.
+The project is © 2026-2027 Alvin Richards and is published under the GNU Affero General Public License, version 3. The design may be copied, built and changed by anyone, provided that changes are shared under the same terms.

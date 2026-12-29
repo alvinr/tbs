@@ -17,7 +17,7 @@
 | **2. Interior conversion** | $205 | $235 | $255 |
 | **3. Optics — pinhole wall interface** | $107 | $124 | $142 |
 | **4. Film plane mechanism (4-corner U-channel + acetal skate + rod end, incl. wall-seat saddles)** | $4,652 | $5,006 | $5,370 |
-| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $10,154 | $10,905 | $11,694 |
+| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $10,155 | $10,906 | $11,695 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,984 | $5,284 | $5,584 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,175 | $1,235 | $1,325 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,611 | $4,939 | $5,268 |
@@ -28,7 +28,7 @@
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $2,120 | $2,510 | $3,690 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$40,064** | **$45,042** | **$58,430** |
+| **TOTAL (excl. own transport, lens)** | **$40,065** | **$45,043** | **$58,431** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$1,336<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -189,10 +189,10 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Hoses (#29 — 25 hoses at the pumps, accumulators, filters and tote caps: 50ft of 5/8in wire-reinforced PVC, 13 swivel elbows, 50 SS clamps) | $280 | $280 |
 | Pipe (PVC Sch-40 — spray bar + ½" runs + the 1" filter-skid inter-stage, firm at Home Depot) | $82 | $82 |
 | Processing tray (3× 304 SS panels + fabrication, shim strips + gutter shims + DP8010 lamination + floor bond, well pickup, gutter bridges, hardware) | $2,905 | $3,741 |
-| Spray bar assembly (1½×1½ SS square beam full-width, side LDPE manifold, 40 jets, single center feed, 4 Ø32 wheels, ball joint, arm + turned adapter + spring pin, pool pole + clip, hose + straps) | $586 | $611 |
+| Spray bar assembly (1½×1½ SS square beam full-width, side LDPE manifold, 40 jets, single center feed, 4 Ø32 wheels, ball joint, arm + turned adapter + spring pin, pool pole + clip, hose + straps) | $587 | $612 |
 | Electrical (wiring only — fuse block in Electrical Report) | $94 | $94 |
 | Processing consumables (6-mil poly, pH meter, citric acid, pH buffers, GHS labels, nitrile gloves) | $257 | $257 |
-| **Water system total** | **$10,154** | **$11,694** |
+| **Water system total** | **$10,155** | **$11,695** |
 <!-- END costing:water -->
 
 *The budget prices used IBC totes, sourced locally (Container Exchanger CA), well below new.*
@@ -518,7 +518,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Interior conversion (minimal) | $205 |
 | Pinhole plate | $107 |
 | Film plane mechanism (4-corner U-channel + rod end, incl. wall-seat saddles) | $4,652 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,154 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,155 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,984 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,175 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,611 |
@@ -529,7 +529,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Cyanotype chemistry + substrate (50 prints) | $2,120 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$39,704** |
+| **Scenario A total** | **~$39,705** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -541,7 +541,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Interior conversion (full) | $235 |
 | Pinhole plate | $124 |
 | Film plane mechanism (4-corner U-channel + rod end + wall-seat saddles) | $5,006 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,905 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,906 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $5,284 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,235 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,939 |
@@ -553,7 +553,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$45,842** |
+| **Scenario B total (excl. CDL)** | **~$45,843** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -561,11 +561,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $44,942 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $44,943 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$136,512–$166,512** |
+| **Scenario C total** | **~$136,513–$166,513** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

@@ -88,7 +88,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | [Electrical & Systems](electrical-report.md) | Power architecture, revolving drum light trap, lighting, wiring diagrams |
 | [Ventilation & Cooling](ventilation-report.md) | Fan system, evaporative cooler, light-safe baffle ducts, shade canopy, and operating modes |
 | [Master Shopping List](master-shopping-list.md) | All components consolidated by build area — electrical, water, chemistry, drum light trap, cooling |
-| [License](licensing.md) | GNU AGPLv3 — © 2026 Alvin Richards |
+| [License](licensing.md) | GNU AGPLv3 — © 2026-2027 Alvin Richards |
 | [Light Trap Selection](light-trap-selection.md) | Revolving light trap requirements and the commercial-vs-custom comparison |
 | [Engineering Diagrams](engineering-diagrams.md) | All TBS-001 construction drawings — assembly overview, fabrication, subsystems |
 | [All Diagrams](all-diagrams.md) | Complete visual gallery of every engineering diagram on a single page |

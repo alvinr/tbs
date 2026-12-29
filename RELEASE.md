@@ -31,7 +31,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Tidy-up
 
-- **Film guide screws:** McMaster 92125A198, $14.53/100, sized from its data sheet (+$12). The spray arm's spring pin goes back to unsourced: the Zoro number was a 7 × 26mm pin.
+- **Film guide screws:** McMaster 92125A198, $14.53/100, sized from its data sheet (+$12). **Spray arm's spring pin:** McMaster 91610A611, $5.12/10, from its data sheet; the Zoro number was a 7 × 26mm pin.
 - **Proposal brochure:** the seven film positions open straight on the recorded pictures; The Big Shoebox's row and the budget totals stand out in bold, as the PDF builder now keeps bold table rows.
 - **Proposal brochure on the merged design:** its 17 3D pictures are redrawn from the site's own models (`docs/models3d`), which `generate_proposal_images.py` now reads directly; the lengthwise section's caption names the right viewing direction.
 - **Proposal brochure (new PDF edition):** a 52-page summary for funding applications, built with `generate_brochure.py --edition proposal` from `docs/proposal-brochure.md` (vision, optics, each system with a 3D view, chemistry, building, budget, drawings). The build stops above 75 pages. It is not part of the site. Its 3D pictures are drawn by `generate_proposal_images.py` from the exported 3D models.

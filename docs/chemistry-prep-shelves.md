@@ -16,7 +16,7 @@ supplies filtered Blue water for mixing and wash-down. Its riser tops at the sto
 and the spout reaches over the board; ball valve BV-04 on the ¾" branch shuts it off from the
 prep position.
 
-The body of the report covers what the shelf is and why; the shop drawings for the board, wall plates and hinge are in [Appendix A](#appendix-a-fabrication-drawings).
+The body of the report covers what the shelf is and why; the shop drawings for the board, wall plates and hinge are in the [Fabrication Drawings](fab-prep-shelves.md).
 
 ---
 
@@ -203,18 +203,3 @@ the [Operating Manual](operating-manual.md).
 4. [Walkway System Report](walkway-report.md) — walkway deck height and the widened near-walkway section.
 5. [Equipment Layout Report](equipment-layout-report.md) — optical cone clearance and pinhole-wall zones.
 6. [Bob Vila — Standard Countertop Height](https://www.bobvila.com/articles/standard-countertop-height/) — 36in standard (34.5in base cabinet + 1.5in top).
-
----
-
-## Appendix A. Fabrication Drawings
-
-Shop drawings for the fabricated shelf parts: cut sizes, hole positions, tapping and tolerances.
-
-| Sheet | Part | What it gives the shop |
-|-------|------|------------------------|
-| 4 | Shelf board | 18 mm UV-coated ply cut, hinge-row and front-corner tee-nut positions, HDPE spill lip, tolerances and datums |
-| 5 | Wall plates, hinge cleat, latch angle, piano hinge | 5/16in hinge-backing plate and chain-anchor bar (tapped M8), ¼in hinge cleat, the transport latch's angle, and the drilling of both leaves of the blank 14835A33 hinge |
-
-![Chemistry Prep Shelf — Sheet 4: Board fabrication (cut + tee-nut drill)](assets/shelf-sheet4.png)
-
-![Chemistry Prep Shelf — Sheet 5: Wall plate + anchor bar + hinge cleat + latch angle + piano hinge drilling](assets/shelf-sheet5.png)

@@ -98,6 +98,8 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Research
 
+- **Classroom camera guide, section 15:** a leftover cost table with no header and old figures is gone; the section links to the shopping list's current budget summary.
+- **Fabrication Drawings, a page per system:** 11 pages under Construction, each with only the sheets a shop needs to make that system's parts and a table of what each sheet gives. They were appendices at the end of the reports, which now link to them. The plywood cut sheets sit beside them, and All Diagrams moved to the Appendix menu.
 - **Every report with a 3D model opens with it,** straight under the title. Before, some started with a plan drawing or had the model further down the page.
 - **3D views on two more pages:** the water model on Water Processing, and the pinhole disc holder on the Pinhole Wall report. In the views on the pages, clicking a part now shows its name and size with the orange highlight; a second click, or a click beside the model, clears it.
 - Brochure and site repairs: the engineering PDF shows 27 drawings it had left out and its checklist tables can be read again; a screw size on the Chemistry Prep Shelves page no longer prints as a heading; the license link in the footer works on the Mini-TBS pages.

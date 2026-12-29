@@ -19,7 +19,7 @@ The hinged light-trap panel fills both roles: it seals the full cargo door openi
 light trap that permits operators to enter and exit the darkened interior at any
 time without opening the panel or breaking the light seal. For emergency egress, or to load and unload equipment, the whole panel unlatches from the inside and swings open.
 
-The body of the report covers what the panel and light lock are and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+The body of the report covers what the panel and light lock are and why; the shop drawings for every fabricated part are on the [Hinged Panel](fab-hinged-panel.md) and [Light Trap](fab-light-trap.md) fabrication pages.
 
 **Sheet 1 — Front Elevation: Panel Dimensions, Drum, Hinges, Latches (exterior view; interior-face hardware dashed)**
 
@@ -70,7 +70,7 @@ zones are flush-faced panels that seal against the fixed door frame.
 | Steel finish | Painted, not powder-coated: Rust-Oleum Stops Rust Clean Metal Primer + 7776502 flat-black enamel after welding. The W5 stitch gaps are filled with Sikaflex-1a before priming, which a powder cure would destroy; the door frame and pivot are cut, match-drilled and fitted on site, so they are painted too |
 | Panel weight (full panel: skins + Ø800 housing + B2 bay, excl. drum) | ~139 kg (first-principles: 96 kg framed skins + 22 kg housing + 21 kg B2 bay). See §2.4 for the movable breakdown |
 
-The frame weldment is drawn on Sheets 8–9 and the plywood-band attachment on Sheet 13 ([Appendix A](#appendix-a-fabrication-drawings)).
+The frame weldment is drawn on Sheets 8–9 and the plywood-band attachment on Sheet 13 ([Fabrication Drawings](fab-hinged-panel.md)).
 
 ### 2.3 Perimeter Seals
 
@@ -183,7 +183,7 @@ in the bay, the skin slides in sideways, and the last channel is glued over its 
 up to 1,225mm) for rigid fan/duct mounting and screw retention. The band is bare exterior ply
 set into the near corner bay, its exterior face flush with the frame's, on six flat tabs welded
 to the stile and jamb. Its openings, pockets and pilot holes are on Sheet 11 and its tabs on
-Sheet 13 ([Appendix A](#appendix-a-fabrication-drawings)). The near skins' bottom edge lands on
+Sheet 13 ([Fabrication Drawings](fab-hinged-panel.md)). The near skins' bottom edge lands on
 the band rather than on steel: the exterior channel bonds to the ply face and the interior one to
 a cleat along the ply's top edge, both with a toughened epoxy
 ([West System G/flex 650](https://www.aircraftspruce.com/catalog/cspages/gflex3.php)) in place of DP8010
@@ -229,7 +229,7 @@ rivet to the top rail and stop just under the top EPDM. The near one is notched 
 beam; the notch stays over the beam, so it lets no light in. The middle hole of each row is round and the rest are slots, so the HDPE can
 grow; a black silicone bead behind the strip, along the roof cap and in the joints keeps the light out (Sheets 3 and 6).
 
-The flat patterns and the join sections are Sheets 6–7 ([Appendix A](#appendix-a-fabrication-drawings)).
+The flat patterns and the join sections are Sheets 6–7 ([Fabrication Drawings](fab-hinged-panel.md)).
 The housing cut geometry is shared with Light-Trap Sheet 2, so the surround↔housing
 interface stays single-sourced.
 
@@ -394,7 +394,7 @@ mechanisms and are drawn on their own blueprints.
 
 See the [Master Shopping List](master-shopping-list.md?system=panel) for the part; the handle is also shown dashed (hidden) on the
 **Sheet 1** exterior elevation. The mounting detail is Sheet 5, and the cam-latch bridge tab and header plate are
-Sheet 12 ([Appendix A](#appendix-a-fabrication-drawings)).
+Sheet 12 ([Fabrication Drawings](fab-hinged-panel.md)).
 
 ### 4.4 Emergency Egress — Path Clearance
 
@@ -445,7 +445,7 @@ near-deck section lift out** before the swing; all are re-seated to datum afterw
 
 > **The stays land on steel, not the skin.** Both panel eyes weld to the **near bay beams** of the swinging frame, *not* the 1/8" HDPE skin, whose bonded edge channel stops short of the weld, so no skin is cut. They stand at Yd300, inboard along the beams, clear of the fixed left box through the whole swing; the beams are welded steel into the free-edge stile and the drum cage.
 
-The transport lock is drawn on **Sheet 17** — the general arrangement, the stay locations on the panel and the **near-wall anchor** locations on the wall; the **stay eyes** and the anchor plates are dimensioned on Sheet 18 ([Appendix A](#appendix-a-fabrication-drawings)). The wall is a single 1.6mm corrugated sheet, so each bolt crosses a ~28mm hollow; a **crush sleeve** (1-3/8in OD × 1/4in wall DOM steel tube, cut to the measured hollow) fills it so the 225 N·m preload (70.7 kN at 75% of proof load, K = 0.2) clamps plate, sleeve and sheet instead of folding the corrugation. The sleeve runs at 124 MPa (SF 2.02 on 250 MPa mild-steel yield) and bears on the sheet at SF 2.78 (Corten, 345 MPa yield). The 90mm length covers the 55mm grip plus washers, split-lock, nut and two threads, with spare length for corrugation-depth variation. Each stay is a jaw-jaw turnbuckle: a McMaster 2996T533 body (3/4in-10, 12in take-up) with a [3001T514](https://www.mcmaster.com/3001T514/) right-hand jaw at the panel and a [3001T714](https://www.mcmaster.com/3001T714/) left-hand jaw at the wall, screwed in place of its stub studs and locked by jam nuts. Each 5/8in jaw pin passes a Ø17mm eye with a 1/4in spacer washer each side. The stay runs 945mm (37.2in) pin to pin, 0.6° off square to the wall in plan and within 0.2° of level; the jaw-jaw assembly spans 27.2–39.2in, so each jaw keeps 54mm of thread in the body and 50mm of extension is left. The jam nuts matter: the load reverses on the road, and they stop the body working loose. Both ends are modeled in 3D.
+The transport lock is drawn on **Sheet 17** — the general arrangement, the stay locations on the panel and the **near-wall anchor** locations on the wall; the **stay eyes** and the anchor plates are dimensioned on Sheet 18 ([Fabrication Drawings](fab-hinged-panel.md)). The wall is a single 1.6mm corrugated sheet, so each bolt crosses a ~28mm hollow; a **crush sleeve** (1-3/8in OD × 1/4in wall DOM steel tube, cut to the measured hollow) fills it so the 225 N·m preload (70.7 kN at 75% of proof load, K = 0.2) clamps plate, sleeve and sheet instead of folding the corrugation. The sleeve runs at 124 MPa (SF 2.02 on 250 MPa mild-steel yield) and bears on the sheet at SF 2.78 (Corten, 345 MPa yield). The 90mm length covers the 55mm grip plus washers, split-lock, nut and two threads, with spare length for corrugation-depth variation. Each stay is a jaw-jaw turnbuckle: a McMaster 2996T533 body (3/4in-10, 12in take-up) with a [3001T514](https://www.mcmaster.com/3001T514/) right-hand jaw at the panel and a [3001T714](https://www.mcmaster.com/3001T714/) left-hand jaw at the wall, screwed in place of its stub studs and locked by jam nuts. Each 5/8in jaw pin passes a Ø17mm eye with a 1/4in spacer washer each side. The stay runs 945mm (37.2in) pin to pin, 0.6° off square to the wall in plan and within 0.2° of level; the jaw-jaw assembly spans 27.2–39.2in, so each jaw keeps 54mm of thread in the body and 50mm of extension is left. The jam nuts matter: the load reverses on the road, and they stop the body working loose. Both ends are modeled in 3D.
 
 **Stay eyes.** All four eyes are the same part, cut from one 12in bar: 3/8in (9.5mm) A36 mild steel, painted with the stays, 72 × 52mm with a 26mm-radius D-end and a Ø17 hole 40mm off the welded face (Sheet 18 Details B and D). Each lies horizontal, so the jaw pin stands vertical and the stay swings free in plan. On the wall the eye welds edge-on to the center of the inside plate with a 6mm E70 fillet all round. On the panel it welds to the exterior face of the beam with a 3mm fillet, the largest the 0.120in (3.05mm) beam wall can take ([AISC 360-16](https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary.pdf) §J2.2b). There the stay stands 35° off the eye's axis, and the jaw ears still clear the beam by 16mm.
 
@@ -593,7 +593,7 @@ thrust collar welded to the post (Sheets 10 and 21). The weld, a 5mm fillet all 
 throat: the 3.24 kN rests on it at 3.3 MPa, against 145 MPa allowed for an E70 fillet
 ([AISC 360-16](https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary.pdf) Table J2.5, 0.6 × 482 MPa over a safety factor of 2). It ends 90mm above the floor plate's bolt heads. The pivot post,
 its bearings, and the frame→hub bracket still require a **structural sign-off** before fab.
-The hinge-bracket weldment is Sheet 14 and the floor mount plate and roof bracket Sheet 18 (Detail E: the floor-bolt section, weld nut + ply counterbore; Detail F: the roof bracket) ([Appendix A](#appendix-a-fabrication-drawings)).
+The hinge-bracket weldment is Sheet 14 and the floor mount plate and roof bracket Sheet 18 (Detail E: the floor-bolt section, weld nut + ply counterbore; Detail F: the roof bracket) ([Fabrication Drawings](fab-hinged-panel.md)).
 
 **Sheet 10 — Pivot-Post Assembly (section on the swing axis)**
 
@@ -737,121 +737,3 @@ The inspection and service schedule is in the [Operating Manual — Maintenance]
 | Drum-end foam seal | 3/4in × 1in black EPDM foam, adhesive back, slit from the panel's strip ([McMaster 8694K97](https://www.mcmaster.com/8694K97/)) |
 | 3M Scotch-Weld DP8010 | [3M DP8010 datasheet](https://www.3m.com/3M/en_US/p/d/b40071180/) — structural acrylic for low-surface-energy plastics (HDPE): the drum shell-to-cap and brush-holder bonds |
 | Revolving light-trap selection | [Light Trap Selection](light-trap-selection.md) — requirements and the commercial comparison |
-
----
-
-## Appendix A. Fabrication Drawings
-
-Shop drawings for every fabricated part: cut patterns, weldments, joints, hole patterns and fasteners, all driven from `tbs_constants.py` — the sheets, not this text, carry the exact geometry.
-
-| Sheet | Part | What it gives the shop |
-|-------|------|------------------------|
-| 5 | Interior pull handle mount | McMaster 1871A65 handle as bought on 4 × M6 rivet nuts in the 2×2 RHS center-zone jamb: section along the jamb + face view |
-| 6 | HDPE surround | Flat-pattern cut sheets for the nine 1/8" HDPE pieces (two face skins, two bay side walls, floor and roof caps, three slot strips) |
-| 7 | HDPE surround joins | Detail A: cap → frame and housing-skin butt with caulk bead; Detail B: surround → cage rivet lap (rivet, drill, pitch, DP8010) |
-| 8 | Swinging-panel steel frame (interior) | Front elevation, zone widths, member schedule with cut lengths, corner and cage welds |
-| 9 | Swinging-panel steel frame (exterior) | Mirror elevation from outside the door: the fastener/hardware face |
-| 11 | Fan-B mount band | 18mm ply band: louver opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes |
-| 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: header plate bolted to the container's door header, with the top seal |
-| 13 | Fan-B ply band → frame + near skin bottom edge | Detail B: flat tab welded to the stile / jamb, M8 into a captive tee-nut. Detail C: the near skins' bottom channels bonded to the ply face and its top cleat |
-| 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile; the plate welded into each end of that stile |
-| 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay eye on a near bay beam; Detail C: near-wall anchor plate; Detail D: the stay eye; Detail E: floor-plate bolt section; Detail F: pivot roof bracket — outlines, hole patterns, thicknesses and welds |
-| 21 | Pivot post and hub | Fixed post, hub tube with its bored lower end, thrust collar and the post's tapped end plug. The post's journal bands and the hub are on hold until their bushings are settled |
-| 22 | Frame fittings and fixed boxes | The walls, plywood and bottom plate of the two fixed boxes, the wall tabs and their outside plates, the strike doubler, latch bridge tab, stand-off bar and Fan B's frame tabs |
-| 23 | Corner apron | Every plywood piece of the apron and its HDPE backing, each hole in a table, and the 45° seat's two edges |
-| Light-Trap 2 | Fixed housing | Developed flat: two 100° arc panels, the axle-beam notch in each, the H-mullion edges and the sill/header band pieces |
-| Light-Trap 3 | Drum shell | C-shell flat pattern (single 80° opening) — cutting and rolling template — with the rivet line for the jamb-edge Al U-channels; detail: channel over the end brush-holder flange |
-| Light-Trap 4 | Drum shell-to-cap joint | Rolled rim-angle lip, stainless blind-rivet pattern and DP8010 bond; inset: middle brush-holder mount |
-| Light-Trap 6 | Machined components | End cap, upper Al bearing ring, lower steel collar and stub shaft with flange: fits, bolt patterns and materials |
-| Light-Trap 8 | Drum support cage | Welded steel box cage carrying the bearings and housing: axle beams, Ø240×12 mount plates, H-mullion ties, welds |
-| Light-Trap 9 | Housing → frame attachment | Housing skin riveted to the rolled steel rivet ring welded to the top and bottom axle beams (Section A–A + plan); Detail B: opening-edge H-mullion; Detail C: the tie and L-clip that hold each mullion end to the cage rail |
-| Light-Trap 11 | Drum pull-handle mount | Stile end plugs, set screws and cap screws (View A); handle on the stile (View B) |
-| Light-Trap 14 | Small parts | Handle stile, end plugs, receiver block, end-retainer plate, mullion tie, L-clip, jamb-edge channel and filler strip |
-
-**Sheet 5 — Interior Pull Handle: mounting detail (handle on rivet-nuts in the RHS frame jamb)**
-
-![TBS-001 Hinged Panel — Sheet 5: Pull Handle Mounting Detail](assets/hingepanel-sheet5.png)
-
-**Sheet 6 — HDPE Surround Flat-Pattern Cut Sheets (9 pieces)**
-
-![TBS-001 Hinged Panel — Sheet 6: HDPE Surround Cut Sheets](assets/hingepanel-sheet6.png)
-
-**Sheet 7 — HDPE Surround: Housing Join & Frame Rivet Details**
-
-![TBS-001 Hinged Panel — Sheet 7: Surround Join & Rivet Details](assets/hingepanel-sheet7.png)
-
-**Sheet 8 — Steel Frame General Arrangement (interior front elevation): member sizes, weld schedule, corner detail**
-
-![TBS-001 Hinged Panel — Sheet 8: Steel Frame GA (interior)](assets/hingepanel-sheet8.png)
-
-**Sheet 9 — Steel Frame General Arrangement (exterior mirror): fastener/hardware face**
-
-![TBS-001 Hinged Panel — Sheet 9: Steel Frame GA (exterior mirror)](assets/hingepanel-sheet9.png)
-
-**Sheet 11 — Fan-B Mount Band: Fabrication (louver opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes)**
-
-![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
-
-**Sheet 12 — Door-Frame Hardware: cam-latch keeper + header plate (two details)** — the transport lock is drawn on Sheet 17, its plates on Sheet 18.
-
-![TBS-001 Hinged Panel — Sheet 12: Door-Frame Hardware](assets/hingepanel-sheet12.png)
-
-**Sheet 13 — Fan-B Ply Band: frame tabs (Detail B) + the near skins' bottom edge on the band (Detail C)**
-
-![TBS-001 Hinged Panel — Sheet 13: Fan-B Ply Band](assets/hingepanel-sheet13.png)
-
-**Sheet 14 — Frame → Pivot-Post Connection: the 3 welded hinge brackets tying the moving hub to the leaf's pivot-edge stile**
-
-![TBS-001 Hinged Panel — Sheet 14: Frame → Pivot-Post Connection](assets/hingepanel-sheet14.png)
-
-**Sheet 18 — Pivot + Transport-Lock Plates: pivot floor mount plate, transport-stay eye on the panel, near-wall anchor plate, stay eye, floor-plate bolt, pivot roof bracket**
-
-![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates](assets/hingepanel-sheet18.png)
-
-**Sheet 19 — Fixed door frame: cut list, welds, header plate, M10 anchor + M8 box-bolt drilling, seals at the top corners and the side-wall folds**
-
-![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling](assets/hingepanel-sheet19.png)
-
-**Sheet 20 — Corner-zone skins: 1/8in HDPE both faces, edges floating in Al U-channel, one vertical Al angle rib per skin riveted through slots**
-
-![TBS-001 Hinged Panel — Sheet 20: Corner-Zone Skins](assets/hingepanel-sheet20.png)
-
-**Sheet 21 — Pivot post and hub**
-
-![TBS-001 Hinged Panel — Sheet 21: Pivot Post and Hub (fabrication)](assets/hingepanel-sheet21.png)
-
-**Sheet 22 — Frame fittings and fixed boxes**
-
-![TBS-001 Hinged Panel — Sheet 22: Frame Fittings and Fixed Boxes (fabrication)](assets/hingepanel-sheet22.png)
-
-**Sheet 23 — Corner apron: every plywood piece, its holes and its 45° seat**
-
-![TBS-001 Hinged Panel — Sheet 23: Corner Apron — Every Plywood Piece (fabrication)](assets/hingepanel-sheet23.png)
-
-**Light-Trap Sheet 2 — Housing cut sheet.**
-
-![TBS-001 Light-Trap — Sheet 2: Housing Cylinder Cut Sheet](assets/lighttrap-sheet2.png)
-
-**Light-Trap Sheet 3 — Drum shell cut sheet.**
-
-![TBS-001 Light-Trap — Sheet 3: Drum — Cut](assets/lighttrap-sheet3.png)
-
-**Light-Trap Sheet 4 — Drum shell-to-cap joint.**
-
-![TBS-001 Light-Trap — Sheet 4: Drum — Secure](assets/lighttrap-sheet4.png)
-
-**Light-Trap Sheet 6 — Machined components.**
-
-![TBS-001 Light-Trap — Sheet 6: Machined Components — Bearing Seats & Stub-Shaft](assets/lighttrap-sheet6.png)
-
-**Light-Trap Sheet 8 — Support frame general arrangement.**
-
-![TBS-001 Light-Trap — Sheet 8: Support Frame General Arrangement](assets/lighttrap-sheet8.png)
-
-**Light-Trap Sheet 9 — Housing-to-frame attachment.**
-
-![TBS-001 Light-Trap — Sheet 9: Housing → Frame Attachment](assets/lighttrap-sheet9.png)
-
-**Light-Trap Sheet 11 — Pull-handle mount.**
-
-![TBS-001 Light-Trap — Sheet 11: Pull-Handle Mount](assets/lighttrap-sheet11.png)

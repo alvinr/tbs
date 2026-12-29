@@ -74,6 +74,17 @@ MD_FILES = [
     ("component-dimension-audit.md",      (".",           "Component Dimension Audit")),
     ("weight-distribution-report.md",    (".",           "Weight Distribution")),
     ("chemistry-prep-shelves.md",         (".",           "Chemistry Prep Shelves")),
+    ("fab-film-plane.md",                  (".",           "Film Plane — Fabrication")),
+    ("fab-pinhole-disc-holder.md",         (".",           "Pinhole Disc Holder — Fabrication")),
+    ("fab-hinged-panel.md",                (".",           "Hinged Panel — Fabrication")),
+    ("fab-light-trap.md",                  (".",           "Light Trap — Fabrication")),
+    ("fab-ibc-frame.md",                   (".",           "IBC Frame — Fabrication")),
+    ("fab-walkway.md",                     (".",           "Walkway — Fabrication")),
+    ("fab-tray-spray-bar.md",              (".",           "Tray & Spray Bar — Fabrication")),
+    ("fab-plumbing.md",                    (".",           "Plumbing — Fabrication")),
+    ("fab-electrical.md",                  (".",           "Electrical — Fabrication")),
+    ("fab-ventilation.md",                 (".",           "Ventilation — Fabrication")),
+    ("fab-prep-shelves.md",                (".",           "Prep Shelves — Fabrication")),
     ("plywood-cut-sheets.md",             (".",           "Plywood Cut Sheets")),
     ("processing-tray-and-spray-bar.md",  (".",           "Processing Tray & Spray Bar")),
     ("hinged-panel-report.md",            (".",           "Hinged Light-Trap Panel")),
@@ -383,8 +394,19 @@ nav:
     - Construction:
       - "Construction Sequence": construction-report.md
       - "Build Checkpoints": build-checkpoints.md
+    - Fabrication Drawings:
+      - "Film Plane": fab-film-plane.md
+      - "Pinhole Disc Holder": fab-pinhole-disc-holder.md
+      - "Hinged Panel": fab-hinged-panel.md
+      - "Light Trap": fab-light-trap.md
+      - "IBC Frame": fab-ibc-frame.md
+      - "Walkway": fab-walkway.md
+      - "Tray & Spray Bar": fab-tray-spray-bar.md
+      - "Plumbing": fab-plumbing.md
+      - "Electrical": fab-electrical.md
+      - "Ventilation": fab-ventilation.md
+      - "Prep Shelves": fab-prep-shelves.md
       - "Plywood Cut Sheets": plywood-cut-sheets.md
-    - "All Diagrams": all-diagrams.md
   - Shopping:
     - "Master Shopping List": master-shopping-list.md
     - "Chem Shopping List": chemistry-shopping-list.md
@@ -415,6 +437,7 @@ nav:
     - "Printable Instructions": assets/tbs-002-brochure.pdf
   - Appendix:
     - License: licensing.md
+    - "All Diagrams": all-diagrams.md
     - Dependencies: component-dependency-map.md
     - Dimension Audit: component-dimension-audit.md
 
@@ -528,6 +551,17 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Component Dimension Audit](component-dimension-audit.md) | Purchased-part dimensional reconciliation — real product sizes vs as-drawn, with datasheet links |
 | [Weight Distribution](weight-distribution-report.md) | Container weight analysis — dry, camera ready, materials exhausted — CG positions and ISO compliance |
 | [Chemistry Prep Shelves](chemistry-prep-shelves.md) | A fold-down shelf on the pinhole wall for cyanotype chemistry mixing and materials staging |
+| [Film Plane — Fabrication Drawings](fab-film-plane.md) | Rails, skates, cross-slides, carriages, frame weldment, saddles and corner clevis |
+| [Pinhole Disc Holder — Fabrication Drawings](fab-pinhole-disc-holder.md) | Waterjet plates, retaining ring, carrier, gasket, wall adapter and lens board |
+| [Hinged Panel — Fabrication Drawings](fab-hinged-panel.md) | Steel frame, HDPE skins, door frame, pivot post, plywood band and corner apron |
+| [Light Trap — Fabrication Drawings](fab-light-trap.md) | Housing, drum shell, bearings, support cage and small parts |
+| [IBC Frame — Fabrication Drawings](fab-ibc-frame.md) | Joints, walkway arm, weld map, cut list and plate schedule |
+| [Walkway — Fabrication Drawings](fab-walkway.md) | Grate cut plans, bracket, foot, floor and exterior plates, beams and posts |
+| [Tray & Spray Bar — Fabrication Drawings](fab-tray-spray-bar.md) | Tray pan, spray beam and manifold, carriages and spray arm |
+| [Plumbing — Fabrication Drawings](fab-plumbing.md) | Pump-run support boards |
+| [Electrical — Fabrication Drawings](fab-electrical.md) | External power panel, main panel boards, small plates and light hoods |
+| [Ventilation — Fabrication Drawings](fab-ventilation.md) | Louver frame, baffle box, adapter plates and fan ducts |
+| [Prep Shelves — Fabrication Drawings](fab-prep-shelves.md) | Shelf board, wall plates and hinge |
 | [Plywood Cut Sheets](plywood-cut-sheets.md) | Single plywood schedule + nesting layout for every subsystem — one buyer/fabricator cut sheet, grouped by grade and thickness |
 | [Processing Tray & Spray Bar](processing-tray-and-spray-bar.md) | 304 SS processing tray and telescoping spray bar gantry — construction, operation, and parts list |
 | [Hinged Light-Trap Panel](hinged-panel-report.md) | Stepped cargo-door panel with revolving drum light trap, ~56° transport swing about the pivot, and light seal design |

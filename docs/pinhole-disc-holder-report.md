@@ -17,7 +17,7 @@ The front board carries the pinhole in the scene-facing long side wall of the co
 
 There is **no tilt or swing**. A pinhole is a point aperture: the image is a central projection *through the pinhole point*, determined only by the pinhole's position and the film plane, and is completely independent of the orientation of the plate that holds it. Tilting a pinhole board therefore does nothing to the image (it only moves the pinhole point by the small pivot offset). All perspective and keystone control lives in the **film-plane mechanism** (the rear standard), where tilting the *film* plane genuinely changes the projection.
 
-The body of the report covers what the holder is and why; the shop drawings for the front plates, retaining ring, carrier, gasket, wall-frame adapter and lens board are in [Appendix A](#appendix-a-fabrication-drawings).
+The body of the report covers what the holder is and why; the shop drawings for the front plates, retaining ring, carrier, gasket, wall-frame adapter and lens board are in the [Fabrication Drawings](fab-pinhole-disc-holder.md).
 
 ---
 
@@ -64,7 +64,7 @@ The same Ø80 carrier accepts a lens board drilled for a standard large-format s
 | Copal / Compur **1** | 41.6mm | ✅ |
 | Copal / Compur **3** | 65.0mm | ✅ (Ø65 barrel < Ø72 aperture; ~7.5mm rim on the Ø80 board) |
 
-Board-hole diameters per [lensnotes.com](https://lensnotes.com/photography/lens-board/) (Copal 3 = 65.0mm, matching Compur 3) and the [Intrepid Camera Large-Format Lens Explorer](https://intrepidcamera.co.uk/blogs/guides/the-large-format-lens-explorer) for 0/1 (§11). How a Copal/Compur shutter mounts in the lens board is drawn on **Sheet 4**; the board itself (drill one hole to suit) is Sheet 5 in [Appendix A](#appendix-a-fabrication-drawings).
+Board-hole diameters per [lensnotes.com](https://lensnotes.com/photography/lens-board/) (Copal 3 = 65.0mm, matching Compur 3) and the [Intrepid Camera Large-Format Lens Explorer](https://intrepidcamera.co.uk/blogs/guides/the-large-format-lens-explorer) for 0/1 (§11). How a Copal/Compur shutter mounts in the lens board is drawn on **Sheet 4**; the board itself (drill one hole to suit) is Sheet 5 in the [Fabrication Drawings](fab-pinhole-disc-holder.md).
 
 ![Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Mount](assets/pinhole-disc-holder-sheet4.png)
 
@@ -106,7 +106,7 @@ The neoprene washer, seated on the floor of the Ø82 seat (the aperture plate's 
 
 ## 6. Wall Mounting
 
-The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø240 × 1/4in A36**, welded to the interior crests of the corrugation — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plates), a **Ø120 aperture** (wider than the light the holder passes), and sits over a **Ø<!-- BEGIN fact:pdh_wall_apt_mm -->170<!-- END fact:pdh_wall_apt_mm -->mm aperture** cut through the corrugation, whose edge stands 7mm outside the M6 holes and leaves 35mm of wall behind the adapter's rim all round. The two-plate front plate bolts to it over the gasket with **4× M6×25 zinc pan-head screws** at Ø150, each with a flat washer under the head, leaving 5.1–5.5mm of thread (gasket free to clamped) in the 1/4in adapter. The through-wall stack (weld, bolts, apertures, light path) is on **Sheet 3**; the adapter's shop drawing is Sheet 5 in [Appendix A](#appendix-a-fabrication-drawings). The adapter goes on at the end of construction Phase 3, with a blank plate over it until the holder is fitted ([Construction Report §6](construction-report.md#6-phase-3-framing)).
+The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø240 × 1/4in A36**, welded to the interior crests of the corrugation — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plates), a **Ø120 aperture** (wider than the light the holder passes), and sits over a **Ø<!-- BEGIN fact:pdh_wall_apt_mm -->170<!-- END fact:pdh_wall_apt_mm -->mm aperture** cut through the corrugation, whose edge stands 7mm outside the M6 holes and leaves 35mm of wall behind the adapter's rim all round. The two-plate front plate bolts to it over the gasket with **4× M6×25 zinc pan-head screws** at Ø150, each with a flat washer under the head, leaving 5.1–5.5mm of thread (gasket free to clamped) in the 1/4in adapter. The through-wall stack (weld, bolts, apertures, light path) is on **Sheet 3**; the adapter's shop drawing is Sheet 5 in the [Fabrication Drawings](fab-pinhole-disc-holder.md). The adapter goes on at the end of construction Phase 3, with a blank plate over it until the holder is fitted ([Construction Report §6](construction-report.md#6-phase-3-framing)).
 
 ![Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 
@@ -129,7 +129,7 @@ The holder is designed for a tool-free carrier swap. The four M6 star knobs are 
 | Retaining-ring bore Ø70 | Ø70.0 | ±0.15mm | Clamps the carrier rim without fouling the light path |
 | Mount bolts M6 PCD | Ø150.0 | ±0.15mm positional | Must match the wall-frame adapter; drill the two plates as a pair |
 
-Waterjet accuracy (±0.15mm) is ample: no fit on the holder is tighter than the carrier's 1mm radial clearance. The tolerances are carried as a **shop block on Sheets 2 and 5** ([Appendix A](#appendix-a-fabrication-drawings)): profile and bore tolerances, PCD positional tolerances, mill-flat stock plate (no facing), deburred edges, datum scheme (A = the aperture plate's camera face, the seat floor; B = Ø82 seat axis), and black anodize after deburring.
+Waterjet accuracy (±0.15mm) is ample: no fit on the holder is tighter than the carrier's 1mm radial clearance. The tolerances are carried as a **shop block on Sheets 2 and 5** ([Fabrication Drawings](fab-pinhole-disc-holder.md)): profile and bore tolerances, PCD positional tolerances, mill-flat stock plate (no facing), deburred edges, datum scheme (A = the aperture plate's camera face, the seat floor; B = Ø82 seat axis), and black anodize after deburring.
 
 ---
 
@@ -155,18 +155,3 @@ The neoprene washer is the holder's main wearing part: it seals only while its s
 6. [Pinhole Wall & Front-Board Mount](pinhole-report.md) — the wall aperture and wall-frame adapter interface; pinhole optics are in the [Pinhole Optics Report](pinhole-optics-report.md).
 7. [McMaster-Carr 2907T56](https://www.mcmaster.com/2907T56/) — DIN 6336 star knobs, M6 × 16mm stainless stud, for the retaining ring.
 8. [McMaster-Carr — Neoprene Rubber Sheet](https://www.mcmaster.com/products/neoprene-rubber/) — Light-seal washer and adapter-gasket stock.
-
----
-
-## Appendix A. Fabrication Drawings
-
-Shop drawings for the waterjet holder parts, the gasket, the wall-frame adapter and the lens board.
-
-| Sheet | Part | What it gives the shop |
-|-------|------|------------------------|
-| 2 | Seat plate (ICP-01A), aperture plate (ICP-01B), retaining ring (ICP-03), carrier (ICP-02) | Ø7in × 1/4in seat plate: Ø82 seat hole, 4× M6 tap on Ø100, 4× Ø7 on Ø150; Ø7in × 3/8in aperture plate: Ø72 bore, 4× Ø7 on Ø100 and Ø150; Ø120 × 1/4in ring: Ø70 bore, Ø7 clearance holes; Ø80 carrier: pinhole bore and countersink; tolerance block |
-| 5 | Wall-frame adapter, lens board, gasket + washer | Ø240 × 1/4in A36 adapter: Ø120 aperture, 4× M6 tap on Ø150; Ø80 × 5mm lens board: Copal 0 / 1 / 3 hole options (drill one); 3/32in neoprene gasket Ø7in × Ø125 and 1/16in washer Ø82 × Ø72; tolerance block |
-
-![Pinhole Disc Holder — Sheet 2: Fabrication](assets/pinhole-disc-holder-sheet2.png)
-
-![Pinhole Disc Holder — Sheet 5: Fabrication — Wall-Frame Adapter, Lens Board & Gaskets](assets/pinhole-disc-holder-sheet5.png)

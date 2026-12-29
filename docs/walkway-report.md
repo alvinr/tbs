@@ -35,7 +35,7 @@ either wall-mounted, carried on the cantilever frame off the IBC frame, or place
 prevents chemical contamination of walkway structures and avoids disrupting the
 tray's watertight seal.
 
-The body of the report covers what the walkway is and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+The body of the report covers what the walkway is and why; the shop drawings for every fabricated part are in the [Fabrication Drawings](fab-walkway.md).
 
 ---
 
@@ -61,7 +61,7 @@ The 300mm width is kept for now. Widening to 457mm would cover more of the open 
 every wall-bracket arm (the 510mm widened arm already needs the 3×1 tube at SF 1.80), so it would
 mean re-sizing the brackets and re-checking tray access.
 
-The grating is cut as nine pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck three panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. Every grate edge at a wall stands 10mm off it, clear of the 5/16in and 3/8in bracket plates: the near and far decks keep their full 300mm depth and sit 10mm inboard (the arms reach 310mm, 510mm in the widened zone, so the inner edge bears on the arm tips), and the left and right decks, which run wall to wall, are cut to 2,342mm. A piece that ends on a cantilever arm covers the whole arm: the widened near panel runs an ear past each transition joint (§3.2) and the left punch-out tab runs half an arm past its end brackets (§5.3). The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
+The grating is cut as nine pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck three panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. Every grate edge at a wall stands 10mm off it, clear of the 5/16in and 3/8in bracket plates: the near and far decks keep their full 300mm depth and sit 10mm inboard (the arms reach 310mm, 510mm in the widened zone, so the inner edge bears on the arm tips), and the left and right decks, which run wall to wall, are cut to 2,342mm. A piece that ends on a cantilever arm covers the whole arm: the widened near panel runs an ear past each transition joint (§3.2) and the left punch-out tab runs half an arm past its end brackets (§5.3). The cut plan and the nesting are in the [Fabrication Drawings](fab-walkway.md).
 
 ---
 
@@ -96,7 +96,7 @@ the nut, with 6–8mm protruding (§9). A steel **crush sleeve** (1in OD × 0.18
 WF6) on each bolt fills the corrugation hollow between the sheet and the plate, so the 90 N·m
 preload clamps plate, sleeve, sheet and leg instead of collapsing the corrugation. Each sleeve
 is cut to the hollow measured on the purchased container (~28.4mm at the assumed 30mm depth). The two lower bolts straddle the gusset at ±22mm X, the widest that keeps each sleeve whole on the 70mm flat; the
-upper bolt sits just above the arm on the gusset centerline. The drilled plate is on Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings)).
+upper bolt sits just above the arm on the gusset centerline. The drilled plate is on Sheet 10 ([Fabrication Drawings](fab-walkway.md)).
 
 **Stations:** Each bracket stands on an inner flat of the wall, so its crush sleeves bear on flat sheet: X774 · 1,052 · 1,608 · 2,164 · 2,720 · 3,276 · 3,832 · 4,110 on both walls. The longest grate span is 556mm (§9). Neither ISO 668 nor a US standard fixes the corrugation, so the position of its flats is a placeholder: **measure the purchased container** and set it before drilling the wall or cutting the exterior plates. The stations, the deck joints and the plates all follow that one number.
 
@@ -141,7 +141,7 @@ engagement, and the additional bolt for higher moment capacity.
 
 **Attachment:** same through-wall stack-up as §3.1, but **4× M12** in a rectangular
 pattern — two lower bolts straddling the 10mm gusset at ±22mm X, two upper 35mm above
-the deck — through a thicker reinforcing plate, 350mm of 1/2 × 8in bar. The drilled plate is on Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings)).
+the deck — through a thicker reinforcing plate, 350mm of 1/2 × 8in bar. The drilled plate is on Sheet 10 ([Fabrication Drawings](fab-walkway.md)).
 
 **Width transition:** The near deck is three grate panels — the door-end lift-out band (§5.4), the widened panel and a standard panel — that
 butt at the two transition brackets (the end widened brackets), where the grating changes from
@@ -298,7 +298,7 @@ edge. The 140mm deck height puts these arms clear of the floor-level spray bar.
 | Arm — punch-out (×3) | **4×1×0.120in** steel tube extended to X=880mm under the drum-exit punch-out (SF 1.99) |
 | Positions | Yd 250 / 800 / 1,180 / 1,560 / 2,110 |
 
-The foot plate's hole pattern is on Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings)).
+The foot plate's hole pattern is on Sheet 10 ([Fabrication Drawings](fab-walkway.md)).
 
 The grate rests on the arms, located laterally by butting the near/far grate edges, and lifts
 straight out — no fasteners, no kerb — with **zero tray contact**: the posts stand on the floor plate
@@ -424,7 +424,7 @@ All four walkway sections use the same grating:
 
 The four sections' overall sizes, cut features, GRP panel seams, and
 hold-down-clip positions are dimensioned on the Sheet 9 grate cut-plan
-([Appendix A](#appendix-a-fabrication-drawings)).
+([Fabrication Drawings](fab-walkway.md)).
 
 ### 8.1 Grating Retention by Walkway Section
 
@@ -579,7 +579,7 @@ practical fillets for the plate thickness.
 (standard bracket), **WW2/WW3** on Sheet 6 (widened), **WW6/WW7/WW12** on Sheet 4 (floor-leg), and
 **WW5/WW8/WW9** on Sheet 3 (right cantilever rectangle), **WW10** on Sheet 3 Detail G (cranked-beam miters). **WF1–WF5** land on the same sheets, with the
 WF1/WF2/WF4b hole patterns on the Sheet 10 plates; **WF5**
-(grating clips) is dimensioned on the Sheet 9 cut-plan ([Appendix A](#appendix-a-fabrication-drawings)).
+(grating clips) is dimensioned on the Sheet 9 cut-plan ([Fabrication Drawings](fab-walkway.md)).
 
 All M12 Gr.8.8 wall bolts torque to **~90 N·m** with a
 flat washer each end, a plain nut, and a split-lock washer; each exterior hole and bolt head is bedded in
@@ -730,27 +730,3 @@ The walkway is a bolted steel structure with GRP grating, so its upkeep is faste
     (box/C/Z/I cross-member sections); [CIMC cross-member spec](https://www.cimc-equilink.com/media/3659.html)
     (C-section SPA-H Corten ~4–4.5mm, ~45mm flange, ~122mm high); [Discover Containers](https://www.discovercontainers.com/shipping-container-components-classifications/)
     (cross-member size + spacing not standardized, varies by manufacturer).
-
----
-
-## Appendix A. Fabrication Drawings
-
-Shop drawings for the GRP grating (section outlines, cut features, panel joints and clip positions), the drilled bracket and foot plates, the floor and exterior plates, and the cut tube. The steel brackets, plates and members are scheduled in §10; the bracket sections are Sheets 2, 4 and 6 in the body.
-
-| Sheet | Part | What it gives the shop |
-|-------|------|------------------------|
-| 9 | Grate cut-plan | Overall size of the four molded-FRP sections and their nine pieces, the drum-exit punch-out, near bump-out and its two arm-covering ears, spray-bar slits, muslin notches, the panel joints and far-deck seam, the WF5 hold-down-clip positions, and Detail H: the pipe opening and its cover plate |
-| Cut plan | GRP stock nesting | Every grate piece nested on the two 36″×120″ stock panels, with piece sizes in mm and inches |
-| 10 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the two floor-leg foot plates (165×80mm and 165×127mm, 4 holes), the posts' top plates, the rib, the gusset blanks and the right walkway's wall cleat, each hole located from the plate edges |
-| 11 | Floor and exterior plates | The left walkway's floor plate with its 24 shop-drilled holes in a table, the exterior wall plates and the transition bearing plate |
-| 12 | Arms, beams, seats and posts | The long beams with their holes and notches, the drilled arms and deck end seats, and a cut list of the plain pieces |
-
-![TBS-001 Walkway — Sheet 9: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet9.png)
-
-![GRP grating cut plan — 2× 36×120 panels](assets/grp-cutplan.png)
-
-![TBS-001 Walkway — Sheet 10: Bracket + Foot Plates](assets/walkway-sheet10.png)
-
-![TBS-001 Walkway — Sheet 11: Floor and Exterior Plates (fabrication)](assets/walkway-sheet11.png)
-
-![TBS-001 Walkway — Sheet 12: Arms, Beams, Seats and Posts (fabrication)](assets/walkway-sheet12.png)

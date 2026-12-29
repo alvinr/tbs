@@ -533,17 +533,7 @@ Drying takes 20–60 minutes, depending on temperature and airflow. **The final 
 
 See the [Mini-TBS Shopping List](mini-tbs-shopping-list.md) for the complete itemized list with suppliers, prices, and quantities for 20 prints.
 
-Its Budget Summary gives the cost by category.
-
-----------|-----|------|
-| Boxes + construction (×2) | $10 | $17 |
-| Pinhole materials | $8 | $15 |
-| Chemistry | $25 | $45 |
-| Substrate (watercolor paper) | $45 | $65 |
-| Tools + consumables | $9 | $16 |
-| Wash tray (Paterson 12×16", ×1) | $11 | $11 |
-| Arm sleeves | $0 | $6 |
-| **Total** | **$108** | **$175** |
+Its [Budget Summary](mini-tbs-shopping-list.md#budget-summary) gives the cost by category.
 
 ---
 

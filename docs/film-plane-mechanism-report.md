@@ -15,7 +15,7 @@
 
 The photosensitive film plane sits against one of the container's 20ft long-side walls, opposite the pinhole wall. This report describes a **view-camera-style moveable film plane** — a mechanism with **four corner carriages** (TL, TR, BL, BR) driven in **coordinated pairs**, carrying a **fixed-size rigid** plane that changes only its angle — allowing tilt, swing, and limited combined movements comparable to a large-format view camera's rear standard.
 
-The body of the report covers what the mechanism is and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+The body of the report covers what the mechanism is and why; the shop drawings for every fabricated part are in the [Fabrication Drawings](fab-film-plane.md).
 
 **System context — container floor plan:**
 The floor plan below shows the film plane rail positions in the context of the complete TBS-001 interior, including left end zone (light trap), processing tray and perimeter walkway in the optical zone, and right end zone (4× IBCs in 2×2 stack, pump manifold on the Corridor Plumbing Panel and the filter skid on the Pinhole Wall Plumbing Panel).
@@ -263,48 +263,3 @@ See the **[Master Shopping List, filtered to the film-plane system](master-shopp
 2. [McMaster-Carr 6960T25 Super-Swivel Ball Joint Rod End](https://www.mcmaster.com/6960T25/) — ½-20 male, ½in bore, 65° ball swivel, PTFE liner, 16,200 lb static.
 3. [Pinhole Disc Holder (Front Board) Report](pinhole-disc-holder-report.md) — Quick-change pinhole disc holder in the pinhole wall (fixed board; all movement is in the film plane).
 4. [Equipment Layout Report](equipment-layout-report.md) — Rail positions and shadow-free zone verification.
-
----
-
-## Appendix A. Fabrication Drawings
-
-Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates, welds and fasteners. F1 is the assembly cover; F2–F12 are single-part drawings. The rail brakes and the rod end are purchased parts, drawn in their assemblies on Sheets E5 and E6.
-
-| Sheet | Part | What it gives the shop |
-|-------|------|------------------------|
-| F1 | Corner assembly | Corner build sequence and the full corner fastener schedule |
-| F2 | Depth rail | 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks — with the dowel, tapped and countersunk holes and the top rails' end cope |
-| F3 | Acetal skate + rail-brake seats | Tapped Ø10 axles (M6 flat-head flush in the plate, circlip on the free end), the 6061 carriage-plate hole coordinates, the 304 rail-brake seats and TR spring cup, and the TR disc-spring load curve |
-| F4 | Cross-slide parts | Z (tilt) and X (swing) 304 flat bars, brass gib, UHMW pads, J1 spacer |
-| F5 | X + Z carriages | Notched X block, C-slot Z block, slots, J2 weld, lever tapping |
-| F6 | Hanger plate | ⅜in 304 plate with the Ø13 rod-end shank hole |
-| F7 | Corner gusset | Laser-cut ¼" 304 flat L-plate profile and drilling — the clevis mount |
-| F8 | Frame weldment | 2×2×⅛" 6061 angle frame, the 4 corner welds, member section with ACM backing |
-| F9 | Wall-seat saddle (ICP-11) | A36 weldment (back-plate, seat, upstand, gusset), exterior plate, and the left seat with dowels + welded side plate |
-| F10 | Left-rail lift-out hardware | 304 L bracket (thumb screw), far flange with its stub seat, tapped exterior plate |
-| F11 | BR combined corner plate | Plate, walkway shelf + upstand, tapped BR rail seat, exterior plate |
-| F12 | Corner clevis U | 36mm ring of 2×2×0.18in 304 tube with one wall cut off — bolt hole and base screws |
-
-![Sheet F1 — Corner build sequence + fastener schedule](assets/film-plane-f1.png)
-
-![Sheet F2 — Depth rail: 3×1½" 6061-T6 U-channel cut list (6 pieces) + dowel, tapped and countersunk holes](assets/film-plane-f2.png)
-
-![Sheet F3 — Acetal skate: tapped Ø10 axles + 6061 carriage-plate hole coordinates](assets/film-plane-f3.png)
-
-![Sheet F4 — Cross-slide parts: Z + X 304 flat bars, brass gib, UHMW pads, J1 spacer](assets/film-plane-f4.png)
-
-![Sheet F5 — X + Z carriages: notched X block, C-slot Z block, J2 weld](assets/film-plane-f5.png)
-
-![Sheet F6 — X-carriage hanger plate](assets/film-plane-f6.png)
-
-![Sheet F7 — Corner gusset: laser-cut ¼" 304 flat L-plate drilling layout — the clevis mount](assets/film-plane-f7.png)
-
-![Sheet F8 — Frame weldment: 2×2×⅛" 6061 angle frame, the 4 corner welds, member section + ACM backing](assets/film-plane-f8.png)
-
-![Sheet F9 — Wall-seat saddle (ICP-11): A36 weldment, exterior plate, left seat with dowels + side plate](assets/film-plane-f9.png)
-
-![Sheet F10 — Left-rail lift-out hardware: 304 L bracket, far flange](assets/film-plane-f10.png)
-
-![Sheet F11 — BR combined corner plate: film rail + walkway right beam](assets/film-plane-f11.png)
-
-![Sheet F12 — Corner clevis U: 2×2×0.18in 304 tube ring, bolt hole + base screws](assets/film-plane-f12.png)

@@ -19,7 +19,7 @@ the containment surface and the spray bar delivers even water distribution acros
 full print width. Together they form the print washing subsystem of the
 [water system](water-system-report.md).
 
-The body of the report covers what the tray and spray bar are and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+The body of the report covers what the tray and spray bar are and why; the shop drawings for every fabricated part are in the [Fabrication Drawings](fab-tray-spray-bar.md).
 
 **Design goals:**
 
@@ -47,7 +47,7 @@ The body of the report covers what the tray and spray bar are and why; the shop 
 | Weight (empty) | ~<!-- BEGIN fact:tray_pan_kg -->124<!-- END fact:tray_pan_kg --> kg (3 panels) | Stainless, 1.5mm × <!-- BEGIN fact:tray_pan_area_m2 -->10.43<!-- END fact:tray_pan_area_m2 --> m² of flat blank (two end panels + the middle, rims included) × 7.93 kg/m² per mm; shims, gutter bridges and seam bolts excluded |
 | Weight (operating, 6mm flood) | ~<!-- BEGIN fact:tray_operating_kg -->181<!-- END fact:tray_operating_kg --> kg | Tray + ~<!-- BEGIN fact:tray_flood_l -->57<!-- END fact:tray_flood_l --> kg water (6mm over the 4,349 × 2,200mm tray ≈ <!-- BEGIN fact:tray_flood_l -->57<!-- END fact:tray_flood_l --> L) |
 
-The pan fabrication drawing is Sheet 11 in [Appendix A](#appendix-a-fabrication-drawings).
+The pan fabrication drawing is Sheet 11 in the [Fabrication Drawings](fab-tray-spray-bar.md).
 
 ### 2.2 Slope Support — Tapered HDPE Shim Strips
 
@@ -298,7 +298,7 @@ fit inside the <!-- BEGIN fact:spray_nozzle_end_inset_mm -->60<!-- END fact:spra
   over-bored 3/4" manifold distributes the supply evenly along the pipe with no multi-point feeding needed.
 - **Both ends (X=366 and X=4,542):** LDPE fold-back with a figure-8 clamp — fully sealed.
 
-The full-length station layout (beam and manifold cut lengths, manifold ends, nozzle and tie stations, carriage-clamp and ball-joint stations) is Sheet 9 in [Appendix A](#appendix-a-fabrication-drawings).
+The full-length station layout (beam and manifold cut lengths, manifold ends, nozzle and tie stations, carriage-clamp and ball-joint stations) is Sheet 9 in the [Fabrication Drawings](fab-tray-spray-bar.md).
 
 ### 3.4 Wheel Carriage Assemblies
 
@@ -398,14 +398,14 @@ Sheet 2 (§3.1).
 wheel slot, four Ø6.6mm holes for the axle-saddle bolts and two Ø5.5mm holes for the cheek bolts,
 all located from the beam-side edge and the outboard edge. The wing rests on the axle tops; its cheek is
 bolted down onto it. The wing drawing is Sheet 10
-in [Appendix A](#appendix-a-fabrication-drawings).
+in the [Fabrication Drawings](fab-tray-spray-bar.md).
 
 **Wheel units (1 per wing, 4 total).** Each axle is held up against the wing underside by two formed
 1/8 × 1/2in 304 SS saddles, one each side of the wheel, each bolted up through its feet and the wing with
 2× M6 (heads under the saddle feet, nyloc nuts on the wing top). The saddle cradles the 10mm axle pin with 1mm clearance; a
 cotter pin through the hole at the pin's tip retains it; the pin goes in head inboard, so the cotter end faces the
 tray rim (the head there would leave under 10mm). The saddle flat blank (<!-- BEGIN fact:spray_saddle_blank_mm -->56.6<!-- END fact:spray_saddle_blank_mm -->mm), the acetal wheel and the axle +
-cotter are drawn on Sheet 13 in [Appendix A](#appendix-a-fabrication-drawings).
+cotter are drawn on Sheet 13 in the [Fabrication Drawings](fab-tray-spray-bar.md).
 
 ![Sheet 5 — Detail C: Wheel Attachment](assets/spray-bar-sheet5.png)
 
@@ -416,7 +416,7 @@ two cheeks of a carriage are match-drilled with the beam at the station and join
 through-bolts (washers, nyloc), each passing through a 304 crush tube inside the hollow beam: the tube takes
 the clamp load, so the bolts lock the beam positively and the 1.6mm walls cannot cave. The beam top is the
 carriage's highest point; the cheeks stop 2.3mm below it. The cheek and crush-tube drawing is Sheet 12 in
-[Appendix A](#appendix-a-fabrication-drawings).
+the [Fabrication Drawings](fab-tray-spray-bar.md).
 
 **Fabrication and acceptance requirements:**
 
@@ -427,7 +427,7 @@ carriage's highest point; the cheeks stop 2.3mm below it. The cheek and crush-tu
 
 **Build steps** (two identical carriages, one at each end of the beam):
 
-**Carriage wings (×4), Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings))**
+**Carriage wings (×4), Sheet 10 ([Fabrication Drawings](fab-tray-spray-bar.md))**
 
 1. Cut four <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm blanks from the 0.190in sheet.
 2. Mark the wheel slot and the six holes from the two datum edges (the beam-side edge and the outboard edge).
@@ -647,30 +647,3 @@ schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-mai
 - [304 stainless steel sheet](https://www.onlinemetals.com/en/buy/stainless-steel/304-stainless-steel-sheet) — AK Steel Product Data Bulletin. Chemical resistance, mechanical properties per [ASTM A240](https://www.astm.org/a0240_a0240m-22a.html).
 - [HDPE chemical resistance](https://www.cpchem.com/what-we-do/solutions/polyethylene/polyethylene-resources) — Chevron Phillips Chemical Company. Flat bar available from [McMaster-Carr (catalog #8619K)](https://www.mcmaster.com/8619K).
 - **Cyanotype chemistry** — Ware, Mike. [*Cyanotype: The History, Science & Art of Photographic Printing in Prussian Blue*](https://www.mikeware.co.uk/mikeware/Cyanotype_Monograph.html) (2014). Wash water composition and pH requirements.
-
----
-
-## Appendix A. Fabrication Drawings
-
-Shop drawings for the fabricated parts: cut lengths, station layouts, profiles and hole coordinates. The assemblies and details they fit into are Sheets 1–8, in the body.
-
-| Sheet | Part | What it gives the shop |
-|-------|------|------------------------|
-| 9 | Spray beam + manifold | Beam and manifold cut lengths, manifold ends, nozzle and tie stations, feed tee, carriage-clamp and ball-joint stations, datums and tolerances |
-| 10 | Wheel-carriage wing (4 req) | 0.190in 6061-T6 sheet: wheel slot and the 6-hole drilling (axle saddles + beam clamp) |
-| 11 | Processing-tray pan | 16 ga 316/304 SS, 3 panels from 60 × 120in sheets: blanks, gutter offset, rim folds + dog-ear corners, pressed well, seam bolt patterns, gutter wheel bridges |
-| 12 | Carriage cheeks (4 req) + crush tubes (4 req) | 304 SS angle 1 × 1 × 1/8in cut to the wing width, 2 through-bolt + 2 wing-bolt holes; 304 tube 5/16in, 34.8mm |
-| 13 | Carriage small parts | Axle saddle (8 req): formed section + flat blank with bend lines and holes; acetal wheel (4 req): turning; axle pin + cotter: the cotter-hole limit |
-| 14 | Spray arm | Arm tube: OD, cut length, pin and clip holes; turned arm adapter: body, spigot, M10 thread, pin hole; assembly on the ball stud; pole joint |
-
-![Spray Beam + Manifold — Sheet 9: full-length station layout (cut lengths, manifold ends, nozzle + tie stations, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
-
-![Wheel-Carriage Wing — Sheet 10: fabrication (0.190in 6061-T6, 4 req; wheel slot + 6-hole drilling)](assets/spray-bar-sheet10.png)
-
-![Processing-Tray Pan — Sheet 11: fabrication (316/304 SS 1.5mm, 3 panels, 2 bolted laps; rim fold, gutter offset, pressed pickup well, seam-bolt pattern)](assets/spray-bar-sheet11.png)
-
-![Carriage Cheeks + Crush Tubes — Sheet 12: fabrication (304 SS angle, 4 req; 304 tube, 4 req)](assets/spray-bar-sheet12.png)
-
-![Carriage Small Parts — Sheet 13: axle saddle (formed + flat blank), acetal wheel, axle + cotter pin](assets/spray-bar-sheet13.png)
-
-![Spray Arm — Sheet 14: arm tube (cut + cross holes), turned arm adapter and pole joint](assets/spray-bar-sheet14.png)

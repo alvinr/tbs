@@ -83,8 +83,19 @@ nav:
     - Construction:
       - "Construction Sequence": construction-report.md
       - "Build Checkpoints": build-checkpoints.md
+    - Fabrication Drawings:
+      - "Film Plane": fab-film-plane.md
+      - "Pinhole Disc Holder": fab-pinhole-disc-holder.md
+      - "Hinged Panel": fab-hinged-panel.md
+      - "Light Trap": fab-light-trap.md
+      - "IBC Frame": fab-ibc-frame.md
+      - "Walkway": fab-walkway.md
+      - "Tray & Spray Bar": fab-tray-spray-bar.md
+      - "Plumbing": fab-plumbing.md
+      - "Electrical": fab-electrical.md
+      - "Ventilation": fab-ventilation.md
+      - "Prep Shelves": fab-prep-shelves.md
       - "Plywood Cut Sheets": plywood-cut-sheets.md
-    - "All Diagrams": all-diagrams.md
   - Shopping:
     - "Master Shopping List": master-shopping-list.md
     - "Chem Shopping List": chemistry-shopping-list.md
@@ -116,6 +127,7 @@ nav:
     - "Printable Instructions": assets/tbs-002-brochure.pdf
   - Appendix:
     - License: licensing.md
+    - "All Diagrams": all-diagrams.md
     - Dependencies: component-dependency-map.md
     - Dimension Audit: component-dimension-audit.md
 

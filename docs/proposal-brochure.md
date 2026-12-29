@@ -155,7 +155,7 @@ For a subject to look sharp in the finished print it should stand at least <!-- 
 
 The light inside the camera forms a cone: a point at the pinhole, as wide as the film at the far wall. Anything standing in that cone would leave a shadow in the picture. The layout follows one rule: keep the cone clear and put everything else outside it.
 
-![Section along the length of the camera, looking from the pinhole wall toward the film.](proposal-2-lengthwise-section.jpg "full")
+![Section along the length of the camera, looking at the pinhole wall from the film side.](proposal-2-lengthwise-section.jpg "full")
 
 | Zone | What it holds |
 |---|---|

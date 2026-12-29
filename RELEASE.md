@@ -31,6 +31,7 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Tidy-up
 
+- **Proposal brochure on the merged design:** its 17 3D pictures are redrawn from the site's own models (`docs/models3d`), which `generate_proposal_images.py` now reads directly; the lengthwise section's caption names the right viewing direction.
 - **Proposal brochure (new PDF edition):** a 52-page summary for funding applications, built with `generate_brochure.py --edition proposal` from `docs/proposal-brochure.md` (vision, optics, each system with a 3D view, chemistry, building, budget, drawings). The build stops above 75 pages. It is not part of the site. Its 3D pictures are drawn by `generate_proposal_images.py` from the exported 3D models.
 - **Funding Proposal budget:** Level 2 now pays for all three public deployments the plan promises (it paid for one), which raises the first-year total to about $52,000–60,200, including the wider muslin below. Waste-water collection is listed as TBC and is not in the total.
 - **Compared with other room-sized cameras:** the Funding Proposal and the proposal brochure now compare the camera with five others by optics, process, result and picture size, adding Vera Lutter's and Brendan Barry's container cameras. The claim is now the largest portable pinhole camera we have found that makes cyanotypes, and the only one with a film plane that tilts and swings.

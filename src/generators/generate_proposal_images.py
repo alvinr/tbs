@@ -4,22 +4,20 @@
 """
 generate_proposal_images.py — the 3D pictures in the proposal brochure (docs/assets/proposal/*.jpg).
 
-The geometry comes from two model exports, NOT from this repo alone: overview.html and film-plane-mechanism.html,
-the standalone viewer pages built on the `research` branch. Point --models at the folder that holds them. Because
-the inputs live outside the repo, the script is deliberately not registered in dependencies.yml: `lint.py --cascade`
-will not list it, so re-run it by hand (with fresh exports) after a design change that shows in the pictures.
+The geometry comes from two of the site's 3D models, docs/models3d/overview.bin and film-plane-mechanism.bin. The script
+is not registered in dependencies.yml, as it needs pyvista: `lint.py --cascade` will not list it, so re-run it by hand
+after a design change that shows in the pictures, once those models are rebuilt.
 
 Needs one package beyond requirements.txt (kept out of it: VTK is large and nothing else uses it):
     pip install pyvista
 Labels use the macOS Helvetica and Menlo fonts.
 
-    python3 src/generators/generate_proposal_images.py --models <folder>                 # all brochure pictures
-    python3 src/generators/generate_proposal_images.py --models <folder> view-light      # some of them
-    python3 src/generators/generate_proposal_images.py --models <folder> --a3 <folder>   # + 300 dpi A3 PNGs and PDF
-    python3 src/generators/generate_proposal_images.py --models <folder> systems --out <folder>   # held draft, by name only
+    python3 src/generators/generate_proposal_images.py                 # all brochure pictures
+    python3 src/generators/generate_proposal_images.py view-light      # some of them
+    python3 src/generators/generate_proposal_images.py --a3 <folder>   # + 300 dpi A3 PNGs and PDF
+    python3 src/generators/generate_proposal_images.py systems --out <folder>   # held draft, by name only
 """
 import argparse
-import base64
 import gzip
 import importlib.util
 import json
@@ -27,7 +25,6 @@ import math
 import multiprocessing
 import os
 import random
-import re
 import struct
 import sys
 import tempfile
@@ -41,6 +38,7 @@ from tbs_constants import (C_WID, DIAGRAMS_DIR, FP_FRAME_H, FP_FRAME_W, FP_IMAGE
 from tbs_version import current_version
 
 OUT_DIR = os.path.join(DIAGRAMS_DIR, "proposal")
+MODELS_DIR = os.path.join(os.path.dirname(DIAGRAMS_DIR), "models3d")
 A3_W, A3_H, DPI = 4961, 3508, 300
 HELVETICA, MENLO = "/System/Library/Fonts/Helvetica.ttc", "/System/Library/Fonts/Menlo.ttc"
 INK, PINK = "#111111", "#C0005F"
@@ -55,19 +53,16 @@ JOINT_INSET = 26.0        # corner joint inboard of the film-frame edge
 SCENE_W, SCENE_H = 14400.0, 7200.0      # the painted landscape on the flat film plane, mm (2mm per pixel)
 
 
-# -- Model exports ---------------------------------------------------------------
+# -- 3D models -------------------------------------------------------------------
 class Model:
-    """One viewer export. A part is [name, parent, tags, node, color, opacity, first vertex, vertices, first index, indices]."""
+    """One of the site's 3D models. A part is [name, parent, tags, node, color, opacity, first vertex, vertices, first index, indices]."""
 
     def __init__(self, folder, name):
-        path = os.path.join(folder, name + ".html")
+        path = os.path.join(folder, name + ".bin")
         if not os.path.exists(path):
-            sys.exit(f"{path} not found: --models must hold the viewer exports from the research branch")
-        with open(path, encoding="utf-8") as f:
-            blob = re.search(r'<script id="blob"[^>]*>(.*?)</script>', f.read(), re.S)
-        if not blob:
-            sys.exit(f"{path}: no model data in this page")
-        data = gzip.decompress(base64.b64decode(blob[1]))
+            sys.exit(f"{path} not found: --models must hold the site's 3D models")
+        with gzip.open(path) as f:
+            data = f.read()
         n = struct.unpack("<I", data[:4])[0]
         head = json.loads(data[4:4 + n])
         self.parts, self.nodes, self.calc = head["parts"], head.get("nodes", []), head.get("calc", {})
@@ -690,7 +685,7 @@ def systems_sheet(work):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("names", nargs="*", help=f"pictures to draw (default: all). {', '.join([*PICTURES, *DRAFTS])}")
-    ap.add_argument("--models", required=True, help="folder holding overview.html and film-plane-mechanism.html")
+    ap.add_argument("--models", default=MODELS_DIR, help="folder holding overview.bin and film-plane-mechanism.bin (default: docs/models3d)")
     ap.add_argument("--out", default=OUT_DIR, help="where the JPEGs go (default: docs/assets/proposal)")
     ap.add_argument("--a3", help="also write the A3 sheets here, as 300 dpi PNGs and one PDF")
     ap.add_argument("--jobs", type=int, default=4, help="views drawn at once (default 4; each needs about 1 GB)")

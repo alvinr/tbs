@@ -41,6 +41,7 @@ src/models/*.rb
 # Python caches
 src/generators/__pycache__/
 src/models/__pycache__/
+src/cad/__pycache__/
 
 # Downloaded vendor spec sheets / datasheets (reference only — not repo source)
 eng-specs/

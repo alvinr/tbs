@@ -50,7 +50,7 @@ the full visible spectrum (§2).
 
 | Goal | Process | Reason |
 |---|---|---|
-| **TBS-001 selected process** | Cyanotype (Ware) | ~<!-- BEGIN costing:s73-pp-std -->$33<!-- END costing:s73-pp-std -->/print (Standard ½-Ware; <!-- BEGIN costing:s73-pp-range -->$25–56<!-- END costing:s73-pp-range --> by tier); ~30–45 min at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->; water development only — no silver, no fixer, no darkroom; archival; no reciprocity failure |
+| **TBS-001 selected process** | Cyanotype (Ware) | ~<!-- BEGIN costing:s73-pp-std -->$53<!-- END costing:s73-pp-std -->/print (Standard ½-Ware; <!-- BEGIN costing:s73-pp-range -->$45–77<!-- END costing:s73-pp-range --> by tier); ~30–45 min at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->; water development only — no silver, no fixer, no darkroom; archival; no reciprocity failure |
 | **Best tonal rendering short of film** | Ilford Multigrade RC paper | ISO 6; blue + green sensitive; ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min; seamed from four roll strips |
 | **Shortest exposure** | Orthochromatic X-ray film | ISO 200–800; well under a minute; ~65 cut sheets to tile |
 | **Most distinctive artifact** | Liquid Light on wood or cement board | Substrate texture shows through the image |
@@ -71,7 +71,7 @@ the full visible spectrum (§2).
 | X-ray film | Blue (+ green, ortho) | Pallid (blue); natural mid-tones (ortho) | Deep-red safelight | No | Excellent | Film developer + rapid fixer |
 | Sheet film (panchromatic) | Full visible | Full fidelity | Total darkness | No | Excellent | B&W or C-41 / E-6 |
 
-Per-print costs: cyanotype ~<!-- BEGIN costing:s73-pp-std -->$33<!-- END costing:s73-pp-std -->; the alternatives are costed over a 50-print run in
+Per-print costs: cyanotype ~<!-- BEGIN costing:s73-pp-std -->$53<!-- END costing:s73-pp-std -->; the alternatives are costed over a 50-print run in
 [Process Comparison](process-comparison.md).
 
 ### 2.1 Ranking for Outdoor Portraits
@@ -449,7 +449,7 @@ and the lowest per-print cost. Its price is a UV/blue-only rendering (§3.5).
 
 | Goal | Process | Reason |
 |---|---|---|
-| **TBS-001 — lowest cost, repeatable, no darkroom** | Cyanotype on muslin | ~<!-- BEGIN costing:s73-pp-std -->$33<!-- END costing:s73-pp-std -->/print; water development; iron-only; archival |
+| **TBS-001 — lowest cost, repeatable, no darkroom** | Cyanotype on muslin | ~<!-- BEGIN costing:s73-pp-std -->$53<!-- END costing:s73-pp-std -->/print; water development; iron-only; archival |
 | **Most natural tones short of film** | Ilford RC paper | Blue + green sensitive; ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min; four seamed strips; darkroom processing |
 | **Shortest exposure** | Orthochromatic X-ray film | Seconds to under a minute; ~65 sheets to tile under a deep-red safelight |
 | **Most distinctive object** | Liquid Light on wood or cement board | Substrate texture merges with the image |

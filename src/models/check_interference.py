@@ -61,7 +61,7 @@ from sketchup_client import send_ruby
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'generators'))
 from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, CEIL_TRUNK_Z0
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cad'))
-from contact_rules import (_CABLE_RUN, _PART_AWAITING, _PART_BITE_MM, _PART_CONTACTS, _PART_HARDWARE, _PART_ONE_UNIT, _RUN_AWAITING,
+from contact_rules import (_CABLE_RUN, _cots_base, _PART_AWAITING, _PART_BITE_MM, _PART_CONTACTS, _PART_HARDWARE, _PART_ONE_UNIT, _RUN_AWAITING,
                            _RUN_CONTACTS, _RUN_END_MM, _RUN_FITTING, _RUN_HARDWARE, _RUN_NOT_A_PART, _is_ply, _pair_reason, classify, is_run,
                            is_sanctioned_solid, run_base)  # noqa: E402
 
@@ -154,10 +154,6 @@ OFFLINE_SOURCE = f"source: OFFLINE — the generated construction .rb, no Sketch
 # each one. (part, other part, deepest overlap in mm, why it is not a clash): a deeper overlap is a new finding.
 _OFFLINE_KNOWN = [
     (r"Pump-mount ply shirt", r"ACC-01 band clamp", 12.7, "the band runs through its two slots in the shirt"),
-    (r"Drain-riser upper spine", r"Fan A \(exhaust\) duct mouth flange bottom", 10.0, "the spine's top edge is cut down under the fan; only its riser tab reaches the box's top"),
-    (r"Drain-riser upper spine", r"Fan A \(exhaust\) fan adapter plate bottom", 4.8, "the spine's top edge is cut down under the fan; only its riser tab reaches the box's top"),
-    (r"Drain-riser upper spine", r"Fan A \(exhaust\) fan frame bottom", 2.8, "the spine's top edge is cut down under the fan; only its riser tab reaches the box's top"),
-    (r"Drain-riser upper spine", r"Fan A \(exhaust\) fan blade right", 6.0, "the spine's top edge is cut down under the fan; only its riser tab reaches the box's top"),
     (r"Drain-riser lower spine \(18mm ply\)", r"Rear-panel bracket", 3.6, "the spine sits in the angle's open corner"),
     (r"Pump-run support board \(near, 18mm ply\)", r"Support L-bracket \(near,", 18.0, "the board sits in the angle's open corner, against its leg"),
     (r"Station riser P-clip \(draw IBC-1\) shim block", r"Support L-bracket \(far-upper", 9.0, "the block sits in the angle's open corner, on the board"),
@@ -1619,9 +1615,7 @@ def subplate_pass(data, tol=1.0):
 # cable RUNS and their flex-jumper sleeves (their holes are Rule 5; a clip on a run IS checked), annotation, the room
 # shell, a valve seated in a notch cut for it (_VALVE_SEATED), and anything inside a support board's routed window.
 # Live, each box overlap is confirmed by sampling inside both solids, so a routed notch, slot or window clears it.
-# Offline (no faces) a box overlap counts only when a vertex of one part lies inside the other's box or one box spans
-# the other across two axes (a through-piercing) — that drops the bare-box hits of an angle's open corner, but a part
-# in a routed window still shows offline.
+# Offline, each box overlap is confirmed on the parts' true shapes (_ply_evidence), so the same notch, slot or window clears it.
 # ADVISORY: the count line is printed without '=' so resend_models' no-regress compare and main()'s exit code ignore it
 # while the hits found on its first run (2026-12-22) are triaged; lint warns on any hit in the committed report.
 _PLY_NOT_OBSTACLE = ("container", "end wall", "side wall", "pinhole wall", "door wall", "floor slab", "ceiling",
@@ -1647,8 +1641,16 @@ _PLY_SANCTIONED = [   # (solid pattern, ply pattern, reason) — triaged, by des
 
 
 def _ply_evidence(P, S, bite):
-    """Offline stand-in for the face test: a vertex of one part inside the other's box, or one box spanning the
-    other across two axes."""
+    """Offline stand-in for the face test: the two true solids share material (check_solid_clash.clash). Without numpy, or for
+    a part with no solid: a vertex of one part inside the other's box, or one box spanning the other across two axes."""
+    try:
+        import numpy  # noqa: F401
+        from check_solid_clash import Part, clash
+        if P.get("shapes") and S.get("shapes"):
+            return clash(Part(P), Part(S)) is not None
+    except ImportError:
+        pass
+
     def inside(p, g):
         return all(g["mn"][i] + bite < p[i] < g["mx"][i] - bite for i in range(3))
     if any(inside(p, P) for p in S.get("pts", ())) or any(inside(p, S) for p in P.get("pts", ())):

@@ -31,11 +31,70 @@ bullets only under its own sub-heading, so merges don't collide here.
 
 ### Tidy-up
 
+- **Proposal brochure (new PDF edition):** a 52-page summary for funding applications, built with `generate_brochure.py --edition proposal` from `docs/proposal-brochure.md` (vision, optics, each system with a 3D view, chemistry, building, budget, drawings). The build stops above 75 pages. It is not part of the site. Its 3D pictures are drawn by `generate_proposal_images.py` from the exported 3D models.
+- **Funding Proposal budget:** Level 2 now pays for all three public deployments the plan promises (it paid for one), which raises the first-year total to about $52,000–60,200, including the wider muslin below. Waste-water collection is listed as TBC and is not in the total.
+- **Compared with other room-sized cameras:** the Funding Proposal and the proposal brochure now compare the camera with five others by optics, process, result and picture size, adding Vera Lutter's and Brendan Barry's container cameras. The claim is now the largest portable pinhole camera we have found that makes cyanotypes, and the only one with a film plane that tilts and swings.
+- **Muslin is now one seamless piece per print:** the 60in roll was narrower than the picture is tall. 90in natural muslin replaces it (18 × 15-yard bolts, $1,336, was $300), about $1,030 more on a 50-print run.
+- **PDF builder fixes, all editions:** some tables lost their first row; the classroom booklet printed "Source file not found" in place of its two chapters; a table header could be left alone at the foot of a page.
+- **Funding Proposal and Home page:** recycling adds about 50% to the water supply (both said 40%); one battery, second optional; the film panel is described as rigid; Home's repeated off-grid paragraph removed.
+- **Funding Proposal corrected:** "largest portable" replaces "largest operative", with the earlier room-scale cameras named and linked; print size reads 13'7" × 6'4" throughout (one copy had a broken marker and said 14'5"); film corners described with their rod ends, not the retired U-joint (cost tables too); duplicate exposure paragraph removed; license wording matches AGPLv3.
 - **Parallel-branch working set-up.** Each git worktree is pinned to one branch (`tbs.branch`), and the
   commit hook refuses a commit on any other branch. `publish.sh` deploys and `release.sh` releases only
   from a clean `main`. A model `--send` refuses a SketchUp doc opened from another worktree's `models/`,
   and `push_sketchfab.py` refuses in a worktree with `tbs.sketchfab=off`; `resend_models.py` skips the
   push there.
+- **Walkway Sheet 9 notes moved below the drawing**, full width above the title block. The label-placement
+  skill now states the default: notes go below the drawing, a band above it is the exception.
+
+- **Notes moved below the drawing** on Chemistry Shelf Sheets 1 and 4, Electrical Sheet 3 and Hinged Panel
+  Sheet 15. Shelf Sheet 1 also shows the shelf's name again and frees two crossed labels.
+- **Tray gutter drawn as the one folded sheet it is.** The floor edge turns down into the gutter and well
+  with no lip or open edge, so water can't run underneath. Walkway Sections G-G, Water Sheet 4 Section A-A,
+  Walkway Sheets 2 and 7 and Spray Bar Sheet 11 Section A-A left the riser out or drew it with no thickness.
+  The routing-sections report no longer calls the pan welded or its slope dual. The 3D model was already right.
+
+- **ACM backing through-bolted to the film frame.** The 28 screws into tapped ⅛in aluminum are now M4 × 12
+  flat-heads (92010A222) with locknuts (93625A150) behind the leg. No taps or threadlocker (+$18). They are
+  now drawn in 3D too.
+- **Totes now come with an outlet valve**, shut and covered by a 2in NPS dust cap (CPP 2BC20N024, $4.91) in place
+  of the $42.76 gasketed cap (−$151). The valve is the seal. The manual gains a check that all four are shut
+  before filling, and the clean-out steps now work the valve.
+- **IBC frame Sheet 4, Detail A** redrawn as a true section on the wall-bolt line: the cleat's front plate is cut
+  and the bar sits behind it, matching the 3D.
+- **Water sheet labels corrected** to the spec sheets: ½in PVC lines and flex jumpers, ¾in LDPE spray bar, 0.75L accumulators.
+- **Light-trap rim angles gapped at the pull-handle stile.** The stile and the rolled rim angle filled the same
+  space at both drum caps. Each ring now has a 48mm gap there, with its rivets spaced on the two halves.
+- **Light-trap Sheet 1 is a true section:** walls appear only where they are cut, and the cage rails, support
+  strips, foam seals, end retainer and rim angles are drawn.
+- **Transport-swing check covers pipes and cables.** It skipped angled pipes, elbows and rounded parts without saying so.
+  It now tests them, and fails on any part it can't read. No clashes found.
+- **Tray gutter in 3D.** The light-trap model's cropped tray was a flat pan with no gutter; it now has the same
+  floor, step and gutter as the full tray. The tray water follows the floor down into the gutter and pickup well
+  in every model, where it had been a flat-bottomed block floating above them.
+- **Transport-stay labels match the parts.** Hinged Panel Sheet 17 calls out the 3000T757 RH + LH jam-nut
+  pair, and the 3D panel eye is named as the A36 part it is.
+- **Solid clash check across all materials.** `check_solid_clash.py` reads every part's true shape from the generated
+  models and reports any part that runs through another, whatever their colors; a lint gate runs it on every commit. The
+  older check compared same-color bounding boxes only.
+- **Four clashes fixed.** The drum's opening-edge channels have their inner leg cut back 36mm at both ends, clearing the
+  caps and rim angles (Light-Trap Sheets 3/13). The spray feed hose leaves the pole 120mm below the T-handle and joins the
+  coiled supply hose (Spray Bar Sheet 7). The first manifold ties sit 208mm from the beam center, so the pipe can bow
+  3mm round the feed tee (Sheet 9). The 5026 fuse block's screws and studs are drawn where its datasheet has them (Electrical Sheet 5).
+- **Housing mullions tied straight to the cage.** The four full-width support angles ran into the cage rails and through the
+  mullions; eight short ties on the rails replace them, saving a stick of angle. New Detail C on Light-Trap Sheet 9.
+- **H-mullions drawn at their true size** (Eagle SGN-113: 34.9 × 7.6mm, 4.8mm slots). The housing panels are now cut 7mm
+  narrower so they stop short of the mullion's web (Light-Trap Sheet 2).
+- **Light-trap rivets matched to their real stacks.** 97525A430 for the shell and mullion flanges, 97525A440 right through
+  the mullion at the end clips.
+- **Right walkway's near end beam notched** round the wall-cleat plate it ran through (Walkway Sheet 3).
+- **Fan mounting holes corrected to the datasheet.** The four M4 screws were laid out on a 162 × 133.3mm rectangle, whose
+  corners miss the fan's frame. They now sit on the Orion OD172SAP's own Ø162 circle, in the 3D models, Ventilation
+  Sheets 2 and 3 and the parts list. Sheet 2 gains a dimensioned face view of the fan adapter plate for drilling it. The 3D
+  fan frame and plate have round bores.
+- **End brush holders fixed through the drum's edge channels.** The two holders at the drum opening shared their space with
+  the channels. Each now sits 16.5mm in from the edge with its flange inside the channel's slot, and one rivet row goes
+  through channel, flange, HDPE and a new 1/16in filler strip (+$13). The brushes are 91.7° apart, 85° across the opening.
+  The channel is drawn at its true size (Light-Trap Sheets 3, 4, 7 and 13, and the 3D). This was the last open solid clash.
 
 ### Research
 

@@ -550,7 +550,7 @@ fi
 # resolve to a downloadable PDF. Must precede the build so mkdocs copies it into the
 # deployed site. Also clear any stale local TBS-001 prospectus so the 48MB file (built
 # after the build, below) is never swept into the deployed site on the next run.
-rm -f "$ASSETS_DIR/tbs-brochure.pdf"
+rm -f "$ASSETS_DIR/tbs-brochure.pdf" "$ASSETS_DIR/tbs-proposal-brochure.pdf"   # the proposal edition is local-only too: rebuild with --edition proposal
 if python3 -c "import fpdf, markdown, yaml" 2>/dev/null; then
     info "Generating TBS-002 classroom brochure (hosted for download)..."
     if python3 "${SCRIPT_DIR}/src/generators/generate_brochure.py" --edition tbs002; then

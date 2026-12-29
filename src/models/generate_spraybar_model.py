@@ -27,7 +27,7 @@ from tbs_constants import SPRAY_CARRIAGE_AXLE_HEAD_D, SPRAY_CARRIAGE_AXLE_HEAD_T
 
 from tbs_constants import (SPRAY_JET_HEAD_D, SPRAY_JET_THREAD_D, SPRAY_JET_TAIL_L, SPRAY_JET_SLOT_Y, SPRAY_JET_SLOT_W,
                            SPRAY_JET_CORE_D, SPRAY_JET_L)
-from tbs_constants import SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z, SPRAY_FEED_HOSE_ARM_DY, SPRAY_FEED_HOSE_RISE
+from tbs_constants import SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z, SPRAY_HOSE_LEAVE, SPRAY_MANIFOLD_TIE_X0, SPRAY_FEED_TEE_OFF, SPRAY_FEED_HOSE_ARM_DY, SPRAY_FEED_HOSE_RISE
 from tbs_constants import SPRAY_JOINT_SCREW_HEAD_D, SPRAY_JOINT_SCREW_HEAD_H, SPRAY_JOINT_SCREW_D, SPRAY_JOINT_SCREW_L
 from tbs_constants import SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T, SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_STUD_D, SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z
 from tbs_constants import (SPRAY_ARM_STUD_TIP, SPRAY_ARM_STUD_ENGAGE, SPRAY_ARM_JAMNUT_H, SPRAY_ARM_ADAPTER_BODY_D,
@@ -109,6 +109,12 @@ def _manifold_tie(x, cy_beam, zb):
     return parts
 
 
+def manifold_bow(x):
+    """How far the manifold stands off the beam face at X (mm): SPRAY_FEED_TEE_OFF along the tee, zero from the first ties out."""
+    d, d0, d1 = abs(x - (MXL + MXR) / 2), SPRAY_FEED_TEE_L / 2, SPRAY_MANIFOLD_TIE_X0 - SPRAY_MANIFOLD_TIE_W / 2
+    return SPRAY_FEED_TEE_OFF * min(1.0, max(0.0, (d1 - d) / (d1 - d0)))
+
+
 def build_beam():
     parts = []
     BH = SPRAY_BAR_BEAM_H                       # 38.1 — beam height in Z (1½in sq)
@@ -123,12 +129,13 @@ def build_beam():
                                  color=C_SS, axis="x", holes=[(GY - S / 2 + bt, ZB + bt, GY + S / 2 - bt, ZT - bt)]))
     # 3/4" LDPE poly manifold — SIDE-mounted on the beam's inboard face (+ water core), fold apex to fold apex
     od = SPRAY_BAR_POLY_OD
-    parts.append(draw.ruby_cylinder("Side Poly Manifold (3/4 LDPE)",
-                                  MXL + od, poly_cy, poly_cz, od / 2, MXR - MXL - 2 * od,
-                                  color=C_POLY, axis="x"))
-    parts.append(draw.ruby_cylinder("Water in Manifold",
-                                  MXL + od, poly_cy, poly_cz, SPRAY_BAR_POLY_ID / 2, MXR - MXL - 2 * od,
-                                  color=draw.C_PIPE_FRESH, axis="x", alpha=0.55))
+    # it bows SPRAY_FEED_TEE_OFF off the beam at the CL to pass the fatter tee body, between the first pair of ties
+    cl, bow = (MXL + MXR) / 2, SPRAY_MANIFOLD_TIE_X0 - SPRAY_MANIFOLD_TIE_W / 2
+    path = [(x, poly_cy + manifold_bow(x), poly_cz) for x in
+            (MXL + od, cl - bow, cl - SPRAY_FEED_TEE_L / 2, cl + SPRAY_FEED_TEE_L / 2, cl + bow, MXR - od)]
+    for a, b in zip(path, path[1:]):
+        parts.append(draw.ruby_pipe("Side Poly Manifold (3/4 LDPE)", a, b, od / 2, color=C_POLY))
+        parts.append(draw.ruby_pipe("Water in Manifold", a, b, SPRAY_BAR_POLY_ID / 2, color=draw.C_PIPE_FRESH, alpha=0.55))
     parts += _fold_back(MXL, 1, poly_cy, poly_cz)
     parts += _fold_back(MXR, -1, poly_cy, poly_cz)
     # half-circle jets: 10-32 tail through the manifold's wall at 3 o'clock, slot between collar and cap facing down
@@ -138,7 +145,7 @@ def build_beam():
         nx = SPRAY_NOZZLE_X_L + i * SPRAY_BAR_NOZZLE_PITCH
         for part, y0, y1, d in (("Tail", -SPRAY_JET_TAIL_L, 0, SPRAY_JET_THREAD_D), ("Body Collar", 0, slot0, SPRAY_JET_HEAD_D),
                                 ("Body Core", slot0, slot1, SPRAY_JET_CORE_D), ("Body Cap", slot1, SPRAY_JET_L, SPRAY_JET_HEAD_D)):
-            parts.append(draw.ruby_cylinder(f"Nozzle {part}", nx, wall_y + y0, poly_cz, d / 2, y1 - y0, color=C_NOZZLE, axis="y"))
+            parts.append(draw.ruby_cylinder(f"Nozzle {part}", nx, wall_y + manifold_bow(nx) + y0, poly_cz, d / 2, y1 - y0, color=C_NOZZLE, axis="y"))
     for tx in spray_manifold_tie_xs():
         parts += _manifold_tie(tx, GY, ZB)
     return '\n'.join(parts)
@@ -443,7 +450,7 @@ def build_feed_pole():
     #    over-bored for the 3.5 GPM flow, so pressure holds uniform end-to-end from one
     #    feed; no distribution manifold or feed-tube fan needed). ──
     BH = SPRAY_BAR_BEAM_H
-    poly_cy = GY + S / 2 + SPRAY_BAR_POLY_OD / 2     # side manifold Yd (inboard face)
+    poly_cy = GY + S / 2 + SPRAY_BAR_POLY_OD / 2 + SPRAY_FEED_TEE_OFF   # manifold Yd at the tee
     poly_cz = ZB + BH / 2                            # side manifold Z (beam mid-height)
     # hose down the pole, over the beam top and DOWN onto the 1/2in x 1/2in 90° barbed elbow, which turns it into a
     # short hose stub on the branch of the reducing barbed tee spliced into the manifold at the beam CL (Sheet 7).
@@ -455,7 +462,7 @@ def build_feed_pole():
     ey = poly_cy + SPRAY_FEED_ELBOW_Y        # elbow corner Yd
     barb_r = SPRAY_FEED_HOSE_ID / 2 + 1.5    # 1/2in barb ridge
     parts.append(draw.ruby_mixed_pipe_run("Feed Hose (upper)",
-                              [(cx + hoff, O[1], O[2]), (cx + hoff, M[1], M[2])], hr))
+                              [feed_hose_top(), (cx + hoff, M[1], M[2])], hr))
     parts.append(draw.ruby_mixed_pipe_run("Feed Hose (lower)",
                               [(cx + hoff, M[1], M[2]), (cx + hoff, A[1], A[2]), (cx + hoff, by + 5, A[2]),
                                (cx, by + 5 + hoff, A[2]), (cx, ey, A[2]),
@@ -478,7 +485,7 @@ def build_feed_pole():
     parts.append(draw.ruby_cylinder("Center Feed Elbow Barb", cx, ey, poly_cz + body, barb_r,
                                     SPRAY_FEED_BARB_IN, color=C_FITTING, axis="z"))
     # UV-black zip-tie loops binding the hose to the pole at ~200mm intervals (report §3.12)
-    for q1, q2 in ((O, M), (M, A)):
+    for q1, q2 in ((feed_hose_top(), M), (M, A)):
         dd = (0.0, q2[1] - q1[1], q2[2] - q1[2])
         seg_l = math.sqrt(dd[1] ** 2 + dd[2] ** 2)
         vl = math.sqrt(dd[2] ** 2 + dd[1] ** 2)
@@ -501,10 +508,18 @@ def build_feed_pole():
     return '\n'.join(parts)
 
 
+def feed_hose_top():
+    """Where the feed hose leaves the pole for the coiled supply hose: beside the pole, SPRAY_HOSE_LEAVE below the T-handle bar."""
+    cx = (MXL + MXR) / 2
+    ball, hand = (GY, ZT + SPRAY_JOINT_BALL_Z), (SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z)
+    t = SPRAY_HOSE_LEAVE / math.dist(ball, hand)
+    return (cx + (SPRAY_ARM_COLLAR_OD + SPRAY_FEED_HOSE_OD) / 2, hand[0] + t * (ball[0] - hand[0]), hand[1] + t * (ball[1] - hand[1]))
+
+
 def build_tray():
     """The 304 SS processing tray the gantry rolls in, drawn as a faint CONTEXT ghost so the
     spray bar reads inside it. OWNED by overview (ov.processing_tray) — call it ghosted so the
-    spray-bar model shows the SAME dual-axis-sloped pan the overview does (was a flat simplified
+    spray-bar model shows the SAME sloped pan the overview does (was a flat simplified
     copy here, which drifted from the real sloped tray)."""
     import generate_pinhole_water_panel as pw   # late import breaks the sb<->pw cycle (pw imports sb)
     return pw.processing_tray(alpha=0.35)

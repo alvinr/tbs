@@ -138,7 +138,8 @@ def _tray_pan(ax, rim_h, h1, floor_at, wall_t, pan_t, gutter=None):
     """Section through the RAISED processing-tray pan: the support under it (hatched, Z0 → pan underside),
     the pan floor (top = floor_at(h), i.e. tray_floor_z), and the rim wall [rim_h, rim_h + wall_t] standing
     PROC_TRAY_RIM above the floor (the rigid pan's rim rides the sloped floor). `gutter` = (width, floor Z): the
-    near-rim gutter recessed inboard of the rim (a section across the near rim). Returns (floor Z at the rim,
+    near-rim gutter recessed inboard of the rim (a section across the near rim), joined to the floor edge by the
+    folded riser of the same sheet. Returns (floor Z at the rim,
     rim-top Z)."""
     h0 = rim_h + wall_t
     hg = h0 + (gutter[0] if gutter else 0)
@@ -152,6 +153,9 @@ def _tray_pan(ax, rim_h, h1, floor_at, wall_t, pan_t, gutter=None):
     ax.add_patch(Polygon(sup, closed=True, fc="#E6E0D2", ec=C_OUT, lw=0.4, hatch="xx", zorder=3))
     ax.add_patch(Polygon(list(zip(hs, top)) + list(zip(hs[::-1], top[::-1] - pan_t)), closed=True,
                          fc=C_TRAY, ec=C_OUT, lw=0.6, zorder=4))
+    if gutter:
+        ax.add_patch(Rectangle((hg - pan_t, gutter[1] - pan_t), pan_t, floor_at(hg) - gutter[1] + pan_t,
+                               fc=C_TRAY, ec=C_OUT, lw=0.6, zorder=4))
     fz = floor_at(rim_h)
     ax.add_patch(Rectangle((rim_h, top[0] - pan_t), wall_t, fz + PROC_TRAY_RIM - (top[0] - pan_t),
                            fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=4))
@@ -2330,9 +2334,9 @@ def sheet8():
     x0, x1 = nxl - 80, 3560
     fig, ax = plt.subplots(figsize=(17, 8.4))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
-    ax.set_xlim(x0, x1); ax.set_ylim(-360, 1160)
+    ax.set_xlim(x0, x1); ax.set_ylim(-690, 830)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.text((x0 + x1) / 2, 1140, "DETAIL F - NEAR-WALKWAY BUMP-OUT (PINHOLE WALL, plan looking down)",
+    ax.text((x0 + x1) / 2, 790, "DETAIL F - NEAR-WALKWAY BUMP-OUT (PINHOLE WALL, plan looking down)",
             ha="center", va="bottom", fontsize=9, color=C_OUT, fontweight="bold", **FONT)
 
     # Processing tray beyond the inboard deck edge (ghost)
@@ -2391,7 +2395,7 @@ def sheet8():
            + "\n".join(f"{fmt_dia(2 * _hr)} at X{_hx} Yd{_hy} — {_tag}" for (_hx, _hy, _hr), _tag in zip(NEAR_GRATE_HOLES, _htags)),
            color="#C03028", fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
 
-    # Bracket callouts — widened (up-right, clear of the notes box) + a small standard tag.
+    # Bracket callouts — widened (up-right) + a small standard tag.
     # Full bracket specs live in the notes + Sheet 6, so keep these short.
     wcx = wide_st[-1]
     leader(ax, wcx, WW - 30, wcx + 150, WW + 175,
@@ -2437,7 +2441,7 @@ def sheet8():
         f"6. Near deck = the door-end LIFT-OUT band (X{nxl}–{WXL}, lifts out with the left walkway for the panel swing)"
         f" + two fixed panels: widened X{WXL}–{WXR} (ears to X{fmt_num(WXL - E)}–{fmt_num(WXR + E)}), standard X{WXR}–{nxr} (Sheet 9).",
     ]
-    draw_notes(ax, notes, 700, 1085, spacing=32, fs=6.5, ha="left", width=1750, font=FONT)
+    draw_notes(ax, notes, x0 + 60, -340, spacing=32, fs=6.5, ha="left", width=x1 - x0 - 120, font=FONT)
 
     title_block(ax, "SHEET 8 OF 10",
                 drawing_title="PERIMETER WALKWAY",

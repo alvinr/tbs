@@ -229,12 +229,12 @@ def processing_tray(alpha=None):
         parts.append(draw.ruby_prism(f"Tray Rim {nm}", [(yn, ze), (yg, ze), (yg, edge(rx) - t), (yf, ov.tray_floor_z(rx, yf) - t),
                                                         (yf, rim_top(rx, yf)), (yn, rim_top(rx, yn))], rx, rim_t,
                                      color=draw.C_TRAY, alpha=alpha, axis="x"))
-    # Translucent chemistry bath inside the rims (at the raised level)
-    zbath = ov.tray_floor_z((xl + xr) / 2, (yn + yf) / 2)
-    parts.append(draw.ruby_box("Chemistry Bath",
-                          xl + rim_t, yn + rim_t, zbath,
-                          tray_w - 2 * rim_t, tray_d - 2 * rim_t,
-                          ov.PROC_TRAY_RIM - t - 8, color=draw.C_BATH, alpha=a_bath))
+    # Translucent chemistry bath inside the rims: a level surface over a bottom that follows the floor, down the step into
+    # the gutter + well (cut at the pickup, its lowest line; toward the ends the extra depth is hidden inside the pan)
+    ztop = ov.tray_floor_z((xl + xr) / 2, (yn + yf) / 2) + ov.PROC_TRAY_RIM - t - 8
+    parts.append(draw.ruby_prism("Chemistry Bath", [(yn + rim_t, t), (yg - t, t), (yg - t, edge(cx)), (yb, zb),
+                                                    (yf - rim_t, ov.tray_floor_z(cx, yf - rim_t)), (yf - rim_t, ztop), (yn + rim_t, ztop)],
+                                 xl + rim_t, tray_w - 2 * rim_t, color=draw.C_BATH, alpha=a_bath, axis="x"))
     return '\n'.join(parts)
 
 
@@ -426,7 +426,7 @@ def tap01_supply():
     p.append(cp.pvc_run("Blue Supply Trunk (1/2in PVC)",   # along the wall from the ribbon, elbow up into TAP-01
         [(cp.RIBBON_LANE_X[1] - 50, yd, fz), (ov.TAP_X, yd, fz), (ov.TAP_X, yd, fz + 50)], pr, color=draw.C_BLUE))
     # BV-05 3W SELECTOR (fresh ↔ recycled → spray bar) — relocated FORWARD (Yd) + UP (Z) onto a bracket off
-    # the pinhole wall, close to the spray-bar pole-top feed (2420,633,1303) so the delivery coil is short.
+    # the pinhole wall, close to the spray-bar pole-top feed (sb.feed_hose_top) so the delivery coil is short.
     #   run = fresh (−Yd, up from the trunk) ↔ spray (+Yd, to the coil); branch = recycled IN (+X, from ACC-02).
     b5x, b5y, b5z = bvx, yd, ov.BV05_Z                 # ON the pinhole wall lane; DROPPED so it + its routing clear the pinhole assembly (Z1024-1364, aperture Z1194)
     dvt = cp.DV_REACH                          # diverter port-tip reach

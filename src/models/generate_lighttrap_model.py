@@ -39,9 +39,14 @@ import tbs_draw as draw                          # shared drawing/material primi
 # metal-cap / rim-angle constants imported directly (ov re-exports the rest); keeps this
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
-from tbs_constants import (APRON_BRUSH_YD, APRON_PACK_T, APRON_PACK_W, HEADER_PLATE_NOTCH, HEADER_PLATE_Z1, HP_CAST_FOAM, HP_CAST_FOAM_X0, HP_CAST_Z0, HP_CORNER_Z_TOP,
-                           HP_JAMB_Z0, HP_TOP_SEAL_PAST, HP_TUBE_CAP_T, LEFT_SUBPLATE_YD0, LT_SIDE_FOOT, LT_SIDE_SEAL_Z0, LT_WIPER_Z)
-from tbs_constants import bay_cap_rivets, LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import APRON_BRUSH_YD, APRON_PACK_T, APRON_PACK_W, HEADER_PLATE_NOTCH, HEADER_PLATE_Z1, HP_CAST_FOAM, HP_CAST_FOAM_X0, HP_CAST_Z0, HP_CORNER_Z_TOP, HP_JAMB_Z0, HP_TOP_SEAL_PAST, HP_TUBE_CAP_T, LEFT_SUBPLATE_YD0, LT_SIDE_FOOT
+from tbs_constants import LT_SIDE_SEAL_Z0, LT_WIPER_Z, bay_cap_rivets, LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING
+from tbs_constants import LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD
+from tbs_constants import LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT
+from tbs_constants import FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_DIP_BLEND, tray_gutter_floor_z, tray_rim_top_z, LT_DRUM_CHAN_LAP, LT_DRUM_CHAN_R_OUT, LT_DRUM_CHAN_R_IN, LT_DRUM_FILL_T, LT_DRUM_FILL_W, LT_DRUM_FILL_L, LT_WIPER_END_DEG, LT_RIM_GAP_HALF_DEG, LT_RIM_SEG_DEG
+from tbs_constants import LT_HBAR_D, LT_HBAR_WEB, LT_HBAR_FACE_R, LT_HBAR_CLIP_L, LT_PANEL_INSET, LT_TIE_LEG, LT_TIE_T, LT_TIE_X0, LT_TIE_X1, LT_TIE_YD1, LT_TIE_BOLT_X, LT_TIE_BOLT_YD, LT_TIE_RIVET_DX, LT_TIE_RIVET_DYD
+from tbs_constants import lt_tie_yd, LT_DRUM_CHAN_COPE
 sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", q) for q in ("cad", "generators")]
 from lighttrap_labels import (LIGHTTRAP_LABELS, LIGHTTRAP_POINT_LABELS)  # noqa: E402, F401
 
@@ -455,17 +460,17 @@ def drum_housing(cx, cy):
     H, ZB, od = DRUM_H, PANEL_Z_BOT, OPENING_DEG
     HZB, HZT = LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP   # skin main span (180..2184 — the beam INNER faces)
     HH = HZT - HZB
-    BEAM_TOP, BEAM_BOT = LT_CAGE_TOP, LT_CAGE_BOT   # 2234, 140 — beam OUTER faces; skin + channels + strips extend to here
-    CY0, CY1 = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R  # cage rail Yd span (700..1662) — the strips reach these rails
+    BEAM_TOP, BEAM_BOT = LT_CAGE_TOP, LT_CAGE_BOT   # 2234, 140 — beam OUTER faces; skin + mullions extend to here
+    DI = math.degrees(LT_PANEL_INSET / (HOUSING_R - HOUSING_T / 2))   # panel + band edges stop short of the mullion web
     parts = []
     # Fixed HOUSING — two solid arcs leaving two od=80° openings (exterior 180° +
     # interior 0°). Spans Z HZB..HZT (bottom-beam top → top-beam under face) so it laps
     # to rim-angle on both axle beams and skirts the two hub gaps (light seal).
     parts.append(draw.ruby_arc_wall("LT Housing arc (near Yd)", cx, cy, HOUSING_R,
-                                  HOUSING_T, HH, gap_center_deg=270, gap_deg=180 + od,
+                                  HOUSING_T, HH, gap_center_deg=270, gap_deg=180 + od + 2 * DI,
                                   color=C_ALUM, alpha=0.5, z0=HZB))
     parts.append(draw.ruby_arc_wall("LT Housing arc (far Yd)", cx, cy, HOUSING_R,
-                                  HOUSING_T, HH, gap_center_deg=90, gap_deg=180 + od,
+                                  HOUSING_T, HH, gap_center_deg=90, gap_deg=180 + od + 2 * DI,
                                   color=C_ALUM, alpha=0.5, z0=HZB))
     # SILL + HEADER solid bands — CLOSE the two openings in the skirt zones (below the bottom cap /
     # above the top cap) so no light passes over or under the drum. Solid arc segments fill each
@@ -475,17 +480,17 @@ def drum_housing(cx, cy):
         for oc in (0, 180):                             # fill the INT (0°) + EXT (180°) opening angles solid
             parts.append(draw.ruby_arc_wall("LT Housing sill/header band", cx, cy, HOUSING_R,
                                           HOUSING_T, hb, gap_center_deg=(oc + 180) % 360,
-                                          gap_deg=360 - od, color=C_ALUM, alpha=0.5, z0=zb_band))
+                                          gap_deg=360 - od + 2 * DI, color=C_ALUM, alpha=0.5, z0=zb_band))
     # Opening-edge H-MULLIONS — the housing is TWO arc panels that SLIDE INTO vertical Al H-bars
     # (double channel) at the 4 opening edges (no welded seam). One slot takes the arc-panel edge
     # (full height), the other takes the sill/header band edge (top+bottom). Symmetric H cross-
     # section, centered on the wall centerline, both slots opening ±S (tangential); mullions run the
-    # full extent so their ends land on the support strips.
-    SLOT, LG, WT = LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T
+    # full extent; their ends tie to the cage rails (mullion ties below).
+    SLOT, LG = LT_HBAR_SLOT, LT_HBAR_LEG
     Rc = HOUSING_R - HOUSING_T / 2.0                    # wall centerline radius
     ri, ro = Rc - SLOT / 2, Rc + SLOT / 2               # slot inner/outer walls (accept the 5mm panel edge)
-    fi, fo = ri - WT, ro + WT                           # inner/outer flange outer faces
-    ww = WT / 2.0                                       # half web thickness (tangential)
+    fi, fo = Rc - LT_HBAR_D / 2, LT_HBAR_FACE_R                           # inner/outer flange outer faces
+    ww = LT_HBAR_WEB / 2                                       # half web thickness (tangential)
     hv = [(fo, -LG), (fo, LG), (ro, LG), (ro, ww), (ri, ww), (ri, LG), (fi, LG),
           (fi, -LG), (ri, -LG), (ri, -ww), (ro, -ww), (ro, -LG)]   # H/I outline in (R, S)
     for oc in (0, 180):                                 # INT (0°) + EXT (180°) openings
@@ -521,11 +526,11 @@ def drum_housing(cx, cy):
                                       color=C_ALUM, alpha=0.5, z0=z0))
     for z0, h in ((HZT, BEAM_TOP - HZT), (BEAM_BOT, HZB - BEAM_BOT)):
         for ac in (90, 270):                             # the two 100° solid arcs, each split by the beam notch
-            arc_seg(ac - 50, ac - NOTCH, z0, h)
-            arc_seg(ac + NOTCH, ac + 50, z0, h)
+            arc_seg(ac - 50 + DI, ac - NOTCH, z0, h)
+            arc_seg(ac + NOTCH, ac + 50 - DI, z0, h)
         for oc in (0, 180):                              # close the openings across the extension too
             parts.append(draw.ruby_arc_wall("LT Housing extension band", cx, cy, HOUSING_R, HOUSING_T, h,
-                                          gap_center_deg=(oc + 180) % 360, gap_deg=360 - od,
+                                          gap_center_deg=(oc + 180) % 360, gap_deg=360 - od + 2 * DI,
                                           color=C_ALUM, alpha=0.5, z0=z0))
 
     # BEAM-NOTCH LIGHT-SEAL — the two central axle beams pass THROUGH the skin at 90° + 270°, so each
@@ -537,23 +542,40 @@ def drum_housing(cx, cy):
             parts.append(draw.ruby_arc_wall("LT Beam-notch light-seal (EPDM foam)", cx, cy, HOUSING_R,
                                           HOUSING_T, h, gap_center_deg=(ac + 180) % 360,
                                           gap_deg=360 - 2 * NOTCH, color=draw.C_GASKT, alpha=0.6, z0=z0))
-    # CHANNEL SUPPORT STRIPS — 4 formed-Al angles (Metals Depot 1"×1"×1/8" 6061-T6 Al equal-leg
-    # angle), one across each opening at TOP + BOTTOM, riveted to the frame; each opening's two
-    # U-channel ends bolt to the up-leg (replaces the floating channel ends; no rim-angle). Each
-    # angle = a flat leg on the beam face + an up-leg standing off it (drawn as two thin boxes).
-    LEG, T = LT_STRIP_LEG, LT_STRIP_T
-    DY = CY1 - CY0
-    for oc in (0, 180):
-        # both channel edges of an opening share this X; run the angle along Yd at that X the FULL
-        # cage span (CY0..CY1) so its ends land on the X-near/far frame rails; the flat leg lies on
-        # the beam face, the up-leg (toward the drum center) carries the U-channel end bolts.
-        ex = cx + HOUSING_R * math.cos(math.radians(oc - od / 2))
-        xl = ex - LEG / 2
-        x_up = ex + LEG / 2 - T if ex < cx else xl        # up-leg on the edge toward the drum center
-        # (flat-leg z-base, up-leg z-base): bottom angle sits ON the bottom beam, top angle hangs UNDER the top beam
-        for tag, zf, zu in (("bot", BEAM_BOT, BEAM_BOT), ("top", BEAM_TOP - T, BEAM_TOP - LEG)):
-            parts.append(ruby_box(f"LT Channel support strip ({oc}deg {tag} flat)", xl, CY0, zf, LEG, DY, T, color=C_STEEL))
-            parts.append(ruby_box(f"LT Channel support strip ({oc}deg {tag} up)", x_up, CY0, zu, T, DY, LEG, color=C_STEEL))
+    # MULLION TIES — one 1×1×1/8in angle per mullion end, flat leg on the cage rail (on top of the bottom rails, under
+    # the top ones), mitered to the mullion. The L-clip rivets to the mullion's outer flange and bolts to the
+    # flat leg's other face, so the tie's upstand runs past it.
+    T, LEG = LT_TIE_T, LT_TIE_LEG
+    ca, sa = math.cos(math.radians(od / 2)), math.sin(math.radians(od / 2))
+    rail_yd = LT_TIE_YD1 - LT_FRAME_RHS / 2
+    for sx in (1, -1):
+        for sy in (1, -1):
+            tag = f"{'interior' if sx > 0 else 'exterior'} {'far' if sy > 0 else 'near'}"
+
+            def plan(pts):
+                return [(cx + sx * x, cy + sy * y) for x, y in pts]
+            flat = plan([(LT_TIE_X0, lt_tie_yd(LT_TIE_X0)), (LT_TIE_X1, lt_tie_yd(LT_TIE_X1)), (LT_TIE_X1, LT_TIE_YD1), (LT_TIE_X0, LT_TIE_YD1)])
+            up = plan([(LT_TIE_X1 - T, lt_tie_yd(LT_TIE_X1 - T)), (LT_TIE_X1, lt_tie_yd(LT_TIE_X1)), (LT_TIE_X1, LT_TIE_YD1), (LT_TIE_X1 - T, LT_TIE_YD1)])
+
+            def clip(r0, r1, h=LT_HBAR_CLIP_L / 2):
+                return plan([(R * ca - t * sa, R * sa + t * ca) for R, t in ((r0, -h), (r1, -h), (r1, h), (r0, h))])
+            for end, zr, d in (("bottom", LT_CAGE_BOT + LT_FRAME_RHS, 1), ("top", LT_CAGE_TOP - LT_FRAME_RHS, -1)):   # rail face, direction off it
+                def zb(a, b):
+                    return min(zr + d * a, zr + d * b), abs(b - a)
+                n = f"({tag} {end})"
+                parts.append(draw.ruby_prism(f"LT Mullion tie {n} flat", flat, *zb(0, T), color=C_ALUM))
+                parts.append(draw.ruby_prism(f"LT Mullion tie {n} upstand", up, *zb(T, LEG), color=C_ALUM))
+                parts.append(draw.ruby_prism(f"LT Mullion L-clip {n} flat", clip(LT_HBAR_FACE_R, LT_HBAR_FACE_R + LEG), *zb(-T, 0), color=C_ALUM))
+                parts.append(draw.ruby_prism(f"LT Mullion L-clip {n} leg", clip(LT_HBAR_FACE_R, LT_HBAR_FACE_R + T), *zb(-LEG, -T), color=C_ALUM))
+                z0, grip = zb(-T, T)
+                parts.append(draw.ruby_bolt(f"LT Mullion tie bolt M8 {n}", cx + sx * LT_TIE_BOLT_X, cy + sy * LT_TIE_BOLT_YD, z0, grip, axis="z",
+                                            color="#3A3A42", head="base" if d > 0 else "far", nut="far" if d > 0 else "base",
+                                            spec="91280A083", nut_spec="90576A815", washer_spec="91166A270", washers=(1, 1)))
+                for ix in (-1, 1):
+                    for iy in (-1, 1):
+                        z0, h = zb(-LT_FRAME_T, T + 1)
+                        parts.append(ruby_cylinder(f"LT Mullion tie rivet {n}", cx + sx * (LT_TIE_BOLT_X + ix * LT_TIE_RIVET_DX / 2),
+                                                   cy + sy * (rail_yd + iy * LT_TIE_RIVET_DYD / 2), z0, LT_RIVET_D / 2, h, axis="z", n=8, color="#C9CCD2"))
     # RIVET RING — rolled 1×1×1/8in steel angle (leg-in, heel on the skin bore), one segment per 100°
     # arc at each end, welded to the axle beam at mid-arc: the skin's top + bottom rivet rows land on
     # its upright leg. Top segments hang under the top beam, bottom segments sit on the bottom beam.
@@ -567,7 +589,7 @@ def drum_housing(cx, cy):
             parts.append(draw.ruby_arc_wall(f"LT Housing rivet ring ({tag} {ac}deg, flat leg)", cx, cy, RR - RT, RL - RT, RT,
                                           gap_center_deg=gc, gap_deg=gd, color=C_STEEL, z0=zh))
     # (Bearings + axle beams are built in drum_frame(); the housing here is the fixed outer
-    # skin + edge channels + skin extension + channel-support strips + rivet ring.)
+    # skin + edge channels + skin extension + mullion ties + rivet ring.)
     return '\n'.join(parts)
 
 
@@ -588,27 +610,36 @@ def drum_rotor(cx=0, cy=0):
     parts.append(ruby_cylinder("LT Drum bottom cap", cx, cy, ZB, DRUM_CAP_R, DRUM_CAP_T,
                                color=C_ALUM, axis="z"))
     # Rolled 1 × 1 × 1/8in Al rim angle at each cap rim (280° C-shell arc — NOT a full ring; the 80° opening
-    # has no shell/rim), INSIDE the drum: flat leg against the cap's inner face, lip toward the interior.
+    # has no shell/rim — and gapped at the handle stile), INSIDE the drum: flat leg against the cap's inner face, lip toward the interior.
     # The shell laps + rivets to the lip and ends flush with the cap's outer face.
     for leg_z, lip_z in ((ZB + DRUM_CAP_T, ZB + DRUM_CAP_T), (H - DRUM_CAP_T - LT_RIM_T, H - DRUM_CAP_T - LT_RIM_LEG)):
-        parts.append(draw.ruby_arc_wall("LT Rim-angle lip", cx, cy, DRUM_CAP_R, LT_RIM_T,
-                                      LT_RIM_LEG, gap_center_deg=180, gap_deg=od,
-                                      color=C_ALUM, z0=lip_z))
-        parts.append(draw.ruby_arc_wall("LT Rim-angle flat leg", cx, cy, DRUM_CAP_R, LT_RIM_LEG,
-                                      LT_RIM_T, gap_center_deg=180, gap_deg=od,
-                                      color=C_ALUM, z0=leg_z))
-    # Drum OPENING-edge stiffeners — a riveted Al U-channel caps each of the 2 free HDPE
-    # jamb edges of the rotor's single 80° opening (rivet-only; mirrors the housing edge
-    # channels but on the 3.18mm shell). U cross-section wraps the wall; slot faces the material.
-    dRo, dRi = DRUM_OR, DRUM_OR - DRUM_T
-    dCT, dLG = LT_DRUM_CHAN_T, LT_DRUM_CHAN_LEG
+        for sg in (-1, 1):                                    # two segments: the handle stile (at 0°) stands in the gap
+            gc = 180 + sg * (LT_RIM_GAP_HALF_DEG + LT_RIM_SEG_DEG / 2)
+            parts.append(draw.ruby_arc_wall("LT Rim-angle lip", cx, cy, DRUM_CAP_R, LT_RIM_T,
+                                          LT_RIM_LEG, gap_center_deg=gc, gap_deg=360 - LT_RIM_SEG_DEG,
+                                          color=C_ALUM, z0=lip_z))
+            parts.append(draw.ruby_arc_wall("LT Rim-angle flat leg", cx, cy, DRUM_CAP_R, LT_RIM_LEG,
+                                          LT_RIM_T, gap_center_deg=gc, gap_deg=360 - LT_RIM_SEG_DEG,
+                                          color=C_ALUM, z0=leg_z))
+    # Drum OPENING-edge channels — a riveted Al U-channel finishes each of the 2 free HDPE jamb edges. The end brush
+    # holder's flange lies on the shell inside the slot, a filler strip between the shell bore and the inner leg.
+    dRi, dCT, lap = DRUM_OR - DRUM_T, LT_DRUM_CHAN_T, LT_DRUM_CHAN_LAP
+    Ro, Rn = LT_DRUM_CHAN_R_OUT, LT_DRUM_CHAN_R_IN
     for e, sgn in ((180 - od / 2, -1), (180 + od / 2, +1)):
         a = math.radians(e)
         cr, sr = math.cos(a), math.sin(a)
-        uv = [(dRi - dCT, -dCT), (dRo + dCT, -dCT), (dRo + dCT, dLG), (dRo, dLG),
-              (dRo, 0), (dRi, 0), (dRi, dLG), (dRi - dCT, dLG)]
-        pts = [(cx + R * cr - sgn * Sc * sr, cy + R * sr + sgn * Sc * cr) for R, Sc in uv]
-        parts.append(draw.ruby_prism(f"LT Drum edge channel ({e:.0f}deg)", pts, ZB, H - ZB, color=C_ALUM))
+
+        def edge(uv):                                       # (radius, distance into the wall from the jamb) → plan
+            return [(cx + R * cr - sgn * Sc * sr, cy + R * sr + sgn * Sc * cr) for R, Sc in uv]
+        outer = [(Ro, -dCT), (Ro, lap), (Ro - dCT, lap), (Ro - dCT, 0)]
+        pts = edge([(Rn, -dCT)] + outer + [(Rn + dCT, 0), (Rn + dCT, lap), (Rn, lap)])
+        cope = LT_DRUM_CHAN_COPE                            # both ends: inner leg + web sawn off flush with the shell bore
+        pts_end = edge([(dRi, -dCT)] + outer + [(dRi, 0)])
+        for q, z0, h in ((pts_end, ZB, cope), (pts, ZB + cope, H - ZB - 2 * cope), (pts_end, H - cope, cope)):
+            parts.append(draw.ruby_prism(f"LT Drum edge channel ({e:.0f}deg)", q, z0, h, color=C_ALUM))
+        parts.append(draw.ruby_prism(f"LT Drum channel filler strip ({e:.0f}deg)",
+                                     edge([(dRi - LT_DRUM_FILL_T, 0), (dRi, 0), (dRi, LT_DRUM_FILL_W), (dRi - LT_DRUM_FILL_T, LT_DRUM_FILL_W)]),
+                                     ZB + cope, LT_DRUM_FILL_L, color="#9AA0A8"))
     # Ø116 steel stub-shaft FLANGE on the TOP cap — TURNED INTEGRAL with the upper stub (one part, no weld),
     # bolted to the cap (6×M8 CSK), NESTED in the ring bore with a 5mm running gap to the bearing (2D Sheets 5/6).
     FT = LT_STUB_FLANGE_T
@@ -636,8 +667,8 @@ def drum_rotor(cx=0, cy=0):
     parts.append(drum_lock_plunger(cx, cy))
     # Running-gap light-seal WIPER — N vertical 74405T126 strip brushes, each in an 8813T426
     # center-channel holder: the flat flange bonds + rivets to the drum OD, the channel hangs below
-    # it and the bristles cross the gap to the fixed housing bore. Spaced 93° on the 280° wall
-    # (from the opening edge) so ≥1 always sits in each 100° housing arc at every rotation → the
+    # it and the bristles cross the gap to the fixed housing bore. The end pair's flanges tuck into the
+    # opening-edge channels; all are closer than the 100° housing arc, so ≥1 always sits in each → the
     # annular gap can never carry light (see 2D Sheets 4 & 7). The strips end just inside
     # the drum-end seal bands on the housing bore.
     brz = HOUSING_R - HOUSING_T                  # housing bore — bristle tips reach here
@@ -645,7 +676,7 @@ def drum_rotor(cx=0, cy=0):
     fl, ch, hb = LT_WIPER_HOLDER_FL / 2, LT_WIPER_HOLDER_CH / 2, LT_WIPER_BACKING / 2
     zb0, zb1 = LT_WIPER_Z
     for k in range(LT_WIPER_N):
-        sa = math.radians(180 + od / 2 + k * LT_WIPER_SPACING)
+        sa = math.radians(180 + od / 2 + LT_WIPER_END_DEG + k * LT_WIPER_SPACING)
         cr, sr = math.cos(sa), math.sin(sa)
         huv = [(r0, -fl), (rw, -fl), (rw, -ch), (rh, -ch), (rh, ch), (rw, ch), (rw, fl), (r0, fl)]  # T holder
         hpts = [(cx + R * cr - S * sr, cy + R * sr + S * cr) for R, S in huv]
@@ -954,11 +985,11 @@ STILE_RHS = 50.8                                    # 2×2×0.120in free-edge st
 
 
 def panel_eye(z):
-    """Transport-stay PANEL eye: the same ⅜in 304 eye as the wall anchors', welded edge-on to the exterior (X0) face of a near bay
+    """Transport-stay PANEL eye: the same ⅜in A36 eye as the wall anchors', welded edge-on to the exterior (X0) face of a near bay
     beam, horizontal, pointing outboard at LT_STAY_PANEL_YD (hingepanel Sheets 17/18). Fixed, so the pinned jaw pushes as well as pulls."""
     y, rad, tip = LT_STAY_PANEL_YD, EYE_W / 2, EYE_L - EYE_W / 2
     arc = [(-tip - rad * math.sin(math.radians(a)), y + rad * math.cos(math.radians(a))) for a in range(0, 181, 15)]
-    return draw.ruby_prism("Transport eye (304)", [(0, y - rad), (0, y + rad)] + arc, z - EYE_T / 2, EYE_T, color=C_STEEL, holes=[(-EYE_PIN, y, EYE_HOLE / 2)])
+    return draw.ruby_prism("Transport eye (A36)", [(0, y - rad), (0, y + rad)] + arc, z - EYE_T / 2, EYE_T, color=C_STEEL, holes=[(-EYE_PIN, y, EYE_HOLE / 2)])
 
 
 def frame_hooks():
@@ -1148,20 +1179,41 @@ PARTIAL_X = 1600        # common +X crop plane — container stub, tray, walkway
 
 
 def processing_tray_partial():
-    """A cropped section of the processing-tray basin at the cargo-door end."""
+    """The processing tray cropped at the cargo-door end: the same floor, gutter + step as pw.processing_tray (which owns the
+    geometry), without the pickup well — it lies past the crop."""
     x0 = ov.PROC_TRAY_X_L
     yN, yF = ov.PROC_TRAY_YD_NEAR, ov.PROC_TRAY_YD_FAR
     w, d = PARTIAL_X - x0, yF - yN
-    st, rt, rim = 2, 2, ov.PROC_TRAY_RIM
-    zc = ov.tray_floor_z(x0 + w / 2, (yN + yF) / 2)      # representative RAISED floor top at the cargo-door end
+    t, rt, x1 = ov.SPRAY_BAR_TRAY_FLOOR, 2, PARTIAL_X
+    yg, yb = yN + PROC_TRAY_GUTTER_W, yN + PROC_TRAY_GUTTER_W + PROC_TRAY_DIP_BLEND
+    gz = tray_gutter_floor_z
+    edge = lambda x: gz(x) + PROC_TRAY_GUTTER_OFFSET       # floor edge along the gutter
+    zb, zf = ov.tray_floor_z(x0, yb), ov.tray_floor_z(x0, yF)
+    under = [(x1, gz(x1) - t), (x0, gz(x0) - t)]
+    ztop = ov.tray_floor_z(x0, (yN + yF) / 2) + ov.PROC_TRAY_RIM - t - 8
+    n0, n1, b0, b1 = [x0, yg, edge(x0)], [x1, yg, edge(x1)], [x0, yb, zb], [x1, yb, zb]
+    f0, f1 = [x0, yF, zf], [x1, yF, zf]
+    prism, tri = draw.ruby_prism, draw.ruby_tri
     return '\n'.join([
-        ruby_box("Tray Shim Base (partial)", x0, yN, 0, w, d, zc - st, color="#D8CFBC", alpha=0.6),
-        ruby_box("Processing Tray Floor (partial)", x0, yN, zc - st, w, d, st, color=draw.C_TRAY),
-        ruby_box("Tray Rim Near (partial)", x0, yN, zc, w, rt, rim - st, color=draw.C_TRAY),
-        ruby_box("Tray Rim Far (partial)", x0, yF - rt, zc, w, rt, rim - st, color=draw.C_TRAY),
-        ruby_box("Tray Rim Left (cargo end)", x0, yN, zc, rt, d, rim - st, color=draw.C_TRAY),
-        ruby_box("Chemistry Bath (partial)", x0 + rt, yN + rt, zc,
-                 w - 2 * rt, d - 2 * rt, rim - st - 8, color=draw.C_BATH, alpha=0.45),
+        ruby_box("Tray Shim Base (partial)", x0, yb, 0, w, yF - yb, zb - t, color="#D8CFBC", alpha=0.6),
+        prism("Tray Shim Base (blend, partial)", [(x0, 0), (x1, 0), (x1, edge(x1) - t), (x0, edge(x0) - t)], yg, PROC_TRAY_DIP_BLEND,
+              color="#D8CFBC", alpha=0.6, axis="y"),
+        prism("Tray Shim Base (gutter, partial)", [(x0, 0), (x1, 0)] + under, yN, PROC_TRAY_GUTTER_W, color="#D8CFBC", alpha=0.6, axis="y"),
+        tri("Processing Tray Floor (blend 1, partial)", n0, n1, b1, -t, color=draw.C_TRAY),
+        tri("Processing Tray Floor (blend 2, partial)", n0, b1, b0, -t, color=draw.C_TRAY),
+        tri("Processing Tray Floor A (partial)", b0, b1, f1, -t, color=draw.C_TRAY),
+        tri("Processing Tray Floor B (partial)", b0, f1, f0, -t, color=draw.C_TRAY),
+        prism("Processing Tray Gutter (partial)", [(x0, gz(x0)), (x1, gz(x1))] + under, yN + rt, PROC_TRAY_GUTTER_W - rt - t,
+              color=draw.C_TRAY, axis="y"),
+        prism("Processing Tray Gutter Step (partial)", [(x0, edge(x0)), (x1, edge(x1))] + under, yg - t, t, color=draw.C_TRAY, axis="y"),
+        prism("Tray Rim Near (partial)", [(x0, tray_rim_top_z(x0, yN)), (x1, tray_rim_top_z(x1, yN))] + under, yN, rt,
+              color=draw.C_TRAY, axis="y"),
+        ruby_box("Tray Rim Far (partial)", x0, yF - rt, zf, w, rt, ov.PROC_TRAY_RIM, color=draw.C_TRAY),
+        prism("Tray Rim Left (cargo end)", [(yN, gz(x0) - t), (yg, gz(x0) - t), (yg, edge(x0) - t), (yF, zf - t),
+                                            (yF, tray_rim_top_z(x0, yF)), (yN, tray_rim_top_z(x0, yN))], x0, rt, color=draw.C_TRAY, axis="x"),
+        prism("Chemistry Bath (partial)", [(yN + rt, gz(x1)), (yg - t, gz(x1)), (yg - t, edge(x1)), (yb, zb),
+                                           (yF - rt, ov.tray_floor_z(x0, yF - rt)), (yF - rt, ztop), (yN + rt, ztop)],
+              x0 + rt, w - 2 * rt, color=draw.C_BATH, alpha=0.45, axis="x"),
     ])
 
 

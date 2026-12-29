@@ -98,13 +98,14 @@ the brown SV‑01 → DV‑01 filtered‑return lane.
 
 ## 7. Sections G‑G / H‑H — Tray Slope, Support & Spray‑Carriage Clearance
 
-![TBS-001 — Walkway Routing Section G-G/H-H: tray drainage slope, welded-pan support, and spray-carriage clearance](assets/walkway-sections-sheet6.png)
+![TBS-001 — Walkway Routing Section G-G/H-H: tray drainage slope, folded-pan support, and spray-carriage clearance](assets/walkway-sections-sheet6.png)
 
 These two sections make the tray's raised, sloped floor explicit (6× vertical exaggeration,
-since the fall is ~1:200). **G‑G** is a longitudinal cut at the sump column: the welded
-304‑SS pan sits on a tapered HDPE shim ramp with its low corner raised so the 20 mm
-sump‑well bottom rests on the container floor, rising at the far rim. **H‑H** is an X–Z
-cut at the far rim (the high corner of the dual slope) showing the level walkway grates over the
+since the fall is ~1:200). **G‑G** is a longitudinal cut through the pickup well: the folded
+304‑SS pan sits on a tapered HDPE shim ramp, highest at the far rim. At the near‑rim gutter the same
+sheet turns down from the floor edge into the well, whose bottom rests on the container floor. There
+is no lip or open edge there, so water runs down the riser face into the well and can't get underneath.
+**H‑H** is an X–Z cut at the far rim (the high rim of the Yd slope) showing the level walkway grates over the
 sloped pan and the shrunk spray‑carriage (Ø32 wheels + 1½in-square SS beam) with **~30 mm clearance**
 under the left grate.
 
@@ -127,7 +128,7 @@ Drawn 1:1 against `water.skp`, the sections show the clearances the plan views d
    rises it to the pumps. The walkway grate is split at the two cantilever‑arm centers so its
    center section bridges the open bay; the short span carries a little flex, accepted over the
    low‑traffic corridor. No pinch remains at the tray‑rim↔upright gap.
-4. **Front foot + M12 anchor under the tray basin** — the welded pan sits on the shim ramp, so the 12 mm front foot clears **~11 mm**
+4. **Front foot + M12 anchor under the tray basin** — the folded pan sits on the shim ramp, so the 12 mm front foot clears **~11 mm**
    *under* the pan (see G‑G).
 5. **Cantilever‑arm reference** — the RWK cantilever arm clamps to the deep‑box front upright, so overview / ibc‑stack /
    walkway all reference the same upright.

@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.gridspec import GridSpec
-from tbs_constants import PROC_TRAY_LAP_DROP, C_PIPE_FITTING, C_LEN, C_WID, WALL_T, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_T, BB_OD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_YD, TAP_X, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, PROC_TRAY_YD_FAR, C_HGT, IBC_COL_X, IBC_W, IBC_D, ZONE_L_END, ZONE_R_START, BLUE_IBC_Y, IBC_FAR_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_YD, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SHIM_W, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_W, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_WS, PROC_TRAY_PANEL_X0, PROC_TRAY_SEAMS_X, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_floor_z, tray_sheet_z, tray_gutter_floor_z, WALKWAY_W, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, DIAGRAMS_DIR
+from tbs_constants import PROC_TRAY_LAP_DROP, C_PIPE_FITTING, C_LEN, C_WID, WALL_T, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_T, BB_OD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_YD, TAP_X, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, PROC_TRAY_YD_FAR, IBC_COL_X, IBC_W, IBC_D, ZONE_L_END, ZONE_R_START, BLUE_IBC_Y, IBC_FAR_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_YD, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SHIM_W, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_W, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_WS, PROC_TRAY_PANEL_X0, PROC_TRAY_SEAMS_X, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_floor_z, tray_sheet_z, tray_gutter_floor_z, WALKWAY_W, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, DIAGRAMS_DIR
 import os
 from tbs_title_block import title_block
 import sys as _sys
@@ -300,12 +300,12 @@ def draw_sheet1():
     tank(ax1, 37.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-1", sublabel="264 gal (1000L)\nCLEAN A (~900L)")
     tank(ax1, 82.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-2", sublabel="264 gal (1000L)\nCLEAN B (~900L)")
     caps = [top_cap(ax1, bx, 205, C_BLUE) for bx in (37.5, 82.5)]
-    # Top-tier bottom outlets face the film plane's travel envelope, so they are plugged: both Blue totes
+    # Top-tier bottom outlets face the film plane's travel envelope, so their valves stay shut + capped: both Blue totes
     # fill AND draw through their top caps (outer port = fill, inner port = dip tube; breather beside the cap).
     for bx in (37.5, 82.5):
         pipe(ax1, bx, 170, bx, 167.5, C_PIPE_FITTING, lw=1.6)
         ax1.plot([bx - 1.6, bx + 1.6], [167.5, 167.5], color=C_PIPE_FITTING, lw=2.4, zorder=6)
-        ax1.text(bx, 165.5, "OUTLET\nPLUGGED", ha="center", va="top", fontsize=4.4, color=C_BLUE, style="italic")
+        ax1.text(bx, 165.5, "OUTLET VALVE\nSHUT + CAPPED", ha="center", va="top", fontsize=4.4, color=C_BLUE, style="italic")
 
     # X1 → CV-1 → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → each cap's outer port (fill one tote, then the other)
     FX, FILL_Y = 60, 226
@@ -572,7 +572,7 @@ def draw_sheet1():
     flex_conn(ax1, SEL_X, 193.5, color=C_BLUE, length=5, n=3)                                # the spray bar's own supply hose
     for xd in [347.5, 362.5, 377.5, 392.5, 407.5, 420]:
         ax1.annotate("", xy=(xd, 192.5), xytext=(xd, 198.75), arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.5, mutation_scale=10), zorder=5)
-    ax1.text(387.5, 205, "FLOOD/SPRAY BAR (3/4\" LDPE)", ha="center", fontsize=6.5, color=C_BLUE)
+    ax1.text(387.5, 205, "FLOOD/SPRAY BAR (¾in LDPE)", ha="center", fontsize=6.5, color=C_BLUE)
 
     # ═══ Legend + symbols (compact) ════════════════════════════════════════════════
     BOX_W = 112.5; BOX_H = 40.5; BOX_X = 7.5; BOX_Y = 32.5 - 4 - BOX_H   # just under the zone fills
@@ -687,7 +687,7 @@ def draw_sheet2():
     ibc_plan(ax2, IBC_COL_X, IBC_FAR_Y, "#BBDEFB", C_BLUE_IBC,
              "IBC-2 BLUE / IBC-4 WASTE", "Top: Blue ~900L clean\nBottom: Waste")
     # Tote outlets: centered on each column's walkway (−X) face; top + bottom tier coincide in plan
-    for yd, tags, dy in ((BLUE_IBC_Y, "IBC-3 clean-out capped; IBC-1 plugged", -220), (IBC_FAR_Y, "IBC-4 clean-out capped; IBC-2 plugged", 160)):
+    for yd, tags, dy in ((BLUE_IBC_Y, "IBC-3 clean-out + IBC-1: valve shut + capped", -220), (IBC_FAR_Y, "IBC-4 clean-out + IBC-2: valve shut + capped", 160)):
         oy = yd + IBC_D / 2
         ax2.add_patch(plt.Circle((IBC_COL_X, oy), 30, fc="white", ec=C_BLUE, lw=1.6, zorder=6))
         leader(ax2, IBC_COL_X - 30, oy, IBC_COL_X - 420, oy + dy,
@@ -722,7 +722,7 @@ def draw_sheet2():
     SB_YD = PROC_TRAY_YD_FAR - 420
     draw_mixed_pipe(ax2, [SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R], [SB_YD, SB_YD], 3)   # Blue OR Brown (BV-05 selector)
     ax2.text(tray_mid_x - PROC_TRAY_W / 4, SB_YD + 70,
-             f"SPRAY BAR (3/4\" LDPE manifold on a {fmt_mm(SPRAY_BEAM_TUBE_L)} beam · single center feed)",
+             f"SPRAY BAR (¾in LDPE manifold on a {fmt_mm(SPRAY_BEAM_TUBE_L)} beam · single center feed)",
              ha="center", fontsize=7, color=C_BLUE)
     SB_ARR_X = PROC_TRAY_X_L + 350
     ax2.annotate("", xy=(SB_ARR_X, PROC_TRAY_YD_NEAR + 450), xytext=(SB_ARR_X, SB_YD - 40),
@@ -976,7 +976,7 @@ def draw_sheet3():
              ha="left", va="center", fontsize=6, color=WK_COLOR)
 
     # ── Suction pickup (current design) ──────────────────────────────────────────
-    # The 1" suction pops UP through the walkway grate directly above the center pickup (a VERTICAL
+    # The ½in suction pops UP through the walkway grate directly above the center pickup (a VERTICAL
     # riser at X=PROC_TRAY_DRAIN_X), then runs above the walkway to P-04 on the pinhole-wall filter
     # skid.  In this top-down plan the riser is a point at the pickup (out of the page); the above-
     # walkway run to P-04 is off this view.  A ⊙ riser marker sits on the drain symbol.
@@ -1311,9 +1311,12 @@ def draw_sheet4():
                (tray_z_far_b + TRAY_T * 5), (tray_z_near_b + TRAY_T * 5)],
               fc="#C8D8E8", ec=C_FRAME, lw=1.2, zorder=4)
 
-    # Near rim — from tray floor (Z=20) up by rim height
-    ax4b.add_patch(plt.Rectangle(((tray_yd_near - 3), (TRAY_BASE_Z)),
-                  6 / SC_B, rim_h / SC_B,
+    # Near rim + the folded riser at the floor edge: one sheet with the well bottom, both drawn 6mm wide
+    ax4b.add_patch(plt.Rectangle(((tray_yd_near - 3), (0)),
+                  6 / SC_B, (TRAY_BASE_Z + rim_h) / SC_B,
+                  fc="#C8D8E8", ec=C_FRAME, lw=1.2, zorder=4))
+    ax4b.add_patch(plt.Rectangle(((yg_b - 6), (0)),
+                  6 / SC_B, (tray_z_near_b + TRAY_T * 5) / SC_B,
                   fc="#C8D8E8", ec=C_FRAME, lw=1.2, zorder=4))
 
     # ── Pickup well (simplified at this scale): bottom on Z0, full to the gutter floor at the pickup ──
@@ -1464,7 +1467,7 @@ def draw_sheet4():
            "VERTICAL RISER\n(pops UP through walkway)", fs=6, color=C_BROWN)
 
     ax4c.text(((SUMP_X + P04_SKID_X) / 2), (SKID_YD + 26),
-              "1\" SUCTION — ABOVE THE WALKWAY", ha="center", va="bottom",
+              "½in SUCTION — ABOVE THE WALKWAY", ha="center", va="bottom",
               fontsize=6, color=C_BROWN, style="italic", zorder=7)
 
     # ── Dimension: sump → P-04 (X distance) ─────────────────────────────────────

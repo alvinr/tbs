@@ -15,11 +15,21 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Active (2026-12-23)**
+- [ ] **External pinhole shutter: design the plate + mechanism** (`aperture-dark-slide`; added 2026-12-26). Operating Manual §3.2 and §3.4 already work a sliding shutter from an exterior handle, with a closed stop, but nothing designs it: the only part is a $15 to $30 "dark slide / cap" with no size, and no drawing or model shows it. To settle: slide or flap; light seal on the corrugated outside face over the Ø150 wall cut; clear of the pinhole's field of view when open; opens without shaking the camera; positive open and closed stops; weather cover and lock; stays inside the shipping envelope or comes off for transport; whether it also covers a fitted lens. Then cascade: 3D builder (+ overview, construction), a 2D sheet, `parts.py` + costs, Pinhole Report §5, manual steps.
+- [ ] **Far walkway: does it need to be deeper to hang the muslin?** (added 2026-12-28) It feels narrow. The deck is 300mm deep (`WALKWAY_W`, inner edge Yd2052), and with the film plane racked fully back its face is at Yd2262, so only about 210mm of deck is left to stand on (Operating Manual §2.2). To settle: how much deeper, and whether racking the film to another depth for hanging would do instead. A deeper deck touches the wall arms (the near side's 510mm widened arm is a starting point), the muslin-drop band and its two notches (Yd1902–2052), the spray-bar slit and reach, the open tray area, the grate cut plan and the weight.
+- [ ] **Near walkway, left end: fill the gap between the left walkway and the near walkway?** (added 2026-12-28) The decks meet at X580, but the inside corner is open tray: about 440mm between the near deck (inner edge Yd310) and the drum-exit punch-out (starts Yd749, reaches X880), and on toward X1265, where the near deck widens to 500mm (Walkway Sheet 1). To settle: how much of that corner to fill. Any fill must lift out for transport (the panel swing sweeps it), clear the spray bar, and leave the tray reachable.
+- [ ] **Proposal brochure:** review the draft's balance (artistic vs engineering); image 4 (systems view) on hold (draft: `generate_proposal_images.py … systems`). After a design change that shows in the 3D pictures, re-run that script by hand with fresh model exports: the cascade does not list it.
+- [ ] **Muslin: wash-test one 90in bolt before buying the run** (`muslin`, Marshall Dry Goods, 18 × 15 yd at $74.25). Each 15 yd bolt must still give three 4,134mm pieces after two hot washes, so shrinkage under about 9% in length (`MUSLIN_SHRINK` assumes 7%; one supplier's similar cloth is listed at 11%). At two pieces a bolt the run needs 25 bolts (+$520). The listing showed 5 bolts in stock, shipping extra: ask about 18, or a longer roll.
+- [ ] **Gum bichromate cost disagrees between reports:** the cost breakdown §10.3 (quoted in the Funding Proposal §5) says ~$103 a print; Process Comparison §1 says ~$52 for a single coat. Settle one basis for all the alternative processes.
+- [ ] **Waste-water collection is TBC in the budget** (`costing.py` `WASTE_COLLECTION`; Funding Proposal Level 2 and the cost breakdown's per-deployment table). Get a licensed hauler's quote for one IBC-4 pickup, then price it and drop the "before waste collection" wording.
+- [ ] **After `research` merges to main: update the proposal brochure.** That branch revises the 2D drawings and the 3D models. Re-export the models, re-run `generate_proposal_images.py`, re-check the chosen drawings and every figure caption in `docs/proposal-brochure.md`, then rebuild `--edition proposal`.
+- [ ] Subject-composition diagrams (`generate_portrait_viz.py`): they label the rail span (4,389mm) as the active film plane; the image is 4,134 × 1,933mm, centered on `PH_X`. Fix and regenerate both PNGs.
+- [ ] Light-trap build: dry-fit the drum channel over shell + holder flange + strip and test one rivet on an offcut before gluing.
 
 **Owner sourcing — open**
 - [ ] `tray-ss-sheet`: firm quote, 3 × 16 ga 2B **60 × 120in**, 316 or 304 whichever is cheaper (Online Metals 60 × 120in $438.25 so far; Metal Supermarkets 48 × 60in $482.49, Industrial Metal Supply 48 × 120in $585.65; True Steel quoting 72in). Plus the tray fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900) — on the fab RFQ.
 - [ ] Alternatives to the McMaster premiums: `panel-epdm-gasket` / `ll-wiper-seal` (8694K97), `dp8010-applicator` (7467A41), `bolt-m12x75` (91280A734), `ll-drum-lock-plunger` (97158A120).
-- [ ] `ibc-outlet-cap` (Snyder GEM 34700795, 4 × $42.76): a substitute with a published OD + height (CPP? — owner checking), or Snyder's drawing (800-625-7659); then model it on the capped outlets (water.skp draws nothing there today).
+- [ ] `ibc-outlet-cap` (CPP 2BC20N024) + `ibc-tote-1000l`: when buying the totes, confirm each has an outlet valve that shuts tight and ends in 2in NPS male (not buttress or BSPP); measure the cap at receipt, then model it.
 - [ ] Compare the remaining Metal Supermarkets lines at Online Metals (~$1.3k: A36 flat bar, plate, 8 / 11 ga sheet, angle, 2 × 1-1/2 and 1-1/2 × 1-1/2 × 0.120in tube) — owner, or ≤5 page loads a day (bot check).
 - [ ] Quote at Metal Supermarkets: `wall-seat-saddle-8mm` (5/16 × 24 × 22in A36), `wall-seat-saddle-10mm` (3/8 × 24 × 7in A36), `ibcf-wall-backing` (5/16 × 2-1/2in × 6 ft), `ibcf-front-rail` (3/4 × 1-1/2in, 1 ft), `ibcf-bar-packer` (1/4 × 2in, 2 ft).
 - [ ] SKUs still blank: `conduit-support-clips` (cushioned zinc loop clamp, 1/2in ID), `cd-weld-stud-m5` / `cd-weld-stud-m4` (M5 × 16, M4 × 12 CD studs; book the stud-welder day), `acc-band-clamp` (#72 worm-drive, 2 used), `inverter-dc-protection` (BOJACK ANL-40 ASIN), `led-connectors` (Super Bright LEDs 8mm strip connector).
@@ -40,8 +50,16 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] KSM SS6001-2RS guide rollers (`fp-guide-bearing`): confirm 440C.
 - [ ] Shore charger's factory lead gauge (the 7113K459 ring terminals assume 12–10 AWG).
 - [ ] Skate guides: open any 98089A344 shim whose ID won't pass the Ø12 pin (12.2mm drill); check its 18mm OD doesn't rub the 6001 seal (turn to Ø16 if it does).
-- [ ] Eagle SGN-113 web/flange wall: the H-mullion L-clip rivets (97525A425, grip 4.78–6.35mm) assume clip 3.2 + web 3.0mm; over ~3.1mm needs a longer grip. Confirm where the clip leg lands at the mullion end (Detail B).
-- [ ] D-ring overall width (3028T31, drawing 2-9/16in vs brief 3-5/16in; modeled 84.1mm); uxcell axle-pin cotter hole ≤3.55mm from the tip; stay hook-jaw take-up (~1in spare at the 912mm stay); DIG 110B jet head size + pattern at the 24mm orifice height.
+- [ ] Re-send the SketchUp models changed by the clash fixes (2026-12-24): `python3 src/models/resend_models.py --stale`.
+- [ ] Measure on receipt: the spray feed tee body (DripDepot 14683, modeled Ø30 est.) sets how far the manifold bows off the beam (3mm).
+- [ ] **Light-trap drawing/data errors (reported from `research`, each verified here 2026-12-24):**
+  - [ ] Pull-handle stile corners stand 0.5mm into the curved shell.
+  - [ ] Sheet 10: draws a corner post where the section has none (81mm; 30.2mm to the cage rail); ring screw heads 5.5mm inside the ring; M8 × 20 cap screws drawn 22.9mm long.
+  - [ ] Lower stub: no sheet gives the M8 tap depth in its end face.
+  - [ ] Sheet 6 circlip "~1.8mm past Ø75" has no source: the 90154A895 datasheet gives no OD.
+  - [ ] Light-trap model steel scene: the tag test looks for "corner", the parts are "Corner skin", so the skins stay visible.
+- [ ] **H-mullion slot fit.** The SGN-113 slot is 4.83mm for a nominal 3/16in (4.76mm) sheet: slide a housing HDPE offcut into a mullion before cutting the panels, and ease the edges if it binds.
+- [ ] D-ring overall width (3028T31, drawing 2-9/16in vs brief 3-5/16in; modeled 84.1mm); uxcell axle-pin cotter hole ≤3.55mm from the tip; DIG 110B jet head size + pattern at the 24mm orifice height.
 - [ ] Lighting relay + pull switches: drill each 6515N11 cover to the 6969N11 neck nut (thread not on the drawing); 3 cord grips 69915K47; the D → F jumper cut from the Syston 5703-50WH 18/4 roll (2 of 4 conductors).
 
 ## 📐 When the container arrives: measure and adjust
@@ -74,6 +92,9 @@ Everything drawn against an ASSUMED container dimension. Items 1–3 decide whet
 
 **Other parts drawn into the assumed top side rails (Yd 0–30 / 2332+, above Z2328)** — the ends of the top tote straps on both walls (Yd 25 and Yd 2337 at Z2334, about 5mm in; the triangle-band corners at the cage edge, flagged by `check_interference.py` rail pass).
 
+**Quotes that wait for the container** (its measurements set some of the parts)
+- [ ] **Fab RFQ — one package** (owner 2026-12-23; deferred 2026-12-24 until the container is purchased): all 37 local-fab lots + machining, powder coat (one flat-black batch; confirm the IBC subassemblies fit the oven, else paint the frame), anodize and waterjet to 2–3 shops together (~$3.6k low–high spread). Includes every `*-fabrication` line (`tray-fabrication`, `ll-fabrication`, `ibcf-fabrication`, `sp-door-fab`), the film-plane fab (skate carriage, cross-slides, cam clamp), `sp-pivot-post` collar, `pdh-waterjet` + `wall-frame-adapter-fab`, the skate guide-bracket + lip fab, waterjet of the 2 drum caps (Ø749 from the 5/16in plates) + the 2 Ø240 mount discs (from the 1/2 × 12 × 24in plate), and the **drum hub stubs** (`ll-stub-shafts`, light-trap Sheets 5–6: upper one-piece turned 1045 Ø127 → Ø75 h6 seat + Ø116 flange, 6× M8 on Ø95.5, DIN 471 groove, M10 tapped end; lower plain Ø75 h6 × 34.65 with Ø30 spigot, 4× M8 tapped end face, 2× DIN 471 grooves).
+
 ## 📏 Measure a supplied IBC tote (after purchase)
 
 Neither the Schütz datasheet nor ULINE H-3886 publishes these; replace the placeholders and re-check every tote-relative pipe and clearance:
@@ -95,6 +116,7 @@ Neither the Schütz datasheet nor ULINE H-3886 publishes these; replace the plac
   - [ ] Firm the 8in gasketed coupling + end cap SKUs/prices (ECMDI 351924A family). With the coupling in hand, confirm it seats in the Ø8in stub, and the stub's real OD against the Ø210 wall hole (`EVAP_WALL_HOLE_D`; may need ~216 for the bead) before the hole is cut.
   - [ ] Flex duct: F6IFD8X300 (silver jacket) is indoor-only; ThermoHose 1399 (outdoor, UV) is the candidate — confirm it is opaque in sun.
   - [ ] Commissioning light test: cooler running in sun, duct plugged in, cyanotype strip at the box outlet in the closed container for a session — expect no exposure.
+- [ ] **Solar array ground frame** (`solar-mount-frame`; to revisit, reported from `research` 2026-12-26): the part's "ground base" has no sizes, the drawn posts run 20 to 35mm into the panels, and nothing holds the panels down in wind (about 25kg of lift per panel in a 45mph gust). Proposal on file: the three Renogy tilt kits on two 8 ft aluminum angles with six 50 lb sandbags; see decision 104 in `docs/build123d-decisions.md` on the `research` branch. If adopted: parts, costs, Electrical drawings + model, and a manual step for the bags and wind limit.
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.
 - [ ] Optional: louvres (McMaster 5708N17) — re-check the through-flow with the mesh filter's pressure drop (≥10 ACH, ventilation-report §7).
 
@@ -112,10 +134,6 @@ Neither the Schütz datasheet nor ULINE H-3886 publishes these; replace the plac
 ## 📦 Shipping envelope (2026-11-24)
 
 - [ ] Explore bringing every externally mounted component inside the container envelope, so the container ships at standard ISO dimensions. Past the envelope in transport (audit 2026-12-08, ISO 6058 × 2438 × 2591): the EP box + its interfaces (+24 to +69mm, near wall). Parked by decision (2026-12-08): ~34 exterior wall backing plates + bolt heads (+8 to +20mm), the transport-stay outside plate (+14 to +20mm), the Fan A grille (+5mm) and the cooler duct stub (+7mm). Deployed-only (fine): light-trap bay/drum/cage, Fan B, cooler + flex duct, solar array.
-
-## ☀️ Solar panels — transport stowage + tie-downs (2026-11-24)
-
-- [ ] Choose where the three solar panels ride inside the container in transport and add tie-downs (anchor points + straps) in the 3D model, the right report and the BOM. The manual carries them out in §1.3.12 and back in at §5.5.36 ("stow them") — add the location and the tie-down step once decided.
 
 ## 🏷️ parts.py — layout ZONE tag + zone filter on the BOM page (2026-11-18)
 
@@ -139,11 +157,7 @@ Neither the Schütz datasheet nor ULINE H-3886 publishes these; replace the plac
 
 ## ⚡ Parts firm-up — by when actionable
 
-**When blueprints are final**
-- [ ] **Front-bar J2/J7 joint — crush through the hollow bar.** Each L-cleat runs 1 horizontal M12×65 through the L's vertical leg + the bar's 50mm web (both 3mm walls) with a 40×50×8 backing plate; torquing can still draw the web together. Resolve with the fabricator at quote: an internal crush sleeve at each bolt, then reconcile through Detail B / parts.py / 3D. **Do NOT "restore M12×40"** (see fastener-standardization.md).
-
 **On build**
-- [ ] **Fab RFQ — one package** (owner 2026-12-23): all 37 local-fab lots + machining, powder coat (one flat-black batch; confirm the IBC subassemblies fit the oven, else paint the frame), anodize and waterjet to 2–3 shops together (~$3.6k low–high spread). Includes every `*-fabrication` line (`tray-fabrication`, `ll-fabrication`, `ibcf-fabrication`, `sp-door-fab`), the film-plane fab (skate carriage, cross-slides, cam clamp), `sp-pivot-post` collar, `pdh-waterjet` + `wall-frame-adapter-fab`, the skate guide-bracket + lip fab, waterjet of the 2 drum caps (Ø749 from the 5/16in plates) + the 2 Ø240 mount discs (from the 1/2 × 12 × 24in plate), and the **drum hub stubs** (`ll-stub-shafts`, light-trap Sheets 5–6: upper one-piece turned 1045 Ø127 → Ø75 h6 seat + Ø116 flange, 6× M8 on Ø95.5, DIN 471 groove, M10 tapped end; lower plain Ø75 h6 × 34.65 with Ø30 spigot, 4× M8 tapped end face, 2× DIN 471 grooves).
 - [ ] **Ferric ammonium oxalate — chemistry sourcing lever** ($4,026, the biggest single line; plus `ferri-rich` $582): bulk / cheaper supplier, or trim the *rich* coat tier. Run at order time, then cascade `parts.py` → `costing.py`.
 - [ ] **Walkway grating:** American Grating primary (~$830 list, banded $830–$1,050); get the firm cut quote + SoCal freight. McNichols firm shipped fallback: 2× 48 × 144in, $2,049.98 shipped (2026-07-24) — its 4 × 12 ft sheet would re-nest the cut plan.
 - [ ] **Container** — `container-20ft` (±$1,500) + `container-delivery` (±$500), firm at purchase.

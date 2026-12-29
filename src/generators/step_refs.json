@@ -24,7 +24,7 @@
   "1.5.7": "Check both E-stops are released (turn the button to release it): the interior one below the fascia switch row, the exterior one on the power panel."
  },
  "docs/operating-manual.md": {
-  "0.1.31": "Check the spray pattern is even across the full image-plane width.",
+  "0.1.32": "Check the spray pattern is even across the full image-plane width.",
   "0.5.1": "Check the interior for water ingress.",
   "0.5.5": "Fit the near, far and right walkway gratings onto their bracket arms, each wall edge standing 10mm off the wall ([Walkway Report §2](walkway-report.md#2-system-specifications)).",
   "0.5.8": "Lay fresh 6-mil black LDPE liner over the tray, lapping 50mm over the rims.",

@@ -1554,8 +1554,8 @@ def draw_sheet3():
     ]
     key_bottom = KY - 100 - (len(key_items) - 1) * 220 - 120
     notes_y_top = key_bottom - 120
-    draw_notes(ax, notes, -500, KY + 100, spacing=60,
-               fs=7, wrap=150, width=3400, font={"fontfamily": "monospace"})
+    draw_notes(ax, notes, OX, OY - 440, spacing=60,
+               fs=7, wrap=150, width=wlen, font={"fontfamily": "monospace"})
 
     _ceiling_fixing_details(ax, KX, KY - 100 - len(key_items) * 220 - 40, X_HI - KX, Z_LO + 80)
 
@@ -1903,19 +1903,19 @@ def draw_sheet5():
     for _x, _z in IP65_SCREWS:
         ax.add_patch(mpatches.Circle((_x - EP_X, _z), 6, fc="#D8D8D8", ec=C_OUT, lw=0.5, zorder=7))
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
-    #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
-    from tbs_constants import FUSE4_L, FUSE4_W, FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L
+    #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, one + stud at the right ──
+    from tbs_constants import FUSE4_L, FUSE4_W, FUSEBLK_SLOT, FUSEBLK_H, FUSEBLK_FUSE_IN, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L
     from tbs_constants import RELAY_CX, RELAY_TAB_W, RELAY_TAB_L, RELAY_TAB_HOLE_IN, RELAY_PACKER_N, M5_WASHER_OD, M5_PAN_HEAD_D, BUSBAR_HOLE_INSET, BUSBAR_HOLE_PITCH, BUSBAR_SCREW_L
     ox = -EP_X                                            # sheet X = world X − EP_X
     fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
     ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, FUSEBLK_H, fc="#4A4A52", ec=C_OUT, lw=0.9, zorder=4))
     zmid = base_z + FUSEBLK_H / 2
-    ax.add_patch(R((em._slot_xz(1)[0] + ox - 6, zmid - 4), em.POS_STUDS[0][0] - em._slot_xz(1)[0] + 12, 8, fc="#C0392B", ec="none", zorder=4.5))
+    ax.add_patch(R((em._slot_xz(1)[0] + ox - 6, zmid - 4), em.POS_STUD[0] - em._slot_xz(1)[0] + 12, 8, fc="#C0392B", ec="none", zorder=4.5))
     used = {n: c for c, n in FUSEBLK_SLOT.items()}
     ccol = {lt: col for lt, nm, fz, wr, ld, col in CIRCUITS5}
     for n in range(1, 13):
         x, zs = em._slot_xz(n)
-        zf = em._FBLK_Z1 - 18 if n % 2 else em._FBLK_Z0 + 18
+        zf = em._FBLK_Z1 - FUSEBLK_FUSE_IN if n % 2 else em._FBLK_Z0 + FUSEBLK_FUSE_IN
         c = used.get(n)
         ax.add_patch(R((x + ox - 2.3, zf - 8.5), 4.6, 17, fc=ccol[c] if c else "#9A9A9A", ec=C_OUT, lw=0.4, zorder=5))
         ax.add_patch(Circle((x + ox, zs), 2.4, fc="#D8D8D8", ec=C_OUT, lw=0.4, zorder=6))
@@ -1926,8 +1926,7 @@ def draw_sheet5():
             x, _, z = em.neg_screw(col_, row)
             ax.add_patch(Circle((x + ox, z), 2.4, fc="#202020", ec=C_OUT, lw=0.4, zorder=6))
     ax.add_patch(Circle((em.NEG_STUD[0] + ox, em.NEG_STUD[2]), 3.2, fc="#202020", ec=C_OUT, lw=0.6, zorder=6))
-    for q in em.POS_STUDS:
-        ax.add_patch(Circle((q[0] + ox, q[2]), 3.2, fc="#C0392B", ec=C_OUT, lw=0.6, zorder=6))
+    ax.add_patch(Circle((em.POS_STUD[0] + ox, em.POS_STUD[2]), 3.2, fc="#C0392B", ec=C_OUT, lw=0.6, zorder=6))
     top = IP65_ENCL_Z0 + IP65_ENCL_H
     for _nm, (_side, _size, _x, _) in em.EP_GLANDS.items():   # one gland per cable: floor and top
         _r, _, _h = em.GLAND_SIZE[_size]
@@ -1965,7 +1964,7 @@ def draw_sheet5():
     leader(ax, em.RM_X0 + ox + RELAY_CX[1], em.RM_TOP + RELAY_TAB_L - RELAY_TAB_HOLE_IN, LCX, 1578,
            "Relays D·F: one tab each, #6 × 5/8in screw + M5 washer\ninto the MPPT cross-member ({} M5 washers pack it out)".format(RELAY_PACKER_N),
            fs=5.6, color=C_DIM, ha="right")
-    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 1× + stud", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.EP_GLANDS["B +"][2] + ox, top + 9, LCX, 1500, f"{sum(g[0] == 'top' for g in em.EP_GLANDS.values())} glands in the top: A·B + and all − returns, relay feeds,\npump cable, relay ground, bonding wire", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.EP_GLANDS["shore -"][2] + ox, IP65_ENCL_Z0 - 9, LCX, 1135, f"{sum(g[0] == 'floor' for g in em.EP_GLANDS.values())} glands in the floor: main feed, battery −, inverter ±,\ncharger −, shore −, contactor ground,\nC1 · C2 and the pump cable", fs=5.6, color=C_DIM, ha="right")
     for tag, col in (("+", "#C0392B"), ("-", "#2C2C2C")):  # the busbars stand upright

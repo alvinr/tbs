@@ -9,13 +9,15 @@
 ---
 
 ## 1. The Hook
-A standard shipping container sits in a field. Inside, a <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> square feet cyanotype image is forming. The image will be approximately 14 feet wide and 7 feet tall. The people who made it will wade into the image to develop it.
+A standard shipping container sits in a field. Inside, an <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft -->-square-foot cyanotype image is forming. The image will be <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide and <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> tall. The people who made it will wade into the image to develop it.
 
 The container is a camera.
 
-Not a reference to a camera. Not a metaphor. A working, optically precise, transportable pinhole camera. The largest operative example documented. Built to produce full-contact-scale cyanotype photographs of whatever landscape, cityscape, or architectural space it is placed in front of.
+Not a reference to a camera. Not a metaphor. A working, optically precise, transportable pinhole camera. The largest portable one we have found that makes cyanotypes, and the only one with a film plane that tilts and swings. Built to produce full-contact-scale cyanotype photographs of whatever landscape, cityscape, or architectural space it is placed in front of.
 
 **The Big Shoebox Project** is the design, fabrication, and operation of that camera.
+
+Artists have built room-sized cameras before, in a hangar, in delivery trucks and in shipping containers. [Section 3](#where-it-stands-among-room-sized-cameras) compares them.
 
 ## 2. Project Overview
 
@@ -27,7 +29,7 @@ TBS-001 is a 20-foot ISO shipping container converted into a functional large-fo
 ### How
 The optical specification follows the Lord Rayleigh formula for optimal pinhole diameter, yielding an f-number of f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> and a baseline exposure of approximately 30–45 minutes in direct sunlight using the *Mike Ware New Cyanotype formula* on cotton muslin. Every design decision — aperture, image plane materials, exposure calculation, process chemistry — traces to a peer-reviewed source or manufacturer datasheet. The full technical documentation is publicly available at [thebigshoebox.org](https://thebigshoebox.org/).
 
-It travels on a commercial hire truck (no CDL required) and runs off-grid: a self-contained water system good for ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints between resupply runs, powered on 12V DC by one or two 100Ah LiFePO4 battery and a 600W solar array — solar-positive in sun, so it keeps running indefinitely.
+It travels on a commercial hire truck (no CDL required) and runs off-grid: a self-contained water system good for ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints between resupply runs, powered on 12V DC by a 100Ah LiFePO4 battery (a second is optional) and a 600W solar array — solar-positive in sun, so it keeps running indefinitely.
 
 ### Why Now
 The history of large-format photography is a history of increasing precision in decreasing size. The view camera shrank from room to studio to field. The Big Shoebox inverts that trajectory: it scales a camera back up to architectural dimensions, not as spectacle, but as instrument. The container is not incidental to the work — it is the camera body. The constraint of the container's interior geometry is the optical specification. Site, transport, and access become compositional decisions.
@@ -35,15 +37,31 @@ The history of large-format photography is a history of increasing precision in 
 ## 3. Technical Innovation
 The project pairs a fixed, quick-change pinhole front board with a fully articulated film plane — the rear standard of a view camera, operating at pinhole focal lengths. No camera of this type is known to exist.
 
+### Where It Stands Among Room-Sized Cameras
+<!-- BEGIN camera-comparison -->
+| Camera | Camera and optics | Process | What it makes | Largest picture | Mobile |
+|---|---|---|---|---|---|
+| [The Great Picture](https://en.wikipedia.org/wiki/The_Great_Picture) (2006) | Aircraft hangar, pinhole | Silver gelatin on muslin | One unique negative | 111 × 32 ft | No |
+| [Vera Lutter](https://bombmagazine.org/articles/vera-lutter/), Frankfurt Airport (2001) | Rented shipping container, pinhole | Silver gelatin paper | Unique paper negatives | 14 × 7 ft, in three sheets | Set up at each site |
+| [Cameratruck](https://www.npr.org/sections/pictureshow/2009/11/the_worlds_largest_camera_is_o.html) (2009) | Delivery truck, [surplus lenses](https://gizmodo.com/cameratruck-takes-shots-3000x-the-size-of-35mm-5166683) | Photographic paper | Paper negatives | 8 × 4 ft sheets | Yes |
+| [Liminal Camera](https://massmoca.org/event/liminal-camera/) (2011) | 20-foot container on a truck, pinhole | Silver gelatin paper | Paper negatives | 12 × 6 ft | Yes |
+| [Container Camera](https://www.japancamerahunter.com/2019/07/camera-geekery-brendan-barrys-shipping-container-camera/), Brendan Barry (2019) | Shipping container, lens | Paper negative, contact-printed | Positive prints | Not stated | Set up in a city park |
+| **The Big Shoebox** | 20-foot container, pinhole, film plane that tilts and swings | Cyanotype on muslin: iron salts, no silver | Unique negatives in Prussian blue, each on one piece of cloth | <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> | Yes |
+
+Two things set The Big Shoebox apart. The others that name their process use silver; it uses iron and develops in water. It is also the only one described with a film plane that tilts and swings, which changes the perspective of the picture as it is being made.
+
+Lutter's container pictures are larger overall, assembled from three sheets of paper side by side. The Big Shoebox records on a single piece of fabric.
+<!-- END camera-comparison -->
+
 ### Front Board: Quick-Change Pinhole Disc Holder
 The interchangeable pinhole disc is clamped against a neoprene light-seal washer by a circular retaining ring on four star knobs, so a disc swaps in about 30 seconds with no tools — a different pinhole diameter (from the Rayleigh optimum Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm to sharper or brighter apertures), or a large-format **lens board** (Copal/Compur 0/1/3) on the same Ø80 carrier to run the instrument as a lens optic.
 
 **Why the board is fixed:** a pinhole is a point aperture. The image is a central projection *through the pinhole point*, determined only by the pinhole's position and the film plane — it is completely independent of the orientation of the plate that holds it. Tilting a pinhole board therefore does nothing to the image. All perspective and geometric control is provided by the film plane.
 
-### Film Plane: 4-Corner Independent Actuation (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing)
-Four independently-set corners allow the fixed-size rigid image plane to be tilted and swung — including limited combined tilt-and-swing — about its center. Each corner rides an skate inside an aluminum U-channel depth rail (slid by hand and clamped to set focus); a 2-axis cross-slide plus a single universal joint at each corner absorb the rigid-rotation arc travel and supply the angular change, so the plane rotates without stretching or twisting.
+### Film Plane: Rigid Plane on Four Corners (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing)
+Four corners, each on its own depth rail, allow the fixed-size rigid image plane to be tilted and swung — including limited combined tilt-and-swing — about its center. Each corner rides a skate inside an aluminum U-channel depth rail (slid by hand and clamped to set focus); a 2-axis cross-slide plus a ball-joint rod end at each corner absorb the rigid-rotation arc travel and supply the angular change, so the plane rotates without stretching or twisting.
 
-**Effect:** Scheimpflug-equivalent movements at pinhole focal lengths — not to adjust focus (pinholes have infinite depth of field) but to control perspective, convergence, and geometric projection. Because the front board contributes nothing optically, the film plane alone produces the full range of projections, from an undistorted reference frame to compound twisted-plane geometries where no lines remain parallel.
+**Effect:** Scheimpflug-equivalent movements at pinhole focal lengths — not to adjust focus (pinholes have infinite depth of field) but to control perspective, convergence, and geometric projection. Because the front board contributes nothing optically, the film plane alone produces the full range of projections, from an undistorted reference frame to combined tilt-and-swing projections where no lines remain parallel.
 
 ![Film-plane distortion renders — all configurations](assets/film-plane-distortion-summary.png)
 
@@ -57,13 +75,11 @@ The pinhole camera's defining property is infinite depth of field: near and far 
 
 The film-plane movements add a second layer. They allow the photographer to place the image precisely on the print surface, to compress or expand perspective, to make the geometry of the scene converge or diverge. But unlike a view camera's Scheimpflug movements, which are used to adjust focus, these movements have no focus to adjust. They are purely compositional.
 
-**The result:** a camera with infinite depth of field and view-camera-level geometric control, operating at a scale where the print becomes an environment. Viewers do not stand in front of the image. They enter it. A nearly 15-foot-wide cyanotype print on fabric can be stretched across a gallery wall, suspended from a ceiling, or laid on the ground. The scale changes the relationship between image and the viewer.
+**The result:** a camera with infinite depth of field and view-camera-level geometric control, operating at a scale where the print becomes an environment. Viewers do not stand in front of the image. They enter it. A cyanotype print <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide on fabric can be stretched across a gallery wall, suspended from a ceiling, or laid on the ground. The scale changes the relationship between image and the viewer.
 
 The cyanotype process connects the work to the deepest history of photography. Anna Atkins made the first photographic book in 1843 using the cyanotype process — iron salts exposed to UV, developed in plain water. The blue-white palette of cyanotype — Prussian blue base, white highlights — is one of the most immediately recognizable photographic aesthetics. Working at this scale in this process is a deliberate claim about what photography was before the silver-gelatin era standardized it.
 
 The camera is deployable. It comes to the subject. A landscape that could never be brought to a studio is instead surrounded by the camera. The field, the parking structure, the salt flat, the housing development — each becomes not just the subject but the site of the printing, developed there in plain water and hung to dry in the same air that made the exposure.
-
-The final aspect of creative control, is a function of the design choice and processes chosen. The expousre time will be between 35-40 minyates in full daylight. In a landscape scene, the clouds will move, leaves will flutter. That will give a glassy or mily appearance to those scene. In a downtown setting, moving vehicles or peoples will simply not register and will disappear. Ghost fragments will exist across the image.
 
 The last layer of control is the exposure itself. At f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> a
 frame takes 30 to 45 minutes in full sun. In a landscape, clouds drift and leaves flutter across the exposure, so moving water and sky go glassy and milky, smeared smooth. A city is stranger still: traffic and pedestrians move too fast to register and simply vanish, leaving the street deserted — only what holds still records sharply, and where someone paused, a faint ghost remains. It is the same effect that placed the first human being in a photograph: the man who stood long enough to have his boots shined on Daguerre's otherwise-empty Boulevard du Temple in 1838.
@@ -73,10 +89,10 @@ frame takes 30 to 45 minutes in full sun. In a landscape, clouds drift and leave
 ### Chemistry
 Cyanotype uses the **Mike Ware New Cyanotype formula** — ferric ammonium oxalate and potassium ferricyanide. Neither requires DEA registration or hazmat shipping, and no compound in the process is classified as a carcinogen. The collected wash water is non-hazardous and leaves through a liquid-waste hauler. Development is plain cold water. The chemistry is mixed on-site; the substrate (unbleached cotton muslin) is coated by brush or roller in two wet-on-wet coats, dried, and loaded in darkness. The Ware formula is 4–8× more UV-sensitive than the classical Herschel formula, reducing baseline exposure from ~2 hours to ~30–45 minutes in full sun.
 
-Per-print cost: approximately <!-- BEGIN costing:fund-perprint -->$30<!-- END costing:fund-perprint --> (chemistry + fabric + water) at the Standard sensitizer strength — ranging <!-- BEGIN costing:fund-perprint-range -->$22–53<!-- END costing:fund-perprint-range --> by tier, to be pinned by post-build sensitizer trials. A 50-print run costs approximately <!-- BEGIN costing:fund-50run -->$1,480<!-- END costing:fund-50run -->. By comparison, the next cheapest alternative (gum bichromate) costs ~$103 per print and depends on bulk dichromate as its primary sensitizer, with full hazmat handling and disposal.
+Per-print cost: approximately <!-- BEGIN costing:fund-perprint -->$50<!-- END costing:fund-perprint --> (chemistry + fabric + water) at the Standard sensitizer strength — ranging <!-- BEGIN costing:fund-perprint-range -->$42–74<!-- END costing:fund-perprint-range --> by tier, to be pinned by post-build sensitizer trials. A 50-print run costs approximately <!-- BEGIN costing:fund-50run -->$2,510<!-- END costing:fund-50run -->. By comparison, the next cheapest alternative (gum bichromate) costs ~$103 per print and depends on bulk dichromate as its primary sensitizer, with full hazmat handling and disposal.
 
 ### Water System
-A self-contained three-circuit water system — Blue (wash), Brown (recycle), and Black (waste) — provides off-grid processing capability. Four 1,000L IBC totes in a 2×2 stack, 12V DC pumps, check valves on all external lines, and a 3-stage filtration skid. Capacity: ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full prints between resupply. Water recycling: the three-stage filter train extends usable supply by approximately 40%. Power: 12V DC from a 100Ah LiFePO4 battery (expandable to 200Ah with an optional second pack; ~2–3 prints per charge), with a 600W solar array for field recharging — the system is solar-positive in sun, so it runs indefinitely — plus shore-power input for overnight top-up.
+A self-contained three-circuit water system — Blue (wash), Brown (recycle), and Black (waste) — provides off-grid processing capability. Four 1,000L IBC totes in a 2×2 stack, 12V DC pumps, check valves on all external lines, and a 3-stage filtration skid. Capacity: ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full prints between resupply. Water recycling: the three-stage filter train extends usable supply by approximately <!-- BEGIN fact:recycle_supply_gain_pct -->50<!-- END fact:recycle_supply_gain_pct -->%. Power: 12V DC from a 100Ah LiFePO4 battery (expandable to 200Ah with an optional second pack; ~2–3 prints per charge), with a 600W solar array for field recharging — the system is solar-positive in sun, so it runs indefinitely — plus shore-power input for overnight top-up.
 
 The system was designed for remote deployments: no municipal water or power connection required.
 
@@ -86,8 +102,8 @@ The container moves by commercial hire tilt-bed truck. No CDL is required for th
 ## 6. Budget and Use of Funds
 All figures are drawn from the [full cost breakdown](project-cost-breakdown.md). Per-item procurement details with supplier URLs are in the [master shopping list](master-shopping-list.md). Three funding levels are presented to allow partial or phased support.
 
-### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$47,786<!-- END costing:fund-l1-total -->, Standard scenario)
-Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$39,000–$58,000<!-- END costing:fund-scenario-span -->.
+### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$48,775<!-- END costing:fund-l1-total -->, Standard scenario)
+Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$40,000–$58,000<!-- END costing:fund-scenario-span -->.
 
 <!-- BEGIN costing:funding-level1 -->
 | Item | Cost |
@@ -95,30 +111,33 @@ Everything required to operate the camera for a first deployment. Figures are th
 | 20ft container (Cargo Worthy grade) + delivery | $3,300 |
 | Interior conversion (light-seal, paint, ventilation, door) | $235 |
 | Pinhole plate (precision laser-drilled, SS-302, interchangeable frame) | $124 |
-| Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint) | $4,977 |
+| Film plane mechanism (4-corner U-channel + acetal skate + ball-joint rod end) | $4,994 |
 | Pinhole disc holder (front board) | $379 |
-| Housed revolving-door light trap (plastic-skin Ø800 housing + C-shell drum, bearings, seals, fabrication) | $4,921 |
-| Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $11,057 |
+| Housed revolving-door light trap (plastic-skin Ø800 housing + C-shell drum, bearings, seals, fabrication) | $4,925 |
+| Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $10,905 |
 | Power & electrical (600W solar · LiFePO4 · MPPT · distribution · protection · lighting) | $5,284 |
 | Ventilation & cooling (2 fans · evap cooler + 12V→120V inverter · light-safe ducting) | $1,235 |
 | Perimeter walkway (4 sections + drum-exit punch-out) | $3,779 |
 | Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,657 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $2,724 |
 | Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $294 |
-| Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $1,480 |
-| Contingency (10%) | ~$4,340 |
-| **Level 1 total** | **~$47,786** |
+| Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $2,510 |
+| Contingency (10%) | ~$4,430 |
+| **Level 1 total** | **~$48,775** |
 <!-- END costing:funding-level1 -->
 
-### Level 2 — First Deployment (+$1,025–2,750)
-Transport, permits, and water resupply for a single public deployment:
+### Level 2 — Three Public Deployments (+<!-- BEGIN costing:fund-l2-total -->$3,075–8,250<!-- END costing:fund-l2-total -->)
+Transport, permits, and water for the three public deployments. One fill of the clean-water tanks (~<!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal / <!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l -->L) covers about <!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints.
 
-| Item | Cost |
-|------|------|
-| Commercial transport (short haul, 30–100 miles, round trip) | $1,000–2,400 |
-| Location permit (public land, non-commercial art use) | $0–300 |
-| Water resupply (~<!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal / <!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l -->L Blue tank ≈ <!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints) | $25–50 |
-| **Level 2 total** | **~$1,025–2,750** |
+<!-- BEGIN costing:funding-level2 -->
+| Item | One deployment | 3 deployments |
+|------|------|------|
+| Commercial transport (short haul, 30–100 miles, round trip) | $1,000–2,400 | $3,000–7,200 |
+| Location permit (public land, non-commercial art use) | $0–300 | $0–900 |
+| Water resupply (one fill of the clean-water tanks) | $25–50 | $75–150 |
+| Waste-water collection (licensed hauler, one pickup) | TBC | TBC |
+| **Level 2 total, before waste collection** | **~$1,025–2,750** | **~$3,075–8,250** |
+<!-- END costing:funding-level2 -->
 
 ### Level 3 — Documentation (+$2,000–5,000)
 Video documentation, process photography, and initial publication:
@@ -130,7 +149,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$50,811–55,536<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$53,850–62,025<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation. Waste-water collection is still to be confirmed (TBC) and is not in this total.
 
 ## 7. Timeline
 A 12-month build and deployment program:
@@ -152,13 +171,12 @@ A 12-month build and deployment program:
 Each deployment is a public event. The container is placed on-site; visitors can observe or participate in the coating, exposure, and development process. Invitations extended to local schools, photography programs, and community organizations at each site.
 
 ### Archival Print Edition
-50 cyanotype prints on cotton muslin, each approximately <!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END
-fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin -->. Numbered, signed, with full exposure metadata. Available for acquisition by institutions and private collectors.
+50 cyanotype prints on cotton muslin, each approximately <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin -->. Numbered, signed, with full exposure metadata. Available for acquisition by institutions and private collectors.
 
 ### Open Documentation Site
-All design files, optical derivations, engineering drawings, and Python simulation source code are published openly at [thebigshoebox.org](https://thebigshoebox.org/) under a permissive license. Any institution or practitioner who wants to build a similar camera has everything required to do so — without starting from scratch.
+All design files, optical derivations, engineering drawings, and Python simulation source code are published openly at [thebigshoebox.org](https://thebigshoebox.org/) under the GNU AGPLv3 open-source license. Any institution or practitioner who wants to build a similar camera has everything required to do so — without starting from scratch.
 
-This is intentional. The project is as much a contribution to the field as it is a body of work. The permissive license encourages others to tweak and modify this design, contributing back to improve the body of knowledge for all.
+This is intentional. The project is as much a contribution to the field as it is a body of work. The license lets others modify this design and requires them to share their changes, contributing back to improve the body of knowledge for all.
 
 ### Educational Programming
 - Workshops at each deployment site: optics, cyanotype chemistry, large-format process
@@ -191,7 +209,7 @@ My practice since has moved between classical portraiture and abstract color in 
 | Optimal pinhole | Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (Rayleigh formula, λ=550nm) |
 | f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> |
 | Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun — no reciprocity correction) |
-| Film plane movement | ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing, 4-corner independent (Option A rigid plane) |
+| Film plane movement | ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing, rigid plane on four corner rails |
 | Front board | Fixed quick-change disc holder — interchangeable Ø80 carrier (pinhole board or Copal/Compur lens board) |
 | Process | Cyanotype (Ware formula) on cotton muslin |
 | Water system | Self-contained, ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints per resupply, off-grid capable |
@@ -202,7 +220,7 @@ All technical reports, fabrication drawings, optical simulations, and shopping l
 **[thebigshoebox.org](https://thebigshoebox.org/)**
 
 ### Sample Optical Renders
-The [distortion renders](distortion-renders.md) demonstrate the range of optical projections available from the film-plane movement system — from an undistorted reference frame to compound twisted-plane projections where no lines remain parallel. These are not post-processing effects. They are the direct optical output of the camera's film-plane movements, modeled from first principles and replicable in the physical instrument.
+The [distortion renders](distortion-renders.md) demonstrate the range of optical projections available from the film-plane movement system — from an undistorted reference frame to combined tilt-and-swing projections where no lines remain parallel. These are not post-processing effects. They are the direct optical output of the camera's film-plane movements, modeled from first principles and replicable in the physical instrument.
 
 ## See Also
 

@@ -1090,6 +1090,15 @@ def gate_aggregate_parts() -> tuple[bool, list[str]]:
     return r.returncode == 0, [(r.stdout + r.stderr).strip()]
 
 
+def gate_solid_clash() -> tuple[bool, list[str]]:
+    """No part runs through another, whatever the materials (true shapes). Reads the .rb files gate_aggregate_parts has just
+    regenerated, so it stays after it in GATES. Accept a pair in src/models/solid_clash_allowlist.txt, with its reason."""
+    from check_aggregates import AGGREGATES, SUBSYSTEMS
+    r = subprocess.run([sys.executable, os.path.join(_MODELS, "check_solid_clash.py"), *AGGREGATES, *SUBSYSTEMS, "--no-regen"],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [ln for ln in (r.stdout + r.stderr).splitlines() if "NEW " in ln or "Error" in ln]
+
+
 def gate_overview_aggregation() -> tuple[bool, list[str]]:
     """Phase-3 ratchet: overview may define ONLY the sanctioned aggregator/container/composition
     functions. A new def is a re-grown owned builder (move it to its sub-model); a removed one is a
@@ -1347,12 +1356,12 @@ _RAW_MONEY = re.compile(r"\$(\d[\d,]*)(?:\.\d+)?")
 # DOWN. A new hand-typed figure must become a costing placeholder, or — if it is a sourced research
 # quote with no model home — be added here deliberately. Lower a count when a pass removes figures.
 _MONEY_RAW_BASELINE = {
-    "alternative-process.md": 1, "chemistry-shopping-list.md": 5, "component-dimension-audit.md": 22, "container-report.md": 29,
+    "alternative-process.md": 1, "chemistry-shopping-list.md": 4, "component-dimension-audit.md": 22, "container-report.md": 29,
     "container-transport-options.md": 120, "cost-analysis-report.md": 0, "electrical-report.md": 0,
-    "film-plane-mechanism-report.md": 0, "funding-proposal.md": 15, 
-    "lens-options.md": 25, "light-trap-selection.md": 0, "master-shopping-list.md": 5,
+    "film-plane-mechanism-report.md": 0, "funding-proposal.md": 10, 
+    "lens-options.md": 25, "light-trap-selection.md": 0, "master-shopping-list.md": 4,
     "mini-tbs/mini-tbs.md": 22, "mini-tbs/mini-tbs-shopping-list.md": 75,
-    "photosensitive-plane-options.md": 0, "process-comparison.md": 113,
+    "photosensitive-plane-options.md": 0, "process-comparison.md": 103,
     "project-cost-breakdown.md": 60, "tray-research.md": 12, "ventilation-report.md": 3,
     "weight-distribution-report.md": 0,
 }
@@ -1515,8 +1524,9 @@ def gate_power_panel_layout() -> tuple[bool, list[str]]:
 def gate_transport_swing() -> tuple[bool, list[str]]:
     """The hinged panel + drum bay swing SWING_LOCK_DEG inward for transport, but every model draws them deployed, so
     the clash checker never sees the swept volume. check_swing_sweep sweeps the swinging assembly (built in-process)
-    and fails any FIXED near-wall part it passes through (transport-removed parts excluded by name). It reads only the
-    3D builders and tbs_constants, so a commit that stages neither skips the ~9s sweep."""
+    and fails any FIXED near-wall part it passes through (transport-removed parts excluded by name), or any part in scope
+    whose shape it can't read. It reads only the
+    3D builders and tbs_constants, so a commit that stages neither skips the ~20s sweep."""
     if not any(f.startswith("src/models/") or f in ("src/generators/tbs_constants.py", "src/generators/dependencies.yml")
                for f in _staged()):
         return True, ["no model or constant staged — swing sweep not needed"]
@@ -1525,6 +1535,7 @@ def gate_transport_swing() -> tuple[bool, list[str]]:
     hits = cs.run(0.0)
     msgs = [f"transport swing passes through {name!r} ({comp}) — move it clear (python3 src/models/check_swing_sweep.py)"
             for comp, name, _ in hits]
+    msgs += [f"swing sweep can't read {name!r} ({comp}) — teach check_swing_sweep._faces its shape" for comp, name in cs.unread_parts()]
     return (not msgs), (msgs or ["the 56-degree transport swing clears every fixed near-wall part"])
 
 
@@ -2080,6 +2091,7 @@ GATES = [
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
     ("every subsystem part is in overview + construction (default-include)", gate_aggregate_parts),
+    ("no part runs through another, any material (check_solid_clash, triaged)", gate_solid_clash),
     ("hand-typed money only goes down (raw $ ratchet)", gate_money_ratchet),
     ("external power panel face layout: 3D + Sheets 6/8 == PP_* (one source)", gate_power_panel_layout),
     ("transport swing (hinged panel + drum, 56 deg) clears fixed near-wall parts", gate_transport_swing),

@@ -199,7 +199,8 @@ deflection stays well under 1mm. The frame:
   is continuous; the **outer** beam is run in **two simply‑supported segments** (combined corner
   plate → cantilever arm) with an **open bay over the IBC corridor** (see below).
 - **Two short end beams** close the near and far ends, joining the beams into a
-  torsionally stiff frame (no free bearer ends to droop).
+  torsionally stiff frame (no free bearer ends to droop). The near one is notched at its
+  inner wall-side corner so it passes the wall-cleat plate (Sheet 3).
 
 **Open corridor bay in the outer beam.** The four under‑walkway ribbon pipes cross the outer
 beam line to enter the IBC corridor. Rather than notch the outer beam — an open‑top notch would

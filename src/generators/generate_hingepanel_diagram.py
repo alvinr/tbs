@@ -2445,7 +2445,7 @@ def sheet11():
         "• Set into the near corner bay (stile → near jamb, on the bottom beam), exterior face flush with the frame's; top edge at the skins' datum.",
         "• Fan/duct → Ventilation Sheet 3; ply→frame tabs + the top cleat → Sheet 13.",
         "• Bare exterior ply: seal the edges + paint; matte black on the interior face.",
-        f"• Viewed from the EXTERIOR face; louvre on a {fmt_in(FAN_B_ADAPT_T)} adapter plate → Ventilation Sheet 3.",
+        f"• Viewed from the EXTERIOR face; louvre on a {fmt_stock(FAN_B_ADAPT_T)} adapter plate → Ventilation Sheet 3.",
     ], -320, -150, spacing=24, fs=6.4, title_fs=7.0, width=1250, wrap=96,
        color=C_OUT, title_color=C_OUT, border_color=C_DIM, font=FONT)
 
@@ -2920,21 +2920,17 @@ def sheet15():
     draw_dim_h(ax, jL, jR, -50, f"{fmt_mm(jR - jL)} center (Z{fmt_num(P_CTR)})", fs=6, font=FONT)
     draw_dim_h(ax, jR, WID, -50, f"{fmt_mm(WID - jR)} far corner — STEP UP", fs=6, font=FONT)
 
-    # ── notes block (right margin) ──
+    # ── notes block (below the section) ──
     draw_notes(ax, [
         "HARD LIMIT — floor gap (transport swing, tray + posts FIXED)",
-        "The panel+drum swing across the container. Governing obstacle:",
-        "the LEFT walkway floor-leg POSTS (Z115, stay bolted) — taller",
-        "than the fixed tray rim (Z70). So the drum-cage bottom must",
-        "clear Z115.  Floor gap RAISED 130 → 217:",
-        f"  • cage bottom Z{fmt_num(LT_CAGE_BOT)} clears the Z115 posts by {fmt_mm(POST_CLR)} (and",
-        f"    the Z70 tray by {fmt_mm(TRAY_CLR)}).",
-        f"  • panel center bottom Z{fmt_num(P_CTR)}, corners step up to Z{fmt_num(P_SIDE)}",
-        f"    (step {fmt_mm(P_SIDE - P_CTR)}) — now over-clears the Z180/200 wall legs.",
-        f"  • drum clear height {fmt_mm(LT_DRUM_CLEAR_H)} (clears a {fmt_mm(LT_OPERATOR_H)} operator by {fmt_mm(LT_OPERATOR_HEADROOM)}).",
-        "Only the walkway GRATE lifts out; the floor-leg posts + tray stay.",
-    ], WID * 0.75, 875, spacing=22, fs=5, title_fs=6, color="#403000",
-       title_color="#806010", width=575, border_color="#806010", font=FONT)
+        f"1. The panel + drum swing across the container. Governing obstacle: the LEFT walkway floor-leg POSTS (Z{fmt_num(ARM_TOP)}, stay bolted), "
+        f"taller than the fixed tray rim (Z{fmt_num(TRAY_RIM)}), so the drum-cage bottom must clear Z{fmt_num(ARM_TOP)}.",
+        f"2. Cage bottom Z{fmt_num(LT_CAGE_BOT)} clears the Z{fmt_num(ARM_TOP)} posts by {fmt_mm(POST_CLR)} and the Z{fmt_num(TRAY_RIM)} tray rim by {fmt_mm(TRAY_CLR)}.",
+        f"3. Panel center bottom Z{fmt_num(P_CTR)}; the corners step up {fmt_mm(P_SIDE - P_CTR)} to Z{fmt_num(P_SIDE)}, over the Z{fmt_num(max(WALL_LEG, WALL_LEG_W))} wall-bracket legs.",
+        f"4. Drum clear height {fmt_mm(LT_DRUM_CLEAR_H)} (clears a {fmt_mm(LT_OPERATOR_H)} operator by {fmt_mm(LT_OPERATOR_HEADROOM)}).",
+        "5. Only the walkway GRATE lifts out; the floor-leg posts + tray stay.",
+    ], 0, -150, spacing=22, fs=6, title_fs=7, color="#403000",
+       title_color="#806010", width=WID, border_color="#806010", font=FONT)
 
     title_block(ax, f"SHEET 15 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
@@ -3391,7 +3387,7 @@ def sheet17():
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",
         f"1. Two stays (panel eyes centered on the near bay top / bottom beam face, ≈Z{round(LT_STAY_Z[1])} / Z{round(LT_STAY_Z[0])}; wall anchors Z{LT_STAY_ANCHOR_Z[1]} / Z{LT_STAY_ANCHOR_Z[0]}), each: panel eye ↔ 3/4in jaw-jaw turnbuckle ↔ near-wall anchor eye. Pinned at both ends, so each stay pushes as well as pulls: one alone holds the panel both ways.",
-        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with a 3001T514 RH jaw at the panel and a 3001T714 LH jaw at the wall (5/8in pins, a 1/4in spacer washer each side of each eye), 2995T902 jam nuts. {fmt_mm(round(stay_geometry()[1]['L']))} pin to pin.",
+        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with a 3001T514 RH jaw at the panel and a 3001T714 LH jaw at the wall (5/8in pins, a 1/4in spacer washer each side of each eye), one 3000T757 jam-nut pair (RH + LH) per stay. {fmt_mm(round(stay_geometry()[1]['L']))} pin to pin.",
         "3. Eyes, near-wall anchor plates, through-bolts + crush sleeves: SHEET 18.",
         "4. PIN the stays only after the panel is swung to the transport angle; take the slack out, then LOCK BOTH JAM NUTS (the load reverses on the road). RELEASE both before swinging back.",
         "5. The revolving drum is locked separately BEFORE the swing (opening facing the walkway): lock-out plunger in its bottom cap → receiver block on the bottom axle beam — Light-Trap Sheet 8 DETAIL L.",

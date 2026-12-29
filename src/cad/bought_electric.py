@@ -70,20 +70,20 @@ def inline_holder():
 
 
 def fuse_block(fuses):
-    """Blue Sea 5026, cover off: 12 fuse slots in 6 pairs, an output screw per slot, the negative bus at the left, two + studs at the right.
+    """Blue Sea 5026, cover off: 12 fuse slots in 6 pairs, an output screw per slot, the negative bus at the left, one + stud at the right.
     Origin: lower left corner of its back. `fuses` = {slot: (name, color)}."""
     d, h, w, sx = t.FUSEBLK_D - 9, t.FUSEBLK_H, t.FUSEBLK_W, t.FUSEBLK_SLOT_X
     out = [("Fuse Block base (Blue Sea 5026)", K.box(0, 0, 0, w, d, h), BLACK),
-           ("5026 + bus (center strip)", K.box(sx[0] - 6, d, h / 2 - 4, t.FUSEBLK_POS_STUD_X + 12 - sx[0], 3, 8), "#C0392B")]
+           ("5026 + bus (center strip)", K.box(sx[0] - 6, d, h / 2 - 4, t.FUSEBLK_POS_STUD[0] + 6 - sx[0], 3, 8), "#C0392B")]
     post = lambda name, x, z, r, ln, c: (name, K.rod((x, d, z), Y, r, ln), c)            # noqa: E731
     for n in range(1, 13):
         x, top = sx[(n - 1) // 2], n % 2
         name, color = fuses.get(n, (f"Fuse slot {n} (spare)", "#8A8A8A"))
-        out += [(name, K.box(x - 2.3, d, (h - 18 if top else 18) - 8.5, 4.6, 9, 17), color),
+        out += [(name, K.box(x - 2.3, d, (h - t.FUSEBLK_FUSE_IN if top else t.FUSEBLK_FUSE_IN) - 8.5, 4.6, 9, 17), color),
                 post(f"5026 output terminal {n} (#8-32)", x, h - t.FUSEBLK_SCREW_IN if top else t.FUSEBLK_SCREW_IN, 2.4, 9, "#C8C8C8")]
     out += [post("5026 neg bus terminal (#8-32)", x, h - z, 2.4, 9, "#5A5A5A") for x in t.FUSEBLK_NEG_X for z in t.FUSEBLK_NEG_Z]
     return out + [post("5026 neg terminal post (1/4in)", t.FUSEBLK_NEG_STUD[0], h - t.FUSEBLK_NEG_STUD[1], 3.2, 11, "#202020"),
-                  *(post("5026 + terminal post (1/4in)", t.FUSEBLK_POS_STUD_X, h - z, 3.2, 11, "#C0392B") for z in t.FUSEBLK_POS_STUD_Z)]
+                  post("5026 + terminal post (1/4in)", t.FUSEBLK_POS_STUD[0], h - t.FUSEBLK_POS_STUD[1], 3.2, 11, "#C0392B")]
 
 
 def anl_block():

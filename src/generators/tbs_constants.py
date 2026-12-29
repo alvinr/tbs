@@ -552,17 +552,19 @@ assert FP_LOCK_STUD_L < 16, "lock lever stud: longer than the 6267T43's"
 CORNER_PLATE_LEG = 100     # L-gusset arm width (mm)
 CORNER_PLATE_CUT = 150     # L-gusset overall span along each frame member (mm)
 CORNER_PLATE_T   = 6.35    # plate thickness (mm) = 1/4"
-FP_ACM_SCREW_L    = 8      # ACM → frame M4 flat-head (92125A188) (mm): flush in the ACM's image face, tapped through the ⅛in frame leg
-FP_ACM_SCREW_TAIL = round(FP_ACM_SCREW_L - DIBOND_T - FP_ANGLE_T, 2)   # 1.83 — tip behind the leg, inside the gusset's thickness (mm)
-assert 0 < FP_ACM_SCREW_TAIL < CORNER_PLATE_T, "ACM screw: through the leg, short of the corner gusset's back face"
-FP_ACM_SCREW_IN   = 25     # ACM-screw tap row: from the angle's heel (outer face), on the flat leg behind the ACM, under the magnet strip (mm)
-FP_ACM_SCREW_END  = 200    # first/last ACM-screw tap from each member end — clear of the corner gusset (CORNER_PLATE_CUT) (mm)
+FP_ACM_SCREW_L    = 12     # ACM → frame M4 flat-head through-bolt (92010A222) (mm): flush in the ACM's image face, nyloc behind the ⅛in frame leg
+FP_ACM_NUT_H      = 5      # M4 nyloc height (93625A150) (mm)
+FP_ACM_HOLE_D     = 4.5    # clearance hole through the ACM + the frame leg, 90° countersunk in the ACM (mm)
+FP_ACM_SCREW_TAIL = round(FP_ACM_SCREW_L - DIBOND_T - FP_ANGLE_T - FP_ACM_NUT_H, 2)   # tip past the nyloc (mm)
+assert FP_ACM_SCREW_TAIL > 0, "ACM screw: the thread must run right through the nyloc"
+FP_ACM_SCREW_IN   = 25     # ACM-screw hole row: from the angle's heel (outer face), on the flat leg behind the ACM, under the magnet strip (mm)
+FP_ACM_SCREW_END  = 200    # first/last ACM-screw hole from each member end — clear of the corner gusset (CORNER_PLATE_CUT) (mm)
 FP_ACM_SCREW_PITCH_MAX = 300   # ACM-screw spacing ceiling along each member (mm)
 assert FP_ACM_SCREW_END > CORNER_PLATE_CUT
 
 
 def fp_acm_screw_xs(member_l):
-    """ACM-screw tap positions along one frame member, from its end (mm): evenly spaced, ≤ FP_ACM_SCREW_PITCH_MAX."""
+    """ACM-screw hole positions along one frame member, from its end (mm): evenly spaced, ≤ FP_ACM_SCREW_PITCH_MAX."""
     span = member_l - 2 * FP_ACM_SCREW_END
     n = math.ceil(span / FP_ACM_SCREW_PITCH_MAX) + 1
     return [round(FP_ACM_SCREW_END + i * span / (n - 1), 1) for i in range(n)]
@@ -963,8 +965,24 @@ LT_LAP_H       = 25       # shell lap over each cap rim (mm)
 LT_RIVET_D     = 3.18     # 1/8" 18-8 SS blind rivet, low-profile head (McMaster 97525A425 shell→cap / 97525A435 housing→frame)
 LT_RIVET_HOLE  = 3.3      # drill hole Ø (mm) — #30 drill, 0.129–0.133" per the rivet datasheet
 LT_RIVET_PITCH = 60       # rivet pitch around the cap rim (mm)
-LT_RIVET_N     = round((LT_SHELL_ARC / 360) * math.pi * LT_CAP_OD / LT_RIVET_PITCH)   # ≈ 31 rivets per cap (280° shell arc)
-LT_RIM_RIVET_PITCH = 120  # rim-angle flat-leg → cap rivet pitch (mm; coarser than the shell rivets)
+LT_RIM_RIVET_PITCH = 120  # rim-angle flat-leg → cap rivet pitch, maximum (mm; coarser than the shell rivets)
+# The pull-handle stile stands against the shell opposite the opening, where the rim angle would run: each rolled ring
+# has a gap there, so it is two equal segments, and each segment carries its own evenly spaced rivets (none at the stile).
+LT_RIM_STILE_GAP = 48     # gap in each rim angle at the stile, across the rolled heel (mm)
+LT_RIM_GAP_HALF_DEG = math.degrees(math.asin(LT_RIM_STILE_GAP / LT_CAP_OD))                       # 3.67° each side of the stile CL
+LT_RIM_SEG_DEG = LT_SHELL_ARC / 2 - LT_RIM_GAP_HALF_DEG                                           # 136.3° — one segment
+LT_RIM_SEG_L   = math.radians(LT_RIM_SEG_DEG) * LT_CAP_OD / 2                                     # 891 — its length at the heel (mm)
+LT_RIVET_N     = 2 * math.ceil(LT_RIM_SEG_L / LT_RIVET_PITCH)                                     # 30 shell → lip rivets per cap
+LT_RIM_RIVET_N = 2 * math.ceil(LT_RIM_SEG_L / LT_RIM_RIVET_PITCH)                                 # 16 flat leg → cap rivets per cap
+
+
+def lt_rim_rivet_degs(n):
+    """Angles (deg from the opening CL) of n rivets per cap, n/2 centered on each rim-angle segment."""
+    k = n // 2
+    side = [LT_OPENING_DEG / 2 + (i + 0.5) * LT_RIM_SEG_DEG / k for i in range(k)]
+    return side + [-a for a in side]
+
+
 # ── Housing (outer skin) → FRAME attachment. The skin extends to the top/bottom beam OUTER faces
 # and its top + bottom edge rows blind-rivet to the rolled steel RIVET RING welded to the beams
 # (LT_HOUSING_RING_*; opening edges carried by the Al H-mullions). Coarser pitch than the cap rim:
@@ -984,7 +1002,7 @@ LT_HOUSING_RIVET_N = 2 * LT_HOUSING_RIVETS_PER_ARC   # 12 per top/bottom edge (2
 # it so the bristles exit at 90° to the flange, across the gap; bristles lay over onto the bore.
 # 8 ft (2.44m) stock → ONE continuous piece per strip. The strips stop short of the end-seal
 # bands (LT_END_SEAL_W) at the drum's top and bottom.
-LT_WIPER_N         = 4      # brush strips around the drum (280° wall / 3 gaps = 93.3° spacing ≤ 100°)
+LT_WIPER_N         = 4      # brush strips around the drum (the end pair in the opening-edge channels: LT_WIPER_END_IN; spacing LT_WIPER_SPACING ≤ 100°)
 LT_WIPER_TRIM      = 17.5   # bristle free length (mm) — 1in overall − 5/16in backing = 0.6875in
 LT_WIPER_BRISTLE_D = 0.25   # bristle Ø (mm) — 0.010in (74405T126 datasheet)
 LT_WIPER_BACKING   = 7.94   # brush backing (mm) — 5/16in square metal backing (74405T126)
@@ -1012,7 +1030,6 @@ LT_END_SEAL_LEN    = 2 * (2 * LT_END_SEAL_HOUS_L + 2 * LT_END_SEAL_OPEN_L)   # 4
 LT_END_SEAL_STOCK  = 7620   # 25 ft 8694K97 roll
 LT_END_SEAL_STRIPS = math.ceil(LT_END_SEAL_LEN / LT_END_SEAL_STOCK)       # 1 roll, slit 1-1/4in + a 1/4in offcut
 assert LT_END_SEAL_R - LT_END_SEAL_T > LT_CAP_OD / 2, "free foam face (drum opening passing) fouls the cap edge"
-LT_WIPER_SPACING   = LT_SHELL_ARC / (LT_WIPER_N - 1)   # 93.3° between strips on the 280° drum wall
 
 # ── B2 punch-out bay (rev9) — the hinge-panel center zone protrudes forward,
 # enclosing the offset housing, so the film-plane rails stay internal.
@@ -1135,23 +1152,60 @@ LT_HOUSING_Z_TOP = LT_TBEAM_Z0                  # 2183.2 — top-beam under face
 # Opening-edge H-mullions (2026-09-09) — the four opening edges are vertical Al H-bars (double
 # channel): the housing is built as TWO arc panels that SLIDE INTO the H-bar slots (no welded seam),
 # and each H's second slot receives the sill/header band edge at top+bottom. One symmetric part per
-# edge; the mullions carry the panels and anchor top+bottom to the support strips. SKU pending.
-LT_HBAR_SLOT     = 6    # each slot width (mm) — accepts the 5mm HDPE panel edge with a slide-fit
-LT_HBAR_LEG      = 18   # slot depth (mm) — rivets land on the HDPE face through the flange
-LT_HBAR_T        = 3    # web + flange wall (mm; 6063-T5 Al)
+# edge; the mullions carry the panels and their ends tie to the cage rails (LT_TIE_*). Eagle SGN-113, sized from
+# the maker's drawing (eng-specs/SGN-113_Eagle H-Divider Dimensions.jpg).
+LT_HBAR_W        = 1.375 * 25.4   # 34.9 — flange width
+LT_HBAR_D        = 0.30 * 25.4    # 7.62 — overall depth, flange face to flange face
+LT_HBAR_SLOT     = 0.19 * 25.4    # 4.83 — each slot, for the 3/16in (4.76mm) HDPE edge
+LT_HBAR_WEB      = 0.20 * 25.4    # 5.08 — solid web between the two slots
+LT_HBAR_FLG      = (LT_HBAR_D - LT_HBAR_SLOT) / 2   # 1.4 — flange wall
+LT_HBAR_LEG      = LT_HBAR_W / 2  # 17.5 — flange reach either side of the web centerline
+LT_HBAR_FACE_R   = LT_HOUSING_R - LT_HOUSING_T / 2 + LT_HBAR_D / 2   # 401.3 — outer flange face off the drum axis
+LT_HBAR_RIVET_U  = (LT_HBAR_WEB / 2 + LT_HBAR_LEG) / 2   # 10.0 — rivet line, mid-slot, off the web centerline
+LT_PANEL_WEB_CLR = 1.0            # panel / band edge stops this far short of the web (mm)
+LT_PANEL_INSET   = LT_HBAR_WEB / 2 + LT_PANEL_WEB_CLR    # 3.5 — panel / band edge back from the opening-edge centerline
 LT_HBAR_N        = 4    # H-mullions total (2 openings × 2 edges)
-LT_HBAR_RIVET_PITCH = 120  # rivets up the flange (mm) — same 1/8" SS domed-head as the other joints
-LT_HBAR_END_BOLT = 8    # M8 bolt each mullion end → the support strip (via L-clip)
-LT_HBAR_CLIP_L   = 40   # L-clip length (mm) — cut from the 1×1×1/8in support-strip offcuts (ll-channel-strip)
-LT_HBAR_CLIP_RIVETS = 2 # 1/8in SS blind rivets per L-clip → mullion (grip = clip leg + LT_HBAR_T)
-# Back-compat aliases (edge stiffener renamed U-channel → H-mullion 2026-09-09):
-LT_EDGE_CHAN_LEG = LT_HBAR_LEG
+LT_HBAR_RIVET_PITCH = 120  # rivets up the flange (mm)
+LT_HBAR_END_BOLT = 8    # M8 bolt each mullion end → its tie (via L-clip)
+LT_HBAR_CLIP_L   = 40   # L-clip length (mm) — same 1×1×1/8in angle as the ties (ll-channel-strip)
+LT_HBAR_CLIP_RIVETS = 2 # 1/8in SS blind rivets per L-clip, one per slot, right through clip + mullion
 
-# Channel-support strip (2026-09-08) — 4 formed-Al angles, one across each housing opening
-# (top + bottom), spanning the cage Yd rail-to-rail so the opening's two U-channel ends bolt to
-# a member (they'd otherwise float). Sourced: Metals Depot 1"×1"×1/8" 6061-T6 Al equal-leg angle.
-LT_STRIP_LEG = 25.4  # angle leg (mm) — 1" (Metals Depot 1×1×1/8 6061-T6 Al equal-leg angle)
-LT_STRIP_T   = 3.2   # angle thickness (mm) — 1/8"
+# Mullion TIES — 8 short 1×1×1/8in 6061-T6 angles, one per mullion end: the flat leg lies on the cage rail (bottom
+# rails: on top; top rails: underneath) and reaches in to the mullion, mitered to its flange. The L-clip sits on the
+# flat leg's other face, so the tie's upstand needs no notch; one M8 joins them.
+LT_TIE_LEG = 25.4    # angle leg (mm), 1in
+LT_TIE_T   = 3.2     # angle thickness (mm), 1/8in
+LT_TIE_MITER_CLR = 1.0   # mitered end off the mullion's outer flange (mm)
+_tie_c, _tie_s = math.cos(math.radians(LT_OPENING_DEG / 2)), math.sin(math.radians(LT_OPENING_DEG / 2))
+LT_TIE_BOLT_R  = LT_HBAR_FACE_R + (LT_TIE_T + LT_TIE_LEG) / 2   # 415.6 — M8 on the mullion radius, mid clip leg
+LT_TIE_BOLT_X, LT_TIE_BOLT_YD = LT_TIE_BOLT_R * _tie_c, LT_TIE_BOLT_R * _tie_s   # 318.4 / 267.2 off the drum axis
+LT_TIE_X0      = LT_TIE_BOLT_X - (LT_TIE_LEG - LT_TIE_T) / 2    # 307.3 — flat-leg toe (drum side) off the drum axis
+LT_TIE_X1      = LT_TIE_X0 + LT_TIE_LEG                         # 332.7 — heel; the upstand is on this side
+LT_TIE_YD1     = (DRUM_CAGE_YD_R - DRUM_CAGE_YD_L) / 2          # 481 — outer end, flush with the rail's outer face
+def lt_tie_yd(x):
+    """Yd of the mitered end at X (both off the drum axis): parallel to the mullion's outer flange."""
+    return (LT_HBAR_FACE_R + LT_TIE_MITER_CLR - x * _tie_c) / _tie_s
+LT_TIE_L       = LT_TIE_YD1 - lt_tie_yd(LT_TIE_X1)              # 252 — cut length, long point
+LT_TIE_L_SHORT = LT_TIE_YD1 - lt_tie_yd(LT_TIE_X0)              # 222 — short point
+LT_TIE_N       = 2 * LT_HBAR_N
+LT_TIE_RIVET_DX, LT_TIE_RIVET_DYD = 9.5, 28.0   # 4 rivets per tie, 2 × 2 on the rail's center (3D pitch across, 2D to the toe)
+LT_TIE_RIVETS  = 4
+LT_TIE_PUSH_N  = 100 * 4.448   # design push on an opening edge at mid-height, half to each end, the skin's help ignored
+_tie_m  = LT_TIE_PUSH_N / 2 * (LT_TIE_YD1 - LT_FRAME_RHS / 2 - LT_TIE_BOLT_YD)
+_tie_r2 = (LT_TIE_RIVET_DX / 2) ** 2 + (LT_TIE_RIVET_DYD / 2) ** 2
+LT_TIE_RIVET_N = _tie_m / (4 * math.sqrt(_tie_r2)) + LT_TIE_PUSH_N / 2 / 4   # 765 N on the worst rivet
+LT_TIE_RIVET_SF = 420 * 4.448 / LT_TIE_RIVET_N   # 2.4 — on the 97525A425 420 lbf shear rating
+assert LT_TIE_RIVET_SF >= 2
+
+# 97525A4xx material-thickness ranges (McMaster), mm, and the light-trap stacks they hold
+LT_RIVET_GRIP_430 = (0.251 * 25.4, 0.312 * 25.4)
+LT_RIVET_GRIP_440 = (0.376 * 25.4, 0.500 * 25.4)
+LT_HBAR_STACK  = LT_HBAR_D                       # 7.62 — flange + panel + flange
+LT_CLIP_STACK  = LT_TIE_T + LT_HBAR_D            # 10.8 — clip + the whole mullion
+LT_SHELL_STACK = LT_DRUM_OR - LT_CAP_OD / 2 + LT_RIM_T   # 7.7 — shell + DP8010 bead + rim lip
+LT_SHELL_BEAD_MAX = LT_RIVET_GRIP_430[1] - LT_DRUM_T - LT_RIM_T   # 1.6 — thickest bead 97525A430 still holds
+assert all(LT_RIVET_GRIP_430[0] <= g <= LT_RIVET_GRIP_430[1] for g in (LT_HBAR_STACK, LT_SHELL_STACK))
+assert LT_RIVET_GRIP_440[0] <= LT_CLIP_STACK <= LT_RIVET_GRIP_440[1]
 
 # Housing RIVET RING (2026-12-15) — the skin's top + bottom rivet rows land on a rolled steel angle
 # behind the skin. The axle beams meet the housing only at 90°/270° (mid-arc, where the skin is
@@ -1163,7 +1217,7 @@ LT_STRIP_T   = 3.2   # angle thickness (mm) — 1/8"
 LT_HOUSING_RING_LEG = 25.4    # 1in leg
 LT_HOUSING_RING_T   = 3.18    # 1/8in wall
 LT_HOUSING_RING_R   = LT_HOUSING_R - LT_HOUSING_T   # 395 — heel radius = skin bore
-LT_HOUSING_RING_END_CLR = 5   # segment end → H-mullion inner flange edge (tangential)
+LT_HOUSING_RING_END_CLR = 5.5   # segment end → H-mullion inner flange edge (tangential)
 LT_HOUSING_RING_ARC = LT_HOUSING_ARC / 2 - 2 * math.degrees((LT_HBAR_LEG + LT_HOUSING_RING_END_CLR) / LT_HOUSING_RING_R)  # 93.3° per segment
 LT_HOUSING_RING_N   = 4       # 2 arcs × (top + bottom)
 LT_HOUSING_RING_SEG_L = math.radians(LT_HOUSING_RING_ARC) * LT_HOUSING_RING_R   # 643 — segment length on the heel
@@ -1176,14 +1230,32 @@ LT_HOUSING_RIVET_Z_BOT = LT_HOUSING_RING_Z_BOT + LT_HOUSING_RIVET_DZ   # 194.3
 
 # Rotating DRUM OPENING-EDGE stiffener (2026-09-08) — the inner drum's own 80° egress slot
 # leaves two free vertical HDPE edges (bare on the shell cut sheet until now). A smaller
-# 6063-T5 Al U-channel caps each, RIVETED through both legs + the 3.18mm shell HDPE. Legs
-# lie flat along the shell faces (base wraps the edge), so the radial proud is only the
-# channel wall (~2mm) — clears the 13mm drum↔housing gap; the compliant wipers deflect past.
-LT_DRUM_CHAN_W        = 12.7 # U-channel outside width (mm) — McMaster 9001K428 6063-T5, 1/2 × 1/2 × 1/8in; inside slot 6.35mm (3.18mm HDPE + clearance)
-LT_DRUM_CHAN_LEG      = 12.7 # leg height (mm, 1/2in) — rivet land on the shell face
+# 6063-T5 Al U-channel finishes each. The END brush holder's flange lies on the shell INSIDE the channel's
+# slot, so one rivet row goes through outer leg + flange + shell + filler strip + inner leg (light-trap Sheet 3
+# DETAIL); a 1/16in strip on the bore side takes up the rest of the 1/4in slot.
+LT_DRUM_CHAN_W        = 12.7 # U-channel outside width (mm) — McMaster 9001K428 6063-T5, 1/2 × 1/2 × 1/8in (eng-specs)
+LT_DRUM_CHAN_LEG      = 12.7 # OVERALL leg height, web included (mm, 1/2in)
 LT_DRUM_CHAN_T        = 3.175 # channel wall (mm, 1/8in)
+LT_DRUM_CHAN_COPE     = 36   # inner leg cut back this far at each end (mm): clears the cap edge + the rim-angle lip, both inside the shell bore
 LT_DRUM_CHAN_N        = 2    # channels total (1 drum opening × 2 edges)
 LT_DRUM_CHAN_RIVET_PITCH = 120  # rivets up the leg (mm) — Ø3.18 SS blind, same family as the rim/housing joints
+LT_DRUM_CHAN_SLOT     = LT_DRUM_CHAN_W - 2 * LT_DRUM_CHAN_T     # 6.35 — inside slot (datasheet 0.250in)
+LT_DRUM_CHAN_LAP      = LT_DRUM_CHAN_LEG - LT_DRUM_CHAN_T       # 9.525 — leg past the jamb edge (datasheet 0.375in)
+LT_DRUM_CHAN_RIVET_IN = LT_DRUM_CHAN_LAP / 2                    # 4.76 — rivet row in from the jamb edge (mid-leg)
+LT_DRUM_CHAN_R_OUT    = LT_DRUM_OR + LT_WIPER_HOLDER_W + LT_DRUM_CHAN_T   # 383.4 — outer face: leg on the holder flange on the shell
+LT_DRUM_CHAN_R_IN     = LT_DRUM_CHAN_R_OUT - LT_DRUM_CHAN_W     # 370.7 — inner leg's bore-side face
+LT_DRUM_FILL_T, LT_DRUM_FILL_W = 25.4 / 16, 25.4 / 2            # filler strip, 1/16 × 1/2in Al bar (8975K111), shell bore → inner leg; shows past the leg tip
+LT_DRUM_CHAN_STACK    = 2 * LT_DRUM_CHAN_T + LT_WIPER_HOLDER_W + LT_DRUM_T + LT_DRUM_FILL_T   # 12.4 — rivet grip, legs drawn up tight
+LT_WIPER_END_IN       = 16.5   # end brush centerline in from the jamb edge (mm, on the drum OD)
+LT_WIPER_END_CLR      = LT_WIPER_END_IN - LT_WIPER_HOLDER_CH / 2 - LT_DRUM_CHAN_LAP   # 1.26 — channel leg tip → holder's brush channel
+LT_WIPER_END_DEG      = math.degrees(LT_WIPER_END_IN / LT_DRUM_OR)                    # 2.5°
+LT_WIPER_SPACING      = (LT_SHELL_ARC - 2 * LT_WIPER_END_DEG) / (LT_WIPER_N - 1)      # 91.7° between strips on the drum wall
+LT_WIPER_SPACING_OPEN = LT_OPENING_DEG + 2 * LT_WIPER_END_DEG                         # 85.0° between the end pair, across the opening
+assert max(LT_WIPER_SPACING, LT_WIPER_SPACING_OPEN) < LT_HOUSING_ARC / 2, "a housing panel can stand between two brushes"
+assert LT_WIPER_END_IN >= LT_WIPER_HOLDER_FL / 2, "end holder flange fouls the channel web"
+assert LT_WIPER_END_CLR > 0.031 * 25.4, "channel leg (+0.031in tolerance) fouls the brush holder"
+assert LT_DRUM_T + LT_WIPER_HOLDER_W + LT_DRUM_FILL_T < LT_DRUM_CHAN_SLOT, "shell + flange + filler overfill the slot"
+assert 0.376 * 25.4 < LT_DRUM_CHAN_STACK < 0.500 * 25.4, "drum channel stack outside the 97525A440 grip"
 
 # ── Light-trap hub / housing-band / pull-handle detail dims — shared by the light-trap 2D set
 # (generate_lighttrap_diagram.py) and the 3D drum (generate_lighttrap_model.py). The SKF 6215 OD
@@ -1284,6 +1356,7 @@ assert (LT_LBRG_Z0 - LT_CIRCLIP_GROOVE_W) - LT_COLLAR_Z0 >= LT_HUB_RUN_GAP - 1e-
 LT_RETAINER_CLR  = LT_TBEAM_Z0 - (LT_UBRG_ZC + LT_BRG_W / 2 + LT_RETAINER_T + LT_RETAINER_SCREW_K)   # retainer screw head top → top-beam underside (in the plate hole)
 assert LT_RETAINER_CLR >= 3, LT_RETAINER_CLR
 LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1888.9 — drum overall: bottom-cap underside → top-cap top
+LT_DRUM_FILL_L = LT_DRUM_HEIGHT - 2 * LT_DRUM_CHAN_COPE   # drum channel filler strip = the inner leg's length
 LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1873.2 — standing clear height, cap inner face → cap inner face
 LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — operator head → top-cap underside
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
@@ -1687,12 +1760,13 @@ FUSE4_STUD_YD, FUSE4_SCREW_YD = 10.6, 11.5        # cable centers over its back 
 FUSEBLK_W, FUSEBLK_D, FUSEBLK_H = 164, 39, 84    # Blue Sea 5026: 6.472×1.518×3.315" = 164(X)×39(Yd,proud)×84(Z), 12-circuit, flip cover + neg bus [datasheet]
 # 5026 terminal layout, scaled from its dimensional drawing (eng-specs/5026.jpg), mounted long axis along X with the
 # NEGATIVE-bus end at −X: offsets along the length are from that end, across the width from the TOP edge (mm).
-FUSEBLK_SLOT_X = (78.5, 90.8, 103.6, 116.4, 129.8, 142.6)   # the 6 slot pairs (slots 1/2 … 11/12)
-FUSEBLK_SCREW_IN = 3.3                                     # #8-32 output screws inset from the long edges (odd top, even bottom)
-FUSEBLK_NEG_X = (36.0, 45.0, 54.6)                         # negative-bus #8-32 screw columns
-FUSEBLK_NEG_Z = (17.0, 25.5, 58.7, 67.2)                   # … and rows (two groups of 6)
-FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
-FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
+FUSEBLK_SLOT_X = (69.6, 83.1, 96.5, 109.8, 123.1, 136.5)    # the 6 slot pairs (slots 1/2 … 11/12)
+FUSEBLK_FUSE_IN = 26.5                                     # ATO fuse centers inset from the long edges
+FUSEBLK_SCREW_IN = 8.1                                     # #8-32 output screws inset from the long edges (odd top, even bottom)
+FUSEBLK_NEG_X = (28.6, 39.6, 50.8)                         # negative-bus #8-32 screw columns
+FUSEBLK_NEG_Z = (8.1, 21.4, 62.1, 75.4)                    # … and rows (two groups of 6)
+FUSEBLK_NEG_STUD = (11.1, FUSEBLK_H / 2)                   # negative stud
+FUSEBLK_POS_STUD = (152.9, FUSEBLK_H / 2)                  # the one + stud
 FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
 BUSBAR_NEG_DX, BUSBAR_POS_DX = 283, 319            # both bars stand upright at the box's main-switch end: center X from EP_X; the (+) bar lines up with the main switch's load stud
@@ -3474,6 +3548,8 @@ HP_CORNER_ENV_T    = HP_CORNER_X1 - HP_CORNER_X0                    # 62.0 — s
 assert HP_UCH_SLOT > PANEL_SKIN_T + HP_FELT_T and HP_FELT_W < HP_UCH_LEG
 LT_DRUM_HANDLE_Z    = 900    # interior DRUM pull handle — grip center Z AFF (hinged-panel report §3)
 LT_HANDLE_STILE_W   = 38.1   # drum cap-to-cap handle stile section (mm) — 1.500in stock
+LT_RIM_STILE_CLR    = (LT_CAP_OD / 2 - LT_RIM_LEG) * math.sin(math.radians(LT_RIM_GAP_HALF_DEG)) - LT_HANDLE_STILE_W / 2   # 3.3 — stile side → rim-angle end, at the flat leg's inner edge
+assert LT_RIM_STILE_CLR >= 3, "the stile must pass through the rim-angle gap"
 LT_HANDLE_STILE_L   = round((DRUM_H_LT - LT_CAP_TOP_T) - (LT_DRUM_Z_BOT + LT_CAP_BOT_T))   # stile cut length, cap inner face → cap inner face (mm)
 HP_FIXED_BOX_T      = 4      # fixed left box (opening-edge member) welded plate thickness
 HP_FIXED_PLY_T      = 12     # fixed left ply (12mm exterior BC) on the interior face of the 40mm corner zone
@@ -4480,6 +4556,7 @@ assert SPRAY_CARRIAGE_COTTER_MAX > SPRAY_CARRIAGE_COTTER_D / 2, "no room for the
 SPRAY_FEED_HOSE_ARM_DY = 24     # supply hose leaves the arm this far -Yd of the ball center, then runs level over the beam (mm)
 SPRAY_FEED_HOSE_RISE   = 20     # that level run's centerline above the ball center (mm)
 SPRAY_POLE_HAND_YD     = 640    # operator's hand on the pole, Yd (mm) — pole raised ~25° steeper for coil separation
+SPRAY_HOSE_LEAVE       = 120    # the feed hose leaves the pole this far below the T-handle bar, along the pole (mm)
 SPRAY_POLE_HAND_Z      = 1300   # operator's hand height (mm); the arm + pole axis runs ball center → this point
 SPRAY_ARM_TUBE_OD      = 25.4
 SPRAY_ARM_TUBE_WALL    = 1.65
@@ -4595,8 +4672,13 @@ FAN_BODY_D  =  51    # fan body depth (mm) — Orion OD172SAP datasheet (eng-spe
 FAN_FRAME_W = 172    # fan frame width (mm), across the duct — datasheet
 FAN_FRAME_H = 150    # fan frame height (mm) — datasheet drawing (150 ±0.5)
 FAN_VENTURI_D = 144.5  # fan venturi (bore) diameter (mm) — datasheet
-FAN_HOLE_SP = 162    # mounting-hole spacing across the frame (mm), 8× Ø4.3 — datasheet
-FAN_HOLE_SP_V = 133.3  # mounting-hole spacing up the frame (mm) — datasheet
+FAN_HOLE_SP = 162    # c/c of the two mounting holes on the fan's horizontal centerline (mm), 8× Ø4.3 (4 per face) — datasheet
+FAN_HOLE_PAIR_DX = 126.8   # offset pair: across from the farther centerline hole (mm) — datasheet
+FAN_HOLE_PAIR_SP = 133.3   # offset pair: c/c up the frame (mm) — datasheet
+FAN_HOLE_PAIR_X = FAN_HOLE_SP / 2 - FAN_HOLE_PAIR_DX   # -45.8: offset pair from the fan center, across
+FAN_HOLES = ((-FAN_HOLE_SP / 2, 0), (FAN_HOLE_SP / 2, 0),
+             (FAN_HOLE_PAIR_X, -FAN_HOLE_PAIR_SP / 2), (FAN_HOLE_PAIR_X, FAN_HOLE_PAIR_SP / 2))   # (across, up) from the fan center
+assert all(abs(math.hypot(*h) - FAN_HOLE_SP / 2) < 0.5 for h in FAN_HOLES)   # all four on one Ø162 circle (datasheet ±0.5)
 FAN_FLANGE_T = 3     # fan frame end-flange thickness (mm) carrying the Ø4.3 holes (4 per face) — datasheet side view
 FAN_A_EXT_FRAME = 380   # Fan A exterior louvre box frame: back flange, square (ventilation Sheet 4)
 # McMaster 5708N17 weather-resistant louvre (eng-specs/5708N17_Weather-Resistant Louvers for Enclosures.pdf): 10.308 × 8.998in
@@ -4768,6 +4850,7 @@ FASTENERS = {
     "92125A188": dict(kind="flat", d=4, L=8, head_d=8, head_h=2.3, key=2.5),           # M4 × 8, 18-8
     "92125A130": dict(kind="flat", d=3, L=10, head_d=6, head_h=1.7, key=2),             # M3 × 10, 18-8
     "M4x20-flat": dict(kind="flat", d=4, L=20, head_d=8, head_h=2.3, key=2.5),          # M4 × 20, DIN 7991, A2: SKU to verify
+    "92010A222": dict(kind="flat", d=4, L=FP_ACM_SCREW_L, head_d=7.5, head_h=2.2, key=None, drive="phillips"),   # M4 × 12 Phillips No. 2, 18-8 — ACM → frame
     "92125A212": dict(kind="flat", d=5, L=16, head_d=10, head_h=2.8, key=3),           # M5 × 16, 18-8
     "90031A199": dict(kind="flat", d=4.17, L=25.4, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 1in, same family
     "90031A201": dict(kind="flat", d=4.17, L=31.75, head_d=8.43, head_h=2.54, key=None, drive="phillips"),   # #8 × 1-1/4in, same family
@@ -4785,6 +4868,7 @@ FASTENERS = {
     "90576A815": dict(kind="nyloc", d=8, af=13, h=8),                                  # M8 nyloc, zinc
     "93625A250": dict(kind="nyloc", d=6, af=10, h=6),                                  # M6 nyloc, 18-8
     "93625A200": dict(kind="nyloc", d=5, af=8, h=5),                                   # M5 nyloc, 18-8
+    "93625A150": dict(kind="nyloc", d=4, af=7, h=FP_ACM_NUT_H),                        # M4 nyloc, 18-8 — ACM → frame
     "94205A250": dict(kind="nyloc", d=6, af=10, h=6),                                  # M6 nyloc, 316 — tray seam laps
     "22UK56":    dict(kind="hex_nut", d=16, af=24, h=13),                              # M16 hex nut, class 8 (Grainger)
     # washers

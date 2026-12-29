@@ -392,6 +392,15 @@ Standing permission for both of these — run them directly, they are never a re
 - **Python — the project `.venv` (Homebrew Python 3.14), activated.** Scripts, the commit hook and `publish.sh` all call a bare `python3` and assume the venv is **activated** (`source .venv/bin/activate`), so `python3` resolves to `.venv/bin/python3` with every dependency installed. Never hard-code an interpreter path (`/usr/bin/python3`, `.venv/bin/python`) in a script or command. Dependencies live in `requirements.txt`; rebuild with `/opt/homebrew/bin/python3.14 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`. The system `/usr/bin/python3` (Xcode 3.9) is no longer used — its tokenizer also fails on long lines containing non-ASCII characters. Model `.rb` regeneration uses the same venv `python3`; `manifest.py --check` stays the drift tripwire.
 - **Never `cd` into the worktree root.** Every command already runs from the session's worktree root (`/Users/alvinrichards/dev/tbs`, `…/tbs-research` or `…/tbs-main`, see *Parallel branches*) and that working directory persists between calls. Prefixing a command with `cd <root> && …` is redundant and banned — run the command directly with repo-relative paths. (A `cd` into a *sub*directory for a specific tool is fine when actually needed.)
 
+## Reading PDFs
+
+- **More than 2 pages (`pdfinfo` gives the count): search the text first, then open only the pages that matter.** Text goes
+  to the scratchpad, never the repo. List the pages that mention a term, then `Read` those with `pages`:
+  `pdftotext -layout "eng-specs/<file>.pdf" - | awk 'BEGIN{RS="\f"} /<term>/{print NR}'`
+- **Drawings and 1–2 page sheets: open them directly.** Extracted text lists a drawing's sizes without saying what each one measures.
+- **Never take a dimension from extracted text; read it off the page.** Fractions come out garbled: 1-1/4 becomes `11⁄4`,
+  and `13⁄16` can be 13/16 or 1-3/16. If a PDF gives no text, it is a scan: open it.
+
 ## Parallel branches (worktrees)
 
 Two lines of work run at once, each in its **own folder** (a git worktree) with its **own Claude session**:

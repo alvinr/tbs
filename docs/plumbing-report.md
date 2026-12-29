@@ -174,7 +174,7 @@ master switch is on the EP, clear of the wet zone.
 
 | Parameter | Value |
 |-----------|-------|
-| Model | SeaFlo SFAT-075-125-01, 0.75L (23.5 oz) |
+| Model | SeaFlo SFAT-075-125-01, 0.75L (25.3 fl oz) |
 | Dimensions | 127mm OD × 200mm length |
 | Position | Corridor panel, at the column **foot** (below P-01, so the accumulator sits at the base) |
 | Port | 1/2" NPT, bottom |
@@ -215,11 +215,11 @@ standoff on the support boards, so each board-backed valve (BV-02, BV-03, BV-07,
 clip lands on a valve body: the clips either side hold each valve, so none needs its own bracket. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
 the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
 
-**Tote outlets.** The totes are ordered with a 2" NPS male threaded bottom outlet and no factory valve. The outlets
+**Tote outlets.** The totes are ordered with a bottom outlet valve ending in a 2" NPS male thread. The outlets
 sit on the totes' walkway (−X) face, centered on the 1,000mm side, at Z140 — under the film plane's bottom edge (Z160),
-where there is no room for a fitting run. Every tote draws by dip tube through its top cap instead, so each outlet is
-closed by a 2" NPS cap (Snyder GEM 34700795, EPDM gasket, tethered). IBC-3's and IBC-4's are maintenance clean-outs,
-opened to drain the residue and sediment below the dip tube's foot.
+where there is no room for a fitting run. Every tote draws by dip tube through its top cap instead, so each valve
+stays shut and carries a 2" NPS dust cap ([CPP 2BC20N024](https://us.cpp.parts/products/2-npt-female-dust-cap-pp-blk)). The valve holds the liquid; the cap only protects the
+thread and is not rated for pressure. IBC-3's and IBC-4's are maintenance clean-outs, opened to drain the residue and sediment below the dip tube's foot.
 
 **IBC-4 draw.** A dip tube in IBC-4's outer cap port reaches to just above the bottle floor. Its hose leaves the cap
 toward the corridor beside the waste inflow, without crossing it, runs over the bottle top at Z1109 and turns up onto a pipe

@@ -2354,20 +2354,22 @@ def sheet_e9():
     leader(ax, mag_cx + MAG_KNOB_W / 2, y_c + MAG_H + MAG_KNOB_L - 4, 96, 44,
            f"two-arm knob on the M6 stud\n(65035K26, {MAG_KNOB_W}×{MAG_KNOB_L}mm)", fs=6, font=FONT, bbox=LBL_BG)
     # ACM → frame: M4 × FP_ACM_SCREW_L flat-head from the image side, head flush in the ACM under the receptive strip,
-    # threaded through the flat leg (tapped, Sheet F8 C), its tip FP_ACM_SCREW_TAIL behind the leg.
-    from tbs_constants import FP_ACM_SCREW_IN
-    m4, hd, hh = 4.0, 8.0, 2.3
-    sx, s_top, s_bot = FP_ACM_SCREW_IN, DIBOND_T, -t - FP_ACM_SCREW_TAIL
+    # through a clearance hole in the flat leg (Sheet F8 C) into a nyloc behind it.
+    from tbs_constants import FP_ACM_SCREW_IN, FP_ACM_NUT_H, FASTENERS
+    scr, nut = FASTENERS["92010A222"], FASTENERS["93625A150"]
+    m4, hd, hh = scr["d"], scr["head_d"], scr["head_h"]
+    sx, s_top, s_bot = FP_ACM_SCREW_IN, DIBOND_T, DIBOND_T - FP_ACM_SCREW_L
+    ax.add_patch(Rectangle((sx - nut["af"] / 2, -t - FP_ACM_NUT_H), nut["af"], FP_ACM_NUT_H, fc=C_STEEL, ec=OUT, lw=0.8, zorder=8))
     ax.add_patch(Rectangle((sx - m4 / 2, s_bot), m4, s_top - hh - s_bot, fc="white", ec=OUT, lw=0.7, zorder=9))
     ax.add_patch(Polygon([(sx - hd / 2, s_top), (sx + hd / 2, s_top), (sx + m4 / 2, s_top - hh), (sx - m4 / 2, s_top - hh)],
                          closed=True, fc="white", ec=OUT, lw=0.8, zorder=9))
     leader(ax, sx + m4 / 2, s_bot + 1, sx + MAG_D, s_bot - FP_ACM_SCREW_IN / 2,
-           f"M4×{FP_ACM_SCREW_L} 18-8 flat-head, ACM → frame ({FP_ACM_SCREW_N}, top + sides): head flush\n"
-           f"under the strip, into the M4 tap THRU the flat leg (Sheet F8 C),\ntip {fmt_mm(FP_ACM_SCREW_TAIL)} behind it, Loctite 243",
+           f"M4×{FP_ACM_SCREW_L} 18-8 Phillips flat-head, ACM → frame ({FP_ACM_SCREW_N}, top + sides): head flush\n"
+           f"under the strip, THROUGH the flat leg (Sheet F8 C) into an M4\nnyloc behind it, {fmt_mm(FP_ACM_SCREW_TAIL)} tail past the nut. No tapping",
            fs=6, font=FONT, bbox=LBL_BG)
-    draw_dim_h(ax, 0, edge_x, -15, f"{fmt_mm(edge_x)}", fs=6, font=FONT, above=False)
-    draw_dim_h(ax, edge_x, mag_cx, -8, f"{MAG_INSET}mm", fs=6, font=FONT, above=False)
-    draw_dim_h(ax, tape_x0, edge_x, -8, f"{MAG_TAPE_OUT}mm", fs=6, font=FONT, above=False)
+    draw_dim_h(ax, 0, edge_x, -22, f"{fmt_mm(edge_x)}", fs=6, font=FONT, above=False)
+    draw_dim_h(ax, edge_x, mag_cx, -15, f"{MAG_INSET}mm", fs=6, font=FONT, above=False)
+    draw_dim_h(ax, tape_x0, edge_x, -15, f"{MAG_TAPE_OUT}mm", fs=6, font=FONT, above=False)
     ax.text(58, 60, "VIEW A — SIDE EDGE AT A MAGNET (SECTION, 1:1 · mm)", ha="center", fontsize=8,
             fontweight="bold", color=ANNO, **FONT)
 
@@ -2471,7 +2473,7 @@ def sheet_f1():
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
         ("M8×12 flat-head", "rail end → seat (flush)", "2/end", "18-8", "Sheet F9/F10/F11"),
         (f"M3×{FP_RACK_STOP_SCREW_L} flat-head", "rack-back stop → rail web (flush)", "2/rail", "18-8", "Sheet F2"),
-        (f"M4×{FP_ACM_SCREW_L} flat-head", "ACM → frame leg, tapped (head flush)", f"{FP_ACM_SCREW_N} total", "18-8", "Sheets F8 C / E9 A"),
+        (f"M4×{FP_ACM_SCREW_L} flat-head + nyloc", "ACM → frame leg, through (head flush)", f"{FP_ACM_SCREW_N} total", "18-8", "Sheets F8 C / E9 A"),
         (f"M6×{FP_BRIDGE_SCREW_L} flat-head", "stub → lift-out L bracket, tapped (flush)", "2/brkt", "A4", "Sheet F10"),
         ("Ø8×20 dowel, pressed", "lift-out: saddle seat → rail (near end)", "2/rail", "18-8", "Sheet F9/F10"),
         ("M6×10 thumb screw", "seat gusset → web · L → bottom flange (tapped)", "2/rail", "plastic/SS", "Sheet F9/F10"),
@@ -3441,32 +3443,32 @@ def sheet_f8():
     draw_dim_h(axB, 0, leg, -14, f"{fmt_stock(leg)} leg", fs=5.6, font=FONT, above=False)
     axB.text(-30, 218, "B — WELDED CORNER", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
 
-    # ── View C — member section of the angle alone + the M4 tap row (single part → monochrome; the ACM, its screws
+    # ── View C — member section of the angle alone + the M4 hole row (single part → monochrome; the ACM, its screws
     #    and the muslin are assembled on Sheet E9 View A) ──────────────────────────────────────────────────────────
-    from tbs_constants import FP_ACM_SCREW_IN, FP_ACM_SCREW_END, FP_ACM_SCREW_N_TOP, FP_ACM_SCREW_N_SIDE, fp_acm_screw_xs
+    from tbs_constants import FP_ACM_HOLE_D, FP_ACM_SCREW_IN, FP_ACM_SCREW_END, FP_ACM_SCREW_N_TOP, FP_ACM_SCREW_N_SIDE, fp_acm_screw_xs
     axC = fig.add_axes([0.52, 0.10, 0.42, 0.34]); axC.set_aspect("equal"); axC.axis("off")
     axC.set_xlim(-18, leg + 40); axC.set_ylim(-18, leg + 34)
     fr = at
     fill_arc = [(at + fr + fr * np.cos(np.radians(a)), at + fr + fr * np.sin(np.radians(a))) for a in np.linspace(270, 180, 8)]
     l_pts = [(0, 0), (leg, 0), (leg, at)] + fill_arc + [(at, leg), (0, leg)]
     axC.add_patch(plt.Polygon(l_pts, closed=True, facecolor="white", edgecolor=OUT, lw=1.3, hatch="///", zorder=3))
-    m4 = 4.0
-    for dy in (-m4 / 2, m4 / 2):                           # the tapped hole through the flat leg (hidden lines)
+    m4 = FP_ACM_HOLE_D
+    for dy in (-m4 / 2, m4 / 2):                           # the clearance hole through the flat leg (hidden lines)
         axC.plot([0, at], [FP_ACM_SCREW_IN + dy] * 2, color=OUT, lw=0.8, ls=(0, (2, 1.5)), zorder=6)
     axC.add_patch(Rectangle((0, FP_ACM_SCREW_IN - m4 / 2), at, m4, fc="white", ec="none", zorder=5))
     draw_cl_h(axC, -4, at + 6, FP_ACM_SCREW_IN, color=OUT)
     top_xs, side_xs = fp_acm_screw_xs(FP_FRAME_W), fp_acm_screw_xs(FP_FRAME_H)
     leader(axC, at, FP_ACM_SCREW_IN, leg + 6, leg * 0.72,
-           f"M4 TAPPED THRU the flat leg, {FP_ACM_SCREW_N} in all:\n"
+           f"{fmt_dia(FP_ACM_HOLE_D)} THRU the flat leg (M4 clearance, no tap), {FP_ACM_SCREW_N} in all:\n"
            f"top member {FP_ACM_SCREW_N_TOP} at {fmt_mm(top_xs[1] - top_xs[0])}, each side {FP_ACM_SCREW_N_SIDE} at {fmt_mm(side_xs[1] - side_xs[0])},\n"
            f"first + last {fmt_mm(FP_ACM_SCREW_END)} from each member end (clear of\nthe corner gusset); bottom member none.\n"
-           "Drill the ACM to match (Ø4.5, 90° countersink).", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+           f"Match-drill the ACM {fmt_dia(FP_ACM_HOLE_D)}, 90° countersink\nuntil the head sits flush.", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axC, at / 2, leg * 0.88, leg + 6, leg, "FLAT LEG — the ACM backing lies on its\ninner face (assembly: Sheet E9 View A)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axC, leg * 0.75, at / 2, leg + 6, leg * 0.22, "UPSTAND — toward the pinhole", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     draw_dim_v(axC, -10, 0, leg, fmt_stock(leg), fs=5.6, font=FONT)
     draw_dim_v(axC, at + 9, 0, FP_ACM_SCREW_IN, fmt_mm(FP_ACM_SCREW_IN), fs=5.4, font=FONT, right=True)
     draw_dim_h(axC, 0, at, leg + 8, fmt_in(at), fs=5.4, font=FONT)
-    axC.text(-18, leg + 22, "C — MEMBER SECTION + M4 TAP ROW", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
+    axC.text(-18, leg + 22, "C — MEMBER SECTION + M4 HOLE ROW", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View D — section through one J5 screw: its tip in the blind relief hole in the ACM's back ──────────────────
     axD = fig.add_axes([0.355, 0.10, 0.19, 0.34]); axD.set_aspect("equal"); axD.axis("off")
@@ -3491,7 +3493,7 @@ def sheet_f8():
     ax_n = fig.add_axes([0.06, 0.075, 0.90, 0.015]); ax_n.axis("off")   # spacer
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET F8 OF F12", drawing_title="MOVEABLE FILM PLANE",
-                subtitle=f"Film-plane frame weldment ({FP_FRAME_W}×{FP_FRAME_H}mm, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + tap row, J5 relief",
+                subtitle=f"Film-plane frame weldment ({FP_FRAME_W}×{FP_FRAME_H}mm, 2×2×⅛in 6061 angle) — elevation, corner weld, member section + hole row, J5 relief",
                 scale_note="A to scale · B/C enlarged (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)

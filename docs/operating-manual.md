@@ -46,41 +46,42 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.9 — Close **BV-04** (TAP-01).
 - [ ] 0.1.10 — Close **BV-06** (spray off).
 - [ ] 0.1.11 — Check the X3 and X4 **dust caps** are on.
-- [ ] 0.1.12 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
+- [ ] 0.1.12 — Check the **outlet valve** at the foot of each of the 4 totes is shut and its cap is on.
+- [ ] 0.1.13 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
 
 **Fill — before the container is lifted**
 
-- [ ] 0.1.13 — Remove the X1 **dust cap**.
-- [ ] 0.1.14 — Connect the **supply hose** to X1.
-- [ ] 0.1.15 — Open **BV-16** (IBC-1 fill).
-- [ ] 0.1.16 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
-- [ ] 0.1.17 — Close **BV-16**.
-- [ ] 0.1.18 — Open **BV-17** (IBC-2 fill).
-- [ ] 0.1.19 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
-- [ ] 0.1.20 — Close **BV-17**.
-- [ ] 0.1.21 — Disconnect the **hose**.
-- [ ] 0.1.22 — Re-cap X1, cam levers vertical.
+- [ ] 0.1.14 — Remove the X1 **dust cap**.
+- [ ] 0.1.15 — Connect the **supply hose** to X1.
+- [ ] 0.1.16 — Open **BV-16** (IBC-1 fill).
+- [ ] 0.1.17 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
+- [ ] 0.1.18 — Close **BV-16**.
+- [ ] 0.1.19 — Open **BV-17** (IBC-2 fill).
+- [ ] 0.1.20 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
+- [ ] 0.1.21 — Close **BV-17**.
+- [ ] 0.1.22 — Disconnect the **hose**.
+- [ ] 0.1.23 — Re-cap X1, cam levers vertical.
 
 **Operating positions**
 
-- [ ] 0.1.23 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
-- [ ] 0.1.24 — Open **BV-01** (P-01 suction).
-- [ ] 0.1.25 — Open **BV-03** (P-02 suction).
-- [ ] 0.1.26 — Set **BV-05** to Blue.
-- [ ] 0.1.27 — Set **3W-DV-02** to Brown (IBC-3).
+- [ ] 0.1.24 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
+- [ ] 0.1.25 — Open **BV-01** (P-01 suction).
+- [ ] 0.1.26 — Open **BV-03** (P-02 suction).
+- [ ] 0.1.27 — Set **BV-05** to Blue.
+- [ ] 0.1.28 — Set **3W-DV-02** to Brown (IBC-3).
 
 **Test**
 
-- [ ] 0.1.28 — Open **BV-06** (spray on).
-- [ ] 0.1.29 — Switch ON **P-01** (circuit C1).
-- [ ] 0.1.30 — Run the **spray bar** for 60 seconds.
-- [ ] 0.1.31 — Check the spray pattern is even across the full image-plane width.
-- [ ] 0.1.32 — Check all pipe joints for drips.
-- [ ] 0.1.33 — Tighten any weeping **fittings**.
-- [ ] 0.1.34 — Switch **P-01** OFF.
-- [ ] 0.1.35 — Close **BV-06**.
-- [ ] 0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] 0.1.37 — Check the P-04 **pickup strainer** sits face-down in the tray's pickup well, pushed fully into its coupling.
+- [ ] 0.1.29 — Open **BV-06** (spray on).
+- [ ] 0.1.30 — Switch ON **P-01** (circuit C1).
+- [ ] 0.1.31 — Run the **spray bar** for 60 seconds.
+- [ ] 0.1.32 — Check the spray pattern is even across the full image-plane width.
+- [ ] 0.1.33 — Check all pipe joints for drips.
+- [ ] 0.1.34 — Tighten any weeping **fittings**.
+- [ ] 0.1.35 — Switch **P-01** OFF.
+- [ ] 0.1.36 — Close **BV-06**.
+- [ ] 0.1.37 — Check the P-04 **suction pickup** is seated in the sump well.
+- [ ] 0.1.38 — Check the P-04 **pickup strainer** sits face-down in the tray's pickup well, pushed fully into its coupling.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -316,7 +317,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.8.8 — Seal any leaks with black silicone or gaffer tape.
 - [ ] 1.8.9 — Repeat the inspection.
 
-**GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.31).
+**GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.32).
 
 ### 1.9 Film Plane — Tilt, Swing and Focus
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
@@ -753,10 +754,10 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 
 | Task | Frequency | Procedure |
 |------|-----------|-----------|
-| Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3). The dip tube leaves the bottom ~30mm behind: drain that residue and its sediment through the IBC-3 clean-out (the capped bottom outlet) into a container. Both go out with the hauled wash water (§5.4). |
-| Drain the IBC-4 clean-out | After a hauler pump-out, when sediment builds, or before long storage | Drain the residue below the dip tube's foot through the IBC-4 clean-out (the capped bottom outlet) into a container; it goes out with the hauled wash water (§5.4). |
+| Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3). The dip tube leaves the bottom ~30mm behind: drain that residue and its sediment through the IBC-3 clean-out into a container: take the cap off the bottom outlet, open its valve, then shut the valve and refit the cap. Both go out with the hauled wash water (§5.4). |
+| Drain the IBC-4 clean-out | After a hauler pump-out, when sediment builds, or before long storage | Drain the residue below the dip tube's foot through the IBC-4 clean-out into a container: take the cap off the bottom outlet, open its valve, then shut the valve and refit the cap; it goes out with the hauled wash water (§5.4). |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
-| Inspect BV-14 (IBC-3 draw), BV-15 (IBC-4 draw), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the four outlet caps, and every hose and its clamps | Before every transport | Check for leaks. |
+| Inspect BV-14 (IBC-3 draw), BV-15 (IBC-4 draw), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the four tote outlet valves (shut, caps, on) and every hose and its clamps | Before every transport | Check for leaks. |
 | Look at the upper totes' four hoses where they pass under the cage rail | After the first move | Look for rubbing. Marked: replace the hose, and lower the corridor frame's top rails ([Build Checkpoints](build-checkpoints.md)). |
 | Tote top caps and breathers | Monthly | Check each cap and breather is tight, and each breather is clean and not stuck shut. |
 
@@ -806,7 +807,7 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Interval | Task |
 |----------|------|
 | Every use | Visually inspect ratchet strap tension before transport |
-| Every 10 prints | Inspect the tote top caps and outlet shutoffs for drips; tighten or replace the gasket |
+| Every 10 prints | Inspect the tote top caps and outlet valves for drips; tighten or replace the top-cap gasket, or replace a dripping outlet valve |
 | Every 10 prints | Check external camlock fittings for cross-threading; clean dust caps |
 | Every 6 months | Inspect the front lash-ring and end-wall D-ring welds for cracking; check the 4 end-wall D-ring plates' through-bolts are tight (~90 N·m) and their exterior sealant intact; load-test straps |
 | Every 6 months | Inspect lashing rings + ratchet straps for wear; re-tension straps |

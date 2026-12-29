@@ -153,7 +153,7 @@ The three rail brakes and three slide levers fix the plane completely, so a set 
 
 Because the plane is a **fixed-size rigid rectangle**, its physical dimensions never change: the along-plane height stays **<!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm at every tilt angle**. The arc travel that the rotation forces on each corner is taken up entirely by the **cross-slides** (≈245mm Z at max tilt, ≈257mm X at max swing), not by the frame.
 
-**Rigid backing:** the backing is **four full-height 3mm ACM (aluminum composite) strips** covering the <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->mm × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm frame, butt-seamed and battened behind, screwed to the angle frame with M4 × 8 flat heads into threads tapped through the ⅛in frame leg. Those aluminum threads are for occasional removal only — the backing stays on the frame from one season to the next. The back of the board carries 16 blind relief holes, Ø8 × 2mm deep, one at each corner-bracket screw (J5): those tips stand 1mm past the frame leg. The board's image side stays whole over them, under the magnet strip (Sheet F8 D). The backing simply rotates with the rigid plane.
+**Rigid backing:** the backing is **four full-height 3mm ACM (aluminum composite) strips** covering the <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->mm × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm frame, butt-seamed and battened behind, bolted to the angle frame with M4 × 12 flat heads, flush in the image face, through clearance holes in the ⅛in frame leg into locknuts behind it. Nothing is tapped into the thin aluminum, so the backing can come off and go back on without wearing out a thread. The back of the board carries 16 blind relief holes, Ø8 × 2mm deep, one at each corner-bracket screw (J5): those tips stand 1mm past the frame leg. The board's image side stays whole over them, under the magnet strip (Sheet F8 D). The backing simply rotates with the rigid plane.
 
 ---
 
@@ -245,7 +245,7 @@ The mechanism runs **dry**: the acetal skates and UHMW slide pads take no lubric
 
 See the **[Master Shopping List, filtered to the film-plane system](master-shopping-list.md?system=film)** for every film-plane part with suppliers, current prices, and click-to-sort/filter.
 
-**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$4,623<!-- END costing:film-total -->**
+**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$4,640<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
 *Quantities: 8 rail ends = 4 wall-seat saddles (BL-near, TL-near, TR-near, TR-far) + 2 combined corner plates (BR, carried in the walkway BoM) + 2 far-left flange brackets. Each saddle: 1 back-plate + 1 exterior plate + 1 seat + 1 upstand + 1 gusset (5/16in plate; the seat 3/8in) + 4× M12 through-bolts; the two left saddles add a side plate and two dowels, and their seat and upstand are 56mm wide instead of 48mm: the extra 8mm, on the cargo-door side, is the ledge the side plate's 5mm fillet weld stands on. Hold-downs: the BR and TR rail ends and the left stubs are screwed down to their seats with 2× M8 flat-head, countersunk flush in the rail's bottom flange; the left removable sections sit on dowels with a thumb screw at each end.*

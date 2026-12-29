@@ -13,24 +13,24 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $107 | $142 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,623 | $5,341 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $10,306 | $11,846 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + rod end, incl. wall-seat saddles) | $4,640 | $5,358 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $10,154 | $11,694 |
 | 6. Electrical — power, circuits, wiring | $4,984 | $5,584 |
-| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,593 | $5,250 |
+| 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,597 | $5,254 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,209 | $4,108 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $3,238 | $4,340 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $2,714 | $2,733 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $285 | $301 |
 | 8. Cooling & ventilation | $1,175 | $1,325 |
-| 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
+| 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $2,120 | $3,690 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$39,427** | **~$48,783** |
+| **TOTAL (base build + 50-print run)** | **~$40,326** | **~$49,682** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
 
-*Line 9 (printmaking chemistry) is the **Mike Ware New Cyanotype** recipe (ferric ammonium oxalate sensitizer) with the corrected ~$300 substrate, re-summed into the TOTAL: **Low = Lean ⅓-Ware (~<!-- BEGIN costing:run-lean -->$1,090<!-- END costing:run-lean -->), High = Rich full-Ware (~<!-- BEGIN costing:run-rich -->$2,660<!-- END costing:run-rich -->)**, working default Standard ½-Ware (~<!-- BEGIN costing:run-standard -->$1,480<!-- END costing:run-standard -->). The tier is pinned by the [Sensitizer Trials](sensitizer-trials.md); the TOTAL spans that Lean–Rich range (<!-- BEGIN costing:run-lean -->$1,090<!-- END costing:run-lean -->–<!-- BEGIN costing:run-rich -->$2,660<!-- END costing:run-rich -->), narrowing once a tier is locked.*
+*Line 9 (printmaking chemistry) is the **Mike Ware New Cyanotype** recipe (ferric ammonium oxalate sensitizer) with a seamless 90in muslin substrate, summed into the TOTAL: **Low = Lean ⅓-Ware (~<!-- BEGIN costing:run-lean -->$2,120<!-- END costing:run-lean -->), High = Rich full-Ware (~<!-- BEGIN costing:run-rich -->$3,690<!-- END costing:run-rich -->)**, working default Standard ½-Ware (~<!-- BEGIN costing:run-standard -->$2,510<!-- END costing:run-standard -->). The tier is pinned by the [Sensitizer Trials](sensitizer-trials.md); the TOTAL spans that Lean–Rich range (<!-- BEGIN costing:run-lean -->$2,120<!-- END costing:run-lean -->–<!-- BEGIN costing:run-rich -->$3,690<!-- END costing:run-rich -->), narrowing once a tier is locked.*
 
 ---
 
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 186 | $7,288–$8,148 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 135 | $10,825–$12,554 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 110 | $6,286–$7,073 |
-| far-walkway | the film-plane wall, up to the far walkway | 84 | $4,923–$5,641 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 136 | $10,829–$12,559 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 110 | $6,135–$6,922 |
+| far-walkway | the film-plane wall, up to the far walkway | 86 | $5,977–$6,695 |
 | center | the processing tray + spray bar, print tools + process consumables | 69 | $4,178–$5,039 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 66 | $6,685–$9,675 |
-| **Total** | | **650** | **$40,186–$48,131** |
+| **Total** | | **653** | **$41,092–$49,038** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -100,8 +100,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | [1 × 1 × 1/8in 6061-T6 Al angle, 8 ft (Grainger 2EYP1) — B2 bay-wall mouth-edge L-angles (×2)](https://www.grainger.com/product/2EYP1) (2EYP1) | 2 ea | Grainger | panel | left | $25 |
 | [1 × 1 × 1/8in 6061-T6 Al angle, 8 ft (Grainger 2EYP1) — ORDER 2 (one per rolled rim ring, R374.5)](https://www.grainger.com/product/2EYP1) (2EYP1) | 2 ea | Grainger | lightlock | left | $25 |
 | [1"×1"×1/8" Al angle, 8 ft — corner-zone skin ribs](https://www.grainger.com/product/2EYP1) (2EYP1) | 3 ea | Grainger | panel | left | $37 |
+| [1/16 × 1/2in 6061 aluminum bar, 6 ft (McMaster 8975K111) — drum opening-edge channel filler strips (×2)](https://www.mcmaster.com/8975K111/) (8975K111) | 2 6 ft bar | McMaster-Carr | lightlock | left | $13 |
 | [1/2 × 1/2 × 1/8in 6063-T5 Al U-channel, 8 ft — rotating-drum opening-edge stiffeners (×2)](https://www.mcmaster.com/9001K428/) (9001K428) | 2 ea | McMaster-Carr | lightlock | left | $53 |
-| [1×1×1/8in 6061-T6 Al angle, 8 ft (Grainger 2EYP1) — channel-support beams (×4) + H-mullion L-clips](https://www.grainger.com/product/2EYP1) (2EYP1) | 2 ea | Grainger | lightlock | left | $25 |
+| [1×1×1/8in 6061-T6 Al angle, 8 ft (Grainger 2EYP1) — H-mullion ties (×8) + L-clips (×8)](https://www.grainger.com/product/2EYP1) (2EYP1) | 1 ea | Grainger | lightlock | left | $12 |
 | 5/16in (0.313in) 6061-T651 aluminum plate, 2 pieces 30 × 30in — 2 drum caps (Ø749) | 1 lot | Steel service center | lightlock | left | $885 |
 | [5052-H32 aluminum sheet, 0.040 × 12 × 12in — five hoods over the electrical panel's lights](https://www.speedymetals.com/p-1937-004-5052-h32-aluminum-sheet.aspx) | 1 ea | Speedy Metals | electrical | pinhole-wall | $7 |
 | [6061 aluminum bar ¼ × 3½in, 3 ft — skate carriage plates (×4)](https://www.mcmaster.com/8975K612/) (8975K612) | 1 3 ft bar | McMaster-Carr | film | far-walkway | $39 |
@@ -121,7 +122,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [ICP-01A seat plate + ICP-03 ring stock — 6061-T651 plate 1/4 × 12 × 12in](https://www.onlinemetals.com/en/buy/aluminum/0-25-aluminum-plate-6061-t651/pid/1248) (1248) | 1 ea | Online Metals | front-board | pinhole-wall | $73 |
 | [ICP-01B aperture plate stock — 6061-T6 plate 3/8 × 8 × 8in](https://www.metalsupermarkets.com/) (6061-plate-0.375x8x8) | 1 ea | Steel service center | front-board | pinhole-wall | $105 |
 | [Telescoping aluminum pool pole, 4–8 ft](https://www.amazon.com/dp/B0FHPSPD4T) (B0FHPSPD4T) | 1 ea | Amazon | spray | center | $15 |
-| **aluminum subtotal** | | | | | **$3,074–$3,085** |
+| **aluminum subtotal** | | | | | **$3,075–$3,086** |
 
 ### bearings-motion
 
@@ -386,12 +387,14 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 3 ft | McMaster-Carr | film | far-walkway | $39 |
 | [M6×1.0 × 45 pan-head machine screws (coarse, to the M6×1.0 tee-nuts), zinc — filter housings to ply tee-nuts](https://www.mcmaster.com/92005A444/) (92005A444) | 1 pack-50 | McMaster-Carr | water | pinhole-wall | $16 |
 | [M6 oversized flat washer Ø18, zinc (McMaster 91100A150) — filter-housing machine screws](https://www.mcmaster.com/91100A150/) (91100A150) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $8 |
+| [M4×0.7 nylon-insert locknut, 18-8 SS — ACM → frame](https://www.mcmaster.com/93625A150/) (93625A150) | 28 ea | McMaster-Carr | film | far-walkway | $7 |
+| [M4×0.7 × 12 flat-head (90° countersunk) Phillips screw, 18-8 SS — ACM → frame](https://www.mcmaster.com/92010A222/) (92010A222) | 28 ea | McMaster-Carr | film | far-walkway | $10 |
 | [DIN 471 external retaining ring for Ø10 shaft, 1.4122 stainless — skate axle free end](https://www.mcmaster.com/90154A238/) (90154A238) | 16 ea | McMaster-Carr | film | far-walkway | $14 |
 | [M6×1 × 12 flat-head (90° countersunk) hex-drive screw, 316 SS — axle → plate + Z bar → J1 spacer + stub → lift-out L](https://www.mcmaster.com/93395A354/) (93395A354) | 32 ea | McMaster-Carr | film | far-walkway | $19 |
 | [Acetal tube 5/8in OD × 3/8in ID, 2 ft — axle spacer sleeves (16, lathe: bore Ø10.1, turn OD Ø14)](https://www.mcmaster.com/1808T192/) (1808T192) | 1 2 ft tube | McMaster-Carr | film | far-walkway | $9 |
 | [M10 small-OD washer (DIN 433 class), 316 SS, Ø10.5 × Ø18 × 1.6mm — under the axle circlip](https://www.mcmaster.com/98690A115/) (98690A115) | 16 ea | McMaster-Carr | film | far-walkway | $8 |
 | [M8×1.25 × 12 flat-head (90° countersunk) hex-drive screw, 18-8 SS — rail ends → seats](https://www.mcmaster.com/92125A280/) (92125A280) | 12 ea | McMaster-Carr | film | far-walkway | $17 |
-| [M4×0.7 × 8 flat-head (90° countersunk) hex-drive screw, 18-8 SS — ACM → frame, brake seats](https://www.mcmaster.com/92125A188/) (92125A188) | 34 ea | McMaster-Carr | film | far-walkway | $9 |
+| [M4×0.7 × 8 flat-head (90° countersunk) hex-drive screw, 18-8 SS — brake seats](https://www.mcmaster.com/92125A188/) (92125A188) | 6 ea | McMaster-Carr | film | far-walkway | $9 |
 | [M4×0.7 threaded rod, 18-8 SS, 300mm (McMaster 90024A221) — lengthened rail-brake spindles (2 × 40mm)](https://www.mcmaster.com/90024A221/) (90024A221) | 1 300mm rod | McMaster-Carr | film | far-walkway | $6 |
 | [McMaster 5128A63 low-profile hold-down toggle clamp (rail brake)](https://www.mcmaster.com/5128A63/) (5128A63) | 2 ea | McMaster-Carr | film | far-walkway | $26 |
 | [M6×1 × 20 flat-head (90° countersunk) hex-drive screw, 18-8 SS (McMaster 92125A240) — SP1 side boards, 25-pack](https://www.mcmaster.com/92125A240/) (92125A240) | 24 ea | McMaster-Carr | film, water | right, far-walkway | $17 |
@@ -426,11 +429,11 @@ Where each part lives in the container — the pinhole wall between the left and
 | [External retaining ring for Ø75mm shaft, pack — McMaster 90154A895 (SKF 6215 inner races)](https://www.mcmaster.com/90154A895/) (90154A895) | 1 pack | McMaster-Carr | lightlock | left | $8 |
 | [Sanitary retractable spring plunger, M16×1.5, Ø8 pin, Ø35 knob (McMaster 97158A120) — drum lock](https://www.mcmaster.com/97158A120/) (97158A120) | 1 ea | McMaster-Carr | lightlock | left | $136 |
 | [12" round pull handle — McMaster 1871A65](https://www.mcmaster.com/1871A65/) (1871A65) | 1 ea | McMaster-Carr | lightlock | left | $6 |
-| [1/8" 18-8 SS blind rivets, grip 0.188–0.250in (McMaster 97525A425, 100-pack) — brush-holder flange → drum OD](https://www.mcmaster.com/97525A425/) (97525A425) | 1 pack-100 | McMaster-Carr | lightlock | left | $14 |
+| [1/8" 18-8 SS blind rivets, grip 0.188–0.250in (McMaster 97525A425, 100-pack) — brush-holder flange → drum OD, H-mullion ties → cage rail](https://www.mcmaster.com/97525A425/) (97525A425) | 1 pack-100 | McMaster-Carr | lightlock | left | $14 |
 | [#4 18-8 SS flat washer, 0.125in ID × 0.312in OD × 0.017in (McMaster 92141A005, 100-pack) — holder-rivet backup washers](https://www.mcmaster.com/92141A005/) (92141A005) | 2 pack-100 | McMaster-Carr | lightlock | left | $6 |
 | [1/8" 18-8 SS blind rivets — housing skin → rivet ring + bay mouth edges (100-pack)](https://www.mcmaster.com/97525A435/) (97525A435) | 1 pack-100 | McMaster-Carr | lightlock | left | $15 |
-| [1/8" 18-8 SS blind rivets, grip 0.376–0.500in (McMaster 97525A440, 50-pack ×3) — rim angle → cap, drum opening channels, H-mullions](https://www.mcmaster.com/97525A440/) (97525A440) | 3 pack-50 | McMaster-Carr | lightlock | left | $42 |
-| [1/8" 18-8 SS blind rivets — shell→cap lap, support strips, H-mullion L-clips (100-pack)](https://www.mcmaster.com/97525A425/) (97525A425) | 1 pack-100 | McMaster-Carr | lightlock | left | $14 |
+| [1/8" 18-8 SS blind rivets, grip 0.376–0.500in (McMaster 97525A440, 50-pack ×2) — rim angle → cap, drum opening channels + end brush holders, H-mullion L-clips](https://www.mcmaster.com/97525A440/) (97525A440) | 2 pack-50 | McMaster-Carr | lightlock | left | $28 |
+| [1/8" 18-8 SS blind rivets, grip 0.251–0.312in (McMaster 97525A430, 100-pack ×2) — shell→cap lap, H-mullion flanges](https://www.mcmaster.com/97525A430/) (97525A430) | 2 pack-100 | McMaster-Carr | lightlock | left | $31 |
 | [1/4-20 hex nut, zinc steel (100-pack) — 5708N17 louvre plate studs](https://www.mcmaster.com/95462A029/) (95462A029) | 1 pack-100 | McMaster-Carr | ventilation | whole-container | $4 |
 | Misc. conversion hardware (contingency buffer) | 1 lot | Local fab | interior | whole-container | $80–$130 |
 | [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 86 ea | McMaster-Carr | clamp | far-walkway | $482 |
@@ -498,7 +501,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#8 × 1in Phillips flat-head wood screw, zinc — P-04 feet → pinhole-wall skid ply](https://www.mcmaster.com/90031A199/) (90031A199) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $15 |
 | [#8 × 1-1/4in Phillips flat-head wood screw (McMaster 90031A201) — Shurflo 2088 feet + pump-shirt spacer blocks (RP3)](https://www.mcmaster.com/90031A201/) (90031A201) | 97 ea | McMaster-Carr | electrical, panel, shelf, water | pinhole-wall, left, right | $9 |
 | [#8 × 2in Phillips flat-head wood screw, zinc (McMaster 90031A205, 100-pack) — skid-ply mounting blocks, driven from the ply's back](https://www.mcmaster.com/90031A205/) (90031A205) | 1 pack-100 | McMaster-Carr | water | pinhole-wall | $21 |
-| **fasteners-hardware subtotal** | | | | | **$4,269–$4,528** |
+| **fasteners-hardware subtotal** | | | | | **$4,290–$4,549** |
 
 ### optics
 
@@ -566,14 +569,14 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 2 ea | US Plastic Corp | water | right | $41 |
 | [Bulkhead fitting 2" NPT (polypropylene)](https://www.usplastic.com/catalog/item.aspx?itemid=32200) (32200) | 3 ea | US Plastic Corp | water | right | $63 |
 | [Half-circle spray jets, 10-32 thread (Mini-Jet, black, 180°)](https://www.dripworks.com/mini-jet-black-10-pack) (MSBL180-10) | 5 10-pack | DripWorks | spray | center | $11 |
-| [IBC outlet cap, 2in NPS, PE with EPDM gasket + cable tie (Snyder GEM 34700795)](https://shop.snydernet.com/ibc-accessories/2-inch-nps-gem-cap-with-epdm-gasket-and-cable-tie-snyder-34700795.asp) (34700795) | 4 ea | Snyder Industries | water | right | $171 |
+| [IBC outlet dust cap, 2in NPS female, black PP (CPP 2BC20N024)](https://us.cpp.parts/products/2-npt-female-dust-cap-pp-blk) (2BC20N024) | 4 ea | CPP | water | right | $20 |
 | [Lifegard R441008 ½" FIT low-profile strainer — tray-sump pickup](https://www.saltwateraquarium.com/low-profile-suction-strainer-1-2-slip-lifegard/) (R441008) | 1 ea | SaltwaterAquarium.com | tray | center | $5 |
 | [pH sample valve (SV-01) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [pH sample valve (SV-02) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | pinhole-wall | $13 |
 | [Pressure gauge, 2" dial, 0-60 PSI, 1/4" MNPT back mount (ProSense G20-BD60-4CB)](https://cdn.automationdirect.com/static/specs/cutsheet/G20-BD60-4CB_cutsheet.pdf) (G20-BD60-4CB) | 1 ea | AutomationDirect | water | right | $12 |
 | [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | right | $16 |
 | X-port recess box — 11 ga A36 sheet (0.1196in), 24 × 24in, welded into the sealed end wall | 1 ea | Steel service center | water | right | $30–$60 |
-| **plumbing-fittings subtotal** | | | | | **$1,821–$1,859** |
+| **plumbing-fittings subtotal** | | | | | **$1,670–$1,708** |
 
 ### seals-gaskets
 
@@ -695,8 +698,8 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| [Unbleached muslin, 60" wide](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) | 3 roll | Fabric Direct | chemistry | far-walkway | $300 |
-| **substrate-fabric subtotal** | | | | | **$300** |
+| [Unbleached muslin, 90" wide](https://marshalldrygoods.com/product/90-vintage-muslin-natural-1-bolt-15-yards-4-50-yd/) | 18 bolt | Marshall Dry Goods | chemistry | far-walkway | $1,336 |
+| **substrate-fabric subtotal** | | | | | **$1,336** |
 
 ### timber-ply
 
@@ -786,12 +789,13 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 97 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, timber-sheet, tools-safety | $6,077–$9,156 |
-| McMaster-Carr | 291 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,436–$7,552 |
+| McMaster-Carr | 294 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, stainless-sheet, steel-structural, tools-safety | $7,470–$7,587 |
 | Online Metals | 18 | aluminum, stainless-sheet, steel-structural | $4,874–$5,299 |
 | Steel service center | 34 | aluminum, ducting-ventilation, fasteners-hardware, plumbing-fittings, steel-structural | $3,464–$4,279 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 15 | plastics-sheet, plumbing-fittings | $2,284 |
 | Amazon | 41 | adhesives-finishes, aluminum, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,099–$2,114 |
+| Marshall Dry Goods | 1 | substrate-fabric | $1,336 |
 | Renogy | 6 | electrical-distribution, electrical-power | $1,179–$1,330 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,176 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
@@ -801,24 +805,22 @@ Where each part lives in the container — the pinhole wall between the left and
 | SoCal reconditioner | 1 | water-equipment | $600 |
 | Metals Depot | 3 | steel-structural | $428–$511 |
 | Local machine shop | 1 | fabrication-labor | $250–$500 |
-| Grainger | 10 | aluminum, fasteners-hardware, seals-gaskets | $497 |
+| Grainger | 10 | aluminum, fasteners-hardware, seals-gaskets | $485 |
 | Zoro | 9 | adhesives-finishes, electrical-distribution, fasteners-hardware, steel-structural, tools-safety | $444–$463 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
 | Local powder coater | 3 | adhesives-finishes | $100–$300 |
-| Fabric Direct | 1 | substrate-fabric | $300 |
 | igus | 2 | bearings-motion | $288 |
 | Waytek Wire | 19 | electrical-distribution, electrical-power | $232–$233 |
 | Fisheries Supply | 2 | plumbing-fittings | $202 |
 | Bearings Direct | 2 | bearings-motion | $201 |
 | Onlinecomponents | 1 | ducting-ventilation | $186 |
 | US Solar Supplier | 2 | electrical-distribution, electrical-power | $154–$172 |
-| Snyder Industries | 1 | plumbing-fittings | $171 |
 | LED Profiles | 1 | electrical-distribution | $162 |
 | Eagle Aluminum | 1 | aluminum | $152 |
 | Local anodizer | 1 | fabrication-labor | $75–$150 |
+| CPP | 2 | plumbing-fittings | $148 |
 | Off Grid Stores | 3 | electrical-distribution | $132 |
-| CPP | 1 | plumbing-fittings | $128 |
 | MRO Supply | 1 | bearings-motion | $128 |
 | Super Bright LEDs | 3 | electrical-distribution | $122 |
 | Tool / welding-supply hire | 1 | tools-safety | $60–$120 |
@@ -885,7 +887,7 @@ its own product page; the **Supplier consolidation** table above gives every sup
 | **[Inverter Supply](https://www.invertersupply.com)** | Victron Phoenix inverter, Blue Sea ML-RBS battery switch | Online |
 | **[Metals Depot](https://www.metalsdepot.com)** | Stainless square tube, aluminum angle | Online |
 | **[Super Bright LEDs](https://www.superbrightleds.com)** | COB LED strip, connectors, dimmers | Online |
-| **[Fabric Direct](https://www.fabricdirect.com)** | Unbleached cotton muslin, 60in | Online |
+| **[Marshall Dry Goods](https://marshalldrygoods.com/fabrics/muslin/)** | Natural cotton muslin, 90in | Online |
 | **[Lenox Laser](https://lenoxlaser.com)** | Laser-drilled precision pinholes | Glen Arm, MD |
 
 ## 4. See Also

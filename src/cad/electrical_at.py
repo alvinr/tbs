@@ -16,7 +16,7 @@ from tbs_constants import (C_PV_POS, WALKWAY_BRACKET_H, WALKWAY_BRACKET_PLATE_W,
                            FAN_ADAPTER_T, FAN_A_H, FAN_A_YD, FAN_BODY_D, FAN_B_DUCT_DEPTH, FAN_B_H, FAN_B_YD, FAN_CONV_H, FAN_CONV_HOLE_H, FAN_CONV_HOLE_W, FAN_CONV_TERM,
                            FAN_CONV_TERM_YD, FAN_CONV_W, FAN_CONV_X, FAN_CONV_Z, FAN_FRAME_H, FAN_FRAME_W, FAN_HOLD_AT, FAN_HOLD_L, FAN_SW_AT, FAN_SW_WINDOW_H, FAN_SW_WINDOW_W,
                            FAN_WALL_LEG_T, FAN_XM_CLIP_Z, FAN_XM_Z0, FUSE4_HOLES, FUSE4_HOLE_IN, FUSE4_L, FUSE4_SCREW_IN, FUSE4_SCREW_X, FUSE4_SCREW_YD, FUSE4_STUD, FUSE4_STUD_YD,
-                           FUSEBLK_D, FUSEBLK_H, FUSEBLK_NEG_STUD, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SCREW_IN, FUSEBLK_SLOT,
+                           FUSEBLK_D, FUSEBLK_H, FUSEBLK_NEG_STUD, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_POS_STUD, FUSEBLK_SCREW_IN, FUSEBLK_SLOT,
                            FUSEBLK_SLOT_X, FUSEBLK_W, IBC_COL_X, INVERTER_D, INVERTER_H, INV_TERM_DX, INV_TERM_UP, INV_TERM_YD, INV_GND_DX, INV_GND_UP, INV_GND_YD, INVERTER_W, INVERTER_X, INVERTER_Z, IP65_ENCL_H, IP65_ENCL_W, IP65_ENCL_X, IP65_ENCL_Z0,
                            IP65_PLATE_YD, LED_CH_H, M6006_HOLE_D, M6006_STUD_DX, M6006_STUD_YD, MPPT_PLATE_T, MPPT_TERM_DX, MPPT_TERM_YD, MPPT_XC, MPPT_XM_Z0, MPPT_Z, MRBF_L,
                            MRBF_POST_IN, MRBF_STUD_IN, MSW_BOX_D, MSW_BOX_H, MSW_BOX_W, MSW_BOX_ZC, MSW_DX, OUTLET_FACE, OUTLET_GASKET, OUTLET_STRAP_T, PANEL_FAN_PLY_T as
@@ -96,7 +96,7 @@ LOADS = {
 }
 
 CCT_FUSE = {"A": "10A", "B": "10A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A", "SC": "20A"}
-_FBLK_X0 = EP_X + IP65_ENCL_X + 4           # fuse-block negative end (X), at the box's −X end
+_FBLK_X0 = EP_X + IP65_ENCL_X + 11           # fuse-block negative end (X): its screws line up with the cables' glands
 _FBLK_YD = IP65_PLATE_YD                   # block back Yd: on the enclosure's back plate
 _FBLK_Z0 = IP65_ENCL_Z0 + 36               # block bottom Z: over the floor glands' nuts
 _FBLK_Z1 = _FBLK_Z0 + FUSEBLK_H
@@ -152,7 +152,7 @@ def ep_backing_notches():
 # per-circuit fuse terminal (cable origin) = that circuit's output screw
 FUSE_POS = {c: (*_slot_xz(n)[:1], _TERM_YD, _slot_xz(n)[1]) for c, n in FUSEBLK_SLOT.items()}
 NEG_STUD = (_FBLK_X0 + FUSEBLK_NEG_STUD[0], _TERM_YD, _FBLK_Z1 - FUSEBLK_NEG_STUD[1])
-POS_STUDS = [(_FBLK_X0 + FUSEBLK_POS_STUD_X, _TERM_YD, _FBLK_Z1 - dz) for dz in FUSEBLK_POS_STUD_Z]
+POS_STUD = (_FBLK_X0 + FUSEBLK_POS_STUD[0], _TERM_YD, _FBLK_Z1 - FUSEBLK_POS_STUD[1])
 RET_SCREW = {"A": (2, 0), "B": (1, 0), "D": (0, 0), "F": (0, 1), "C": (2, 2)}   # each − return's (column, row) on the negative bus
 RELAY_GND_SCREW = (1, 2)                   # the relay coils' ground
 SHORE_NEG_SCREW = (0, 3)                   # the shore charger's black lead
@@ -385,7 +385,7 @@ def _ep_wires():
         "shore -": ("Shore charger - lead (black, -> 5026 neg bus)", (chg_x - 12, chg_y, chg_z), neg_screw(*SHORE_NEG_SCREW), SHORE_LEAD_R, C_BLACK),
         "relay ground": ("Relay coil ground (relay block -> 5026 neg bus)", (RM_X0 + 6, RM_Y0 + 32, RM_Z0), neg_screw(*RELAY_GND_SCREW), RET_R, C_BLACK),
         "5026 -": ("5026 neg stud -> (-) busbar link (6 AWG)", NEG_STUD, _on_bar("-", 3, 3.5, LUG_UP), 3.5, C_BLACK),
-        "5026 +": ("(+) busbar -> 5026 + stud jumper (4 AWG)", _on_bar("+", 1, 5), POS_STUDS[0], 5, "#C0392B"),
+        "5026 +": ("(+) busbar -> 5026 + stud jumper (4 AWG)", _on_bar("+", 1, 5), POS_STUD, 5, "#C0392B"),
         "charge +": ("Charge line (MPPT -> charge fuse)", MPPT_TERM["BAT+"], lug(1, 1), CHG_LINE_R, C_RED),
         "charge link": ("Charge line (charge fuse -> contactor battery stud)", lug(0, -1), CHG_LINK_LUG, CHG_LINE_R, C_RED),
         "fuse feed": ("Charge line (charge fuse stud -> 5045 fuse block)", lug(0, 1), FUSE4_FEED, CHG_LINE_R, C_RED),
@@ -490,7 +490,7 @@ def terminal_lands():
     lands = [(c, FUSE_POS[c], ("z", 1 if FUSEBLK_SLOT[c] % 2 else -1), CCT_WIRE_R if c in "ABDF" else WIRE_12AWG_R, 2.4)
              for c in FUSEBLK_SLOT]
     lands += [(f"{c} -", neg_screw(*RET_SCREW[c]), ("y", 1), RET_R, 2.4) for c in RET_SCREW]
-    return lands + [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2),
+    return lands + [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUD, ("y", 1), 5, 3.2),
                     ("relay coil gnd", neg_screw(*RELAY_GND_SCREW), ("y", 1), RET_R, 2.4),
                     ("contactor coil gnd", neg_screw(*COIL_GND_SCREW), ("y", 1), RET_R, 2.4), ("shore charger -", neg_screw(*SHORE_NEG_SCREW), ("y", 1), SHORE_LEAD_R, 2.4)]
 

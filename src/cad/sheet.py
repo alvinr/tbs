@@ -755,9 +755,10 @@ class View:
     def _axis(self, u):
         return tuple(1.0 if k == u else 0.0 for k in range(3))
 
-    def cut(self, at, only=None, skip=(), fasteners=True, beyond=None, pull=0.6, **k):
+    def cut(self, at, only=None, skip=(), fasteners=True, beyond=None, pull=0.6, leave=(), **k):
         """Section on the plane at `at` along the axis looked along. `beyond`: how much of what stands behind the plane to draw
-        first (True = all). `pull`: fasteners this far off the plane are turned into it (their pattern goes to self.turned)."""
+        first (True = all). `pull`: fasteners this far off the plane are turned into it (their pattern goes to self.turned),
+        but the ones named in `leave` (they would seem to touch another)."""
         h, _, v, _, n, sg = self.look
         if beyond:
             self.see(only, skip, past=at, depth=None if beyond is True else beyond, fasteners=fasteners, faint=True)
@@ -769,16 +770,16 @@ class View:
                     got.add(p.key)
                     self.face(p, loops, **k)
                 self._bought_threads(p, at)
-        self.pins(at, got, pull, fasteners)
+        self.pins(at, got, pull, fasteners, leave)
         return got
 
-    def pins(self, at, got, pull, fasteners=True):
+    def pins(self, at, got, pull, fasteners=True, leave=()):
         """Fasteners lying in the section plane; of several in line behind each other, the nearest. Without them, the threads of the tapped holes they go into."""
         h, _, v, _, n, _ = self.look
         best = {}
         for j in self.s.js:
             off = abs(j.at[n] - at)
-            if off <= pull and abs(j.d[n]) < 0.05 and ((set(j.through) | {j.into}) & got if fasteners else set(_tapped(j)) & got):
+            if off <= pull and j.name not in leave and abs(j.d[n]) < 0.05 and ((set(j.through) | {j.into}) & got if fasteners else set(_tapped(j)) & got):
                 row = (j.name, round(j.at[h]), round(j.at[v]), round(j.d[h]), round(j.d[v]))
                 if off < best.get(row, (1e9,))[0]:
                     best[row] = (off, j)

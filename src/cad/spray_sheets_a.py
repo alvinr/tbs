@@ -127,7 +127,7 @@ def sheet2():
     x, y = 326, 184
     b = s.view(x, y, 124, 178, 1, GY - 62, 10, "B — STEPPED SECTION AT MID-BEAM: BALL JOINT + ARM ON THE\nBEAM CENTER, MANIFOLD AT A JET (1:1)", look="left")
     b.see(["feed-hose"], past=CX + 60, fasteners=False, faint=True)
-    b.cut(CX, ["joint", "arm"], pull=14)
+    b.cut(CX, ["joint", "arm"], pull=14, leave=["Ball-joint screw"])
     jet = "jet-21"
     b.cut(D.JETS[20], ["beam", "manifold", "water", jet], fasteners=False)
     b.see(["tie-09"], fasteners=False)
@@ -135,7 +135,7 @@ def sheet2():
     b.cut(t.PROC_TRAY_SHIM_XS[2] + 5, ["shim-slope-3"], fasteners=False)
     for j in s.js:
         if j.name == "Ball-joint screw" and j.at[0] > CX:
-            S.symbol(b, j, (j.at[1], j.at[2]), (0, -1), z=9)
+            S.symbol(b, j, (j.at[1], j.at[2]), (0, -1), z=1.5)      # behind the cut, so the joint and the beam cover them
     jy, jz = GY + D.PY + t.SPRAY_JET_Y_OFF, D.PZ + UP
     fan(b, jy, jz, FM, edge=True)
     ball = D.BALL_Z + UP

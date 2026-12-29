@@ -94,7 +94,9 @@ def far_left_clear():
 
 
 def e8():
+    y0b = 2160                                             # view B starts here: a screw just off its edge is not drawn on the edge
     P, J = D.build(("TL",))
+    J = [j for j in J if j.at[1] > y0b]
     c = D.Corner("TL")
     s = Sheet("E8", "Far-left (rear) rail bracket → far-wall attachment, clear of the container top side rail", "A 1:1 · B 1:1.8 · C 1:1.3 (mm)", P, J)
     ft, et, yw = t.FP_RAIL_END_FLANGE_T, t.FP_FAR_EXT_T, t.C_WID
@@ -123,7 +125,7 @@ def e8():
     # B: the top joint and the bottom joint, cut along the rail
     k = 1 / 1.8
     s.title(364, 402, "VIEW B — SECTION (broken; along the rail, toward the cargo doors)", ha="left")
-    b = s.view(370, 278, 160, 122, k, 2160, t.C_HGT - 214, look="left")
+    b = s.view(370, 278, 160, 122, k, y0b, t.C_HGT - 214, look="left")
     b.rect(yw, b.z0, t.WALL_T, b.z1 - b.z0, fc=GREY, ec="#1A1A1A", lw=0.7, zorder=1)
     b.cut(c.cx, far, beyond=60, pull=60)
     b.line([2160, 2445], [t.C_HGT] * 2, ls=(0, (6, 3)), lw=1.2, clip=False)
@@ -144,9 +146,9 @@ def e8():
     b.dh(yc, t.TOP_RAIL_YD0, 274, fmt_mm(t.FP_COPE_RAIL_CLR), ref=(jt, t.TOP_RAIL_Z0), above=False)
     s.text(450, 266, f"┆   {fmt_dia(round(t.PIVOT_POST_OD))} pivot post continuous between the two views   ┆", fs=6.4, ha="center")
     P2, J2 = D.build(("BL",))
-    s.show(P2, J2)
+    s.show(P2, [j for j in J2 if j.at[1] > y0b])
     e = D.Corner("BL")
-    b = s.view(370, 74, 160, 184, k, 2160, -14, look="left")
+    b = s.view(370, 74, 160, 184, k, y0b, -14, look="left")
     b.rect(yw, b.z0, t.WALL_T, b.z1 - b.z0, fc=GREY, ec="#1A1A1A", lw=0.7, zorder=1)
     b.cut(e.cx, [q.replace("TL", "BL") for q in far], beyond=60, pull=60)
     b.rect(t.PIVOT_YD - t.PIVOT_POST_OD / 2, t.FLOOR_PLATE_T, t.PIVOT_POST_OD, b.z1 - t.FLOOR_PLATE_T, **dash)

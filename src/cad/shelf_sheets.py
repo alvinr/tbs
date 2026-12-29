@@ -64,6 +64,9 @@ def sheet1():
     return s
 
 
+LIP_NOTE = f"The front lip's screws are {t.lip_screw_xs(D.X0 - t.SHELF_LIP_T, D.X1 + t.SHELF_LIP_T, t.SHELF_FRONT_LIP_SCREW_END)[0] - D.EYE_X[0]:.0f}mm beside the eye bolt, not in this cut (Sheet 4)."
+
+
 def sheet2():
     parts, J = scene()
     s = Sheet(2, "SECTION — FOLD-DOWN MECHANISM (DEPLOYED + EVAP CLEARANCE)", "SECTIONS 1:4.5, looking along X toward the cargo doors", parts, J)
@@ -81,7 +84,7 @@ def sheet2():
     for q in views:
         q.text(t.EVAP_STOW_W / 2, t.EVAP_STOW_Z + t.EVAP_H / 2, "EVAP COOLER" if q is w else f"EVAP COOLER\n(slides under,\ntop Z{t.EVAP_STOW_Z + t.EVAP_H})", color="#3a5060", bg=True)
         q.lead(420, t.WALKWAY_H, q.x + 132, y + 48, f"walkway deck Z{t.WALKWAY_H}", color=C_DIM)
-    v.cut(cut, ["board", "lip", "leaf-shelf", "pin"], pull=46)
+    v.cut(cut, ["board", "lip", "leaf-shelf", "pin"], pull=46, leave=["Edge-lip screw"])
     v.see(["stay-1"], fasteners=False, zorder=5)
     v.see(["tap"], fasteners=False, faint=True, zorder=1)
     lx = x + 135 + 6
@@ -109,7 +112,7 @@ def sheet2():
              f"2. In use: folds DOWN to horizontal, held level by {t.SHELF_STAY_N} SS chain stays from the wall above.",
              f"3. Transport: folds UP flat against the wall, under the chain anchors (board top Z{round(fold)}, front lip Z{round(D.STOWED)}); the cam latch holds it.",
              f"4. Evap cooler (top Z{top}) slides under the deployed shelf (underside Z{under}) — {under - top}mm clearance.",
-             f"5. Cut through the left stay (X{cut}); the hinge fasteners of the next station (X{D.XS[0]:.0f}) are turned into the section."])
+             f"5. Cut through the left stay (X{cut}); the hinge fasteners of the next station (X{D.XS[0]:.0f}) are turned into the section. {LIP_NOTE}"])
     return s
 
 
@@ -120,7 +123,7 @@ def sheet3():
     z0 = 985
     v = s.view(x, y, 205, 308, k, -45, z0, "SECTION THROUGH THE LEFT STAY (1:1.5)\nhinge fasteners turned into the cut", look="left")
     v.see(only=["none"], solids=D.folded(parts, J, ("board",))[:1], fasteners=False, faint=True, zorder=1)
-    v.cut(D.EYE_X[0], skip=("stay", "latch"), pull=46)
+    v.cut(D.EYE_X[0], skip=("stay", "latch"), pull=46, leave=["Edge-lip screw"])
     v.see(["stay-1"], fasteners=False, zorder=7)
     L, R = x - 6, x + 212
     v.lead(-0.8, 1380, L, y + 296, "PINHOLE WALL", ha="right", color=C_DIM)
@@ -170,7 +173,7 @@ def sheet3():
             lo, hi = K.bounds(p.solid)
             q.rect(lo[0], lo[2], hi[0] - lo[0], hi[2] - lo[2], fc="none", ec=C_OUT, lw=0.9, ls=(0, (4, 2)), zorder=20)
     s.parts, s.js = parts, J
-    s.notes(["NOTES", f"The board's back edge is on the hinge pin line, {fmt_mm(round(D.PIN_Y, 1))} off the wall (plate + cleat + half the barrel), so its front edge is at Yd {fmt_mm(round(D.FRONT, 1))}.",
+    s.notes(["NOTES", f"The board's back edge is on the hinge pin line, {fmt_mm(round(D.PIN_Y, 1))} off the wall (plate + cleat + half the barrel), so its front edge is at Yd {fmt_mm(round(D.FRONT, 1))}. {LIP_NOTE}",
              "Chain 3392T51 with an 8947T25 quick link at each end; the link each quick link takes sets the level.",
              "Latch: a quarter turn of the handle. Down: the cam lies over the folded board's edge. Level: the board folds past it. The cam goes on its square pointing the same way as the handle.",
              "The latch's drawing gives no size for its flange, nut, clamp screw and the far face of the cam's tip (0.92in from the mounting face): they are scaled from it."])

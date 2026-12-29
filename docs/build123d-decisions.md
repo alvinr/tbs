@@ -189,6 +189,9 @@ Each has a before/after picture; the path is under *Details*.
 | 151 | Spray bar: the supply hose's coil is drawn 14mm thick and is 19mm; at that size it runs 8mm into itself. The reports give the hose as about 4m, it is 5.1m as drawn | Move the coil's lowest point 30mm further into the room; correct the length | "Yes to 1, 2" (2026-12-28). **Built 2026-12-28** |
 | 152 | Spray bar: the center tee's body is drawn 3mm into the beam | Main's values: the pipe bows 3mm off the beam at the tee, the first ties 208mm off the center in place of 104mm | "Yes to 1, 2" (2026-12-28). **Built 2026-12-28** |
 | 153 | Fan A: the wall bracket's and the louver box's holes for the #12 drilling screws are 5.5mm, and the screw is 5.49mm over its thread: no room | Drill the eight holes 5.95mm, as in the tote frame's plates for the same screw | "yes" (2026-12-28). **Built 2026-12-28** |
+| 154 | Construction model: pump P-04's wire shows from step 1.4, before the wall board it clips to goes up at 3.1 | Show it at step 3.4, with the pump | "leave pump-04 wires as is for now" (2026-12-29) |
+| 155 | Container pictures: they show the spray bar level and the bath flat, the 3D models show both on the tray's slope | One pose for both | "make the slop change" (2026-12-29); drawn with the full set |
+| 156 | Shore charger: one bend of the black lead is 7.3mm in radius, the least allowed is 7.5mm | Ease the bend | "yes, easy the radius" (2026-12-29); drawn with the full set |
 
 ### Adopting build123d
 

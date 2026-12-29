@@ -1,0 +1,4573 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container.">
+      
+      
+      
+        <link rel="canonical" href="https://thebigshoebox.org/build-checkpoints/">
+      
+      
+        <link rel="prev" href="../construction-report/">
+      
+      
+        <link rel="next" href="../fab-film-plane/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Build Checkpoints - The Big Shoebox — Research & Build</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-5GT2XBPGV9"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-5GT2XBPGV9",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-5GT2XBPGV9",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#build-checkpoints-what-to-measure-and-when" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Big Shoebox — Research &amp; Build" class="md-header__button md-logo" aria-label="The Big Shoebox — Research & Build" data-md-component="logo">
+      
+  <img src="../assets/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Big Shoebox — Research & Build
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Build Checkpoints
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../funding-proposal/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Proposal
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../project-cost-breakdown/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Costing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../engineering-diagrams/" class="md-tabs__link">
+          
+  
+  
+  Construction
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../master-shopping-list/" class="md-tabs__link">
+          
+  
+  
+  Shopping
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../container-transport-options/" class="md-tabs__link">
+          
+  
+  
+  Transportation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../operating-manual/" class="md-tabs__link">
+          
+  
+  
+  Operating Manual
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../daily-consumption-report/" class="md-tabs__link">
+          
+  
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../mini-tbs/mini-tbs/" class="md-tabs__link">
+          
+  
+  
+  Educational Program
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../licensing/" class="md-tabs__link">
+          
+  
+  
+  Appendix
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Big Shoebox — Research &amp; Build" class="md-nav__button md-logo" aria-label="The Big Shoebox — Research & Build" data-md-component="logo">
+      
+  <img src="../assets/favicon.png" alt="logo">
+
+    </a>
+    The Big Shoebox — Research & Build
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../funding-proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project-cost-breakdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Costing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Construction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engineering-diagrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipment-layout-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Equipment Layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Water System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../water-system-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plumbing-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plumbing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../walkway-routing-sections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Walkway Pipe Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ibc-stacking-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IBC Stacking System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processing-tray-and-spray-bar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Tray & Spray Bar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Electrical Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Electrical Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../electrical-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Electrical
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../electrical-safety-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Electrical Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ventilation-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ventilation & Cooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Film Plane & Pinhole
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Film Plane & Pinhole
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pinhole-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pinhole Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../film-plane-mechanism-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Film Plane Mechanism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../film-clamp-mechanism-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Muslin Magnetic Mount
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pinhole-disc-holder-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pinhole Disc Holder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../walkway-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Walkway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hinged-panel-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hinged Light-Trap Panel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chemistry-prep-shelves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemistry Prep Shelves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Construction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../construction-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction Sequence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build Checkpoints
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build Checkpoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-checkpoint-1-before-paying-for-the-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Checkpoint 1: Before Paying for the Container
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-checkpoint-2-after-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Checkpoint 2: After Delivery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Checkpoint 2: After Delivery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-side-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Side Walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-ends-roof-and-floor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Ends, Roof and Floor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-checkpoint-3-as-parts-arrive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Checkpoint 3: As Parts Arrive
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-checkpoint-4-both-ends-laid-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Checkpoint 4: Both Ends Laid Out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-checkpoint-5-framing-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Checkpoint 5: Framing Complete
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Checkpoint 5: Framing Complete">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-during-construction-phase-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 During Construction Phase 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-checkpoint-6-before-the-first-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Checkpoint 6: Before the First Exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-how-to-adjust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. How to Adjust
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. See Also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fabrication Drawings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fabrication Drawings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-film-plane/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Film Plane
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-pinhole-disc-holder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pinhole Disc Holder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-hinged-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hinged Panel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-light-trap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Light Trap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-ibc-frame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IBC Frame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-walkway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Walkway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-tray-spray-bar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tray & Spray Bar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-plumbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plumbing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-electrical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Electrical
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-ventilation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ventilation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fab-prep-shelves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prep Shelves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plywood-cut-sheets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plywood Cut Sheets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shopping
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Shopping
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../master-shopping-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Master Shopping List
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chemistry-shopping-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chem Shopping List
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transportation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transportation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../container-transport-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weight-distribution-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weight Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operating Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operating-manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subject-composition-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subject Composition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../daily-consumption-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Daily Consumption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../container-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pinhole-optics-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optics Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lens-vs-pinhole-exposure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lens vs Pinhole
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lens-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lens Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../photosensitive-plane-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photosensitive Materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitizer-trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensitizer Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wash-water-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wash-Water Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chemistry-toxicology-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemistry & Toxicology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alternative-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alternative Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distortion-renders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Film Plane Distortion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../light-trap-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Light Trap Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cost-analysis-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cost Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tray-research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tray Material Research (decision record)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process Comparison (alt processes)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Educational Program
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Educational Program
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mini-tbs/mini-tbs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TBS-002 Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mini-tbs/mini-tbs-shopping-list/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TBS-002 Shopping List
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets/tbs-002-brochure.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printable Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all-diagrams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../component-dependency-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../component-dimension-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dimension Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- © 2026 Alvin Richards -->
+
+<style>
+@page { size: landscape; margin: 10mm; }
+.md-typeset table:not([class]) { table-layout: fixed; width: 100%; display: table; }
+.md-typeset table:not([class]) th, .md-typeset table:not([class]) td { min-width: 0; padding: .4em .6em; overflow-wrap: anywhere; }
+.md-typeset table:not([class]) th:first-child { width: 2.2em; }
+.md-typeset table:not([class]) th:nth-child(5) { width: 12%; }
+.md-typeset table:not([class]) th:nth-child(6) { width: 30%; }
+@media print { .md-typeset table:not([class]) { font-size: 8pt; } .md-typeset tr { break-inside: avoid; } }
+</style>
+
+<h1 id="build-checkpoints-what-to-measure-and-when">Build Checkpoints: What to Measure, and When<a class="headerlink" href="#build-checkpoints-what-to-measure-and-when" title="Permanent link">&para;</a></h1>
+<h2 id="1-purpose">1. Purpose<a class="headerlink" href="#1-purpose" title="Permanent link">&para;</a></h2>
+<p>The design is drawn on nominal container sizes. A real container differs, and so do the parts that arrive. This page
+lists what to measure at each point in the build, and what changes if a measurement doesn't match. Print it and tick it on site.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Checkpoint</th>
+<th>When</th>
+<th>What it unlocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td><a href="#2-checkpoint-1-before-paying-for-the-container">Before paying</a></td>
+<td>At the seller’s yard</td>
+<td>Buying the container</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td><a href="#3-checkpoint-2-after-delivery">After delivery</a></td>
+<td>Before cutting or ordering anything that touches the container</td>
+<td>Fabrication quotes, wall and floor fixings, construction Phase 1</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td><a href="#4-checkpoint-3-as-parts-arrive">As parts arrive</a></td>
+<td>Before each part is fitted</td>
+<td>Fitting that part</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td><a href="#5-checkpoint-4-both-ends-laid-out">Both ends laid out</a></td>
+<td>Construction Phase 2</td>
+<td>Cutting the Phase 3 parts</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td><a href="#6-checkpoint-5-framing-complete">Framing complete</a></td>
+<td>End of construction Phase 3, its image center row before step 3.10; its last rows after steps 5.2 to 5.7</td>
+<td>Electrical and the photo system</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td><a href="#7-checkpoint-6-before-the-first-exposure">Before the first exposure</a></td>
+<td>End of construction Phase 5</td>
+<td>The first print</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the tables.</strong> X runs along the container from the light-trap panel’s plane, 55mm inside the closed cargo
+doors, toward the end wall. A minus sign means toward the doors. Heights (Z) are from the floor. Names in <code>CAPITALS</code> are the
+design constants to change; <a href="#8-how-to-adjust">§8</a> says how.
+<strong>No action set yet</strong> means the design has no agreed answer: stop and decide before cutting.</p>
+<hr />
+<h2 id="2-checkpoint-1-before-paying-for-the-container">2. Checkpoint 1: Before Paying for the Container<a class="headerlink" href="#2-checkpoint-1-before-paying-for-the-container" title="Permanent link">&para;</a></h2>
+<p>Go or no-go. The light-trap door is built round these sizes, and no seller lists them
+(<a href="../container-report/#9-sourcing-containers-where-to-buy">Container Report §9</a>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Cargo doorway, clear height and width</td>
+<td>Doors open; at both sides and mid-width, at the top, middle and bottom</td>
+<td><!-- BEGIN fact:door_opening_h_mm -->2,292<!-- END fact:door_opening_h_mm --> × <!-- BEGIN fact:door_opening_w_mm -->2,340<!-- END fact:door_opening_w_mm -->mm; works down to about 2,250mm high</td>
+<td></td>
+<td>Lower than about 2,250mm: look for another container. Otherwise set <code>DOOR_OPENING_H</code> / <code>DOOR_OPENING_W</code>; the door frame waits (<a href="../hinged-panel-report/#7-fixed-door-frame">Hinged Panel §7</a>, Sheet 19)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Door header, inside face</td>
+<td>How far it stands into the room from the inner face of the closed doors</td>
+<td>No further in than X<!-- BEGIN fact:door_header_x_max_mm -->-22.25<!-- END fact:door_header_x_max_mm -->mm</td>
+<td></td>
+<td>Further in: the header plate is shimmed or moved. Decide before paying</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Door header, wall thickness</td>
+<td>Ultrasonic gauge, or at a drain hole or cut edge</td>
+<td>3.8–7.9mm, the grip of rivet nut 95105A207</td>
+<td></td>
+<td>Up to 3.8mm: use rivet nut 95105A199</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Rear corner posts, inboard edge</td>
+<td>Both posts, full height, from the inner face of the closed doors</td>
+<td>Stops by X<!-- BEGIN fact:door_post_x_max_mm -->0<!-- END fact:door_post_x_max_mm -->, the panel plane</td>
+<td></td>
+<td>Further in: notch the near and far fixed boxes round the post</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Door sill, thickness and level</td>
+<td>Thickness at an edge; level against the floor at both ends</td>
+<td><!-- BEGIN fact:door_sill_t_mm -->4.5<!-- END fact:door_sill_t_mm -->mm; the threshold screws drill <!-- BEGIN fact:door_sill_screw_drill_max_mm -->5.3<!-- END fact:door_sill_screw_drill_max_mm -->mm at most</td>
+<td></td>
+<td>Thicker: pre-drill. Not level with the floor: shim the threshold</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Top side rails, both walls</td>
+<td>Inner face in from the wall; underside above the floor; wall thickness</td>
+<td><!-- BEGIN fact:top_rail_near_yd1_mm -->30<!-- END fact:top_rail_near_yd1_mm -->mm in, underside <!-- BEGIN fact:top_rail_z0_mm -->2,328<!-- END fact:top_rail_z0_mm -->mm up, <!-- BEGIN fact:container_top_rail_t_mm -->3<!-- END fact:container_top_rail_t_mm -->mm wall</td>
+<td></td>
+<td>Changes parts, not the choice of container. Record it; checkpoint 2 uses it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Go</strong> if the doorway is tall enough and every other row matches or has a fix.</p>
+<hr />
+<h2 id="3-checkpoint-2-after-delivery">3. Checkpoint 2: After Delivery<a class="headerlink" href="#3-checkpoint-2-after-delivery" title="Permanent link">&para;</a></h2>
+<p>Measure with the container standing where it will be fitted out, on level supports. Nothing that touches the walls, floor or roof is
+cut or ordered before this. The fabrication quotes wait for it too.</p>
+<h3 id="31-side-walls">3.1 Side Walls<a class="headerlink" href="#31-side-walls" title="Permanent link">&para;</a></h3>
+<p>Measure both walls. Their folds may not line up with each other.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Position of the inner flats, pinhole wall</td>
+<td>Mark every flat along the wall at floor level and at pinhole height; measure each center from the end wall and from the door end</td>
+<td>One flat centered at X<!-- BEGIN fact:container_flat_x_mm -->2,442<!-- END fact:container_flat_x_mm -->mm, on the pinhole</td>
+<td></td>
+<td>Set <code>CONTAINER_FLAT_X</code>. Moves the walkway bracket stations, then everything in the row on wall fixings below</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Position of the inner flats, film-plane wall</td>
+<td>Same marks on the opposite wall; compare the two</td>
+<td>Lined up with the pinhole wall</td>
+<td></td>
+<td><strong>No action set yet.</strong> One position serves both walls today</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Corrugation pitch, both walls</td>
+<td>Over ten folds, divided by ten</td>
+<td><!-- BEGIN fact:container_corr_pitch_mm -->278<!-- END fact:container_corr_pitch_mm -->mm</td>
+<td></td>
+<td>Set <code>CONTAINER_CORR_PITCH</code>, re-station the brackets and re-run <code>walkway_load.py</code> (<a href="../walkway-report/#31-cantilever-bracket-design">Walkway §3.1</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Corrugation depth, both walls</td>
+<td>Straightedge across the inner flats, depth gauge to the outer sheet, several places</td>
+<td><!-- BEGIN fact:container_corrugation_depth_mm -->30<!-- END fact:container_corrugation_depth_mm -->mm</td>
+<td></td>
+<td>Set <code>CONTAINER_CORRUGATION_DEPTH</code>. Every crush sleeve is cut to the real hollow, and the cable riser's two acetal sleeves at X2034 too (its M5 × 40 studs take a hollow up to 29mm; deeper needs a longer stud); recount the shim washers on the M12 × 75mm wall bolts; re-cut the cooler inlet stub</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Width of the inner and outer flats</td>
+<td>Between the bend lines</td>
+<td>Inner <!-- BEGIN fact:container_corr_crest_mm -->72<!-- END fact:container_corr_crest_mm -->mm, outer <!-- BEGIN fact:container_corr_valley_mm -->70<!-- END fact:container_corr_valley_mm -->mm</td>
+<td></td>
+<td>Set <code>CONTAINER_CORR_CREST</code> / <code>CONTAINER_CORR_VALLEY</code>. Narrower: recheck that each sleeve still sits on flat sheet. <strong>Before the outside plates are cut:</strong> with the outer flats more than 206mm apart, run <code>plate_bending.py --between</code> with the measured distance; every plate must keep a safety factor of 2</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Flats under the other wall fixings</td>
+<td>At the stay anchors, the panel’s two wall tabs (X62–162mm), the cooler box, the busbars, the film-rail wall seats, the right walkway’s wall cleats and its corner plates</td>
+<td>Drawn as designed; several miss a flat</td>
+<td></td>
+<td>Move each to the nearest flat or give it a sleeve cut for the ridge. <strong>Stay anchors first.</strong> No flat for the tabs: lengthen <code>DOOR_TAB_L</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Folds beside the hinged panel, both walls</td>
+<td>Trace the corrugation over X0–40mm at the floor, mid-height and under the corner casting</td>
+<td>Foam strip at X14–33mm, up to 24mm deep</td>
+<td></td>
+<td>Cut the strips to the trace; if a flat falls there, sealant alone may do. (hinged panel Sheet 19)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Folds at the pinhole</td>
+<td>Trace the corrugation at pinhole height, Z<!-- BEGIN fact:ph_h_mm -->1253.5<!-- END fact:ph_h_mm -->mm, 200mm each side</td>
+<td>Adapter touches the wall on its center flat only</td>
+<td></td>
+<td>Closure strips are cut to this trace</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Flats behind the chemistry shelf's hinge plate and chain-anchor bar</td>
+<td>Mark the inner flats over X1,170–1,790mm, at Z1,002–1,062mm (hinge plate) and Z1,315–1,395mm (bar)</td>
+<td>Two flats, centered at X1,330 and X1,608mm</td>
+<td></td>
+<td>Set <code>SHELF_FLATS_X</code>. The welds go on the flats where they are; each piece needs two flats, and no eye bolt more than 150mm past the nearer one. Otherwise move the shelf along the wall</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Hollows behind the chemistry shelf's corner eye bolts</td>
+<td>Depth of the hollow at the two front-corner eye bolts with the board held up against the wall, X1,199–1,221mm and X1,739–1,761mm, Z1,264–1,306mm</td>
+<td>The eyes need 27mm; 1.9mm to spare on the drawn folds</td>
+<td></td>
+<td><strong>Before the chain-anchor bar is welded.</strong> Less than 27mm: move both eye bolts along the board to the deepest part of the hollow</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Chemistry shelf's transport latch: its steel angle</td>
+<td><strong>After the anchor bar is welded, before the angle is:</strong> shelf folded up, latch closed; mark and tack the angle where the cam lies on the board's edge, then fold the shelf down and up past the open latch</td>
+<td>Cam 12mm over the edge; the front lip passes the angle with 3mm to spare</td>
+<td></td>
+<td>Lip touches: grind the tack off and set the angle higher or further out. The cam must still lie at least 8mm over the edge</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Folds at the power panel</td>
+<td>Trace over X1,528–1,868mm at the flange’s top and bottom edges</td>
+<td>Closures cut to the drawn folds</td>
+<td></td>
+<td>Cut the 3mm closures to the trace; if a side flange stands over a valley, add a third strip</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Folds at the clip studs and pull switches</td>
+<td>Pinhole-wall flats over X380–2,240mm; roof flats over X1,070–1,220mm</td>
+<td>Studs on inner flats</td>
+<td></td>
+<td>Shift each clip or drop onto a flat; nudge <code>PULL_SW_X</code>. Before the stud-welding day (<a href="../electrical-report/#73-wiring-construction">Electrical §7.3</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Folds behind the pipe-clip blocks on the bare wall</td>
+<td>Mark each flat at the blocks: X1,000–1,360mm (TAP-01 riser), X2,240–2,560mm (BV-05 riser, tray sump, ACC-02 run) and X1,330–3,554mm at the fresh trunk</td>
+<td>Studs on inner flats at 278mm spacing</td>
+<td></td>
+<td>Shift each clip along its pipe onto a flat; the two risers stand between flats, so mark the flats each long back layer reaches (TAP-01: X1,052 and 1,330mm; BV-05: X2,407–2,477mm) and drill its holes to suit. Before the stud-welding day (<a href="../plumbing-report/#43-pump-run-supports">Plumbing §4.3</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Cargo doors folded right back</td>
+<td>Swing both leaves flat against the side walls; at the top, middle and bottom, the gap from the wall’s outer flats to the leaf’s inside face, with its rods, keepers and hinges; how far along the wall the free edge reaches</td>
+<td>18mm gap; free edge at X1,057mm</td>
+<td></td>
+<td>The outside plates are 9.5mm thick with flush bolts, so they need more than 10mm. On the far door, measure at the two film-rail brackets <strong>before their ½in (12.7mm) tapped plates are cut</strong>: 5mm is spare as drawn. Less: thinner plate and shorter thread, or move the plate that touches. Edge past X1,200mm: move the cooler opening</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Door hold-back fixing</td>
+<td>Where and how each folded leaf is held to the side wall</td>
+<td>Not drawn</td>
+<td></td>
+<td>Keep it clear of the bracket plates at X599–1,227mm; add it to the drawings</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Transport-stay plate to the power panel</td>
+<td>On the marked-out wall: the stay’s inside plate edge to the panel’s cover hood</td>
+<td>32mm</td>
+<td></td>
+<td>Under 10mm: move the panel one fold and re-check the cooler box</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-ends-roof-and-floor">3.2 Ends, Roof and Floor<a class="headerlink" href="#32-ends-roof-and-floor" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>End-wall corrugation depth and folds</td>
+<td>Behind Fan A and at the four lashing plates</td>
+<td><!-- BEGIN fact:container_end_corrugation_depth_mm -->36<!-- END fact:container_end_corrugation_depth_mm -->mm deep</td>
+<td></td>
+<td>Set <code>CONTAINER_END_CORRUGATION_DEPTH</code>; the end-wall sleeves follow. Fan A’s box screws go on the middle ridge</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>End-wall corner posts</td>
+<td>How far each reaches from the side wall</td>
+<td>Clear of the first 46mm from each side wall</td>
+<td></td>
+<td>Move the lashing plates inboard</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Closed-door inner face</td>
+<td>Doors closed: rods, keepers, hinges and seals, over the whole face</td>
+<td>Leaves at X<!-- BEGIN fact:cargo_door_inner_x_mm -->-55<!-- END fact:cargo_door_inner_x_mm -->mm; frame at X<!-- BEGIN fact:door_frame_x0_mm -->-40.4<!-- END fact:door_frame_x0_mm -->mm</td>
+<td></td>
+<td>Set the frame out from the real face, shim or notch, keeping 10mm to the leaves (<a href="../hinged-panel-report/#7-fixed-door-frame">Hinged Panel §7</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Top side rails, both walls: section, inner face, underside</td>
+<td>At X175–335mm and X4,550–4,700mm on each wall</td>
+<td><!-- BEGIN fact:container_top_rail_mm -->60<!-- END fact:container_top_rail_mm --> × <!-- BEGIN fact:container_top_rail_mm -->60<!-- END fact:container_top_rail_mm --> × <!-- BEGIN fact:container_top_rail_t_mm -->3<!-- END fact:container_top_rail_t_mm -->mm; the film-rail joints take an underside down to Z<!-- BEGIN fact:fp_top_rail_z_min_mm -->2,317<!-- END fact:fp_top_rail_z_min_mm -->mm and a face up to <!-- BEGIN fact:fp_top_rail_in_max_mm -->31<!-- END fact:fp_top_rail_in_max_mm -->mm in</td>
+<td></td>
+<td>Set <code>CONTAINER_TOP_RAIL</code>, <code>CONTAINER_TOP_RAIL_T</code>, <code>TOP_RAIL_YD0</code>, <code>TOP_RAIL_Z0</code>. Underside lower: cut <code>FP_JOINT_TOP_H</code> down, not below 47mm. Face further in: move the rack-back stop forward (<a href="../film-plane-mechanism-report/#43-rail-mounting-and-transport">Film Plane §4.3</a>). The pivot roof bracket, top cross-slides, cable trunk and filter heads wait The film goes fully back only if the rail stands no more than 6mm in from the wall, or its underside is at Z2,348mm or higher: decision 89</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Roof sheet: fold depth, thickness, on or between the rails</td>
+<td>Beside the pivot post and over the film rails</td>
+<td><!-- BEGIN fact:container_roof_corr_depth_mm -->20<!-- END fact:container_roof_corr_depth_mm -->mm deep, <!-- BEGIN fact:container_roof_sheet_t_mm -->2<!-- END fact:container_roof_sheet_t_mm -->mm thick</td>
+<td></td>
+<td>Set <code>CONTAINER_ROOF_CORR_DEPTH</code> / <code>CONTAINER_ROOF_SHEET_T</code>; recheck the roof bracket and the top rail brake</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Top corner castings, sealed end</td>
+<td>Floor to each casting’s underside; how far it reaches in from the side wall and the end wall</td>
+<td>Underside at Z2,296mm; 124mm from the side wall, 123mm from the end wall</td>
+<td></td>
+<td>The upper totes’ cages reach Z2,333mm there, so one corner of each is cut off (IBC Stacking Sheet 4). Set <code>CONTAINER_CAST_H</code>, <code>CONTAINER_CAST_W</code> or <code>CONTAINER_CAST_L</code>; the rail cuts and the corner tube follow</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Top corner castings, cargo-door end</td>
+<td>Floor to each casting’s underside; how far it reaches in from the side wall and past the panel plane</td>
+<td>Underside at Z2,296mm; 124mm from the side wall; to X68mm</td>
+<td></td>
+<td>Built to clear these sizes (decision 87): the fixed boxes and the pivot-edge vertical stop at Z2,290mm, the header plate is notched 114mm long. Set <code>HP_CAST_Z0</code> and <code>HP_CAST_YD</code> before those parts are cut; then order the foam pads (<code>door-casting-foam</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Interior height</td>
+<td>Floor to ceiling at both ends and mid-length, near both walls</td>
+<td><!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm</td>
+<td></td>
+<td>Set <code>C_HGT</code>. The pivot post, top film rails, tote clearance and drum headroom follow</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Interior width</td>
+<td>Wall flat to wall flat at both ends and mid-length, low and high</td>
+<td><!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm</td>
+<td></td>
+<td>Set <code>C_WID</code>. Film-rail lengths and the focal length follow</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Interior length</td>
+<td>Panel plane to end wall, along both walls, low and high</td>
+<td><!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm -->mm</td>
+<td></td>
+<td>Set <code>C_LEN</code>. The tote frame moves with the end wall; checkpoint 4 checks what is left</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Diagonals</td>
+<td>Both floor diagonals, and both at the door end</td>
+<td>Square</td>
+<td></td>
+<td><strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Floor level and flatness</td>
+<td>Water or laser level on a 500mm grid; closer under the tray and the tote frame</td>
+<td>Level and flat</td>
+<td></td>
+<td>Under the frame: shim the feet (<a href="../ibc-stacking-report/#37-datum-tolerance-scheme">IBC §3.7</a>). Under the tray: checkpoint 4 sets the shims</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Floor cross-members, sill, forklift pockets</td>
+<td>Underneath, or from the floor-screw lines: each member’s position and width</td>
+<td>Nominal spacing</td>
+<td></td>
+<td>Set <code>CONTAINER_MEMBER_PITCH</code>, <code>CONTAINER_MEMBER_W</code>, <code>CONTAINER_MEMBER_H</code>, <code>CONTAINER_MEMBER_T</code>. Size each floor plate and count its screws from the real steel (<a href="../walkway-report/#52-floor-anchoring-sub-plate-strongback">Walkway §5.2</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Cross-member under the walkway floor plate</td>
+<td>Center of each member from the door end of the floor, over the first 300mm</td>
+<td>One at <!-- BEGIN fact:floor_plate_member_x_mm -->95<!-- END fact:floor_plate_member_x_mm -->mm; it holds as far in as 187mm</td>
+<td></td>
+<td>Find it first; then set the plate, set <code>FLOOR_PLATE_MEMBER_X</code> and drill the plate’s 20 holes over it (<a href="../walkway-report/#52-floor-anchoring-sub-plate-strongback">Walkway §5.2</a>). Between 100 and 187mm, move the screws beside the feet. Further in, or none: run the plate 14.5mm on to the door sill and screw it there</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Factory floor screws</td>
+<td>At the door sill and the first two cross-members, wall to wall: each screw there, and tight. Stand on the sheet’s door edge and look for movement</td>
+<td>All present and tight; the sheet does not lift</td>
+<td></td>
+<td>Missing or loose: fit a #14 × 3½in self-drilling screw (90822A536) from above beside each one, head sunk in the ply, before the floor plate and the tray go in</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-checkpoint-3-as-parts-arrive">4. Checkpoint 3: As Parts Arrive<a class="headerlink" href="#4-checkpoint-3-as-parts-arrive" title="Permanent link">&para;</a></h2>
+<p><strong>Before buying the totes,</strong> measure the pallet and cage of one at the seller’s. Measure the height of the cage’s top corners too: the two upper totes must pass under the container’s corner castings. Measure the cage’s top rail and corner post as well: the corner is cut off to the sizes on IBC Stacking Sheet 4 and the clamps are picked to fit the rail. If the real casting clears the cage, cut nothing and buy no tube or clamps. It must be no more than <!-- BEGIN fact:ibc_tote_max_l_mm -->1,200<!-- END fact:ibc_tote_max_l_mm -->mm long and <!-- BEGIN fact:ibc_tote_max_w_mm -->1,013<!-- END fact:ibc_tote_max_w_mm -->mm
+wide. A listing that says 48 × 40in may be a rounded 1,200 × 1,000mm tote, which fits, or a true 1,219 × 1,016mm one, which does not.</p>
+<p>Measure each part before fitting it. These sizes are estimated or missing from the maker’s datasheet.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>IBC tote: pallet length and width</td>
+<td>Longest and widest points of the pallet and the cage, all four totes</td>
+<td>1,200 × 1,000mm</td>
+<td></td>
+<td>Up to <!-- BEGIN fact:ibc_tote_max_l_mm -->1,200<!-- END fact:ibc_tote_max_l_mm --> × <!-- BEGIN fact:ibc_tote_max_w_mm -->1,013<!-- END fact:ibc_tote_max_w_mm -->mm fits. Larger: do not fit it; exchange the tote</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>IBC tote: pallet, bottle top, cage</td>
+<td>Pallet height; bottle top above the floor; cage tube and top-rail height</td>
+<td>Pallet <!-- BEGIN fact:ibc_pallet_h_mm -->150<!-- END fact:ibc_pallet_h_mm -->mm; tote <!-- BEGIN fact:ibc_h_1000_mm -->1,160<!-- END fact:ibc_h_1000_mm -->mm overall</td>
+<td></td>
+<td>Set <code>IBC_PALLET_H</code>, <code>IBC_H_1000</code> and the <code>IBC_CAGE_*</code> sizes; recheck every pipe that starts at a tote</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>IBC tote: top cap and the gap over it</td>
+<td>Cap position, height and ports; the gap under the upper pallet</td>
+<td><!-- BEGIN fact:ibc_stack_cap_clear_mm -->50<!-- END fact:ibc_stack_cap_clear_mm -->mm gap</td>
+<td></td>
+<td>Set the <code>IBC_CAP_*</code> sizes and <code>IBC_STACK_CAP_CLEAR</code>; the cap plumbing (construction 1.2, 1.6) waits</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Tote cap: its two ports’ thread</td>
+<td>Screw a bushing in by hand: NPT (tapered) tightens, a straight thread (NPS) stays loose</td>
+<td>2in NPT</td>
+<td></td>
+<td>The data sheet on file names straight-thread plugs. Straight: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Tote cap bushings (McMaster 4596K437)</td>
+<td><strong>Before any is tapped:</strong> turn one over. Is the underside solid all round the hole, about 28mm across?</td>
+<td>Solid</td>
+<td></td>
+<td>Solid: tap the four draw ports’ bushings ½in NPT from below, 13.6mm deep, at least 5mm left between the two threads. Hollow: don’t tap; use a ½in tank fitting in a cap without the 2in port</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>X-port bulkhead fittings (Banjo TF200, three)</td>
+<td><strong>Before the recess box’s back plate is cut:</strong> the diameter of the fitting’s thread</td>
+<td>3in (76.2mm) holes</td>
+<td></td>
+<td>The maker’s drawing gives no hole size; 3in is from suppliers’ listings. Thread larger, or loose by more than 2mm: set <code>XPORT_BULK_HOLE_D</code> to the thread plus 1mm, then cut to IBC Stacking Sheet 7</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>IBC tote: outlet valve</td>
+<td>Shuts tight; thread; height; recess</td>
+<td>2in NPS male, <!-- BEGIN fact:ibc_valve_z_mm -->140<!-- END fact:ibc_valve_z_mm -->mm up</td>
+<td></td>
+<td>Set <code>IBC_VALVE_Z</code> and the <code>IBC_OUTLET_*</code> sizes. Not NPS: change the outlet cap</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>IBC tote: outlet dust cap (CPP 2BC20N024)</td>
+<td>Cap screwed on, valve shut: cap diameter and length; how far the cap stands out past the pallet’s front edge</td>
+<td>No size published; not drawn yet</td>
+<td></td>
+<td>Past the pallet edge: check the gap to the film plane’s corners, racked, tilted and swung, before the film plane is first moved. Then draw the cap at its real size</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Swivel elbow for the hoses (Shurflo 244-3366)</td>
+<td>Buy <strong>one first</strong>. Nut: diameter and height; the port’s face to the center of the outlet; the outlet’s thread</td>
+<td>Assumed: nut Ø32 × 16mm, 13mm to the center, ½in NPT male</td>
+<td></td>
+<td>Nut up to Ø38mm: fits as drawn, buy the other twelve. Ø44mm touches a pipe at P-03 and at P-05. Set <code>SWIVEL_ASSUMED</code>. <strong>If it can’t be used:</strong> a threaded elbow, <a href="https://maxx-supply.com/408-005-1-2-fpt-x-fpt-90-degree-elbow-pvc-sch-40/">Spears 408-005</a>, fits the pumps and ACC-01, but only if one passes a water test on a pump first</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Upper totes’ hoses under the cage rail</td>
+<td>Totes in place and full: the gap over and under each hose where it passes between the cage rail and the corridor frame’s top rail</td>
+<td>2.4mm over, 2.7mm under</td>
+<td></td>
+<td>Touching: the hose gives a little, but may rub on the road. Look at it after the first move; if it is marked, lower the frame’s top rails 5mm (needs its own check)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Spray bar center tee</td>
+<td><strong>Before the manifold goes on:</strong> body diameter; how far the top barb stands above the pipe's center</td>
+<td>Ø<!-- BEGIN fact:spray_feed_tee_d_mm -->30<!-- END fact:spray_feed_tee_d_mm -->; 36mm</td>
+<td></td>
+<td>At Ø<!-- BEGIN fact:spray_feed_tee_d_mm -->30<!-- END fact:spray_feed_tee_d_mm --> the body lies on the beam and the pipe bows about 3mm off it at the center, between the ties <!-- BEGIN fact:spray_manifold_tie_x0_mm -->208<!-- END fact:spray_manifold_tie_x0_mm -->mm each side. Up to Ø24 the pipe stays straight. Set <code>SPRAY_FEED_TEE_D</code> and <code>SPRAY_FEED_TEE_BRANCH</code>: they set how far the pipe bows and where the hose starts</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Spray bar feed hose</td>
+<td><strong>Before its ties are fixed:</strong> hose on the tee, held to the arm <!-- BEGIN fact:spray_feed_hose_tie_mm -->440<!-- END fact:spray_feed_hose_tie_mm -->mm up. Roll the bar over its whole travel and lean the arm from 40° back to 15° away</td>
+<td><!-- BEGIN fact:spray_feed_hose_loop_mm -->480<!-- END fact:spray_feed_hose_loop_mm -->mm loose below the first tie; no kink; clear of both decks</td>
+<td></td>
+<td>Kinks or rubs: move the first tie, then set <code>SPRAY_FEED_HOSE_TIE_S</code> and <code>SPRAY_FEED_HOSE_LOOP_L</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Pool pole</td>
+<td><strong>Before the arm tube is drilled:</strong> outside, bore, size of its clip holes and how far they stand from its lower end</td>
+<td>Ø<!-- BEGIN fact:spray_pole_od_mm -->31.75<!-- END fact:spray_pole_od_mm --> outside, Ø<!-- BEGIN fact:spray_pole_bore_mm -->28.6<!-- END fact:spray_pole_bore_mm --> bore, Ø<!-- BEGIN fact:spray_pole_clip_hole_d_mm -->6.6<!-- END fact:spray_pole_clip_hole_d_mm --> holes <!-- BEGIN fact:spray_pole_clip_in_mm -->50<!-- END fact:spray_pole_clip_in_mm -->mm in: all assumed</td>
+<td></td>
+<td>Set <code>SPRAY_POLE_OD</code>, <code>SPRAY_POLE_BORE</code> and the <code>SPRAY_POLE_CLIP_*</code> sizes, then buy the clip. The arm tube is 25.4mm: a looser bore needs a sleeve, a tighter one another pole</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Spray jets (DripWorks MSBL180-10), <strong>before the manifold is cut</strong></td>
+<td>One pack in a 1m offcut of the pipe, on the real pump, slots down, <!-- BEGIN fact:spray_jet_tip_rise_mm -->34.4<!-- END fact:spray_jet_tip_rise_mm -->mm above dry paper and again 3mm higher, <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm apart. Try the hole punch first, then a Ø<!-- BEGIN fact:spray_jet_hole_d_mm -->4<!-- END fact:spray_jet_hole_d_mm --> drill. Measure the jet from the pipe wall to its slot, and one jet's flow in a jug. Look past the end jet: that is the print's edge</td>
+<td>No dry strip between jets; no drip at the thread; no mist; slot 8mm from the wall; 0.23 L a minute each with all 40 on</td>
+<td></td>
+<td>Loose thread: a smaller hole. Mist: close BV-06 a little. A pale strip at the end jet: <strong>no action set yet</strong>. Other sizes: set <code>SPRAY_JET_*</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Spray bar figure-8 clamp</td>
+<td>Wall round each pipe</td>
+<td><!-- BEGIN fact:spray_manifold_clip_wall_mm -->3<!-- END fact:spray_manifold_clip_wall_mm -->mm, so the pipe stands that far off the beam</td>
+<td></td>
+<td>Set <code>SPRAY_MANIFOLD_CLIP_WALL</code>. A gentle bow is fine; if it is worse, thin or notch the clamp</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Spray beam arch</td>
+<td>On its two carriage stations, dry, pipe fitted: rise at mid-span to a string line</td>
+<td><!-- BEGIN fact:spray_beam_bench_rise_mm -->1.5<!-- END fact:spray_beam_bench_rise_mm -->mm ±<!-- BEGIN fact:spray_beam_camber_tol_mm -->1<!-- END fact:spray_beam_camber_tol_mm -->mm</td>
+<td></td>
+<td>Re-set the arch before fitting (<a href="../processing-tray-and-spray-bar/#37-structural-analysis">Tray &amp; Spray Bar §3.7</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Tray gutter bolt, trial stack</td>
+<td>Bolt, washer, nut, two sheets, silicone, shim and floor, clamped on the bench</td>
+<td>M6 × 16mm; ends below the floor</td>
+<td></td>
+<td>Try M6 × 12mm with a pocket in the shim; if it won’t close, a low-profile fastener or rivet</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Tray pickup strainer</td>
+<td>Grille diameter and thickness; spigot diameter and length</td>
+<td>Sizes in <code>LG_R441008</code></td>
+<td></td>
+<td>Set <code>LG_R441008</code>; recheck the 3mm gap over the well floor</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Snap clip over the tray sump</td>
+<td><strong>Before the suction pipe is glued:</strong> the #14 screw through the clip's foot, its head clear under the pipe; clip shut on a pipe offcut, pull up by hand. <strong>With the pipe in:</strong> open the catch, lift the pipe at the elbow, take the strainer out and put it back</td>
+<td>Pipe rises 20mm without force; the clip clicks shut; grille 3mm over the well floor</td>
+<td></td>
+<td>Screw too wide for the slot: use a #10 × 3/4in. Pipe too low or high: plane the ledge or shim the clip's foot</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Pinhole shim</td>
+<td>Thickness and outside diameter of the shim bought</td>
+<td>Ø20 × 0.1mm</td>
+<td></td>
+<td>The drawings take the size of the shim bought</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Pinhole distance from the wall</td>
+<td>Holder bolted up on its gasket: wall face to shim</td>
+<td><!-- BEGIN fact:ph_inboard_mm -->24.5<!-- END fact:ph_inboard_mm -->mm</td>
+<td></td>
+<td>Set <code>PDH_GASKET_SET</code>; the focal length follows</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Filter bracket and housing</td>
+<td>Bracket span, ear and standoff; overall housing length</td>
+<td>Bracket <!-- BEGIN fact:filter_bracket_w_mm -->200<!-- END fact:filter_bracket_w_mm --> / <!-- BEGIN fact:filter_ear_h_mm -->40<!-- END fact:filter_ear_h_mm --> / <!-- BEGIN fact:filter_standoff_h_mm -->55<!-- END fact:filter_standoff_h_mm -->mm; housing <!-- BEGIN fact:bb_h_mm -->594<!-- END fact:bb_h_mm -->mm</td>
+<td></td>
+<td>Set <code>FILTER_BRACKET_W</code>, <code>FILTER_EAR_H</code>, <code>FILTER_STANDOFF_H</code>, <code>BB_H</code>; keep <!-- BEGIN fact:pwp_filter_rail_clr_mm -->8<!-- END fact:pwp_filter_rail_clr_mm -->mm under the top side rail</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Cooler duct coupling</td>
+<td>Length, and its fit in the inlet stub</td>
+<td><!-- BEGIN fact:evap_coupling_l_mm -->108<!-- END fact:evap_coupling_l_mm -->mm long</td>
+<td></td>
+<td>Set <code>EVAP_COUPLING_L</code>. Too tight or loose in the stub: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Electrical box back plate</td>
+<td>Is there one; thickness; distance off the box back and sides</td>
+<td><!-- BEGIN fact:ip65_plate_t_mm -->2<!-- END fact:ip65_plate_t_mm -->mm thick, face <!-- BEGIN fact:ip65_plate_yd_mm -->35.8<!-- END fact:ip65_plate_yd_mm -->mm off the wall, <!-- BEGIN fact:ip65_plate_inset_mm -->5<!-- END fact:ip65_plate_inset_mm -->mm in from the sides</td>
+<td></td>
+<td>Set <code>IP65_PLATE_T</code>, <code>IP65_PLATE_YD</code>, <code>IP65_PLATE_INSET</code>. An inset plate may push both busbars lower. Before drilling</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Battery switches (Blue Sea m-Series)</td>
+<td>Thickness of the front flange at a screw hole; is the hole flat; how far the studs reach behind the panel</td>
+<td><!-- BEGIN fact:m6006_flange_t_mm -->12<!-- END fact:m6006_flange_t_mm -->mm; studs <!-- BEGIN fact:m6006_stud_reach_mm -->33<!-- END fact:m6006_stud_reach_mm -->mm behind the fascia's front</td>
+<td></td>
+<td>Set <code>M6006_FLANGE_T</code>, <code>M6006_STUD_YD</code>. Flange under 8mm: 3/4in screws; over 14mm: 1-1/4in. Before drilling the fascia</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Cable glands</td>
+<td>Body and nut, across and high, all three sizes</td>
+<td>Sizes in <code>GLAND_SIZE</code></td>
+<td></td>
+<td>Set <code>GLAND_SIZE</code>; before drilling the box, recheck the nuts (the tightest are 0.2mm apart) and the 5mm between bodies that the pliers need</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Cooler outlet's cover (Leviton 5981-UCL)</td>
+<td><strong>Before the power panel's face plate is cut:</strong> outside size and depth; the holes it is held by</td>
+<td>137 × 141 × 78mm; on the outlet's own two screws, 83mm apart</td>
+<td></td>
+<td>Set <code>PP_DUPLEX_COVER</code> and <code>PP_DUPLEX_COVER_D</code>; it must miss the shore inlet's cover (15mm) and the E-stop's button</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Cooler outlet's screws</td>
+<td>Length of the two #6-32 screws that come with the outlet or its cover</td>
+<td>Long enough for the travel plate: at least 19mm</td>
+<td></td>
+<td>Shorter: buy two #6-32 × 1in</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Solar plugs and cable</td>
+<td>Diameter and length of an MC4 plug; cable across its jacket</td>
+<td>Plug Ø19 × 45mm; cable Ø6.9</td>
+<td></td>
+<td>Set <code>PV_PLUG_D</code>, <code>PV_PLUG_L</code>, <code>PV_CABLE_OD</code>. The plugs must clear the hood (90mm deep); the hood's Ø11 hole and its grommet must suit the cable</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Solar busbars (Blue Sea 2314)</td>
+<td>On the bench with one ring end on every screw used: height with the cover on, hole spacing</td>
+<td>32mm high; holes 90.5mm apart; ring ends 0.7mm apart</td>
+<td></td>
+<td>Set <code>PV_BUS_H</code>, <code>PV_BUS_MOUNT</code> before the face plate is drilled</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Solar charger (Victron 100/50)</td>
+<td>Thickness of its feet, width of its slots; the slots' and terminals' places</td>
+<td>Feet <!-- BEGIN fact:mppt_foot_t_mm -->3<!-- END fact:mppt_foot_t_mm -->mm; slots 8mm wide, 176 × 71.5mm apart</td>
+<td></td>
+<td>Set <code>MPPT_FOOT_T</code>, <code>MPPT_SCREWS</code>, <code>MPPT_TERM_DX</code>. The #14 screw (Ø6.2, head Ø12.1) must pass a slot and its head must cover it; if not, a washer under the head</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Victron's answers on the solar charger</td>
+<td>May it hang above a sealed lithium battery; is the 100mm below it measured from the charger or from the terminal cover</td>
+<td>Yes; from the charger</td>
+<td></td>
+<td>The manual says never directly above a battery, because of gas. A no, or 100mm from the cover: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Solar charger's ground</td>
+<td>Meter, charger off: ground screw to its aluminum sheet, and to the container</td>
+<td>Under 1Ω both</td>
+<td></td>
+<td>Scrape the sheet bare under the charger's feet</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Inverter's ground</td>
+<td>Look for the screw lug on the end with the battery terminals. Meter, switch 3 off: lug to the inverter's case, and to the container</td>
+<td>Lug there, under 1Ω both</td>
+<td></td>
+<td>No lug: <strong>No action set yet.</strong> Over 1Ω: remake the end that reads high</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>#14 screws in plywood</td>
+<td><strong>Before the boards are drilled:</strong> drill Ø4.4mm (11/64in) in an offcut of the 18mm plywood and drive one #14 × ¾in sheet-metal screw. Does the wood split, does the screw go right home, does it hold</td>
+<td>Goes home, holds, no split</td>
+<td></td>
+<td>Published sizes disagree: 5/32in (4.0mm) for a #14 <a href="https://www.engineeringtoolbox.com/amp/wood-screws-holes-d_1519.html">wood screw in hardwood</a>, 0.228in (5.8mm) for a sheet-metal screw in <a href="https://host.engineersedge.com/hardware/pilot_hole_sizes_in_plywood_15671.htm">resin-impregnated plywood</a> (from a search result). Splits or won't go home: try 4.8mm, then 5.2mm. Turns without holding: 4.0mm. Then set <code>SMS14_PILOT_D</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Battery contactor</td>
+<td>Foot thickness; do M6 screws pass its holes</td>
+<td><!-- BEGIN fact:contactor_foot_t_mm -->6<!-- END fact:contactor_foot_t_mm -->mm; M6</td>
+<td></td>
+<td>Set <code>CONTACTOR_FOOT_T</code>. Holes too small for M6: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>E-stop buttons (McMaster 8382K265)</td>
+<td>Which contacts close when pressed; the thickest wire a terminal takes, and whether it takes two; how far the locking lever stands over the hole's center</td>
+<td>1 push-to-make + 1 push-to-break; two 14 AWG wires on each interior terminal; lever <!-- BEGIN fact:estop_body_up_mm -->23.2<!-- END fact:estop_body_up_mm -->mm up</td>
+<td></td>
+<td>Two wires don't fit: join them and take one to the terminal. Set <code>ESTOP_BODY_UP</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Fan converters (Victron Orion-Tr 12/12-9)</td>
+<td><strong>Before a fan is connected:</strong> turn the voltage screw until a meter on the output reads 12.8V. Measure the mounting holes, the terminals' order and the light's place</td>
+<td>12.8V; holes 98 × 84mm apart, scaled off the maker's photo</td>
+<td></td>
+<td>The fans' limit is 13.2V. Drill to the unit</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Lights on the electrical panel's units</td>
+<td>On each unit, <strong>before its hood is cut</strong>: where every light sits, from the case's edges. Solar charger, both fan converters, inverter, shore charger</td>
+<td>Solar charger: 32mm and 23mm in from the lower corner, 7mm apart. Converters: 12.6mm and 23.9mm. Inverter: 118 and 129mm from its terminal side, 65mm off the board. Shore charger: all behind the 132 × 185mm screen</td>
+<td></td>
+<td>Set <code>MPPT_LED</code>, <code>FAN_CONV_LED</code>, <code>INV_LED_DX</code>, <code>INV_LED_YD</code>, then cut the hoods to suit. Trim the solar charger's hood to its rounded corner</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Heat at the hoods</td>
+<td>After an hour of strong sun, and an hour of shore charging: thermometer on the solar charger's case beside its hood, and on the shore charger with and without its screen</td>
+<td>Under 93°C at the tape; the shore charger no hotter with the screen</td>
+<td></td>
+<td><strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Panel lights, dark</td>
+<td>Everything running, room dark: look from where the film hangs, square, tilted and swung</td>
+<td>No light shows</td>
+<td></td>
+<td>Make the hood taller or deeper</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Fans on their converters (Orion OD172SAP-12HHB)</td>
+<td>On the bench, before fitting: start each fan ten times on its own converter, from a stop; read the running current</td>
+<td>Starts every time; 4.2A</td>
+<td></td>
+<td>Orion gives no starting current; the converter gives 12.5A for 10 seconds. A fan that doesn't start: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Fan switches (McMaster 8002K71)</td>
+<td>With each converter live and its fan off the line: flip the switch ten times and read the converter's output each time</td>
+<td>12.8V when on, 0V when off, every time</td>
+<td></td>
+<td>The converter's signal current is far below what the switch is rated for. One that misses: use a switch with gold-plated contacts</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Battery contactor's own wires</td>
+<td>Length of the tail; do the red and black wires reach the 4-fuse block above it</td>
+<td>About 400mm needed</td>
+<td></td>
+<td>Too short: extend with 12 AWG wire inside the sleeve</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Fuse blocks on the backboard (Blue Sea 5005, 5045)</td>
+<td>Thickness of the base at its screw holes</td>
+<td>10.5mm and 12.4mm</td>
+<td></td>
+<td>Set <code>ANL_BASE_T</code>, <code>FUSE4_EAR_H</code>. Under 7.5mm: the 1in screws would come through the board, take 3/4in</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Battery posts and main fuse</td>
+<td>Post height above or below the battery top; height of the fuse holder with its cap on</td>
+<td>Level with the top; under the 18mm shelf slot</td>
+<td></td>
+<td>Recheck the gap between the fuse and the shelf (5mm) and the slot over it</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Busbar flange</td>
+<td>Thickness and hole diameter</td>
+<td><!-- BEGIN fact:busbar_flange_t_mm -->6.4<!-- END fact:busbar_flange_t_mm -->mm</td>
+<td></td>
+<td>Set <code>BUSBAR_FLANGE_T</code>. Over 6.5mm: M5 × 20mm screws</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Relay socket</td>
+<td>How far its face stands proud of the tab</td>
+<td><!-- BEGIN fact:relay_packer_n_n -->5<!-- END fact:relay_packer_n_n --> washers under each tab</td>
+<td></td>
+<td>Set <code>RELAY_PACKER_N</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Felt in the corner skins' channels (FELT-065)</td>
+<td><strong>Before any channel is glued:</strong> stick a hand's length of felt in an offcut of channel and slide an offcut of skin along it and in and out; then turn it upside down and shake it</td>
+<td>Slides by hand; doesn't rattle or fall out</td>
+<td></td>
+<td>Drags: use a 1mm felt. Loose: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Chemistry shelf's cam latch (4955N11): its cam</td>
+<td>Whether the longest cam goes on its square pointing the same way as the handle; the drawing shows them opposite</td>
+<td>It goes on in four directions</td>
+<td></td>
+<td><strong>Before the angle is cut.</strong> It doesn't: turn the whole latch in its hole, so that the cam points down when the handle points up, and change manual steps 1.7.3 and 5.5.7</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Chemistry shelf's cam latch (4955N11): its hole</td>
+<td>Shape and size of the threaded body; the drawing doesn't show the hole completely</td>
+<td>M16 body, 14.3mm across its flats</td>
+<td></td>
+<td><strong>Before the angle is drilled.</strong> Cut the hole to the real body, 0.2mm larger; set <code>CAM_LATCH</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Grating clip</td>
+<td>Crown thickness, hole size, outside length and width</td>
+<td><!-- BEGIN fact:walkway_clip_crown_t_mm -->3<!-- END fact:walkway_clip_crown_t_mm -->mm crown, Ø24 across</td>
+<td></td>
+<td>Set <code>WALKWAY_CLIP_CROWN_T</code>; recheck the reach of the M6 × 40mm screw. At the right walkway’s corridor edge the film carriage passes 7.8mm beside two clips, the center section's (Yd 1276) and the far section's (Yd 1311): from its screw toward the corridor, neither may reach further than 18mm</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Pipe cover plate</td>
+<td><strong>Before choosing its screws:</strong> thickness at all four corners</td>
+<td>6.35mm (6.1 to 8.5mm may arrive)</td>
+<td></td>
+<td>Over <!-- BEGIN fact:rwk_cover_t_max_mm -->7.2<!-- END fact:rwk_cover_t_max_mm -->mm: return it, the film carriage passes over its edge</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>45° elbows (Spears 417-005, 427-005) and 90° elbows</td>
+<td>Outside diameter of every hub: all 19 of the 45° elbows and ten 90° ones</td>
+<td>Ø27.8</td>
+<td></td>
+<td>Use the smallest under the cover. Up to Ø<!-- BEGIN fact:rwk_hub_free_mm -->27.9<!-- END fact:rwk_hub_free_mm -->: as it is. Up to Ø<!-- BEGIN fact:rwk_hub_max_mm -->29.4<!-- END fact:rwk_hub_max_mm -->: sand the top flat, at most <!-- BEGIN fact:rwk_hub_sand_mm -->1.5<!-- END fact:rwk_hub_sand_mm -->mm. Larger: exchange it (<a href="../plumbing-report/#71-corridor-pinhole-wall-ribbon-under-the-right-walkway">Plumbing Report §7.1</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Grating and rubber at the pipe opening</td>
+<td>Grating thickness, and the rubber strip’s, beside the opening</td>
+<td>25 + 3.2mm: the cover’s underside 28.2mm above the arm</td>
+<td></td>
+<td>Change the rubber’s thickness to keep the 28.2mm. Lower: the cover presses on the elbows. Higher: it comes closer to the film carriage</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Pipe step over the walkway arm, dry</td>
+<td>Pushed together, cover laid on its rubber</td>
+<td>0.3mm feeler passes over every elbow; lower pipes on the support bar</td>
+<td></td>
+<td>Trim the plugs, sand the hubs. Do not glue until it passes</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-checkpoint-4-both-ends-laid-out">5. Checkpoint 4: Both Ends Laid Out<a class="headerlink" href="#5-checkpoint-4-both-ends-laid-out" title="Permanent link">&para;</a></h2>
+<p>Construction Phase 1 fixes both ends: the tote frame at the end wall, the pivot post and panel at the doors. Everything in
+Phase 3 fits between them. Measure from what stands there, not from the drawings
+(<a href="../construction-report/#5-phase-2-re-measure">Construction Report §5</a>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Tote frame, front uprights</td>
+<td>Front face of both corridor uprights from the panel plane, top and bottom; plumb both ways</td>
+<td>Bar face X<!-- BEGIN fact:ibc_front_bar_x_mm -->4666.65<!-- END fact:ibc_front_bar_x_mm -->mm; plumb within 2mm over the height</td>
+<td></td>
+<td>Re-shim the feet for plumb. Off position: <strong>No action set yet.</strong> The right walkway’s arms, beams and grating wait</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Corridor width</td>
+<td>Between the uprights, top, middle and bottom</td>
+<td><!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm, +2 / −0mm</td>
+<td></td>
+<td>Set <code>CORRIDOR_W</code> before cutting pipe or the center grating. Narrower: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Front feet to the tray’s right end</td>
+<td>Inboard edge of both front feet from the panel plane</td>
+<td><!-- BEGIN fact:ibc_foot_tray_gap_mm -->5<!-- END fact:ibc_foot_tray_gap_mm -->mm clear of the tray, which ends at X<!-- BEGIN fact:proc_tray_x_r_mm -->4,629<!-- END fact:proc_tray_x_r_mm -->mm</td>
+<td></td>
+<td>The feet move with the frame. Less than <!-- BEGIN fact:ibc_foot_tray_gap_mm -->5<!-- END fact:ibc_foot_tray_gap_mm -->mm: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Frame to the right film-rail line</td>
+<td>From the front bars, at both walls, low and high</td>
+<td>Rail line <!-- BEGIN fact:fp_rail_x_r_trim_mm -->25<!-- END fact:fp_rail_x_r_trim_mm -->mm inboard of X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->mm</td>
+<td></td>
+<td>Set <code>FP_RAIL_X_R_TRIM</code>; the right rails, wall seats and combined corner plates follow</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Pivot post</td>
+<td>Center from the pinhole wall and from the panel plane, floor and top; plumb both ways</td>
+<td>X<!-- BEGIN fact:pivot_x_mm -->175<!-- END fact:pivot_x_mm -->mm, <!-- BEGIN fact:pivot_yd_mm -->2,287<!-- END fact:pivot_yd_mm -->mm from the pinhole wall</td>
+<td></td>
+<td>Plumb it at the roof bracket’s shims. Off position: set <code>PIVOT_X</code> and re-run the swing check before any left-end part is cut</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Panel closed</td>
+<td>Seal gap all round; gap to the closed cargo doors</td>
+<td>Seal squeezed evenly; frame 10mm or more off the leaves</td>
+<td></td>
+<td>Shim the door frame (<a href="../hinged-panel-report/#7-fixed-door-frame">Hinged Panel §7</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Panel swung for transport</td>
+<td>Swing to the stop. Angle; nearest point to the doors, the header plate and the pinhole wall</td>
+<td><!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->°; <!-- BEGIN fact:swung_door_clearance_mm -->114<!-- END fact:swung_door_clearance_mm -->mm to the doors, <!-- BEGIN fact:swung_header_clearance_mm -->78<!-- END fact:swung_header_clearance_mm -->mm to the header plate</td>
+<td></td>
+<td>Re-run the swing check with the measured post; the left walkway, left rails and tray wait</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Transport stays</td>
+<td>Pin to pin, top and bottom, panel swung</td>
+<td>Hinged Panel Sheet 17</td>
+<td></td>
+<td>Take it up on the turnbuckles. Beyond their range: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Far-left flanges</td>
+<td>Seat position and height, top and bottom, against the rail line</td>
+<td>Rail line X<!-- BEGIN fact:rail_x_l_mm -->260<!-- END fact:rail_x_l_mm -->mm; rail centers Z<!-- BEGIN fact:fp_rail_zc_bot_mm -->270<!-- END fact:fp_rail_zc_bot_mm --> and Z<!-- BEGIN fact:fp_rail_zc_top_mm -->2,300<!-- END fact:fp_rail_zc_top_mm -->mm</td>
+<td></td>
+<td><strong>No action set yet.</strong> The flanges are already bolted to the wall</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Clear length between the two ends</td>
+<td>Pivot floor plate to front feet, at the floor, along both walls</td>
+<td>Tray X<!-- BEGIN fact:proc_tray_x_l_mm -->280<!-- END fact:proc_tray_x_l_mm -->–<!-- BEGIN fact:proc_tray_x_r_mm -->4,629<!-- END fact:proc_tray_x_r_mm -->mm</td>
+<td></td>
+<td>Set the tray’s end positions before the sheets are bent. Shorter than the tray needs: <strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Wall-to-wall width at each rail and at the right walkway</td>
+<td>Flat to flat at the four rail heights and along both long beams</td>
+<td><!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm</td>
+<td></td>
+<td>Cut each rail and each long beam to its own measured width</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Floor height over the tray</td>
+<td>Level on a 500mm grid, from the pickup well</td>
+<td>Shims rise <!-- BEGIN fact:proc_tray_shim_h_mm -->11<!-- END fact:proc_tray_shim_h_mm -->mm to the far rim; tray floor <!-- BEGIN fact:proc_tray_floor_z_low_mm -->20<!-- END fact:proc_tray_floor_z_low_mm -->mm up at the near rim</td>
+<td></td>
+<td>Plane each shim to the measured floor so the tray falls to the near rim and lies level across (<a href="../processing-tray-and-spray-bar/#22-slope-support-tapered-hdpe-shim-strips">Tray &amp; Spray Bar §2.2</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Waiting for this checkpoint:</strong> the film-rail cuts, right wall seats and combined corner plates; the right walkway’s arms, beams and end
+beams; the left walkway frame; all grating cuts; the tray sheets and shims; the spray beam and its pipe.</p>
+<hr />
+<h2 id="6-checkpoint-5-framing-complete">6. Checkpoint 5: Framing Complete<a class="headerlink" href="#6-checkpoint-5-framing-complete" title="Permanent link">&para;</a></h2>
+<p>Before the electrical work and the photo system go in (<a href="../construction-report/#6-phase-3-framing">Construction Report §6</a>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Deck level</td>
+<td>All four walkways, and across each joint</td>
+<td>Z<!-- BEGIN fact:walkway_h_mm -->140<!-- END fact:walkway_h_mm -->mm ±2mm</td>
+<td></td>
+<td><strong>No action set yet.</strong> The limit is in <a href="../walkway-report/#103-datums-tolerances">Walkway §10.3</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Top film rails: height and level</td>
+<td>TL and TR at both walls</td>
+<td>Centers Z<!-- BEGIN fact:fp_rail_zc_top_mm -->2,300<!-- END fact:fp_rail_zc_top_mm -->mm</td>
+<td></td>
+<td><strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Top film rails: parallel and square</td>
+<td>TL to TR at both walls; both diagonals</td>
+<td>X<!-- BEGIN fact:rail_x_l_mm -->260<!-- END fact:rail_x_l_mm -->mm to <!-- BEGIN fact:fp_rail_x_r_trim_mm -->25<!-- END fact:fp_rail_x_r_trim_mm -->mm inboard of X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->mm</td>
+<td></td>
+<td><strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Image center, <strong>before the wall hole is cut</strong> (step 3.10)</td>
+<td>The marked pinhole position against the two top rails and the seats already up for the bottom ones: BL’s far flange (step 1.9) and BR’s two corner plates (step 3.2). Across: halfway between the left and right rail lines, <!-- BEGIN fact:ph_rail_dx_mm -->2,182<!-- END fact:ph_rail_dx_mm -->mm from each. Up: <!-- BEGIN fact:ph_under_top_rail_mm -->1046.5<!-- END fact:ph_under_top_rail_mm -->mm below the top rails’ centers, <!-- BEGIN fact:ph_over_bot_seat_mm -->1021.5<!-- END fact:ph_over_bot_seat_mm -->mm above the bottom rails’ seats. Mark the BL near saddle on the pinhole wall at the same time: level with BL’s far seat, straight below TL</td>
+<td>X<!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm, Z<!-- BEGIN fact:ph_h_mm -->1253.5<!-- END fact:ph_h_mm -->mm</td>
+<td></td>
+<td><strong>No action set yet.</strong> Settle it before the wall hole is cut</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Tray fall</td>
+<td>Water poured at the far rim; level across the width</td>
+<td>Falls <!-- BEGIN fact:proc_tray_shim_h_mm -->11<!-- END fact:proc_tray_shim_h_mm -->mm to the near rim; level across</td>
+<td></td>
+<td>Correct the shims before they are bonded (<a href="../processing-tray-and-spray-bar/#22-slope-support-tapered-hdpe-shim-strips">Tray &amp; Spray Bar §2.2</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Tray joins as weirs</td>
+<td>Shims set but not bonded, laps bolted on 1mm spacers and taped underneath against leaks: pour 1 L at each end of the gutter and wait five minutes</td>
+<td>No water stands behind either join; the end gutter shim is <!-- BEGIN fact:tray_lap_drop_mm -->3<!-- END fact:tray_lap_drop_mm -->mm higher than the middle one, ±0.3mm</td>
+<td></td>
+<td>Plane the end shim’s last 60mm, or raise the end shims, until the gutter falls right to the lap’s edge (<a href="../processing-tray-and-spray-bar/#26-permanent-installation">Tray &amp; Spray Bar §2.6</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="61-during-construction-phase-5">6.1 During Construction Phase 5<a class="headerlink" href="#61-during-construction-phase-5" title="Permanent link">&para;</a></h3>
+<p>These rows measure parts that go in with the photo system (<a href="../construction-report/#8-phase-5-photo-system">Construction Report §8</a>).</p>
+<p><strong>After step 5.2, before the carriages go on:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Bottom film rails: height and level</td>
+<td>BL and BR at both walls</td>
+<td>Centers Z<!-- BEGIN fact:fp_rail_zc_bot_mm -->270<!-- END fact:fp_rail_zc_bot_mm -->mm</td>
+<td></td>
+<td><strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Bottom film rails: parallel and square</td>
+<td>BL to BR at both walls; both diagonals</td>
+<td>X<!-- BEGIN fact:rail_x_l_mm -->260<!-- END fact:rail_x_l_mm -->mm to <!-- BEGIN fact:fp_rail_x_r_trim_mm -->25<!-- END fact:fp_rail_x_r_trim_mm -->mm inboard of X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->mm</td>
+<td></td>
+<td><strong>No action set yet.</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Bottom rails true to the top ones</td>
+<td>Plumb line from TL down to BL and from TR down to BR, at both walls</td>
+<td>Straight below: the same X at all four</td>
+<td></td>
+<td><strong>No action set yet.</strong> Settle it before the carriages go on</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Image center, again</td>
+<td>The pinhole against all four rails. Across: halfway between the left and right rail lines, <!-- BEGIN fact:ph_rail_dx_mm -->2,182<!-- END fact:ph_rail_dx_mm -->mm from each. Up: <!-- BEGIN fact:ph_under_top_rail_mm -->1046.5<!-- END fact:ph_under_top_rail_mm -->mm below the top rails’ centers, <!-- BEGIN fact:ph_over_bot_seat_mm -->1021.5<!-- END fact:ph_over_bot_seat_mm -->mm above the bottom rails’ seats</td>
+<td>X<!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm, Z<!-- BEGIN fact:ph_h_mm -->1253.5<!-- END fact:ph_h_mm -->mm</td>
+<td></td>
+<td>The hole is cut, so correct it on the film side only: <strong>no action set yet</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>During step 5.3, with the film plane in:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Rack-back stops</td>
+<td>Pinhole wall face to each of the four stops</td>
+<td><!-- BEGIN fact:fp_y_mm -->2,262<!-- END fact:fp_y_mm -->mm film-plane depth, equal at all four</td>
+<td></td>
+<td>All off by the same amount: set <code>FP_Y</code>; the focal length and exposure tables follow. Unequal: <strong>no action set yet</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Rack-back stops: packing</td>
+<td>At each of the four, the carriage plate on the stop at FP_Y: the space between the block's back and the steel at the wall, at both ends of the block</td>
+<td>7.9mm at BL, TL and BR, 1.6mm at TR</td>
+<td></td>
+<td>File the 1/16in packer until the stack just slides in, then bond it. More space: a thicker packer. Never move the stop's face</td>
+</tr>
+</tbody>
+</table>
+<p><strong>After step 5.4, with the drum cage in:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Light-trap cage clearances</td>
+<td>Cage bottom over the left walkway frame and tray rim, through the full swing</td>
+<td>Cage bottom Z<!-- BEGIN fact:lt_cage_bot_mm -->140<!-- END fact:lt_cage_bot_mm -->mm</td>
+<td></td>
+<td>Re-run the swing check with the measured heights</td>
+</tr>
+</tbody>
+</table>
+<p><strong>After step 5.7, with the spray bar in:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Measure</th>
+<th>Where and how</th>
+<th>Drawn as</th>
+<th>Measured</th>
+<th>If it differs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Tray drain against the spray bar</td>
+<td>Spray bar on, P-04 running through its filters: watch the level in the tray for six minutes, and time 15 gal through the bar</td>
+<td>The level settles; 15 gal in about 6 minutes</td>
+<td></td>
+<td>Level keeps rising: clean the filters, or close BV-06 a little and wash longer. Another time: correct <code>SPRAY_FLOW_GPM</code> and the wash passes in the <a href="../operating-manual/">Operating Manual §4.2</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Spray beam clearance</td>
+<td>Roll the beam end to end under all the walkway arms</td>
+<td>Beam <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm off the tray floor; at least 5.1mm below the right walkway beams (<a href="../walkway-report/#41-the-cantilever-rectangle">Walkway §4.1</a>)</td>
+<td></td>
+<td>Recheck the beam arch (checkpoint 3) and the tray shims first. If both are right: <strong>no action set yet</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-checkpoint-6-before-the-first-exposure">7. Checkpoint 6: Before the First Exposure<a class="headerlink" href="#7-checkpoint-6-before-the-first-exposure" title="Permanent link">&para;</a></h2>
+<p>These checks are written up elsewhere. Do them there and tick them here.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">☐</th>
+<th>Check</th>
+<th>Procedure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Bare container is light-tight</td>
+<td><a href="../container-report/#71-light-seal-inspection-and-remediation">Container Report §7.1</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Finished camera is light-tight, fans and cooler duct fitted</td>
+<td><a href="../operating-manual/#18-light-leak-inspection">Operating Manual §1.8</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Both fans together move at least 10 air changes per hour</td>
+<td>Close the doors, fit the louver filters, run both fans. Tape a 200 × 200mm cardboard tunnel, 600mm long, over fan A’s room side and read an airspeed meter at nine points across its open end. The average must be at least 1.75 m/s: that is 147 CFM, 10 changes of the container’s 25 m³ (<a href="../ventilation-report/">Ventilation Report §7</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Film plane travels through its full tilt and swing</td>
+<td><a href="../operating-manual/#19-film-plane-tilt-swing-and-focus">Operating Manual §1.9</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Rod-end boots clear the clevis screws</td>
+<td>Swing the film plane slowly to 28° each way. At each corner, look at the rubber boot and the ends of the two M6 × 25mm screws beside it: 1.1mm between them as drawn. If a boot touches, note the angle and stay short of it until the screws are changed</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Safelight does not fog the coat</td>
+<td>Coat a scrap of muslin, cover half, leave it 60 minutes under the safelight with the battery charging, wash it: both halves must look the same</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Heat during an exposure</td>
+<td>Cooler and fans off, container closed for 40 minutes on a hot day: read the thermometer before and after: below 40°C. Hotter: run the cooler before going in</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Evaporative cooler has its own off switch</td>
+<td>Look at the unit when it arrives: the exposure steps switch it off there. If it has none, unplug it at the power panel instead</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Totes fill and pumps, pipes and spray bar run without leaks</td>
+<td><a href="../operating-manual/#01-water-system">Operating Manual §0.1</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Electrician checks the 120V wiring: shore inlet to charger, and inverter to cooler outlet</td>
+<td>Before either line is first switched on: cable and boxes against the local code, grounds, the solid wire in the two inlets' wells (their maker lists stranded wire), and that each GFCI trips (<a href="../electrical-report/#ac-safety">Electrical §7.6</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">☐</td>
+<td>Electrical commissioning, both E-stops included</td>
+<td><a href="../electrical-safety-report/#7-commissioning-checks">Electrical Safety §7</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-how-to-adjust">8. How to Adjust<a class="headerlink" href="#8-how-to-adjust" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Write the measurement in the table, with the date.</li>
+<li>Change the named constant in <code>src/generators/tbs_constants.py</code>.</li>
+<li>Run <code>python3 src/generators/lint.py --cascade &lt;CONSTANT&gt;</code>. It lists every drawing and 3D model the constant reaches.</li>
+<li>Regenerate all of them, and the values in the reports.</li>
+<li>Run the clash checks: <code>check_interference.py</code>, <code>check_swing_sweep.py</code>, <code>check_film_plane_motion.py</code> and <code>check_spray_sweep.py</code> in
+   <code>src/models/</code>. Re-run <code>walkway_load.py</code> if a bracket or span moved.</li>
+<li>Update the parts list if a size, length or count changed.</li>
+<li>Release the parts that were waiting.</li>
+</ol>
+<hr />
+<h2 id="9-see-also">9. See Also<a class="headerlink" href="#9-see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../construction-report/">Construction Report</a>: the build order these checkpoints sit between</li>
+<li><a href="../container-report/#9-sourcing-containers-where-to-buy">Container Report §9</a>: choosing and inspecting a container</li>
+<li><a href="https://www.iso.org/standard/23282.html">ISO 13920</a>: general tolerances for the welded frames</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">© 2026-2027 Alvin Richards — Released under <a href="/licensing/">GNU AGPLv3</a>. Version v0.21</div>
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/alvinr/tbs" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.21"}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="../javascripts/tablesort.js?v=6"></script>
+      
+    
+  </body>
+</html>

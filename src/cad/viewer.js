@@ -99,7 +99,8 @@ const labels=()=>{const w=innerWidth,h=innerHeight,put=[],said=new Set(); ink.ca
  for(const p of put){const X=p.x,Y=p.y; for(const [i,j] of STEP){p.x=Math.max(p.w/2+4,Math.min(w-p.w/2-4,X+i*p.w)); p.y=Y+j*9; if(p.y<p.h/2+2||p.y>h-p.h/2-2)continue;
    if(done.every(q=>Math.abs(p.x-q.x)>=(p.w+q.w)/2+4||Math.abs(p.y-q.y)>=(p.h+q.h)/2+3))break}
   done.push(p); p.l.e.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-50%)`; const a=p.l.a.clone().project(cam), ax=(a.x+1)*w/2, ay=(1-a.y)*h/2;
-  if(Math.hypot(ax-p.x,ay-p.y)>12){ink.beginPath(); ink.moveTo(ax,ay); ink.lineTo(p.x,p.y); ink.stroke(); ink.beginPath(); ink.arc(ax,ay,2,0,7); ink.fill()}}};
+  if(Math.hypot(ax-p.x,ay-p.y)>12){ink.beginPath(); ink.moveTo(ax,ay); ink.lineTo(p.x,p.y); ink.stroke(); ink.beginPath(); ink.arc(ax,ay,2,0,7); ink.fill()}}
+ for(const p of put)ink.clearRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h)};
 function draw(){if(!q)q=requestAnimationFrame(()=>{q=0; R.render(S,cam); labels()})}
 const fit=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();draw()}; addEventListener('resize',fit); ctl.addEventListener('change',draw);
 let hi=null,dn=[0,0]; R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);

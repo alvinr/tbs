@@ -18,7 +18,7 @@ The picture is a cyanotype. The muslin is coated with iron salts, exposed for 30
 
 It is the largest portable pinhole camera we have found that makes cyanotypes, and the only one with a film plane that tilts and swings.
 
-![The whole camera, with the near walls removed. The scene is on the left; the image forms, upside down, on the muslin along the far wall.](proposal-1-whole-camera.jpg "full")
+![The whole camera in section, with the roof and the top of the pinhole wall cut away. The scene is on the viewer's side; the image forms, upside down, on the muslin along the far wall.](proposal-1-whole-camera.jpg "full")
 
 ## Where it stands among room-sized cameras
 
@@ -30,8 +30,9 @@ Artists have built room-sized cameras before, and this project learns from them.
 
 The design is complete in outline and detailed enough to price: every part is listed with a size and a cost, and every mechanism has drawings and a 3D model. Nothing has been built yet. The container has not been bought, so its real interior still has to be measured, and some dimensions will change when it is.
 
-Three pieces of work are open and are named here so that a reader can weigh them:
+Four pieces of work are open and are named here so that a reader can weigh them:
 
+- The funding is still to be secured. The budget is set out in three levels, so that support can come in stages.
 - The shutter plate that covers the pinhole from outside is still to be designed.
 - The steel post that carries the swinging light-trap door needs a structural engineer's approval before it is made.
 - The sensitizer strength will be settled by trials on fabric. The budget covers the likely range.

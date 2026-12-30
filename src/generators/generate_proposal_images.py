@@ -328,7 +328,7 @@ PHASES = {1: {"IBC Rack", "IBC Stack", "Light Trap", "Pivot Axle", "Light Seal"}
 
 VIEWS = {
     "whole": dict(
-        title="1  The whole camera, opened up", pick=pick_whole, pose=("Tilt", 0), film=(), light=(),
+        sheet_title="1  The whole camera, opened up", pick=pick_whole, pose=("Tilt", 0), film=(), light=(),
         people=[(-700, 150, 0, 30)], cam=((-2600, -9200, 6900), (1980, 60, 930), UP, 32), fs=1.85, top=105, bot=30,
         marks=[("Revolving light-trap\ndoor", (-420, 1181, 2200), "T"),
                (f"Image on {feet_inches(FP_IMAGE_W)} × {feet_inches(FP_IMAGE_H)}\nof cotton muslin", (-900, 600), "T"),
@@ -412,6 +412,8 @@ SHEETS = {
     "3-swing-and-tilt": (3, ("swing", "tilt", "combo"), "Film swing and tilt",
                          "3D SECTION THROUGH THE PINHOLE, WITH SIMULATED PICTURES"),
 }
+# A3 sheets that go into the brochure as a plain picture: no title block, under this title.
+PLAIN = {"1-whole-camera": "Camera Overview"}
 PICTURES = {**{k: s[1] for k, s in SHEETS.items()}, **{k: (k,) for k in VIEWS if k.startswith(("view-", "build-"))}}
 DRAFTS = {"systems": tuple(k for k in VIEWS if k.startswith("system-"))}
 
@@ -643,15 +645,27 @@ def title_block(d, sheet, title, sub):
                        fill="#1A1A1A" if face == bold else "#404040", anchor="mm")
 
 
+def sheet_title(d, text):
+    d.text((74, 63), text, font=helvetica(81), fill=INK)
+
+
+def plain_picture(name, work):
+    o = Image.open(os.path.join(work, SHEETS[name][1][0] + ".png")).convert("RGB")
+    sheet_title(ImageDraw.Draw(o), PLAIN[name])
+    return o
+
+
 def a3_sheet(name, models, work):
     n, views, title, sub = SHEETS[name]
     o = Image.new("RGB", (A3_W, A3_H), "white")
     d = ImageDraw.Draw(o)
     if len(views) == 1:
         o.paste(Image.open(os.path.join(work, views[0] + ".png")), (0, 0))
+        if "sheet_title" in VIEWS[views[0]]:
+            sheet_title(d, VIEWS[views[0]]["sheet_title"])
     else:
         scene, film_plane = np.asarray(Image.open(os.path.join(work, "scene.png"))).astype(float), FilmPlane(models)
-        d.text((74, 63), f"{n}  Cut through the pinhole: the film swings and tilts to shape the picture", font=helvetica(81), fill=INK)
+        sheet_title(d, f"{n}  Cut through the pinhole: the film swings and tilts to shape the picture")
         col = A3_W // len(views)
         for x, v in zip((0, col, 2 * col), views):
             M = film_plane.posed(*VIEWS[v]["pose"])[1]
@@ -707,6 +721,8 @@ def main():
             if n in SHEETS:
                 im, extra = a3_sheet(n, args.models, work), dict(dpi=(DPI, DPI))
                 sheets.append((n, im))
+                if n in PLAIN:
+                    im = plain_picture(n, work)
             elif n in DRAFTS:
                 im, extra = systems_sheet(work), {}
             else:

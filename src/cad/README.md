@@ -47,7 +47,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | `same_model.py` | compares such a model with the old one, part by part, scene by scene and label by label; every accepted difference is listed with its reason |
 | `old/` | the old SketchUp scripts run in plain Ruby, for `same_model.py` and `clash.py --both` only; goes when those scripts do. `TBS_SWAPS=` (empty) leaves their parts as they draw them |
 
-Run with the trial's own environment, never the project `.venv`:
+Run with the project `.venv` activated:
 
     python src/cad/sheets.py disc --out DIR --compare        # all sheets, faults, missing text, DIR/disc.html
     python src/cad/sheets.py disc --out DIR --only 3         # one sheet

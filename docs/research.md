@@ -17,8 +17,8 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - SketchUp is retired at the end. It stays in use until each model has been converted.
   - The self-hosted viewer replaces the Sketchfab embeds, starting with the hinged-panel report.
   - Nothing merges to `main` until the proof of concept works end to end.
-  - One file imports build123d (`kernel.py`). The version is pinned in `cad/requirements.txt`, for this trial only; it joins the
-    project environment at the merge. No `bd_warehouse`, and no STEP exports for now.
+  - One file imports build123d (`kernel.py`). The version is pinned in `cad/requirements.txt` and joined the
+    project environment on 2026-12-29. No `bd_warehouse`, and no STEP exports for now.
 - [x] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*).
 - [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 165 sheets and the made parts of all 11 models come
   from the definitions. The owner reviewed and approved all 11 web models on 2026-12-28 (`docs/build123d-decisions.md`, *3D models*). Today's sheets in `docs/assets/`, the other reports, SketchUp and Sketchfab are untouched; nothing is merged or published.
@@ -112,7 +112,7 @@ Each rule was also given a part made wrong on purpose, and reported it.
 | `strip_embeds()` in `generate_brochure.py`; the two publish gates in `publish.sh` | Drop embeds from the PDF; check the models before a deploy | Done for the viewer's embed and the `.bin` files (`lint.py --verify-web`). The older gate, `lint.py --verify-all`, still compares the SketchUp models and stops a deploy while any `.skp` is out of date |
 | `dependencies.yml` `models:` (`uid`, `embed_files`, `source_hash`), `manifest.py`, `deps.py` | Sketchfab address, pages and a hash that shows a `.skp` is out of date | The same list with the `.bin` as the output and the hash taken from the definition; no `uid` |
 | `lint.py`: send guard, interference-report gate, aggregate and one-owner checks, `part_views:` | Stop drift between Ruby, `.skp` and sheets | Most go: one definition feeds both. Keep the clash report, now from the solids |
-| `src/requirements.txt` | Shared environment | Add `src/cad/requirements.txt` to it |
+| `src/requirements.txt` | Shared environment | Done 2026-12-29: reads in `src/cad/requirements.txt` |
 | `docs/assets/`: the drawings | Every sheet on the site and in the brochure | Done 2026-12-29: the 165 sheets drawn by `sheets.py`. See the steps below |
 
 **Putting the new sheets in place:**
@@ -312,18 +312,18 @@ catalog number, a position, a direction and what it passes through; the holes ar
 **Run it** (`$OUT` is any folder outside the repo):
 
 ```bash
-uv venv --python 3.14 $OUT/v15 && uv pip install --python $OUT/v15/bin/python -r src/cad/requirements.txt
-$OUT/v15/bin/python src/cad/drum_check.py
-$OUT/v15/bin/python src/cad/drum_sheets.py --out $OUT
-$OUT/v15/bin/python src/cad/old/water_b3d.py --out $OUT --check
-$OUT/v15/bin/python src/cad/clash.py
+source .venv/bin/activate      # build123d is in requirements.txt
+python3 src/cad/drum_check.py
+python3 src/cad/drum_sheets.py --out $OUT
+python3 src/cad/old/water_b3d.py --out $OUT --check
+python3 src/cad/clash.py
 # viewer.py also needs a three.js bundle
 (cd $OUT && npm i --ignore-scripts three esbuild && echo 'export * as THREE from "three"; export {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js";' > in.js \
   && node_modules/.bin/esbuild in.js --bundle --minify --format=iife --global-name=T3 --outfile=three-bundle.js)
-$OUT/v15/bin/python src/cad/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or any other model
-$OUT/v15/bin/python src/cad/sweep.py --out $OUT          # about 3 minutes; --control adds a post it must report
-$OUT/v15/bin/python src/cad/film_reach.py                  # about 3 minutes
-$OUT/v15/bin/python src/cad/old/derive_sheet.py --out $OUT
-$OUT/v15/bin/python src/cad/image_light.py                 # about 4 minutes; after a change to the pinhole holder, wall cut, electrical panel or film frame
-$OUT/v15/bin/python src/cad/light_check.py                 # about 2 minutes; run it by hand after a change to the panel, drum, fans or wall openings
+python3 src/cad/viewer.py water --out $OUT --bundle $OUT/three-bundle.js      # or any other model
+python3 src/cad/sweep.py --out $OUT          # about 3 minutes; --control adds a post it must report
+python3 src/cad/film_reach.py                  # about 3 minutes
+python3 src/cad/old/derive_sheet.py --out $OUT
+python3 src/cad/image_light.py                 # about 4 minutes; after a change to the pinhole holder, wall cut, electrical panel or film frame
+python3 src/cad/light_check.py                 # about 2 minutes; run it by hand after a change to the panel, drum, fans or wall openings
 ```

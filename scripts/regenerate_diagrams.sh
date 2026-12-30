@@ -23,7 +23,7 @@ for f in "$GEN_DIR"/generate_*.py; do
         echo "  FAIL $name"; fail=1
     fi
 done
-# The sheets cut from the part definitions need build123d (src/cad/requirements.txt), which the shared venv does not have.
+# The sheets cut from the part definitions need build123d (src/cad/requirements.txt).
 CAD_PY="${TBS_CAD_PYTHON:-$PY}"
 if "$CAD_PY" -c "import build123d" >/dev/null 2>&1; then
     for s in $(sed -n 's|.*script: src/cad/\([a-z]*\)_sheets\.py,.*|\1|p' "$GEN_DIR/dependencies.yml"); do
@@ -34,6 +34,6 @@ if "$CAD_PY" -c "import build123d" >/dev/null 2>&1; then
         fi
     done
 else
-    echo "  FAIL src/cad sheets: set TBS_CAD_PYTHON to a Python that has build123d (docs/research.md, Run it)"; fail=1
+    echo "  FAIL src/cad sheets: build123d is missing: pip install -r requirements.txt with the .venv activated"; fail=1
 fi
 [ "$fail" -eq 0 ] && echo "✓ all title-block diagrams regenerated" || { echo "✗ some generators failed"; exit 1; }

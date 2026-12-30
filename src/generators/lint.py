@@ -398,9 +398,9 @@ def _deps():
 
 
 def _draw(scr: str, td: str) -> tuple[list[str], dict]:
-    """→ (command, environment) that writes `scr`'s outputs into folder `td`. The sheets of src/cad need build123d, which the
-    shared venv does not have: TBS_CAD_PYTHON names an interpreter that does. Without it the command fails, and the caller
-    reports every sheet it could not compare."""
+    """→ (command, environment) that writes `scr`'s outputs into folder `td`. The sheets of src/cad need build123d:
+    TBS_CAD_PYTHON can name another interpreter that has it. Without it the command fails, and the caller reports every
+    sheet it could not compare."""
     env = {**os.environ, "TBS_DIAGRAMS_DIR": td, "PYTHONDONTWRITEBYTECODE": "1"}
     m = _CAD_SHEETS.fullmatch(scr)
     if not m:

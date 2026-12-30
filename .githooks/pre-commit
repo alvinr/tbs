@@ -5,7 +5,8 @@
 # One-time install per clone (makes git use this versioned hook directory):
 #     git config core.hooksPath .githooks
 #
-# Requires python3 on PATH (the linter is dependency-free).
+# Runs in the project .venv, activated here when the shell or the editor that commits has not done it: the system
+# python3 is too old to parse some of the scripts.
 #
 # Branch pin: each worktree commits to ONE branch, named in its own config
 #     git config --worktree tbs.branch <branch>
@@ -26,5 +27,7 @@ if [ -n "$branch" ] && [ "$branch" != "$pin" ]; then
     echo "    Work on '$branch' in its own folder (git worktree list), or: git switch $pin" >&2
     exit 1
 fi
+
+[ -z "$VIRTUAL_ENV" ] && [ -f "$root/.venv/bin/activate" ] && . "$root/.venv/bin/activate"
 
 exec python3 "$root/src/generators/lint.py"

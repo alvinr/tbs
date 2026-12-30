@@ -155,7 +155,23 @@ Video documentation, process photography, and initial publication:
 
 **Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$54,203–62,378<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation. Waste-water collection is still to be confirmed (TBC) and is not in this total.
 
-## 7. Timeline
+## 7. Securing the Funding
+The funding is still to be secured. It will come from four sources:
+
+- **Artistic grants.** Foundations, public arts agencies and residency programs, for the build and for the public program around it: the deployments, the workshops and the exhibition.
+- **Sponsorship, corporate or individual.** A sponsor can back the whole project or one part of it: a system of the camera, a single deployment, the print edition. Materials, equipment and services count as well as money, because every item given comes straight off the budget.
+- **Advertising on the container.** The outside of a shipping container is a very large blank surface. It travels the Interstate, then stands in a public place while people walk around it. Space on it will be sold.
+- **Self-funding.** My own money carries the early steps and covers the gaps between the other three.
+
+### Nonprofit Status
+Setting up a 501(c)(3) nonprofit to receive and manage the funds is in progress. Many grant programs are open only to organizations with that status, and it makes contributions tax-deductible for the people who give them ([IRS, 501(c)(3) requirements](https://www.irs.gov/charities-non-profits/charitable-organizations/exemption-requirements-501c3-organizations)).
+
+Sponsorship and advertising will be kept apart in the accounts. The IRS treats a sponsor's credit as support for the project, but the sale of advertising as a separate business that can be taxed ([IRS, advertising or sponsorship](https://www.irs.gov/charities-non-profits/advertising-or-qualified-sponsorship-payments)).
+
+### If the Money Arrives in Stages
+The three funding levels are in the order they're needed. Level 1 builds the camera, and nothing else can happen without it. Level 2 can be funded one deployment at a time, and Level 3 can follow at any point. The twelve-month timeline starts when Level 1 is secured.
+
+## 8. Timeline
 A 12-month build and deployment program:
 
 | Month | Milestone |
@@ -169,7 +185,7 @@ A 12-month build and deployment program:
 | 9–11 | Print edition: 50 cyanotype prints on fabric, archival storage |
 | 11–12 | Exhibition (prints + documentation + open documentation site) |
 
-## 8. Dissemination and Impact
+## 9. Dissemination and Impact
 
 ### Public Deployments (minimum 3 in funding period)
 Each deployment is a public event. The container is placed on-site; visitors can observe or participate in the coating, exposure, and development process. Invitations extended to local schools, photography programs, and community organizations at each site.
@@ -191,7 +207,7 @@ A **bench-scale proof-of-concept** (TBS-002 "Mini-TBS", ~1:4) doubles as a teach
 
 ![TBS-002 Mini-TBS — bench-scale proof-of-concept / teaching model (~1:4)](assets/mini-tbs-sheet1.png)
 
-## 9. Artist Statement / Bio
+## 10. Artist Statement / Bio
 Photography taught me patience before anything else. As a teenager I would drop film at the post office and wait, two weeks, sometimes three, before I knew whether the image I had imagined, had indeed materialized. That interval, between exposure and knowledge, was the first version of what this project is. Like the slow food movement today, this was slow silver photography.
 
 At Nottingham Trent University I encountered my first pinhole camera, the first unit of my BA in Photography was to build and create images with one. I understood immediately that something both maddening and transformative was possible with it. I graduated with a First in Photography in 1998, my dissertation, *Deeds of War*, was acquired by the NTU library, and my photographs were selected for exhibition by the Royal Photographic Society.
@@ -200,7 +216,7 @@ Through the late 1990s I worked as a photojournalist with the International Comm
 
 My practice since has moved between classical portraiture and abstract color in found industrial spaces — shot on film, in darkrooms I have built. The through-line: a fascination with applying old processes to the contemporary world, to see what they can still reveal. The Big Shoebox Project is where that becomes architecture — a camera built to make a single image in 45 minutes of sun, to stretch time, distort it, and make it visible. This is contemporary analog slow photography.
 
-## 10. Appendix
+## 11. Appendix
 
 ### Camera Specification Summary
 | Parameter | Value |

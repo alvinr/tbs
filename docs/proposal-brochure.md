@@ -30,10 +30,9 @@ Artists have built room-sized cameras before, and this project learns from them.
 
 The design is complete in outline and detailed enough to price: every part is listed with a size and a cost, and every mechanism has drawings and a 3D model. Nothing has been built yet. The container has not been bought, so its real interior still has to be measured, and some dimensions will change when it is.
 
-Four pieces of work are open and are named here so that a reader can weigh them:
+Three pieces of work are open and are named here so that a reader can weigh them:
 
-- The funding is still to be secured. The budget is set out in three levels, so that support can come in stages.
-- The shutter plate that covers the pinhole from outside is still to be designed.
+- The funding is still to be secured, from grants, sponsorship, advertising and self-funding. Setting up the 501(c)(3) nonprofit that will receive it is in progress.
 - The steel post that carries the swinging light-trap door needs a structural engineer's approval before it is made.
 - The sensitizer strength will be settled by trials on fabric. The budget covers the likely range.
 
@@ -43,7 +42,7 @@ Four pieces of work are open and are named here so that a reader can weigh them:
 
 ## The artist
 
-<!-- proposal:section funding-proposal.md | 9. Artist Statement / Bio -->
+<!-- proposal:section funding-proposal.md | 10. Artist Statement / Bio -->
 
 <!-- brochure:pagebreak -->
 
@@ -59,7 +58,7 @@ Each deployment is a public event. The container is set down on site, and visito
 
 ## A twelve-month plan
 
-<!-- proposal:section funding-proposal.md | 7. Timeline -->
+<!-- proposal:section funding-proposal.md | 8. Timeline -->
 
 # How the Camera Sees
 
@@ -73,7 +72,7 @@ There is no glass, so nothing is focused. Near and far record together, and stra
 
 Two effects pull against each other. A large hole lets neighboring points overlap, which blurs the picture. A very small hole makes light spread as a wave, which blurs it too. Lord Rayleigh worked out the best size between them in 1891: d = 1.9 × √(f × λ), where f is the distance to the film and λ the wavelength of light ([Rayleigh, *Philosophical Magazine*](https://www.tandfonline.com/loi/tphm18)).
 
-At this camera's focal length the formula gives <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm. The hole is <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm, within 2% of it, laser-drilled in stainless steel.
+At this camera's focal length the formula gives <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm. The hole is <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm, within 2% of it, drilled in aluminum foil 0.05mm thick.
 
 | Optical property | Value | What it means |
 |---|---|---|
@@ -179,9 +178,9 @@ The cone was checked in plan and in section against the position of every tank, 
 
 ## The pinhole and front board
 
-![The front board from inside the camera: the pinhole disc under its retaining ring, held by four star knobs.](proposal-view-pinhole.jpg)
+![The front board from inside the camera: the pinhole disc under its retaining ring, held by four screws.](proposal-view-pinhole.jpg)
 
-The pinhole sits in a disc 80mm across, clamped against a soft neoprene washer by a ring and four hand knobs. Changing the disc takes about 30 seconds and no tools.
+The pinhole sits in a disc 80mm across, clamped against a soft neoprene washer by a ring and four screws. One hex key changes it, from inside the camera.
 
 That makes the front of the camera interchangeable. A smaller hole gives finer detail and a longer exposure; a larger one gives a softer picture and a shorter exposure. A board drilled for a standard large-format shutter fits the same seat, so the container can also be used with a lens.
 
@@ -193,6 +192,8 @@ That makes the front of the camera interchangeable. A smaller hole gives finer d
 | Lens board | Copal or Compur 0, 1 or 3 | Takes a large-format lens |
 
 The board is fixed, because turning a pinhole changes nothing in the picture. Every metal part is cut flat from aluminum plate, with no lathe or milling work, so that any local shop can make it.
+
+The shutter is outside, over the hole: a black aluminum plate in a felt-lined frame. It lifts right out for the exposure and drops back in to end it. With it closed, the disc can be changed in the dark without spoiling the cloth on the film plane.
 
 Full report: [Pinhole Disc Holder](pinhole-disc-holder-report.md).
 
@@ -472,6 +473,10 @@ A move of up to 100 miles is an everyday job for a container hauler, so the came
 Every part of the camera is in one register with its size, supplier and price. The budget is added up from that register by a program, so a change in the design changes the budget at the same time. Three totals are kept: low, standard and high. The figures below are the standard ones.
 
 <!-- proposal:section funding-proposal.md | 6. Budget and Use of Funds -->
+
+## Where the money will come from
+
+<!-- proposal:section funding-proposal.md | 7. Securing the Funding -->
 
 ## What each print costs
 

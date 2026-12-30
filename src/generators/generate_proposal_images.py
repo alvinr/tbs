@@ -209,10 +209,14 @@ def cut_y(y, s=1): return ((0, y, 0), (0, s, 0))
 def cut_z(z, s=1): return ((0, 0, z), (0, 0, s))
 
 
+# The model stands with its shutter closed; the pictures show an exposure, with the slide out.
+SHUTTER_SHUT = ("Dark slide", "Shutter transport screw")
+
+
 def shown(p, planes=(), hide=()):
     """-> (color, opacity, cutting planes), or None to leave the part out."""
     tag = tag_of(p)
-    if tag in {"Image Cone", "Optical Cone", "Cargo Doors"} or tag in hide or "turn arrow" in p[0] or p[0] == "Muslin":
+    if tag in {"Image Cone", "Optical Cone", "Cargo Doors"} or tag in hide or "turn arrow" in p[0] or p[0] == "Muslin" or p[0].startswith(SHUTTER_SHUT):
         return None
     col, al = p[4], p[5]
     if tag in ("Shell", "Shell Far"):
@@ -220,6 +224,11 @@ def shown(p, planes=(), hide=()):
     if p[0].startswith("ACM backing"):
         al = 1.0
     return col, al, planes
+
+
+def pick_front_board(p, v):
+    """The front board from inside, with the shutter closed behind it so that the hole shows dark."""
+    return (p[4], p[5], ()) if p[0] == "Dark slide" else pick_tags({"Pinhole"}, wall=True)(p, v)
 
 
 def pick_whole(p, v):
@@ -360,8 +369,8 @@ VIEWS = {
                ((4529, 2180, 2420), (4600, 1700, 2470), (4500, 1300, 2420))],
         marks=[(f"Both at once: up to {MAX_TILT_DEG:.0f}° of tilt\nwith {MAX_SWING_AT_FULL_TILT:.0f}° of swing", (4560, 1720, 2446), "T"),
                ("Each corner slides\non its own rail", (4640, 1500, 240), "B")]),
-    "view-pinhole": dict(VIEW, pick=pick_tags({"Pinhole"}, wall=True), lights=INDOOR,
-                         cam=((2000, 1000, 1560), (2442, 20, 1253), UP, 17)),
+    "view-pinhole": dict(VIEW, pick=pick_front_board, lights=INDOOR,
+                         cam=((2000, 1000, 1560), (2442, 20, 1253), UP, 21.5)),
     "view-film": dict(VIEW, pick=pick_tags({"Film Plane"}), film=(), light=(),
                       cam=((-900, -5200, 3300), (2480, 1300, 1150), UP, 31)),
     "view-corner": dict(VIEW, pick=pick_corner, film=(), cam=((3500, 1150, 900), (4530, 2270, 330), UP, 30)),

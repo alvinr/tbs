@@ -71,7 +71,7 @@ These projections are modeled and documented in the [distortion renders](distort
 All specifications are citable. Optical derivations reference Rayleigh (1891), Smith's *Modern Optical Engineering*, and the Schwarzschild reciprocity failure model. Mechanical specifications reference SKF bearing datasheets, McMaster-Carr part numbers, and manufacturer tolerance standards. The full documentation — technical reports, 2D and 3D engineering drawings for each mechanism, Python source for all optical simulations — is open and free to reuse.
 
 ## 4. Artistic Vision
-The pinhole camera's defining property is infinite depth of field: near and far are equally sharp. Every element of a scene — a blade of grass at three feet, a mountain at thirty miles — records at the same clarity. This is not a limitation to work around. It is the medium's fundamental statement about attention: everything matters equally.
+The pinhole camera's defining property is infinite depth of field: near and far are equally sharp. Every element of a scene from a blade of grass at three feet, to a mountain at thirty miles awys is recorded with the same clarity. This is not a limitation to work around. It is the medium's fundamental statement about attention: everything matters equally.
 
 The film-plane movements add a second layer. They allow the photographer to place the image precisely on the print surface, to compress or expand perspective, to make the geometry of the scene converge or diverge. But unlike a view camera's Scheimpflug movements, which are used to adjust focus, these movements have no focus to adjust. They are purely compositional.
 
@@ -82,7 +82,7 @@ The cyanotype process connects the work to the deepest history of photography. A
 The camera is deployable. It comes to the subject. A landscape that could never be brought to a studio is instead surrounded by the camera. The field, the parking structure, the salt flat, the housing development — each becomes not just the subject but the site of the printing, developed there in plain water and hung to dry in the same air that made the exposure.
 
 The last layer of control is the exposure itself. At f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> a
-frame takes 30 to 45 minutes in full sun. In a landscape, clouds drift and leaves flutter across the exposure, so moving water and sky go glassy and milky, smeared smooth. A city is stranger still: traffic and pedestrians move too fast to register and simply vanish, leaving the street deserted — only what holds still records sharply, and where someone paused, a faint ghost remains. It is the same effect that placed the first human being in a photograph: the man who stood long enough to have his boots shined on Daguerre's otherwise-empty Boulevard du Temple in 1838.
+frame takes 30 to 45 minutes in full sun. The photographer now can use time as an additional compositional tool. In a landscape, clouds drift and leaves flutter across the exposure, so moving water and sky go glassy and milky, smeared smooth. A city is stranger still: traffic and pedestrians move too fast to register and simply vanish, leaving the street deserted.Only what holds still records sharply, and where someone paused, a faint ghost remains. It is the same effect that placed the first human being in a photograph: the man who stood long enough to have his boots shined on Daguerre's otherwise-empty Boulevard du Temple in 1838.
 
 ## 5. Process and Sustainability
 

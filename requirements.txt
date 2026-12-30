@@ -8,4 +8,5 @@ Markdown>=3.9
 fpdf2>=2.8.5
 mkdocs>=1.6
 mkdocs-material>=9.7
+pyvista>=0.49
 -r src/cad/requirements.txt

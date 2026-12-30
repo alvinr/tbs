@@ -8,8 +8,6 @@ The geometry comes from two of the site's 3D models, docs/models3d/overview.bin 
 is not registered in dependencies.yml, as it needs pyvista: `lint.py --cascade` will not list it, so re-run it by hand
 after a design change that shows in the pictures, once those models are rebuilt.
 
-Needs one package beyond requirements.txt (kept out of it: VTK is large and nothing else uses it):
-    pip install pyvista
 Labels use the macOS Helvetica and Menlo fonts.
 
     python3 src/generators/generate_proposal_images.py                 # all brochure pictures
@@ -477,11 +475,11 @@ def render(key, models, work):
             a, b = np.array(a, float), np.array(b, float)
             return pv.Capsule(center=(a + b) / 2, direction=b - a + 1e-6, radius=r,
                               cylinder_length=float(np.linalg.norm(b - a)), resolution=24)
-        body = [pv.Sphere(105, center=(0, 0, 1640)), limb([0, 0, 950], [0, 0, 1330], 135)]
+        body = [pv.Sphere(radius=105, center=(0, 0, 1640)), limb([0, 0, 950], [0, 0, 1330], 135)]
         for s in (-1, 1):
             body += [limb([s * 85, 0, 70], [s * 75, 0, 860], 68), limb([s * 195, 0, 1370], [s * 225, -40, 850], 45),
                      limb([s * 85, 0, 50], [s * 85, -110, 45], 45)]
-        return body[0].merge(body[1:]).extract_surface().rotate_z(turn).translate((x, y, z))
+        return body[0].merge(body[1:]).extract_surface(algorithm="dataset_surface").rotate_z(turn).translate((x, y, z))
 
     groups = {}
     for p, v, t in items:
@@ -523,7 +521,7 @@ def render(key, models, work):
     if "film" in view:
         gx, gz = np.meshgrid(np.linspace(-HALF_W, HALF_W, 121), np.linspace(-HALF_H, HALF_H, 61))
         flat = np.c_[gx.ravel(), np.full(gx.size, FILM_FACE_DY), gz.ravel()] @ M[:3, :3].T + M[:3, 3]
-        q = pv.StructuredGrid(*[c.reshape(61, 121, 1) for c in flat.T]).extract_surface().triangulate()
+        q = pv.StructuredGrid(*[c.reshape(61, 121, 1) for c in flat.T]).extract_surface(algorithm="dataset_surface").triangulate()
         q = clip(q, view["film"])
         dx, dz = project(np.asarray(q.points, float))
         q.active_texture_coordinates = np.c_[.5 + dx / SCENE_W, .5 - dz / SCENE_H]
@@ -708,7 +706,7 @@ def main():
     if bad := [n for n in args.names if n not in known]:
         ap.error(f"unknown picture: {', '.join(bad)}")
     if importlib.util.find_spec("pyvista") is None:
-        sys.exit("pyvista is not installed: pip install pyvista")
+        sys.exit("pyvista is not installed: pip install -r requirements.txt")
     names = args.names or list(PICTURES)
     views = list(dict.fromkeys(v for n in names for v in known[n]))
     sheets = []

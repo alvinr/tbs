@@ -32,7 +32,7 @@ The design is complete in outline and detailed enough to price: every part is li
 
 Three pieces of work are open and are named here so that a reader can weigh them:
 
-- The funding is still to be secured, from grants, sponsorship, advertising and self-funding. Setting up the 501(c)(3) nonprofit that will receive it is in progress.
+- The funding is still to be secured, from grants, sponsorship and donations, and self-funding. Setting up the 501(c)(3) nonprofit that will receive it is in progress.
 - The steel post that carries the swinging light-trap door needs a structural engineer's approval before it is made.
 - The sensitizer strength will be settled by trials on fabric. The budget covers the likely range.
 

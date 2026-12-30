@@ -156,17 +156,21 @@ Video documentation, process photography, and initial publication:
 **Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$54,203–62,378<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation. Waste-water collection is still to be confirmed (TBC) and is not in this total.
 
 ## 7. Securing the Funding
-The funding is still to be secured. It will come from four sources:
+The funding is still to be secured. It will come from three sources:
 
 - **Artistic grants.** Foundations, public arts agencies and residency programs, for the build and for the public program around it: the deployments, the workshops and the exhibition.
-- **Sponsorship, corporate or individual.** A sponsor can back the whole project or one part of it: a system of the camera, a single deployment, the print edition. Materials, equipment and services count as well as money, because every item given comes straight off the budget.
-- **Advertising on the container.** The outside of a shipping container is a very large blank surface. It travels the Interstate, then stands in a public place while people walk around it. Space on it will be sold.
-- **Self-funding.** My own money carries the early steps and covers the gaps between the other three.
+- **Sponsorship and donations, corporate or individual.** A supporter can back the whole project or one part of it: a system of the camera, a single deployment, the print edition. Materials, equipment and services count as well as money, because every item given comes straight off the budget.
+- **Self-funding.** My own money carries the early steps and covers the gaps between the other two.
+
+### Recognition
+Walk into any art museum and the people who paid for it are named on the wall. The container has walls too, and they travel. Sponsors and donors will be named on the outside of the camera, where everyone who visits it, or passes it on the Interstate, can read who made it possible.
+
+It's a thank-you, not an advertisement: a name or a logo, with no sales message.
 
 ### Nonprofit Status
 Setting up a 501(c)(3) nonprofit to receive and manage the funds is in progress. Many grant programs are open only to organizations with that status, and it makes contributions tax-deductible for the people who give them ([IRS, 501(c)(3) requirements](https://www.irs.gov/charities-non-profits/charitable-organizations/exemption-requirements-501c3-organizations)).
 
-Sponsorship and advertising will be kept apart in the accounts. The IRS treats a sponsor's credit as support for the project, but the sale of advertising as a separate business that can be taxed ([IRS, advertising or sponsorship](https://www.irs.gov/charities-non-profits/advertising-or-qualified-sponsorship-payments)).
+Naming a sponsor fits that status. The IRS counts a name or logo shown in thanks as recognition, not as the sale of advertising ([IRS, advertising or sponsorship](https://www.irs.gov/charities-non-profits/advertising-or-qualified-sponsorship-payments)).
 
 ### If the Money Arrives in Stages
 The three funding levels are in the order they're needed. Level 1 builds the camera, and nothing else can happen without it. Level 2 can be funded one deployment at a time, and Level 3 can follow at any point. The twelve-month timeline starts when Level 1 is secured.

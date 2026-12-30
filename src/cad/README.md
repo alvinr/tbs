@@ -8,6 +8,7 @@ definition. The pinhole disc holder (`disc_def.py`, `disc_sheets.py`) is the sho
 | File | Holds |
 |---|---|
 | `kernel.py` | the only file definitions reach build123d through: `box rod cone hexagon prism bar turned laid shift cut join`, and the queries |
+| `kernel_tri.py` | a solid's triangles as arrays, for the sheets; apart from `kernel.py`, whose hash every web 3D model carries |
 | `part.py` | `Part`, `Joint`, the fastener `CATALOG`, `build()` (drills every joint's holes), `tube` |
 | `bought.py` | the parts the project buys, one shape each from the maker's drawing, found by `parts.py` key and set in place by `put()` |
 | `tote_def.py` | the four totes in place with their friction pads, caps and breathers |
@@ -51,6 +52,7 @@ Run with the project `.venv` activated:
 
     python src/cad/sheets.py disc --out DIR --compare        # all sheets, faults, missing text, DIR/disc.html
     python src/cad/sheets.py disc --out DIR --only 3         # one sheet
+    python src/cad/sheets.py disc drum --out DIR --jobs 0    # several systems in one queue, as many sheets at once as the machine takes
     python src/cad/same_model.py walkway                     # a model from definitions alone against the old one
     python src/cad/clash.py --only walkway shelf --both       # clashes of these systems, beside the same test on the old parts
     python src/cad/sweep.py --out DIR                         # the leaf's swing, about 3 minutes

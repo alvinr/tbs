@@ -28,7 +28,7 @@ is no separate publish step to run afterward.
 
 ### Tidy-up
 
-_Nothing yet._
+- **Quicker redraw of the sheets:** all 14 systems share one queue, with as many sheets drawn at once as the machine's cores and memory allow, and each sheet takes about a fifth less work. Every sheet comes out identical. A sheet that fails is named, and a release still stops on it.
 
 ### Research
 

@@ -17,7 +17,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - SketchUp is retired at the end. It stays in use until each model has been converted.
   - The self-hosted viewer replaces the Sketchfab embeds, starting with the hinged-panel report.
   - Nothing merges to `main` until the proof of concept works end to end.
-  - One file imports build123d (`kernel.py`). The version is pinned in `cad/requirements.txt` and joined the
+  - One file imports build123d (`kernel.py`); `kernel_tri.py` reads its triangles for the sheets. The version is pinned in `cad/requirements.txt` and joined the
     project environment on 2026-12-29. No `bd_warehouse`, and no STEP exports for now.
 - [x] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*).
 - [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 165 sheets and the made parts of all 11 models come

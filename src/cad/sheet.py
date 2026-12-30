@@ -30,6 +30,7 @@ from matplotlib.text import Annotation, Text                                # no
 
 import part as P                                                            # noqa: E402
 import kernel as K                                                          # noqa: E402
+import kernel_tri as KT                                                     # noqa: E402
 import tbs_drawing as td                                                    # noqa: E402
 import threads as TH                                                        # noqa: E402
 from tbs_constants import C_CL, C_DIM, C_OUT                                # noqa: E402
@@ -974,8 +975,7 @@ Sheet.VIEW = View
 def _tri(body):
     """Mesh of a solid and its feature edges: (points, triangles, unit normals, edge ends, the two triangles at each edge)."""
     if id(body) not in _MESH:
-        v, tri = K.mesh(body, *FINENESS)
-        v, tri = np.array(v, float), np.array(tri, int).reshape(-1, 3)
+        v, tri = KT.triangles(body, *FINENESS)
         _, first, inv = np.unique(np.round(v, 3), axis=0, return_index=True, return_inverse=True)
         v, tri = v[first], inv.reshape(-1)[tri]
         nm = np.cross(v[tri[:, 1]] - v[tri[:, 0]], v[tri[:, 2]] - v[tri[:, 0]])
@@ -1002,6 +1002,62 @@ def _edges(body, n, turn=0.94):
     return v[e[show]]
 
 
+BOX = 4000                                                 # pixels: a triangle with a larger box is painted by itself
+BATCH = 1_000_000                                          # pixels tested at once
+
+
+def _spans(tri, cols, rows):
+    """→ (columns, rows) of the pixels a triangle can touch, with one to spare at each side."""
+    lo, hi = np.full(len(rows), np.inf), np.full(len(rows), -np.inf)
+    for q in range(3):
+        (xa, za), (xb, zb) = tri[q, :2], tri[(q + 1) % 3, :2]
+        # the edge over the strip half a pixel to each side of the row, so that a level edge counts too
+        za, zb, xa, xb = (za, zb, xa, xb) if za <= zb else (zb, za, xb, xa)
+        u0, u1 = np.maximum(rows - 0.5, za), np.minimum(rows + 0.5, zb)
+        on = u0 <= u1
+        g = (xb - xa) / (zb - za) if zb - za > 1e-9 else 0
+        e = np.stack([xa + g * (u0 - za), xa + g * (u1 - za)] if g or zb - za > 1e-9 else [np.full(len(rows), xa), np.full(len(rows), xb)])
+        lo, hi = np.where(on, np.minimum(lo, e.min(0)), lo), np.where(on, np.maximum(hi, e.max(0)), hi)
+    ok = lo <= hi
+    rows, lo, hi = rows[ok], np.maximum(np.floor(lo[ok]).astype(int) - 1, cols[0]), np.minimum(np.ceil(hi[ok]).astype(int) + 1, cols[-1])
+    size = np.maximum(hi - lo + 1, 0)
+    return np.arange(size.sum()) - np.repeat(np.cumsum(size) - size - lo, size), np.repeat(rows, size)
+
+
+def _paint(T, area, shade, dist, img, a, b, t, past, stop):
+    """Paint the triangles t, in order, on the pixels of their boxes (columns a, rows b): the nearest wins, and of two as near the first."""
+    wide, tall = a[1] - a[0] + 1, b[1] - b[0] + 1
+    if len(t) == 1:
+        of, box = t[0], (slice(b[0][0], b[1][0] + 1), slice(a[0][0], a[1][0] + 1))
+        if T[of, :, 2].min() - 1e-3 > dist[box].max():             # all of it lies behind what is painted
+            return
+        X, Z = np.arange(a[0][0], a[1][0] + 1)[None, :], np.arange(b[0][0], b[1][0] + 1)[:, None]
+        if abs(area[of]) < 0.4 * wide[0] * tall[0]:                # a sliver: only the columns it spans in each row
+            X, Z = _spans(T[of], X[0], Z[:, 0])
+    else:
+        size = wide * tall
+        nr = np.repeat(np.arange(len(t)), size)
+        at = np.arange(size.sum()) - np.repeat(np.cumsum(size) - size, size)
+        X, Z, of = a[0][nr] + at % wide[nr], b[0][nr] + at // wide[nr], t[nr]
+    A, B, C = (np.moveaxis(T[of, q], -1, 0) for q in range(3))
+    w1 = ((X - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (Z - A[1])) / area[of]
+    w2 = ((B[0] - A[0]) * (Z - A[1]) - (X - A[0]) * (B[1] - A[1])) / area[of]
+    D = A[2] + w1 * (B[2] - A[2]) + w2 * (C[2] - A[2])
+    hit = (w1 >= -1e-9) & (w2 >= -1e-9) & (w1 + w2 <= 1 + 1e-9) & (D < dist[Z, X])
+    if past is not None:
+        hit &= D >= past - 1e-6
+    if stop is not None:
+        hit &= D <= stop
+    if not hit.any():
+        return
+    X, Z, D, of = np.broadcast_to(X, D.shape)[hit], np.broadcast_to(Z, D.shape)[hit], D[hit], np.broadcast_to(of, D.shape)[hit]
+    pix = Z * dist.shape[1] + X
+    order = np.lexsort((D, pix))
+    first = order[np.r_[True, pix[order][1:] != pix[order][:-1]]]
+    dist[Z[first], X[first]] = D[first]
+    img[Z[first], X[first]] = shade[of[first]]
+
+
 def _hidden_line(items, look, win, k, past, depth, speck=0.3):
     """→ (RGBA image of the nearest faces, [visible edge runs], how far off each pixel is) over the window, k pixels per part mm."""
     h, v, n, sg = look
@@ -1013,51 +1069,51 @@ def _hidden_line(items, look, win, k, past, depth, speck=0.3):
     for body, color in items:
         p, tri, nm, *_ = _tri(body)
         q = np.stack([(p[:, h] - x0) * k - 0.5, (p[:, v] - z0) * k - 0.5, p[:, n] * sg], 1)
-        rgb = np.array(to_rgb(color))
         T = q[tri]
         lo, hi = T[..., :2].min(1), T[..., :2].max(1)
         area = (T[:, 1, 0] - T[:, 0, 0]) * (T[:, 2, 1] - T[:, 0, 1]) - (T[:, 2, 0] - T[:, 0, 0]) * (T[:, 1, 1] - T[:, 0, 1])
-        for t in np.nonzero((np.abs(area) > 1e-9) & (hi[:, 0] >= 0) & (lo[:, 0] <= nx - 1) & (hi[:, 1] >= 0) & (lo[:, 1] <= nz - 1))[0]:
-            a0, a1 = max(0, math.ceil(lo[t, 0] - 1e-6)), min(nx - 1, math.floor(hi[t, 0] + 1e-6))
-            b0, b1 = max(0, math.ceil(lo[t, 1] - 1e-6)), min(nz - 1, math.floor(hi[t, 1] + 1e-6))
-            if a1 < a0 or b1 < b0:
-                continue
-            A, B, C = T[t]
-            X, Z = np.arange(a0, a1 + 1)[None, :], np.arange(b0, b1 + 1)[:, None]
-            w1 = ((X - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (Z - A[1])) / area[t]
-            w2 = ((B[0] - A[0]) * (Z - A[1]) - (X - A[0]) * (B[1] - A[1])) / area[t]
-            D = A[2] + w1 * (B[2] - A[2]) + w2 * (C[2] - A[2])
-            sub = dist[b0:b1 + 1, a0:a1 + 1]
-            hit = (w1 >= -1e-9) & (w2 >= -1e-9) & (w1 + w2 <= 1 + 1e-9) & (D < sub)
-            if past is not None:
-                hit &= D >= past - 1e-6
-            if stop is not None:
-                hit &= D <= stop
-            if hit.any():
-                sub[hit] = D[hit]
-                img[b0:b1 + 1, a0:a1 + 1][hit] = [*(rgb * (0.8 + 0.2 * abs(nm[t, n]))), 1]
+        shade = np.c_[np.array(to_rgb(color)) * (0.8 + 0.2 * np.abs(nm[:, n]))[:, None], np.ones(len(nm))]
+        a0, b0 = np.maximum(0, np.ceil(lo - 1e-6)).astype(int).T
+        a1, b1 = np.minimum([nx - 1, nz - 1], np.floor(hi + 1e-6)).astype(int).T
+        t = np.nonzero((np.abs(area) > 1e-9) & (hi[:, 0] >= 0) & (lo[:, 0] <= nx - 1) & (hi[:, 1] >= 0) & (lo[:, 1] <= nz - 1) & (a1 >= a0) & (b1 >= b0))[0]
+        if past is not None:
+            t = t[T[t, :, 2].max(1) >= past - 1e-3]
+        if stop is not None:
+            t = t[T[t, :, 2].min(1) <= stop + 1e-3]
+        size = (a1[t] - a0[t] + 1) * (b1[t] - b0[t] + 1)
+        big = size > BOX
+        run = np.cumsum(np.where(big, 0, size)) // BATCH + 2 * BATCH * np.cumsum(big | np.r_[False, big[:-1]])
+        for some in np.split(t, np.nonzero(np.diff(run))[0] + 1) if len(t) else ():
+            _paint(T, area, shade, dist, img, (a0[some], a1[some]), (b0[some], b1[some]), some, past, stop)
     # a pixel's own depth, or its neighbors': an edge lies on the border between two faces
     pad = np.pad(dist, 1, mode="edge")
     far = np.max([pad[1 + i:nz + 1 + i, 1 + j:nx + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
     segs = []
     for body, _ in items:
-        for a, b in _edges(body, n):
-            A, B = np.array([a[h], a[v], a[n] * sg]), np.array([b[h], b[v], b[n] * sg])
-            m = max(2, int(np.hypot(*(B - A)[:2]) * k / 1.5) + 1)
-            if m == 2 and np.hypot(*(B - A)[:2]) * k < speck:
-                continue
-            s = np.linspace(0, 1, m)
-            Q = A + (B - A) * s[:, None]
-            i, j = np.floor((Q[:, 1] - z0) * k).astype(int), np.floor((Q[:, 0] - x0) * k).astype(int)
-            ok = (i >= -1) & (i <= nz) & (j >= -1) & (j <= nx)
-            i, j = i.clip(0, nz - 1), j.clip(0, nx - 1)
-            ok &= Q[:, 2] <= far[i, j] + 0.25
-            if past is not None:
-                ok &= Q[:, 2] >= past - 0.01
-            if stop is not None:
-                ok &= Q[:, 2] <= stop
-            on = np.nonzero(np.diff(np.r_[False, ok, False].astype(int)))[0]
-            segs += [(Q[u][:2], Q[w - 1][:2]) for u, w in zip(on[::2], on[1::2]) if w - 1 > u]
+        ends = _edges(body, n)
+        A, B = (np.stack([ends[:, q, h], ends[:, q, v], ends[:, q, n] * sg], 1) for q in (0, 1))
+        long = np.hypot(*(B - A)[:, :2].T) * k
+        m = np.maximum(2, (long / 1.5).astype(int) + 1)
+        keep = (m > 2) | (long >= speck)
+        A, B, m = A[keep], B[keep], m[keep]
+        if not len(m):
+            continue
+        nr, last = np.repeat(np.arange(len(m)), m), np.cumsum(m) - 1
+        s = (np.arange(len(nr)) - np.repeat(last + 1 - m, m)) * np.repeat(1 / (m - 1), m)
+        s[last] = 1
+        Q = A[nr] + (B - A)[nr] * s[:, None]
+        i, j = np.floor((Q[:, 1] - z0) * k).astype(int), np.floor((Q[:, 0] - x0) * k).astype(int)
+        ok = (i >= -1) & (i <= nz) & (j >= -1) & (j <= nx)
+        i, j = i.clip(0, nz - 1), j.clip(0, nx - 1)
+        ok &= Q[:, 2] <= far[i, j] + 0.25
+        if past is not None:
+            ok &= Q[:, 2] >= past - 0.01
+        if stop is not None:
+            ok &= Q[:, 2] <= stop
+        new = np.r_[True, nr[1:] != nr[:-1]]
+        start = np.nonzero(ok & (new | ~np.r_[False, ok[:-1]]))[0]
+        end = np.nonzero(ok & (np.r_[new[1:], True] | ~np.r_[ok[1:], False]))[0]
+        segs += [(Q[u][:2], Q[w][:2]) for u, w in zip(start, end) if w > u]
     return img, segs, dist
 
 

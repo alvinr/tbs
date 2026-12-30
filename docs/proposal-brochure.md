@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
-<!-- Source of the proposal edition PDF only (generate_brochure.py --edition proposal); not a page of the site. Each level-1
+<!-- Source of the proposal edition PDF only (generate_brochure.py --edition proposal), which the site hosts as a download; not a page itself. Each level-1
      heading is a chapter. `proposal:section FILE | HEADING` pulls that section from another report and
      `proposal:value FILE | KEY` pulls one injected value, both at build time, so nothing here is a second copy. -->
 

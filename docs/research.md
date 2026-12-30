@@ -17,7 +17,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - SketchUp is retired at the end. It stays in use until each model has been converted.
   - The self-hosted viewer replaces the Sketchfab embeds, starting with the hinged-panel report.
   - Nothing merges to `main` until the proof of concept works end to end.
-  - One file imports build123d (`kernel.py`). The version is pinned in `cad/requirements.txt` and joined the
+  - One file imports build123d (`kernel.py`); `kernel_tri.py` reads its triangles for the sheets. The version is pinned in `cad/requirements.txt` and joined the
     project environment on 2026-12-29. No `bd_warehouse`, and no STEP exports for now.
 - [x] **First conversion: the drum and its housing.** Built end to end (see *The drum trial*).
 - [x] **Convert every system** (done 2026-12-24). All made parts are defined in `src/cad/`; 165 sheets and the made parts of all 11 models come
@@ -33,6 +33,7 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
   - **Measured 2026-12-30** (10-core Mac, 32GB, several jobs at once, so one sheet alone will be quicker): all 14 drawing sets took about 15 minutes, which is 2.2 hours of drawing time
     over 167 sheets. The slowest are electrical Sheet 2 (349s), the pinhole wall elevation (325s), and electrical Sheets 5 (312s) and 3 (253s).
     The fit, weld, hole and light checks took about 12 minutes, the 11 web models 2.5 minutes, and the commit checks take 1 to 4 minutes.
+  - **After `main`'s one-queue redraw was merged in (2026-12-30):** all 167 sheets took 12 minutes 15 seconds, with nothing else running, and came out identical. The redraw before it took 15 minutes 10 seconds.
   - **Known cause:** the assembled container is stored under a hash of every source file, so any `.py` edit rebuilds it (about a minute) before a sheet can draw.
   - **Scope (2026-12-30):** the 2D side, meaning the sheet redraw and the checks that go with it, is what has to get faster. The web models' 2.5 minutes is acceptable.
   - **Too much is redrawn:** nothing works out which sheets a change affects. A 7mm move of one cable redrew every sheet, and only 8 of the first 165 came out different.

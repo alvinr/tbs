@@ -3,6 +3,7 @@
 """sheets.py — draws one system's sheets from its definition, and sets them beside today's.
 
     python sheets.py disc --out DIR [--only 1,3] [--compare]
+    python sheets.py disc drum film --out DIR --jobs 0        several systems in one queue, as many sheets at once as the machine takes
 
 A system is a <name>_sheets.py with SHEETS = {png name: function returning a Sheet} and GENERATOR, the script (or scripts) that
 draws today's version. Prints every label fault. --compare also runs that script without letting it save, lists the text on
@@ -16,6 +17,7 @@ import re
 import runpy
 import sys
 import time
+import traceback
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,24 +95,39 @@ def page(name, rows, out):
     return path
 
 
+def workers():
+    """How many sheets to draw at once: two cores left free, and 4.5GB for each, as a sheet's process reaches 4GB."""
+    return max(1, min(os.cpu_count() - 2, int(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 4.5e9)))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("system")
+    ap.add_argument("system", nargs="+", help="one or more; their sheets share one queue")
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", default="", help="parts of the PNG names, comma separated; a number means that sheet")
     ap.add_argument("--compare", action="store_true")
     ap.add_argument("--as-placed", action="store_true", help="leave every label where the sheet puts it, to see which leaders the check finds")
-    ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--jobs", type=int, default=3, help="sheets drawn at once; 0 for as many as this machine takes")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    mod = importlib.import_module(a.system + "_sheets")
+    mods = {n: importlib.import_module(n + "_sheets") for n in a.system}
     pick = [f"sheet{q}." if q.isdigit() else q for q in a.only.split(",") if q]
-    todo = [p for p in mod.SHEETS if not pick or any(q in p for q in pick)]
-    scripts = [mod.GENERATOR] if isinstance(mod.GENERATOR, str) else mod.GENERATOR
-    with ProcessPoolExecutor(a.jobs, max_tasks_per_child=1) as pool:
+    todo = [(n, p) for n, m in mods.items() for p in m.SHEETS if not pick or any(q in p for q in pick)]
+    scripts = dict.fromkeys(q for m in mods.values() for q in ([m.GENERATOR] if isinstance(m.GENERATOR, str) else m.GENERATOR))
+    failed = []
+    import kernel_tri
+    n = a.jobs or workers()
+    with ProcessPoolExecutor(n, max_tasks_per_child=1, initializer=kernel_tri.one_thread if n > 1 else None) as pool:
         old = [pool.submit(today, q) for q in scripts] if a.compare else []
-        rows, new = [], {}
-        for png, dt, bad, said, led, moved in pool.map(draw, [(a.system, p, a.out, not a.as_placed) for p in todo]):
+        new = {}
+        jobs = [(n, p, pool.submit(draw, (n, p, a.out, not a.as_placed))) for n, p in todo]
+        for n, p, job in jobs:
+            try:
+                png, dt, bad, said, led, moved = job.result()
+            except Exception:
+                traceback.print_exc()
+                failed.append((n, p))
+                continue
             new[png] = said
             mm = [q for q, _ in led]
             print(f"{png}  {dt:.0f}s  {len(bad)} label faults" + (f"  {len(mm)} leaders, {sum(mm) / len(mm):.0f}mm on average, longest {mm[0]:.0f}mm: {led[0][1]}" if mm else "")
@@ -119,13 +136,18 @@ def main():
                 print("   ", q)
         was = {k: v for f in old for k, v in f.result().items()}
     if a.compare:
-        for png in todo:
-            lack = missing(was.get(png, []), new[png])
-            rows.append((png, lack))
-            print(f"{png}: {len(was.get(png, []))} strings today, {len(lack)} with words the new sheet lacks")
-            for w, q in lack:
-                print("   ", w, "|", q[:140])
-        print(page(a.system, rows, a.out))
+        for name in mods:
+            rows = []
+            for png in [p for n, p in todo if n == name and p in new]:
+                lack = missing(was.get(png, []), new[png])
+                rows.append((png, lack))
+                print(f"{png}: {len(was.get(png, []))} strings today, {len(lack)} with words the new sheet lacks")
+                for w, q in lack:
+                    print("   ", w, "|", q[:140])
+            print(page(name, rows, a.out))
+    for n, p in failed:
+        print(f"FAIL {n} {p}")
+    sys.exit(bool(failed))
 
 
 if __name__ == "__main__":

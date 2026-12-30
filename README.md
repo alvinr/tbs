@@ -226,8 +226,8 @@ bash scripts/publish.sh --build    # sync + build to site/ only (no deploy)
 ```
 
 `scripts/publish.sh` syncs the `docs/` `.md` files + `docs/assets/` images into `published/`, copies
-`project-summary.md → published/index.md` (the site Home), builds with MkDocs, optionally writes
-the PDF brochure, and pushes the `gh-pages` branch. It auto-detects whether a git remote exists and
+`project-summary.md → published/index.md` (the site Home), builds the short project brochure and
+the classroom booklet (both hosted as downloads), builds with MkDocs, writes the full PDF brochure (local only), and pushes the `gh-pages` branch. It auto-detects whether a git remote exists and
 falls back to `--build` if not. On some systems run it as `PATH=/usr/bin:$PATH bash scripts/publish.sh`.
 
 **Never edit `published/` or `site/` by hand** — they are regenerated.

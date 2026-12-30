@@ -26,13 +26,13 @@ done
 # The sheets cut from the part definitions need build123d (src/cad/requirements.txt).
 CAD_PY="${TBS_CAD_PYTHON:-$PY}"
 if "$CAD_PY" -c "import build123d" >/dev/null 2>&1; then
-    for s in $(sed -n 's|.*script: src/cad/\([a-z]*\)_sheets\.py,.*|\1|p' "$GEN_DIR/dependencies.yml"); do
-        if PYTHONDONTWRITEBYTECODE=1 "$CAD_PY" "$ROOT/src/cad/sheets.py" "$s" --out "$ROOT/docs/assets" --jobs 4 >/dev/null 2>&1; then
-            echo "  ok   src/cad $s"
-        else
-            echo "  FAIL src/cad $s"; fail=1
-        fi
-    done
+    systems=$(sed -n 's|.*script: src/cad/\([a-z]*\)_sheets\.py,.*|\1|p' "$GEN_DIR/dependencies.yml")
+    # every system in one queue, so none waits for another's slowest sheet
+    if PYTHONDONTWRITEBYTECODE=1 "$CAD_PY" "$ROOT/src/cad/sheets.py" $systems --out "${TBS_DIAGRAMS_DIR:-$ROOT/docs/assets}" --jobs 0 2>&1; then
+        echo "  ok   src/cad:" $systems
+    else
+        echo "  FAIL src/cad (the sheets are named above)"; fail=1
+    fi
 else
     echo "  FAIL src/cad sheets: build123d is missing: pip install -r requirements.txt with the .venv activated"; fail=1
 fi

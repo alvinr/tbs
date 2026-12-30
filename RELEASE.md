@@ -26,6 +26,16 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+### Tidy-up
+
+_Nothing yet._
+
+### Research
+
+_Nothing yet._
+
+## [0.22] — 2026-12-29
+
 - **One definition for every part.** Each made part, pipe, cable and purchased item is now defined once in Python (`src/cad`, on build123d), and the drawings, the 3D models and the checks are all generated from it. 165 sheets replace the old scripts' drawings, 17 of them new; seven sheets with no part geometry keep their old script. SketchUp and Sketchfab are no longer used for the site.
 - **The site runs its own 3D viewer.** All 11 models are served from `docs/models3d/` with their scenes, build steps and moving parts, and every report that has a model opens with it. Clicking a part shows its name and size. The water model also stands on Water Processing and the disc holder on the Pinhole Wall report.
 - **Fabrication Drawings and Build Checkpoints.** Eleven new pages give a shop only the sheets it needs for one system; they replace the report appendices. New shop sheets cover the main electrical panel, pivot post, apron, light-trap small parts, X-port box, fan ducts, walkway plates and corridor boards. Every hole is located, sections show threads and welds, sheets to make a part from are black and white, and assemblies are in color. Build Checkpoints lists what to measure, from before buying the container to the first exposure, and what changes if a size differs.

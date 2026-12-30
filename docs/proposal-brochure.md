@@ -489,7 +489,7 @@ The design is recorded in more than 150 drawing sheets, enough for a shop to mak
 | Drawing | What it shows |
 |---|---|
 | Floor plan | Every system in place, and the light cone they stay clear of |
-| Film plane, plan | The four rails and the range of swing |
+| Film plane, front | The panel, its frame and the four corners that carry it |
 | Film plane, lower corner | The most intricate mechanism in the camera, piece by piece |
 | Film plane, hanging | How the panel is carried at top and bottom |
 | Light-trap door, front | The panel that closes the end of the container |
@@ -500,7 +500,7 @@ The design is recorded in more than 150 drawing sheets, enough for a shop to mak
 
 ![Floor plan. The light cone runs from the pinhole wall to the film; everything else stands outside it.](container-floorplan.png "full")
 
-![Film plane: plan view of the four rails and the range of swing.](film-plane-e1.png "full")
+![Film plane: the whole panel from the pinhole side, with its four corners enlarged below.](film-plane-e2.png "full")
 
 ![Film plane: one lower corner in detail, with its sections and assembly notes.](film-plane-e5.png "full")
 

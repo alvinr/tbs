@@ -343,7 +343,7 @@ VIEWS = {
                ("600W solar array", (1174, -1439, 423), "B"), ("Evaporative cooler", (1330, -384, 500), "B"),
                (f"Pinhole, Ø{PH_D}mm", (2442, 0, 1253), "B")]),
     "lengthwise": dict(
-        title="2  Cut lengthwise, looking at the pinhole wall", pick=pick_lengthwise, lights=INDOOR,
+        sheet_title="2  Cut lengthwise, looking at the pinhole wall", pick=pick_lengthwise, lights=INDOOR,
         people=[(820, 420, 140, 180)], cam=((2560, 9200, 2700), (2560, 600, 1130), UP, 32.6), fs=1.85, top=215, bot=205,
         marks=[("Processing tanks\nand pump corridor", (5300, 546, 1900), "T"),
                ("Three-stage\nwater recycling", (3638, 200, 2100), "T"),
@@ -420,7 +420,7 @@ SHEETS = {
                          "3D SECTION THROUGH THE PINHOLE, WITH SIMULATED PICTURES"),
 }
 # A3 sheets that go into the brochure as a plain picture: no title block, under this title.
-PLAIN = {"1-whole-camera": "Camera Overview"}
+PLAIN = {"1-whole-camera": "Camera Overview", "2-lengthwise-section": "Sectional View"}
 PICTURES = {**{k: s[1] for k, s in SHEETS.items()}, **{k: (k,) for k in VIEWS if k.startswith(("view-", "build-"))}}
 DRAFTS = {"systems": tuple(k for k in VIEWS if k.startswith("system-"))}
 

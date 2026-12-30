@@ -29,7 +29,7 @@ is no separate publish step to run afterward.
 ### Tidy-up
 
 - **Quicker redraw of the sheets:** all 14 systems share one queue, with as many sheets drawn at once as the machine's cores and memory allow, and each sheet takes about a fifth less work. Every sheet comes out identical. A sheet that fails is named, and a release still stops on it.
-- **Short project brochure on the site.** The proposal brochure is a download on the home page and the Funding Proposal, a short companion to the full brochure. Every publish and release rebuilds it, and a release stops before it changes anything if the brochure doesn't build or passes its page or size limit. Its first picture is now a plain "Camera Overview" with no title block, and it names funding as still to be secured. The Funding Proposal has a new section on where the money will come from, and the brochure's text and pictures show the new pinhole mount and shutter.
+- **Short project brochure on the site.** The proposal brochure is a download on the home page and the Funding Proposal, a short companion to the full brochure. Every publish and release rebuilds it, and a release stops before it changes anything if the brochure doesn't build or passes its page or size limit. Its two whole-camera pictures are now plain ones, "Camera Overview" and "Sectional View", with no title block, and it names funding as still to be secured. The Funding Proposal has a new section on where the money will come from, and the brochure's text and pictures show the new pinhole mount and shutter.
 
 ### Research
 

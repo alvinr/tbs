@@ -364,7 +364,7 @@ def wall_elevation():
     s.title(x + 246, y + 224, "PINHOLE WALL — ALL SYSTEMS, INTERIOR ELEVATION (1:12)")
     s.text(x + 246, y + 220.5, "from inside, facing the pinhole wall: cargo-door end at the right, IBC end at the left; dashed: walkway deck, tray rim, and the evap cooler where it travels", fs=6.4, color=C_DIM, ha="center")
     v.see(only=("shell:",), fasteners=False, faint=True, zorder=1)
-    v.see(skip=("shell:", "line:White", "line:Safelight"), fasteners=False, glass=[f"line:{q}" for q in EP.COVERS])
+    v.see(skip=("shell:", "disc:shutter-", "line:White", "line:Safelight"), fasteners=False, glass=[f"line:{q}" for q in EP.COVERS])
     v.circle(t.EVAP_DUCT_X, t.EVAP_DUCT_Z, t.EVAP_DUCT_D / 2, color=TEAL, lw=1.0, ls=(0, (4, 2)), zorder=12)
     v.circle(t.PH_X, t.PH_H, 14, fill=True, fc="black", zorder=12)
     v.line([t.EVAP_STOW_X + q for q in (0, 0, t.EVAP_STOW_L, t.EVAP_STOW_L, 0)], [t.EVAP_STOW_Z + q for q in (0, t.EVAP_H, t.EVAP_H, 0, 0)], color=TEAL, lw=1.0, ls=(0, (5, 3)), zorder=12)

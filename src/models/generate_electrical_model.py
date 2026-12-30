@@ -526,7 +526,7 @@ def power_core(external_links=True, links_only=False):
     p.append(busbar_lugs())
     p.append(busbar_fixings())
     p.append(m6006("Main Disconnect (m-Series)", _DISC_X, EP_DISC_Z, _ACCESS_YF))
-    p.append(ep_run("main feed"))
+    p.append(ep_run("main feed", elbow_r=300))
     p += battery_side_fuses()
     p += [ep_run(k, elbow_r=2.5 * CHG_LINE_R) for k in ("charge +", "charge link", "fuse feed", "charge -")] + [ep_run("bond", elbow_r=12), bond_lug()]
     p += [ep_run("control"), ep_run("coil ground"), ep_cable_clips("charge +", "coil ground")]

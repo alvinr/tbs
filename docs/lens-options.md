@@ -371,7 +371,7 @@ across the visible. Find the working focus with a test strip at bracketed film-p
 ### 12.1 Sequential Exposure — Sharp Portrait over a Pinhole Scene
 
 Two exposures on the same muslin: the lens for ~2–7 seconds with the subject present, then the pinhole carrier
-(swapped in about 30 seconds) for 30–45 minutes after the subject has left. A sharp portrait sits as a ghost inside
+(swapped in with a 5mm hex key) for 30–45 minutes after the subject has left. A sharp portrait sits as a ghost inside
 the soft, long-exposed scene.
 
 ### 12.2 Central Lens with a Pinhole Array

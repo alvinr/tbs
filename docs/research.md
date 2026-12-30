@@ -25,6 +25,23 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [x] **Designs from the first answers built** (decisions 49 to 52): pivot corner, walkway brackets on the wall's flats with closer bolts, cooler turned.
 - [x] **SketchUp re-send for them:** done 2026-12-25, eight models, no new interferences. The Sketchfab push runs from `tidy-up` after the merge.
 - [x] **What to measure, and when:** `docs/build-checkpoints.md` holds every measuring task, from before the purchase to the first exposure.
+- [ ] **Pinhole shutter** and the electrical box moved out of its light (decisions 157 to 159): designed and built into the drawings, 3D models, parts list, reports and manual on 2026-12-29 and 30. The owner approved
+  every changed sheet and 3D model on 2026-12-30; it waits only for the merge. Still open: a full-sun test of the felt; a felt that is black, synthetic, adhesive-backed and rated for outdoors (no single listing found); quotes for the pipe offcut and
+  the sheets; who makes the holes in the 0.05mm aluminum foil. When it merges, `tidy-up` can tick the shutter item in `docs/TODO.md` and correct the brochure's "still to be designed".
+- [ ] **Make the drawings and checks fast again: write an improvement plan.** Requested 2026-12-30. The build123d drawings are clearer and more consistent,
+  but making them is slow enough to hold up design changes. The goal is to change a part and see it in seconds, not minutes. To come back to; no plan or work yet.
+  - **Measured 2026-12-30** (10-core Mac, 32GB, several jobs at once, so one sheet alone will be quicker): all 14 drawing sets took about 15 minutes, which is 2.2 hours of drawing time
+    over 167 sheets. The slowest are electrical Sheet 2 (349s), the pinhole wall elevation (325s), and electrical Sheets 5 (312s) and 3 (253s).
+    The fit, weld, hole and light checks took about 12 minutes, the 11 web models 2.5 minutes, and the commit checks take 1 to 4 minutes.
+  - **After `main`'s one-queue redraw was merged in (2026-12-30):** all 167 sheets took 12 minutes 15 seconds, with nothing else running, and came out identical. The redraw before it took 15 minutes 10 seconds.
+  - **Known cause:** the assembled container is stored under a hash of every source file, so any `.py` edit rebuilds it (about a minute) before a sheet can draw.
+  - **Scope (2026-12-30):** the 2D side, meaning the sheet redraw and the checks that go with it, is what has to get faster. The web models' 2.5 minutes is acceptable.
+  - **Too much is redrawn:** nothing works out which sheets a change affects. A 7mm move of one cable redrew every sheet, and only 8 of the first 165 came out different.
+    `lint.py --cascade` can't narrow it: it lists every script that could read a changed constant, 151 of them for the main disconnect's position (`EP_MAIN_DX`).
+  - **Work like `make`, on finer grain than files:** redraw a sheet only when something it shows has changed. Imports alone are too coarse. A change to the electrical cable routes
+    reaches 11 of the 14 drawing sets by import, the hinged panel's among them (`panel_sheets_a` → `vent_def` → `shelf_def` → `electrical_def` → `electrical_at` → `electrical_routes`), and
+    `tbs_constants.py` reaches all 14. **Test of success:** an electrical panel change redraws none of the hinged panel's fabrication sheets.
+  - **First step:** time one sheet alone, stage by stage, before choosing what to change.
 - [ ] **What the solar panels stand on** (decision 104): left open to revisit, nothing built. The drawn frame runs into the panels and nothing holds them
   down in wind. The choices, wind loads and parts are in `docs/build123d-decisions.md`, section 104; error E85 stays open with it.
 - [ ] **At the merge:** point the container, tote and receipt measuring lists in `docs/TODO.md` at `docs/build-checkpoints.md`, which replaces them.

@@ -211,7 +211,7 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 
 The plane also stops short of the front end of its rails when flat: the lower frame angle would meet the buckle on battery 1's strap, so a flat plane comes no nearer than <!-- BEGIN fact:fp_flat_min_mm -->330<!-- END fact:fp_flat_min_mm -->mm from the pinhole wall, 17mm short of it. The spray bar's pole and hose are laid by before the plane is moved.
 
-How much of the picture is lit depends on where the plane stands. Flat, all of it is from <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm back; tilted or swung at mid-rail, the edge toward the pinhole is not. The [Image Coverage sheet](pinhole-disc-holder-report.md#image-coverage) shows each position.
+How much of the picture is lit depends on where the plane stands. Flat, all of it is from <!-- BEGIN fact:fp_lit_full_mm -->1300<!-- END fact:fp_lit_full_mm -->mm back; tilted or swung at mid-rail, the edge toward the pinhole is not. The [Image Coverage sheet](pinhole-disc-holder-report.md#image-coverage) shows each position.
 
 ---
 

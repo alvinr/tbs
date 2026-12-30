@@ -18,7 +18,7 @@ import kernel as K                                                          # no
 import tbs_constants as t                                                   # noqa: E402
 
 IN = 25.4
-RHO = {"6061": 2700, "6063": 2700, "steel": 7850, "stainless": 7930, "HDPE": 950, "plywood": 550, "PVC": 1400, "acetal": 1410, "neoprene": 1230, "SBR": 1500, "felt": 200}     # kg/m³
+RHO = {"6061": 2700, "6063": 2700, "5052": 2680, "aluminum": 2710, "steel": 7850, "stainless": 7930, "HDPE": 950, "plywood": 550, "PVC": 1400, "acetal": 1410, "neoprene": 1230, "SBR": 1500, "felt": 200}     # kg/m³
 AL, ST, SS, FOAM, PLY = "#C8D8E8", "#B0B0B8", "#C9CCD2", "#3A3A3A", "#C8A060"
 
 # Fasteners not yet in tbs_constants.FASTENERS, read off the drawings in eng-specs/
@@ -41,7 +41,8 @@ CATALOG |= {
     "6267T43": dict(kind="pan", d=6, L=t.FP_LOCK_STUD_L, head_d=t.FP_LOCK_LEVER_HUB_D, head_h=t.FP_LOCK_LEVER_HUB_H, color="#C0202A"),
 }
 _EYE = dict(kind="eye", d=8, L=32, head_d=42, bore=25, collar_d=18, head_h=51)      # 32mm of thread as bought
-CATALOG["2907T56"] = dict(kind="knob", d=t.PDH_TS_D, L=t.PDH_TS_L, head_d=t.PDH_TS_KNOB_D, head_h=t.PDH_TS_KNOB_H, hub_d=t.PDH_TS_HUB_D, hub_h=t.PDH_TS_HUB_H, color="#5A5A62")
+CATALOG["2907T56"] = dict(kind="knob", d=6, L=t.FP_TR_BRAKE_STUD, head_d=t.FP_TR_BRAKE_KNOB_D, head_h=t.FP_TR_BRAKE_KNOB_H, hub_d=t.FP_TR_BRAKE_HUB_D, hub_h=t.FP_TR_BRAKE_HUB_H, color="#5A5A62")
+CATALOG["92235A238"] = dict(kind="cap", d=t.PDH_RS_D, L=t.PDH_RS_L, head_d=t.PDH_RS_HEAD_D, head_h=t.PDH_RS_HEAD_H, flange_d=t.PDH_RS_FLANGE_D, flange_t=t.PDH_RS_FLANGE_T, color="#2A2A2A")
 CATALOG |= {
     "91287A136": dict(kind="hex", d=6, L=16, head_af=10, head_h=4),
     "91280A526": dict(kind="hex", d=8, L=16, head_af=13, head_h=5.3),
@@ -49,6 +50,10 @@ CATALOG |= {
     "98965A106": dict(kind="teenut", d=8, L=17.3, flange_d=22, flange_t=1.4, body_d=9.4, drill=9.5),
     "4843T13": _EYE, f"4843T13 cut {t.SHELF_EYE_CUT_BOARD}mm": _EYE | dict(L=t.SHELF_EYE_CUT_BOARD), f"4843T13 cut {t.SHELF_EYE_CUT_WALL}mm": _EYE | dict(L=t.SHELF_EYE_CUT_WALL),
     "91070A252": dict(kind="pan", d=0.138 * IN, L=0.625 * IN, head_d=0.270 * IN, head_h=0.090 * IN),
+}
+CATALOG |= {
+    "31-MBI-5-12": dict(kind="pan", d=5, L=12, head_d=t.PSH_SCREW_HEAD[0], head_h=t.PSH_SCREW_HEAD[1]),
+    "DIN 929 M5": dict(kind="weldnut", d=5, af=t.PSH_WELD_NUT[0], h=t.PSH_WELD_NUT[1]),
 }
 PITCH = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 12.7: 1.95, 16: 2.0, 19: 2.54}
 TAP_DRILL = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0}
@@ -268,7 +273,7 @@ def hardware(j):
                       K.place(torus, list(zip(u, back, w)), (0, 0, 0), move(j.at, back, c["head_h"] - c["head_d"] / 2)))
         return K.join(body, *_teenut(j)) if j.nut else body
     head = K.hexagon(seat, back, c["head_af"], c["head_h"]) if "head_af" in c else K.rod(seat, back, c["head_d"] / 2, c["head_h"])
-    body = K.join(turned_along(seat, j.d, shank(j.spec)), head, *([K.rod(seat, back, c["flange_d"] / 2, c["head_h"] / 4)] if "flange_d" in c else []), *rows)
+    body = K.join(turned_along(seat, j.d, shank(j.spec)), head, *([K.rod(seat, back, c["flange_d"] / 2, c.get("flange_t", c["head_h"] / 4))] if "flange_d" in c else []), *rows)
     if j.nut and CATALOG[j.nut]["kind"] == "teenut":
         return K.join(body, *_teenut(j))
     if j.nut:

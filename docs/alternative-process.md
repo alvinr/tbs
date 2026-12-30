@@ -420,6 +420,8 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.4.29 — Gaffer tape
 - [ ] A0.4.30 — Folding step stool
 - [ ] A0.4.31 — Consumables restock: spare roller covers, brushes and gloves
+- [ ] A0.4.32 — Driver with the pin-in Torx bit for the dark slide's transport screw
+- [ ] A0.4.33 — 5mm hex key for the pinhole's four ring screws
 
 #### A0.5 Container Pre-Check (if accessible)
 - [ ] A0.5.1 — Check the interior for water ingress.
@@ -712,6 +714,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.2.6 — Switch OFF the **white light** (circuit F).
 - [ ] A5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed so the safelight works; shore charging does not need it.
 - [ ] A5.2.8 — Leave the **shore charger** connected overnight if available.
+- [ ] A5.2.9 — From outside, check the pinhole's **dark slide** stands on its stop and put its **transport screw** back in.
 
 #### A5.3 Securing the Container Overnight
 - [ ] A5.3.1 — Lock the drum and bring the exterior equipment in: do A5.5.8 to A5.5.43 (drum locked facing the walkway; cooler, solar panels and shade canopy in; top stay on). The next session's Operating Manual §1.3 unlocks it (Operating Manual §1.3.34).

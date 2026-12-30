@@ -1329,6 +1329,26 @@ pdh_wall_apt_mm:
   constant: PDH_WALL_APT
   unit: mm
   owner: pinhole-report.md
+pdh_adapt_od_mm:
+  constant: PDH_ADAPT_OD
+  unit: mm
+  owner: pinhole-report.md
+psh_lift_mm:
+  constant: PSH_LIFT
+  unit: mm
+  owner: pinhole-disc-holder-report.md
+psh_lens_room_mm:
+  constant: PSH_LENS_ROOM
+  unit: mm
+  owner: pinhole-disc-holder-report.md
+psh_proud_mm:
+  constant: PSH_PROUD
+  unit: mm
+  owner: pinhole-disc-holder-report.md
+psh_skin_to_casting_mm:
+  constant: PSH_SKIN_TO_CASTING
+  unit: mm
+  owner: build-checkpoints.md
 ph_h_mm:
   constant: PH_H
   unit: mm

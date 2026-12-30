@@ -10,6 +10,7 @@
   "1.6.1": "Switch ON the exhaust fan at the FAN A switch (EP fascia, small plate below switch 4).",
   "1.6.2": "Switch ON the intake fan at the FAN B switch (same plate).",
   "1.7.3": "Hold the folded chemistry prep shelf and turn its latch handle a quarter turn, from down to level.",
+  "1.8.8": "Look at the pinhole with the sun on the wall outside: no light may show past the shut dark slide. If some does, check the slide stands on its stop and the felt behind it lies flat.",
   "2.2.1": "Switch ON the safelight (circuit D pull chain, at the ceiling above the near walkway). Red only.",
   "2.6.4": "Switch OFF fans A and B at their switches: they stay off for the exposure.",
   "4.1.2": "Switch ON the safelight (circuit D). Red only.",
@@ -80,7 +81,9 @@
   "0.4.5": "Digital scale",
   "0.4.6": "18\" foam rollers + 2 roller trays (one set per coat)",
   "1.1.1": "Ground is level to within 5° (spirit level on the container floor after delivery).",
+  "1.3.36": "From outside, take the transport screw out of the pinhole's dark slide and stow it. Leave the slide shut.",
   "2.4.2": "Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the dark sealable container.",
-  "2.4.5": "Pour the chilled mix through a paper filter in the funnel into the roller tray; the green crystals stay in the filter."
+  "2.4.5": "Pour the chilled mix through a paper filter in the funnel into the roller tray; the green crystals stay in the filter.",
+  "5.2.9": "From outside, check the pinhole's dark slide stands on its stop and put its transport screw back in."
  }
 }

@@ -131,6 +131,7 @@ class Sheet:
     LEAD_KEEP = {}                                      # {(sheet, start of the label): why its leader has to be this long}
     TIP_KEEP = {}                                       # {(sheet, start of the label): why its tip stands in a space}
     NEST_KEEP = {}                                      # {(sheet, inner label, outer label): why a longer dimension stands inside a shorter one}
+    SPECK = 0.1                                         # pixels: an edge piece shorter than this is left out; a small round hole is made of such pieces
     MONO = False                                        # True: a shop drawing, white parts and black lines
     HATCHED = False                                     # True: cut parts in color keep the black and white hatching, each unlike its neighbor's, for a black and white print
     SHORTEN = True                                      # False: labels stay where the sheet puts them, so the check shows what it finds there
@@ -813,7 +814,7 @@ class View:
             keep.append((body, color))
         if not keep:
             return
-        shot = lambda some: _hidden_line(some, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth)   # noqa: E731
+        shot = lambda some: _hidden_line(some, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth, self.s.SPECK)   # noqa: E731
         img, segs, dist = shot(keep)
         through = [(body, color) for body, color in keep if not any(body is q for q, _ in panes)]
         if len(through) < len(keep) and through:
@@ -1057,7 +1058,7 @@ def _paint(T, area, shade, dist, img, a, b, t, past, stop):
     img[Z[first], X[first]] = shade[of[first]]
 
 
-def _hidden_line(items, look, win, k, past, depth):
+def _hidden_line(items, look, win, k, past, depth, speck=0.3):
     """→ (RGBA image of the nearest faces, [visible edge runs], how far off each pixel is) over the window, k pixels per part mm."""
     h, v, n, sg = look
     x0, x1, z0, z1 = win
@@ -1093,7 +1094,7 @@ def _hidden_line(items, look, win, k, past, depth):
         A, B = (np.stack([ends[:, q, h], ends[:, q, v], ends[:, q, n] * sg], 1) for q in (0, 1))
         long = np.hypot(*(B - A)[:, :2].T) * k
         m = np.maximum(2, (long / 1.5).astype(int) + 1)
-        keep = (m > 2) | (long >= 0.3)
+        keep = (m > 2) | (long >= speck)
         A, B, m = A[keep], B[keep], m[keep]
         if not len(m):
             continue
@@ -1274,6 +1275,11 @@ def symbol(v, j, at, d, z=8, bare=False):
         block(0, tip, r, SCREW, zo=z + 1)
         block(-c["hub_h"], 0, c["hub_d"] / 2, "#5A5A62", zo=z + 1)
         block(-c["head_h"], -c["hub_h"], c["head_d"] / 2, "#5A5A62", zo=z + 1)
+        socket, start = 0, 0
+    elif c["kind"] == "cap":
+        block(0, tip, r, SCREW, zo=z + 1)
+        block(-c["head_h"], 0, c["head_d"] / 2, P.ST, zo=z + 1)
+        block(-c["flange_t"], 0, c["flange_d"] / 2, P.ST, zo=z + 1.1)
         socket, start = 0, 0
     elif c["kind"] == "eye":
         block(0, tip, r, SCREW, zo=z + 1)

@@ -53,8 +53,8 @@ bought or steel is cut.
   7442A31) on the zinc-plated head and washer, let it flash off, then run a second bead round them. Prime the
   galvanized cooler-inlet duct stub the same way before its bead. The painted skin takes the bead unprimed: Sika's
   polyurethane needs primer on galvanized steel, aluminum, stainless and plastic ([McMaster-Carr: polyurethane
-  sealants](https://www.mcmaster.com/products/polyurethane/sealants-2~/)). The pinhole wall hole (3.10) gets its bead from outside,
-  where the wall's cut edge meets the adapter, after the welds are cold.
+  sealants](https://www.mcmaster.com/products/polyurethane/sealants-2~/)). The pinhole wall hole (3.10) needs no bead:
+  the shutter's pipe is welded to the wall's cut edge all the way round.
 - **No trapped work.** Each step leaves access for the next (e.g. plumb before the walkway
   caps the corridor). Dependency conflicts surface in the §9 model, not on site.
 
@@ -113,28 +113,30 @@ plumbing, the film-plane top beams, the walkway, and the pinhole wall hole with 
 | 3.7 | Install the **processing tray** | 3.2, 3.6 | ☐ |
 | 3.8 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.8 sub-plate) | 1.8, 3.4 | ☐ |
 | 3.9 | Install the **walkway** (grating on all cantilevers) | 3.3, 3.4, 3.8 | ☐ |
-| 3.10 | **Cut the pinhole wall hole and weld on the wall adapter,** once the image center row of [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) is settled and before any Phase 4 work. Seal, paint, and close the hole with the **blank plate** (order of work below) | 3.6, 3.9 | ☐ |
+| 3.10 | **Cut the pinhole wall hole and weld on the wall adapter,** once the image center row of [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) is settled and before any Phase 4 work. Weld on the **shutter** outside, paint, and close the hole with its dark slide (order of work below) | 3.6, 3.9 | ☐ |
 
-**Step 3.10, order of work.** This is hot work beside finished plumbing. The nearest pipe, the BV-05 → BV-06 riser, stands 168mm from the
-adapter's rim, the spray supply hose 190mm and the filter board 249mm. The near deck and the tray lie below.
+**Step 3.10, order of work.** This is hot work beside finished plumbing. The nearest pipe, the BV-05 → BV-06 riser, stands 118mm from the
+adapter's rim, the spray supply hose 140mm and the filter board 199mm. The near deck and the tray lie below.
 
 1. **Take out:** the spray supply hose, off BV-06, and the three filter cartridges. Everything glued or bolted stays.
 2. **Cover with welding blankets:** the BV-05 and BV-06 pipes and valves, the filter board with its pump and filters, the near deck, and the
    whole tray. Stand a sheet of steel between the adapter and the riser. Leave no gap over the open grating: sparks fall through it.
 3. Open both cargo doors and run a fan. Keep the extinguisher at hand. One person only watches for fire, and stays half an hour after the
    last weld ([OSHA 1910.252](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252)).
-4. Drill through the wall at the settled image center and mark the Ø170 circle from it. Cut it with a jigsaw or nibbler, not a torch.
+4. Drill through the wall at the settled image center and mark the Ø<!-- BEGIN fact:pdh_wall_apt_mm -->276<!-- END fact:pdh_wall_apt_mm --> circle from it. Cut it with a jigsaw or nibbler, not a torch.
    Grind the paint off the wall 30mm past the adapter's rim, inside, and round the cut, outside.
-5. Center the adapter on the hole, two of its four M6 holes level, and tack it to the wall's center flat. Weld it in short runs on alternate
-   sides, letting the riser side cool between runs. Then weld in the two closure strips, cut to the trace of
-   [Checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery), which close the folds at its sides.
-6. When it is cold, run a Sikaflex-1a bead from outside round the joint between the wall and the adapter (§3).
-7. Prime and paint both sides: every weld and all ground or burnt steel, flat black inside. Keep paint out of the four M6 threads.
-8. Bolt on the **blank plate** from inside: 180 × 180mm of 0.190in aluminum from the offcut of the spray bar's wing sheet, four Ø7 holes on
-   the Ø150 circle. It uses the adapter's own neoprene gasket and four M6×25 bolts, and stays on until 5.1.
+5. Bring in the adapter with the shutter's pipe already welded to its back, the pipe cut to the fold depth of
+   [Checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery). Pass the pipe out through the hole, set two of the four M6 holes level, and tack the
+   adapter to the wall's center flat. Weld it in short runs on alternate sides, letting the riser side cool between runs.
+6. From outside, weld the pipe to the edge of the wall cut, all the way round, in short runs. This weld is what keeps out rain and light. Grind
+   it level where the wall's outer face meets the pipe's end, then prime and paint the wall that the frame will cover.
+7. Weld the finished shutter frame to the pipe's end through its opening, the open side of the groove up
+   ([Disc Holder Sheet 7](fab-pinhole-disc-holder.md)).
+8. When it is cold, prime and paint inside and out, flat black inside the pipe and the groove: every weld and all ground or burnt steel. Keep paint out of the
+   four M6 threads and the M5 nut. When the paint is dry, slide the felt in, drop in the **dark slide** and fit its transport screw. It keeps the hole closed until 5.1.
 9. Take the covers off, look over the pipes and the tray for burns and grit, and refit the hose and the cartridges.
 
-**Exit gate:** top beams up, walkway decked, tray sealed, perimeter proof-loaded, wall hole sealed and blanked, [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) complete, except the rows for Phase 5.
+**Exit gate:** top beams up, walkway decked, tray sealed, perimeter proof-loaded, wall hole welded, painted and closed by the dark slide, [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) complete, except the rows for Phase 5.
 
 ---
 
@@ -160,7 +162,7 @@ adapter's rim, the spray supply hose 190mm and the filter board 249mm. The near 
 
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
-| 5.1 | Take off the blank plate and install the **pinhole mechanism** on the wall adapter of 3.10 (the same neoprene gasket and bolts + the two front plates + washer + carrier + ring) | 3.10 | ☐ |
+| 5.1 | Install the **pinhole mechanism** on the wall adapter of 3.10 (neoprene gasket + the two front plates and their four bolts + washer + carrier + ring), with the shutter's dark slide left shut | 3.10 | ☐ |
 | 5.2 | Install the **film-plane bottom beams** (BL, BR) — *prime + seal the wall bolts (§3)*. **BR’s skate goes on at the bench too:** set its toggle brake with the skate at the rail’s far end, and strap the skate to the rail as well until the rail is down. **Lift out the left deck first:** its edge stands 2.1mm in front of the BL saddle's back-plate. Fit the BL saddle on its marks, then the BL stub on its far-left flange of 1.9; put the deck back before the BL removable section drops in. Bring BR in tilted 20–40°, far end high and low end at least 125mm off the pinhole wall, to pass the filter board's pipes; level it above the two combined corner plates of 3.2, then lower it onto them. Then do the [after-5.2 checks](build-checkpoints.md#61-during-construction-phase-5) | 1.9, 3.2, 5.1 | ☐ |
 | 5.3 | Install the **film plane + carriages** (screen + frame; the beams are 3.6 and 5.2). Lift out the two left removable rail sections, slide each left skate on from the section’s open far end, and drop them back; the right skates are on their rails already. Then the cross-slides, rod ends and frame. Set each **rack-back stop** with its skate at FP_Y, then file its packer to the space left at the wall and bond the packing in ([Film Plane §4.3](film-plane-mechanism-report.md#43-rail-mounting-and-transport), Sheet F2 Detail S) | 3.6, 5.2 | ☐ |
 | 5.4 | Install the **light-trap drum support cage** + axle beams + SKF 6215 bearings + mount plates + the **housing rivet ring** (4 rolled segments welded to the axle beams) + floor HDPE | Phase 1 (panel), 5.3 | ☐ |

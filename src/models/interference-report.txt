@@ -1,6 +1,6 @@
-routing-sources-sha: a1694b4d160a
+routing-sources-sha: 4bf77ca45a73
 source: OFFLINE — the generated construction .rb, no SketchUp model read (accepted on `research` only)
-model=TBS-001 Construction Sequence (offline .rb)  pipes=3758 solids=2569  interferences=0
+model=TBS-001 Construction Sequence (offline .rb)  pipes=3788 solids=2569  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -22,10 +22,10 @@ parts inside a walkway cantilever=0
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut was x EP plywood backing panel (18mm)  2.5mm of box — the board is notched round the plate and its bolts
   [OFFLINE-ONLY] Cantilever Near 4 (widened) bolt M12 nut x EP plywood backing panel (18mm)  3.5mm of box — the board is notched round the plate and its bolts
 film-plane parts in a walkway over the focus travel=0
-pipes and cables tested=2170 and their 1253 bends, against 12329 parts
+pipes and cables tested=2172 and their 1271 bends, against 12339 parts
 pipes or cables through another part=0
 clashes waiting for a decision=0
-parts tested against each other=3036
+parts tested against each other=3035
 parts through another part=0
 part clashes waiting for a decision=0
 unsupported spans (>500mm)=0 new, 2 allowlisted
@@ -90,8 +90,8 @@ grip-bolt orientation/grip flags: 91  (0 OPEN, 91 sanctioned)  (EDGE = hole < 1.
   FLOATING  Fascia screw #8 × 2in, splash wall       axis X   pierces no structural member @ (1842,109,880)  [OK] #8 × 2in wood screws (90031A205) from the electrical fascia into the far lip's edge, and through the splash wall into the fascia's edge — ply is not in the structural-member list
   FLOATING  Contactor block screw #8 × 1-1/4in       axis Yd  pierces no structural member @ (1990,16,565)  [OK] #8 × 1-1/4in (90031A201) from the EP backboard's back into the 18mm ply contactor block — ply is not in the structural-member list; 13.75mm bite, tip inside the block
   FLOATING  Contactor tee-nut M6 barrel              axis Yd  pierces no structural member @ (1989,25,532)  [OK] captive tee-nut set flush in 18mm ply (EP backboard, contactor block), which is not in the structural solid set
-  FLOATING  IP65 box screw M6 × 25                   axis Yd  pierces no structural member @ (1900,13,1200)  [OK] M6 × 25 through the fuse box's back and 3 washers into a tee-nut in the 18mm EP backboard — ply is not in the structural-member list; tip inside the ply
-  FLOATING  IP65 box tee-nut M6 barrel               axis Yd  pierces no structural member @ (1900,7,1200)  [OK] captive tee-nut set flush in 18mm ply (EP backboard, contactor block), which is not in the structural solid set
+  FLOATING  IP65 box screw M6 × 25                   axis Yd  pierces no structural member @ (1868,13,1200)  [OK] M6 × 25 through the fuse box's back and 3 washers into a tee-nut in the 18mm EP backboard — ply is not in the structural-member list; tip inside the ply
+  FLOATING  IP65 box tee-nut M6 barrel               axis Yd  pierces no structural member @ (1868,7,1200)  [OK] captive tee-nut set flush in 18mm ply (EP backboard, contactor block), which is not in the structural solid set
   FLOATING  Inverter foot screw #6 × 5/8in           axis Yd  pierces no structural member @ (2049,13,252)  [OK] #6 × 5/8in (91070A252) through the Inverter foot into the 18mm ply EP backboard — ply is not in the structural-member list; tip inside the ply (asserted at INV_SCREWS)
   FLOATING  Inverter inlet box screw #6              axis X   pierces no structural member @ (2228,48,571)  [OK] #6 x 5/8in wood screw through the plastic box into the 18mm side lip (plywood, not in the structural solid set)
   FLOATING  Cct E inlet box screw #6-32              axis Z   pierces no structural member @ (2187,46,561)  [OK] #6-32 x 1/2in: through the steel inlet plate into the plastic box's own molded screw boss (not modeled)

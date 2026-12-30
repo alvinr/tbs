@@ -8,7 +8,7 @@ of the three groups, or `sheets.py` faults it.
 """
 
 SHOP = """
-pinhole-disc-holder-sheet2 pinhole-disc-holder-sheet5
+pinhole-disc-holder-sheet2 pinhole-disc-holder-sheet5 pinhole-disc-holder-sheet7
 film-plane-f4 film-plane-f5 film-plane-f6 film-plane-f7 film-plane-f9 film-plane-f10 film-plane-f11 film-plane-f12
 shelf-sheet5
 lighttrap-sheet2 lighttrap-sheet14
@@ -54,7 +54,7 @@ MIXED = {                                                   # sheet: its black a
 
 COLOR = """
 image-coverage
-pinhole-disc-holder-sheet1 pinhole-disc-holder-sheet3 pinhole-disc-holder-sheet4
+pinhole-disc-holder-sheet1 pinhole-disc-holder-sheet3 pinhole-disc-holder-sheet4 pinhole-disc-holder-sheet6
 film-plane-e1 film-plane-e2 film-plane-e3 film-plane-e5 film-plane-e6 film-plane-e7 film-plane-e8 film-plane-e9 film-plane-muslin-magnet-layout
 shelf-sheet1 shelf-sheet2 shelf-sheet3
 lighttrap-sheet1 lighttrap-sheet5 lighttrap-sheet7 lighttrap-sheet9 lighttrap-sheet10 lighttrap-sheet11 lighttrap-sheet12 lighttrap-sheet13

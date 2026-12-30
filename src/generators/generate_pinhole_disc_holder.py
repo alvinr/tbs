@@ -5,7 +5,7 @@
 generate_pinhole_disc_holder.py — Pinhole Disc Holder (front board), drawing series TBS-PDH.
 
 Quick-change disc holder: a two-plate waterjet front plate on a neoprene gasket + light-seal washer +
-interchangeable carrier + circular retaining ring + 4 star knobs, mounted to a wall-frame adapter welded to
+interchangeable carrier + circular retaining ring + 4 ring screws, mounted to a wall-frame adapter welded to
 the pinhole wall.
 
 Sheet 1 — General arrangement: front view (camera side).
@@ -26,9 +26,9 @@ from tbs_constants import (
     DIAGRAMS_DIR, DIAGRAM_DPI,
     PDH_PLATE_OD, PDH_PLATE_T, PDH_PLATE_A_T, PDH_PLATE_B_T, PDH_APERTURE, PDH_DISC_OD, PDH_DISC_T, PDH_DISC_PROUD,
     PDH_DISC_SEAT_D, PDH_DISC_SEAT_DEP, PDH_WASHER_OD, PDH_WASHER_ID, PDH_WASHER_T,
-    PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_TS_N, PDH_TS_PCD, PDH_TS_D, PDH_TS_L, PDH_TS_KNOB_D, PDH_TS_KNOB_H, PDH_TS_HUB_D, PDH_TS_HUB_H, PDH_PINHOLE_D, PH_D_ALTS, PDH_CARRIER_CSK, PDH_CARRIER_CSK_D, PDH_CARRIER_BORE,
+    PDH_RING_OD, PDH_RING_ID, PDH_RING_T, PDH_RS_N, PDH_RS_PCD, PDH_RS_D, PDH_RS_L, PDH_RS_HEAD_D, PDH_RS_HEAD_H, PDH_PINHOLE_D, PH_D_ALTS, PDH_CARRIER_CSK, PDH_CARRIER_CSK_D, PDH_CARRIER_BORE,
     PDH_MOUNT_BC as BOLT_BC, PDH_MOUNT_D as BOLT_D, PDH_MOUNT_N as BOLT_N,
-    PDH_MOUNT_BOLT_L, PDH_GASKET_T_INST, PDH_GASKET_ID, PDH_TS_B_CLR, PDH_MOUNT_ENGAGE,
+    PDH_MOUNT_BOLT_L, PDH_GASKET_T_INST, PDH_GASKET_ID, PDH_RS_B_CLR, PDH_MOUNT_ENGAGE,
     PDH_ADAPT_OD, PDH_ADAPT_T, PDH_ADAPT_APT, PDH_WALL_APT,
     PDH_LENS_COPAL0, PDH_LENS_COPAL1, PDH_LENS_COPAL3,
 )
@@ -43,7 +43,7 @@ C_DIM   = '#333333'
 C_ALUM  = '#D8D8D8'
 C_STEEL = '#B0B0B0'
 C_GASKT = '#5A3020'   # neoprene washer + gasket
-C_DISC  = '#707070'   # SS-302 disc
+C_DISC  = '#707070'   # carrier disc
 C_PIN   = '#101010'   # pinhole aperture
 C_CUT_BLUE = '#2060A0' # section cutting-plane / center line
 
@@ -55,9 +55,9 @@ def dia_stack(ax, cx, edge_y, dias_labels, dirn, step=48, fs=5, off=5):
         draw_dim_h(ax, cx - d / 2, cx + d / 2, y, lbl, above=(dirn > 0), fs=fs)
 
 
-def _star_knob_positions(cx, cy, pcd, s):
-    for i in range(PDH_TS_N):
-        a = np.radians(45 + i * 360.0 / PDH_TS_N)
+def _ring_screw_positions(cx, cy, pcd, s):
+    for i in range(PDH_RS_N):
+        a = np.radians(45 + i * 360.0 / PDH_RS_N)
         yield cx + s(pcd / 2) * np.cos(a), cy + s(pcd / 2) * np.sin(a)
 
 
@@ -83,29 +83,28 @@ def draw_sheet1():
         a = np.radians(45 + i * 360.0 / BOLT_N)
         draw_circle(axf, cx + s(BOLT_BC / 2) * np.cos(a), cy + s(BOLT_BC / 2) * np.sin(a),
                     s(BOLT_D / 2), lw=LW_MED, color=C_OUT, fill=True, fc='white')
-    # retaining ring + disc + pinhole + star knobs
+    # retaining ring + disc + pinhole + ring screws
     draw_circle(axf, cx, cy, s(PDH_RING_OD / 2), lw=LW_THICK, color=C_OUT, fill=True, fc=C_ALUM)   # ring OD
     draw_circle(axf, cx, cy, s(PDH_RING_ID / 2), lw=LW_MED, color=C_OUT, fill=True, fc=C_DISC)     # ring bore → disc shows
     draw_circle(axf, cx, cy, s(PDH_PINHOLE_D / 2) + 1.5, lw=0.6, color=C_OUT, fill=True, fc=C_PIN)  # pinhole (enlarged to read)
-    for tx, ty in _star_knob_positions(cx, cy, PDH_TS_PCD, s):
-        draw_circle(axf, tx, ty, s(PDH_TS_KNOB_D / 2), lw=LW_MED, color=C_OUT, fill=True, fc='#404040')
-        draw_circle(axf, tx, ty, s(PDH_TS_HUB_D / 2), lw=0.5, color='#888888', ls='--')
+    for tx, ty in _ring_screw_positions(cx, cy, PDH_RS_PCD, s):
+        draw_circle(axf, tx, ty, s(PDH_RS_HEAD_D / 2), lw=LW_MED, color=C_OUT, fill=True, fc='#404040')
     draw_cl(axf, cx, cy, r * 1.1)
 
     dia_stack(axf, cx, cy - r, [
-        (s(PDH_TS_PCD),  f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} STAR KNOB'),
+        (s(PDH_RS_PCD),  f'{fmt_dia(PDH_RS_PCD)} B.C. · {PDH_RS_N}× M{PDH_RS_D} RING SCREW'),
         (s(PDH_RING_OD), f'{fmt_dia(PDH_RING_OD)} RETAINING RING'),
         (s(BOLT_BC),     f'{fmt_dia(BOLT_BC)} B.C. · {BOLT_N}× M6 MOUNT BOLT'),
     ], dirn=-1, step=s(26))
     draw_dim_v(axf, cx + r + 18, cy - r, cy + r, f'Ø{fmt_stock(PDH_PLATE_OD)}', right=True, fs=5)
-    leader(axf, cx + s(PDH_TS_PCD + PDH_TS_KNOB_D) / 2 * 0.71, cy + s(PDH_TS_PCD + PDH_TS_KNOB_D) / 2 * 0.71, cx + r - 100, cy + r * 1.1,
-           f'{PDH_TS_N}× M{PDH_TS_D} STAR KNOB {fmt_dia(PDH_TS_KNOB_D)}\n@ {fmt_dia(PDH_TS_PCD)}', fs=4.6, color=C_DIM, arrow_style='->', ha='left')
+    leader(axf, cx + s(PDH_RS_PCD + PDH_RS_HEAD_D) / 2 * 0.71, cy + s(PDH_RS_PCD + PDH_RS_HEAD_D) / 2 * 0.71, cx + r - 100, cy + r * 1.1,
+           f'{PDH_RS_N}× M{PDH_RS_D} RING SCREW {fmt_dia(PDH_RS_HEAD_D)}\n@ {fmt_dia(PDH_RS_PCD)}', fs=4.6, color=C_DIM, arrow_style='->', ha='left')
     leader(axf, cx - s(PDH_RING_ID / 2) + 1, cy + 2, cx - r - 6, cy + 95, f'Ø{PDH_PINHOLE_D} PINHOLE\n(in the disc)', fs=4.6, color=C_DIM, arrow_style='->', ha='right')
     axf.text(cx, cy - r - 182, 'FRONT VIEW — CAMERA SIDE (2:1)\nSection through the mount is on Sheet 3', ha='center', fontsize=6.5, style='italic', color='#333')
 
     tb = fig.add_axes([0.04, 0.02, 0.92, 0.10]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     title_block(tb, "SHEET 1 OF 5", drawing_title="PINHOLE DISC HOLDER — GENERAL ARRANGEMENT",
-                subtitle="Two-plate front plate · washer · carrier · retaining ring · star knobs (section on Sheet 3)",
+                subtitle="Two-plate front plate · washer · carrier · retaining ring · ring screws (section on Sheet 3)",
                 scale_note="FRONT VIEW 2:1", doc_id="TBS-PDH-01", height=0.82)
 
     out = os.path.join(DIAGRAMS_DIR, 'pinhole-disc-holder-sheet1.png')
@@ -140,28 +139,28 @@ def draw_sheet2():
     draw_circle(axa, cx, cy, r, lw=LW_THICK, color=C_OUT)
     mount_holes(axa, cx, cy, s)
     draw_circle(axa, cx, cy, s(PDH_DISC_SEAT_D / 2), lw=LW_MED, color=C_OUT)          # carrier seat (through)
-    for tx, ty in _star_knob_positions(cx, cy, PDH_TS_PCD, s):
-        draw_circle(axa, tx, ty, s(PDH_TS_D / 2), lw=0.7, color=C_OUT)
+    for tx, ty in _ring_screw_positions(cx, cy, PDH_RS_PCD, s):
+        draw_circle(axa, tx, ty, s(PDH_RS_D / 2), lw=0.7, color=C_OUT)
     draw_cl(axa, cx, cy, r * 1.08)
     dia_stack(axa, cx, cy - r, [
         (s(PDH_DISC_SEAT_D), f'{fmt_dia(PDH_DISC_SEAT_D)} THRU — CARRIER SEAT'),
-        (s(PDH_TS_PCD),      f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} TAP THRU (STAR KNOBS)'),
+        (s(PDH_RS_PCD),      f'{fmt_dia(PDH_RS_PCD)} B.C. · {PDH_RS_N}× M{PDH_RS_D} TAP THRU (RING SCREWS)'),
         (s(BOLT_BC),         f'{fmt_dia(BOLT_BC)} B.C. · {BOLT_N}× {fmt_dia(BOLT_D)} THRU (MOUNT)'),
     ], dirn=-1, step=s(20), fs=4.4)
     draw_dim_v(axa, cx + r + 16, cy - r, cy + r, f'Ø{fmt_stock(PDH_PLATE_OD)} OD', right=True, fs=5)
-    axa.text(cx, cy - r - 96, f'PANEL A — ICP-01A SEAT PLATE (camera side)\n6061-T6 {fmt_stock(PDH_PLATE_A_T)} plate · waterjet · tap {PDH_TS_N}× M{PDH_TS_D}',
+    axa.text(cx, cy - r - 96, f'PANEL A — ICP-01A SEAT PLATE (camera side)\n6061-T6 {fmt_stock(PDH_PLATE_A_T)} plate · waterjet · tap {PDH_RS_N}× M{PDH_RS_D}',
              ha='center', fontsize=5, style='italic', color='#333')
 
     # ── Panel B: aperture plate (ICP-01B), on the gasket — the straight light bore, ~1.15:1 ──
     draw_circle(axb, cx, cy, r, lw=LW_THICK, color=C_OUT)
     mount_holes(axb, cx, cy, s)
     draw_circle(axb, cx, cy, s(PDH_APERTURE / 2), lw=LW_MED, color=C_OUT)             # Ø72 light bore
-    for tx, ty in _star_knob_positions(cx, cy, PDH_TS_PCD, s):
-        draw_circle(axb, tx, ty, s(PDH_TS_B_CLR / 2), lw=0.7, color=C_OUT)           # stud-tail clearance
+    for tx, ty in _ring_screw_positions(cx, cy, PDH_RS_PCD, s):
+        draw_circle(axb, tx, ty, s(PDH_RS_B_CLR / 2), lw=0.7, color=C_OUT)           # stud-tail clearance
     draw_cl(axb, cx, cy, r * 1.08)
     dia_stack(axb, cx, cy - r, [
         (s(PDH_APERTURE), f'{fmt_dia(PDH_APERTURE)} THRU — LIGHT BORE (straight)'),
-        (s(PDH_TS_PCD),   f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× {fmt_dia(PDH_TS_B_CLR)} THRU (STAR-KNOB STUD TAIL)'),
+        (s(PDH_RS_PCD),   f'{fmt_dia(PDH_RS_PCD)} B.C. · {PDH_RS_N}× {fmt_dia(PDH_RS_B_CLR)} THRU (RING-SCREW TAIL)'),
         (s(BOLT_BC),      f'{fmt_dia(BOLT_BC)} B.C. · {BOLT_N}× {fmt_dia(BOLT_D)} THRU (MOUNT)'),
     ], dirn=-1, step=s(20), fs=4.4)
     draw_dim_v(axb, cx + r + 16, cy - r, cy + r, f'Ø{fmt_stock(PDH_PLATE_OD)} OD', right=True, fs=5)
@@ -175,12 +174,12 @@ def draw_sheet2():
     rx, ry = 110, 175
     draw_circle(axr, rx, ry, s2(PDH_RING_OD / 2), lw=LW_THICK, color=C_OUT)
     draw_circle(axr, rx, ry, s2(PDH_RING_ID / 2), lw=LW_MED, color=C_OUT)
-    for tx, ty in _star_knob_positions(rx, ry, PDH_TS_PCD, s2):
-        draw_circle(axr, tx, ty, s2(PDH_TS_D / 2 + 0.5), lw=0.7, color=C_OUT)   # M6 clearance
+    for tx, ty in _ring_screw_positions(rx, ry, PDH_RS_PCD, s2):
+        draw_circle(axr, tx, ty, s2(PDH_RS_D / 2 + 0.5), lw=0.7, color=C_OUT)   # M6 clearance
     draw_cl(axr, rx, ry, s2(PDH_RING_OD / 2) * 1.1)
     dia_stack(axr, rx, ry - s2(PDH_RING_OD / 2), [
         (s2(PDH_RING_ID), f'{fmt_dia(PDH_RING_ID)} BORE (clamps disc rim)'),
-        (s2(PDH_TS_PCD),  f'{fmt_dia(PDH_TS_PCD)} B.C. · {fmt_num(PDH_TS_N)}× {fmt_dia(PDH_TS_D + 1)} CLR'),
+        (s2(PDH_RS_PCD),  f'{fmt_dia(PDH_RS_PCD)} B.C. · {fmt_num(PDH_RS_N)}× {fmt_dia(PDH_RS_D + 1)} CLR'),
         (s2(PDH_RING_OD), f'{fmt_dia(PDH_RING_OD)} OD'),
     ], dirn=-1, step=s2(30), fs=4.6)
     axr.text(rx, ry - s2(PDH_RING_OD / 2) - 130, f'PANEL C — ICP-03 RETAINING RING (1:1.5)\n6061-T6 {fmt_stock(PDH_RING_T)} plate · waterjet',
@@ -198,7 +197,7 @@ def draw_sheet2():
     draw_cl(axd, dx, dy, s3(PDH_DISC_OD / 2) * 1.15)
     draw_dim_v(axd, dx + s3(PDH_DISC_OD / 2) + 14, dy - s3(PDH_DISC_OD / 2), dy + s3(PDH_DISC_OD / 2),
                f'{fmt_dia(PDH_DISC_OD)}', right=True, fs=5)
-    leader(axd, dx, dy, dx + s3(PDH_DISC_OD * 0.4), dy - 120, f'Ø{PDH_PINHOLE_D} PINHOLE\n(SS-302 shim, camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
+    leader(axd, dx, dy, dx + s3(PDH_DISC_OD * 0.4), dy - 120, f'Ø{PDH_PINHOLE_D} PINHOLE\n(aluminum shim, camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
     leader(axd, dx - s3(PDH_CARRIER_CSK_D / 2), dy, dx - s3(PDH_DISC_OD * 0.88), dy + 96, f'{fmt_dia(PDH_CARRIER_BORE)} BORE · {PDH_CARRIER_CSK}° CSK TO {fmt_dia(PDH_CARRIER_CSK_D)}\n(scene face; shim bonds on the camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
     axd.text(dx, dy - s3(PDH_DISC_OD / 2) - 70,
              f'PANEL D — ICP-02 CARRIER (2:1) · 6061-T6 {fmt_dia(PDH_DISC_OD)} × {fmt_mm(PDH_DISC_T)}\nInterchangeable: Ø{PDH_PINHOLE_D} (std) · Ø{PH_D_ALTS[0]} (sharper) · Ø{PH_D_ALTS[1]} (brighter) · or a Copal/Compur lens board (Sheet 5)',
@@ -206,7 +205,7 @@ def draw_sheet2():
 
     _tol_block(fig, [0.03, 0.125, 0.94, 0.15], [
         f"Waterjet profiles: OD + bores ±0.15 · {fmt_dia(PDH_DISC_SEAT_D)} seat +0.2/0 (the {fmt_dia(PDH_DISC_OD)} carrier has a 1mm radial gap) · {fmt_dia(PDH_APERTURE)} bore +0.2/0 · {fmt_dia(PDH_RING_ID)} ring bore ±0.15",
-        f"PCDs: {fmt_dia(BOLT_BC)} mount ±0.15 positional (A + B drilled as a pair) · {fmt_dia(PDH_TS_PCD)} star-knob tap ±0.2 positional · taps ⊥ to face 0.1",
+        f"PCDs: {fmt_dia(BOLT_BC)} mount ±0.15 positional (A + B drilled as a pair) · {fmt_dia(PDH_RS_PCD)} ring-screw tap ±0.2 positional · taps ⊥ to face 0.1",
         "Plates: mill-flat 6061-T6 stock, no facing · deburr all waterjet edges, break 0.3×45° · no other machining",
         f"Datum A = plate B camera face (the seat floor) · B = {fmt_dia(PDH_DISC_SEAT_D)} seat axis · finish: black anodize after deburr",
     ])
@@ -250,7 +249,7 @@ def draw_sheet3():
     pbt = sx(PDH_PLATE_B_T)                     # plate B; plate A from xp0 + pbt
     apt = sy(PDH_APERTURE / 2)
     # corrugated wall drawn as a trapezoid flute (flat crests + sloped webs + flat valleys); pitch/depth
-    # compressed for this small wall segment. The Ø240 adapter welds to the INTERIOR crests (interior
+    # compressed for this small wall segment. The Ø340 adapter welds to the INTERIOR crests (interior
     # face at xa0) and bridges the valleys. (The to-scale corrugation profile is on electrical Sheet 9.)
     CD = sx(8)                        # corrugation depth in the section (compressed)
     CRv, WBv, VLv = 10.0, 9.0, 10.0   # crest / web / valley along Y (compressed pitch)
@@ -293,11 +292,11 @@ def draw_sheet3():
         yrg = (ry + sgn * sy(PDH_RING_ID / 2), ry + sgn * sy(PDH_RING_OD / 2))
         xr0 = xp0 + pt + sx(PDH_DISC_PROUD)        # the ring bears on the carrier, just proud of plate A
         axsec.add_patch(mpatches.Rectangle((xr0, min(yrg)), sx(PDH_RING_T), abs(yrg[1] - yrg[0]), fc=C_ALUM, ec=C_OUT, lw=0.9, hatch='\\\\', zorder=6))
-        # M6 star knob holding the ring to the plate (Ø_TS_PCD) — to scale, as Sheet 1: hub on the ring, star head beyond
-        yts = ry + sgn * sy(PDH_TS_PCD / 2)
-        axsec.add_patch(mpatches.Rectangle((xr0 + sx(PDH_RING_T - PDH_TS_L), yts - sy(PDH_TS_D / 2)), sx(PDH_TS_L), sy(PDH_TS_D),
+        # M6 ring screw holding the ring to the plate (Ø_TS_PCD) — to scale, as Sheet 1
+        yts = ry + sgn * sy(PDH_RS_PCD / 2)
+        axsec.add_patch(mpatches.Rectangle((xr0 + sx(PDH_RING_T - PDH_RS_L), yts - sy(PDH_RS_D / 2)), sx(PDH_RS_L), sy(PDH_RS_D),
                         fc=C_STEEL, ec=C_OUT, lw=0.5, zorder=8))                     # Ø6 stud: ring → plate A tap → tail in plate B's clearance hole
-        for d_, h0, h1 in ((PDH_TS_HUB_D, 0, PDH_TS_HUB_H), (PDH_TS_KNOB_D, PDH_TS_HUB_H, PDH_TS_KNOB_H)):
+        for d_, h0, h1 in ((PDH_RS_HEAD_D, 0, PDH_RS_HEAD_H),):
             axsec.add_patch(mpatches.Rectangle((xr0 + sx(PDH_RING_T + h0), yts - sy(d_ / 2)), sx(h1 - h0), sy(d_),
                             fc='#404040', ec=C_OUT, lw=0.4, zorder=8))
         # M6 mount bolt through plate into adapter (at Ø150)
@@ -313,7 +312,7 @@ def draw_sheet3():
     leader(axsec, xa0 + at / 2, ry + sy(PDH_ADAPT_OD / 2) - 8, xa0 + 46, ry + rad + 22, f'WALL-FRAME ADAPTER (welded)\n{fmt_dia(PDH_ADAPT_APT)} apt · {BOLT_N}× M6 TAP @ {fmt_dia(BOLT_BC)}', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt, ry - sy(BOLT_BC / 2), xp0 + pt + 120, ry - rad - 6, f'{BOLT_N}× M6×{PDH_MOUNT_BOLT_L} PAN HEAD + WASHER\n(plates + gasket → adapter, {fmt_mm(PDH_MOUNT_ENGAGE)} of thread)', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt + sx(PDH_RING_T), ry + sy(PDH_RING_ID / 2), xp0 + pt + 140, ry + rad - 80, 'RETAINING RING + CARRIER\n(pinhole / lens · swapped from inside)', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
-    leader(axsec, xp0 + pt + sx(PDH_RING_T + PDH_TS_KNOB_H), ry - sy(PDH_TS_PCD / 2), xp0 + pt + 150, ry - rad + 34, f'{PDH_TS_N}× M{PDH_TS_D} STAR KNOB (2907T56)\n(ring → plate A tap @ {fmt_dia(PDH_TS_PCD)})', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
+    leader(axsec, xp0 + pt + sx(PDH_RING_T + PDH_RS_HEAD_H), ry - sy(PDH_RS_PCD / 2), xp0 + pt + 150, ry - rad + 34, f'{PDH_RS_N}× M{PDH_RS_D} RING SCREW (92235A238)\n(ring → plate A tap @ {fmt_dia(PDH_RS_PCD)})', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     axsec.text((xw0 + xp0) / 2 + 30, ry - rad - 46, 'SECTION THROUGH THE PINHOLE WALL\n(axial scale exaggerated · scene left → interior right)', ha='center', fontsize=5.5, style='italic', color='#333')
 
     tb = fig.add_axes([0.04, 0.02, 0.92, 0.10]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)

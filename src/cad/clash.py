@@ -52,7 +52,7 @@ CONTACTS = [                                                  # (part, part, why
     (r"^Bottom cap$", r"^Drum-lock plunger", "a screw in its tapped hole"),
     (r"^(B|T)[LR] [XZ](-way stop| lock lever)", r"^[XZ] (lock lever|\((swing|tilt)\) (way|carriage))", "a screw in its tapped hole"),
     (r"brake knob", r"brake seat", "a screw in its tapped hole"),
-    (r"^Star knob", r"^ICP-01A", "a screw in its tapped hole"),
+    (r"^Ring screw", r"^ICP-01A", "a screw in its tapped hole"),
     (r"^Shell → rim angle", r"^Rim angle", "the last rivet's washer face on the lip's rolled end; it holds that lip"),
     (r"^Strip brush", r"^(H-mullion|Header band|Sill band|Housing arc|Cage (post|rail)|Center-zone jamb|Jamb foot cap|Apron)", "bristles bent by what they brush on"),
     (r"^Toggle clamp", r"^Toggle clamp", "one bought clamp"),

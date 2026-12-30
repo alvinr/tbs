@@ -6,7 +6,7 @@
 #
 #   bash scripts/release.sh 0.2
 #
-# Steps: verify [Unreleased] has content -> promote it to "## [X.Y] — <date>" (leaving a
+# Steps: verify [Unreleased] has content and the short brochure builds -> promote it to "## [X.Y] — <date>" (leaving a
 # fresh empty [Unreleased]) -> commit RELEASE.md -> tag X.Y -> push -> gh release create X.Y.
 #
 # The confirmation prompt is shown ONLY for an interactive terminal. A non-interactive
@@ -55,6 +55,14 @@ if [[ -z "$unreleased" ]]; then
     exit 1
 fi
 
+# ── GATE: the short project brochure builds inside its page + size limits ─────
+# publish.sh rebuilds it at the new version; checked here so a failure can't leave a half-cut release.
+if ! brochure_log="$(python3 src/generators/generate_brochure.py --edition proposal 2>&1)"; then
+    echo "GATE FAILED — the short project brochure does not build:" >&2
+    echo "$brochure_log" | tail -5 >&2
+    exit 1
+fi
+
 echo "Changes queued for release $VERSION:"
 echo "$unreleased" | sed 's/^/    /'
 if [[ "${RELEASE_ASSUME_YES:-}" == 1 || ! -t 0 ]]; then
@@ -86,10 +94,10 @@ bash "$SCRIPT_DIR/scripts/regenerate_diagrams.sh"
 git add "$RL" docs/assets/*.png
 git commit -q -m "release $VERSION"
 
-# Publish the new-version site + brochure. The version is DERIVED from the just-promoted
+# Publish the new-version site + brochures (full, short and classroom). The version is DERIVED from the just-promoted
 # RELEASE.md (single source, via tbs_version), so the site footer + PDF stamp pick up $VERSION
 # automatically — nothing else to bump.
-echo "Publishing site + brochure at $VERSION ..."
+echo "Publishing site + brochures at $VERSION ..."
 bash "$SCRIPT_DIR/scripts/publish.sh"
 
 git tag -a "$VERSION" -m "Release $VERSION"

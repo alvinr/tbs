@@ -19,6 +19,8 @@ One thing up front. This isn't an installation that resembles a camera. It's a c
   <iframe title="TBS-001 whole container, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="models3d/viewer.html?m=overview&amp;scene=Overview&amp;embed"></iframe>
 </div>
 <p style="font-size:13px;margin:5px"><a href="models3d/viewer.html?m=overview&amp;scene=Overview" target="_blank">Open the model full screen</a></p>
+
+📄 **[Project Brochure (PDF)](assets/tbs-proposal-brochure.pdf)** — the short illustrated version to download: the camera, its design, the process, the budget and the main drawings.
 <!-- brochure:endskip -->
 
 ---

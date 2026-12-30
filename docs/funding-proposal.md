@@ -6,6 +6,10 @@
 *Proposal outline for arts non-profits, MFA/BFA thesis boards, and artist residency programs.*
 *Target funders: NEA, Puffin Foundation, Aperture Foundation, CERF+, Headlands Center for the Arts, Skowhegan School of Painting and Sculpture, university equipment grants.*
 
+<!-- brochure:skip -->
+📄 **[Project Brochure (PDF)](assets/tbs-proposal-brochure.pdf)** — the short illustrated version to download and send with an application.
+<!-- brochure:endskip -->
+
 ---
 
 ## 1. The Hook

@@ -18,7 +18,7 @@ file** — a release must not ship without a changelog entry:
 3. Commit, tag, and create the GitHub release from that section's notes.
 
 **`bash scripts/release.sh X.Y`** automates steps 2–3 (promote → regenerate version-stamped diagrams →
-commit → **publish the site + brochure** → tag → `gh release create`) and **refuses to proceed if
+commit → **publish the site + brochures** → tag → `gh release create`) and **refuses to proceed if
 [Unreleased] is empty**, which is what enforces the gate. Cutting a release always deploys, so there
 is no separate publish step to run afterward.
 
@@ -29,6 +29,7 @@ is no separate publish step to run afterward.
 ### Tidy-up
 
 - **Quicker redraw of the sheets:** all 14 systems share one queue, with as many sheets drawn at once as the machine's cores and memory allow, and each sheet takes about a fifth less work. Every sheet comes out identical. A sheet that fails is named, and a release still stops on it.
+- **Short project brochure on the site.** The proposal brochure is a download on the home page and the Funding Proposal, a short companion to the full brochure. Every publish and release rebuilds it, and a release stops before it changes anything if the brochure doesn't build or passes its page or size limit.
 
 ### Research
 

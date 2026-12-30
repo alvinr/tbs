@@ -11,8 +11,9 @@ All editions write into published/assets/ (gitignored build output, not the repo
   tbs001 (default) -- the full engineering prospectus -> published/assets/tbs-brochure.pdf
   tbs002           -- a standalone classroom brochure (teacher quick-reference
                       page + the two mini-TBS docs) -> published/assets/tbs-002-brochure.pdf
-  proposal         -- a purpose-written summary for funding applications, held under a page
-                      limit (docs/proposal-brochure.md) -> published/assets/tbs-proposal-brochure.pdf
+  proposal         -- the short companion to the full prospectus, also sent with funding applications,
+                      held under a page limit (docs/proposal-brochure.md); hosted on the site
+                      -> published/assets/tbs-proposal-brochure.pdf
 
 Usage:  python3 generate_brochure.py [--edition tbs001|tbs002|proposal]
 """
@@ -1806,7 +1807,7 @@ def main():
     args = ap.parse_args()
     cfg = EDITIONS[args.edition]
     # Generated brochures are build artifacts — write them into published/assets/ (gitignored),
-    # not the repo root. The TBS-002 booklet is served from there; publish.sh keeps the big
+    # not the repo root. The TBS-002 booklet and the proposal edition are served from there; publish.sh keeps the big
     # TBS-001 prospectus out of the deployed site (generated after the build, stale copy cleared
     # before it) so it stays a local-only artifact.
     out_dir = os.path.join(PROJECT_ROOT, "published", "assets")

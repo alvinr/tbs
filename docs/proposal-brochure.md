@@ -113,9 +113,7 @@ Tilt and swing can also be combined, within the length of the rails: at the full
 
 ## Seven positions of the film
 
-The pictures that follow show what the film records in seven positions, from flat to the limit of the rails.
-
-Each picture was calculated by tracing light from the scene through the pinhole to the film. On the left is a flat checkered wall eight meters away. On the right is a street with two figures standing in it. The pictures are upside down, as the film records them.
+The pictures that follow show what the camera records in seven positions, from flat to the limit of the rails. Each picture was calculated by tracing light from the scene through the pinhole to the film. On the left is a flat checkered wall eight meters away. On the right is a street with two figures standing in it. The pictures are upside down, as the film records them.
 
 ![Film flat against the back wall. Nothing is distorted; this is the reference.](film-plane-distortion-r0.png)
 

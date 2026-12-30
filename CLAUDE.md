@@ -9,7 +9,7 @@
 - **Parts prefix:** ICP-XX (e.g. ICP-01, ICP-02…)
 - **Container:** 20ft ISO standard shipping container, 2362mm interior width (wall to wall); focal length 2237.5mm (`FP_F_MAX`: pinhole → film racked fully back to the far rail limit `FP_Y`; the pinhole sits 24.5mm inboard, `PH_INBOARD`)
 - **Image plane:** 4134 × 1933mm (the muslin, `FP_IMAGE_W/H` = film frame 4174 × 1973mm less `MUSLIN_FRAME_INSET` 20mm each side; X=375–4509mm); rail span 4389mm (X=260–4649mm); container interior 5893 × 2388mm
-- **Pinhole:** Ø2.15mm (design value; Rayleigh optimum at the focal length is 2.11mm), SS-302 shim on the carrier's camera face, f/1041
+- **Pinhole:** Ø2.15mm (design value; Rayleigh optimum at the focal length is 2.11mm), 0.05mm full-hard aluminum foil on the carrier's camera face, f/1041
 - **Site:** https://thebigshoebox.org/
 
 ---

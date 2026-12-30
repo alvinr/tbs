@@ -353,7 +353,7 @@ All interior surfaces are matte black so stray light cannot reflect onto the ima
 
 | System | What it does to the container | Owning report |
 |--------|-------------------------------|---------------|
-| Pinhole | Wall aperture + welded wall-frame adapter on the pinhole wall | [Pinhole Report](pinhole-report.md) |
+| Pinhole | Wall aperture + welded wall-frame adapter on the pinhole wall, shutter outside it | [Pinhole Report](pinhole-report.md) |
 | Film plane | A rigid, movable plane on rails by the far wall — nothing is fixed to the corrugated wall | [Film Plane Report](film-plane-mechanism-report.md) |
 | Access + light trap | Hinged panel with a revolving drum light lock at the cargo-door end | [Hinged Panel Report](hinged-panel-report.md), [Light Trap Selection](light-trap-selection.md) |
 | Ventilation | Fan A through the sealed end wall, Fan B on the hinged panel, each behind a light-trap baffle duct | [Ventilation Report](ventilation-report.md) |

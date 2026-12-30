@@ -130,6 +130,7 @@ class Sheet:
     LEAD_KEEP = {}                                      # {(sheet, start of the label): why its leader has to be this long}
     TIP_KEEP = {}                                       # {(sheet, start of the label): why its tip stands in a space}
     NEST_KEEP = {}                                      # {(sheet, inner label, outer label): why a longer dimension stands inside a shorter one}
+    SPECK = 0.3                                         # pixels: an edge piece shorter than this is left out; a small round hole is made of such pieces
     MONO = False                                        # True: a shop drawing, white parts and black lines
     HATCHED = False                                     # True: cut parts in color keep the black and white hatching, each unlike its neighbor's, for a black and white print
     SHORTEN = True                                      # False: labels stay where the sheet puts them, so the check shows what it finds there
@@ -812,7 +813,7 @@ class View:
             keep.append((body, color))
         if not keep:
             return
-        shot = lambda some: _hidden_line(some, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth)   # noqa: E731
+        shot = lambda some: _hidden_line(some, (h, v, n, sg), (x0, x1, z0, z1), self.k * PX, None if past is None else past * sg, depth, self.s.SPECK)   # noqa: E731
         img, segs, dist = shot(keep)
         through = [(body, color) for body, color in keep if not any(body is q for q, _ in panes)]
         if len(through) < len(keep) and through:
@@ -1001,7 +1002,7 @@ def _edges(body, n, turn=0.94):
     return v[e[show]]
 
 
-def _hidden_line(items, look, win, k, past, depth):
+def _hidden_line(items, look, win, k, past, depth, speck=0.3):
     """→ (RGBA image of the nearest faces, [visible edge runs], how far off each pixel is) over the window, k pixels per part mm."""
     h, v, n, sg = look
     x0, x1, z0, z1 = win
@@ -1043,7 +1044,7 @@ def _hidden_line(items, look, win, k, past, depth):
         for a, b in _edges(body, n):
             A, B = np.array([a[h], a[v], a[n] * sg]), np.array([b[h], b[v], b[n] * sg])
             m = max(2, int(np.hypot(*(B - A)[:2]) * k / 1.5) + 1)
-            if m == 2 and np.hypot(*(B - A)[:2]) * k < 0.3:
+            if m == 2 and np.hypot(*(B - A)[:2]) * k < speck:
                 continue
             s = np.linspace(0, 1, m)
             Q = A + (B - A) * s[:, None]

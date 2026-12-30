@@ -153,6 +153,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.4.23 — Gaffer tape
 - [ ] 0.4.24 — Folding step stool
 - [ ] 0.4.25 — Consumables restock: spare roller covers, brushes and gloves
+- [ ] 0.4.26 — Driver with the pin-in Torx bit for the dark slide's transport screw
 
 ### 0.5 Container Pre-Check (if accessible)
 - [ ] 0.5.1 — Check the interior for water ingress.
@@ -239,6 +240,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.33 — Check the film plane is square and planar to datum.
 - [ ] 1.3.34 — Lift the **drum-lock knob** and twist it into its rest notch (drum lock off).
 - [ ] 1.3.35 — Do the dark-adaptation check (§1.4.5 to §1.4.7).
+- [ ] 1.3.36 — From outside, take the **transport screw** out of the pinhole's dark slide and stow it. Leave the slide shut.
 
 ### 1.4 Light Trap — Revolving Drum Panel
 - [ ] 1.4.1 — Check the **drum panel** is closed.
@@ -314,8 +316,9 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.8.5 — Stand still **5 minutes** for dark adaptation.
 - [ ] 1.8.6 — Stand where the film hangs and look at the **electrical panel**, fans and cooler running: no light may show past the five black hoods. If one does, press the hood back on or refit it.
 - [ ] 1.8.7 — Inspect all seams, door perimeters and duct penetrations for light.
-- [ ] 1.8.8 — Seal any leaks with black silicone or gaffer tape.
-- [ ] 1.8.9 — Repeat the inspection.
+- [ ] 1.8.8 — Look at the **pinhole** with the sun on the wall outside: no light may show past the shut dark slide. If some does, check the slide stands on its stop and the felt behind it lies flat.
+- [ ] 1.8.9 — Seal any leaks with black silicone or gaffer tape.
+- [ ] 1.8.10 — Repeat the inspection.
 
 **GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.32).
 
@@ -328,7 +331,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 **Other depths.** The table holds only with the center of the plane at mid-rail. To stand further back, tilt and swing at mid-rail, then roll all four skates back by the same amount, stopping when the first is 50mm short of its rack-back stop. Nearer than mid-rail, keep the plane flat.
 
-**Light to the corners.** Flat, the whole picture is lit with the film at <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm or further back; nearer, the edges darken, and nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1170<!-- END fact:fp_lit_corner_mm -->mm the corners go black. Tilted or swung at mid-rail, the edge toward the pinhole goes black, so roll the plane back as above: up to 30° of tilt or 12° of swing alone is then lit all over. Other positions are in the [Pinhole Disc Holder Report §4](pinhole-disc-holder-report.md#image-coverage).
+**Light to the corners.** Flat, the whole picture is lit with the film at <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm or further back; nearer, the edges darken, and nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1190<!-- END fact:fp_lit_corner_mm -->mm the corners go black. Tilted or swung at mid-rail, the edge toward the pinhole goes black, so roll the plane back as above: up to 30° of tilt or 12° of swing alone is then lit all over. Other positions are in the [Pinhole Disc Holder Report §4](pinhole-disc-holder-report.md#image-coverage).
 
 <!-- BEGIN filmpose:side-limits-manual -->
 | Tilt | Right side and top | Right side and bottom | Left side and top | Left side and bottom |
@@ -441,7 +444,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 > **Do not proceed with a wet coat.**
 
 ## 6. Phase 3 — Exposure
-**Time: ~30–45 minutes baseline. Shutter operated from outside.**
+**Time: ~30–45 minutes baseline. The shutter is a dark slide, worked from outside.**
 
 ### 3.1 Exposure Calculation
 Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summer.
@@ -476,7 +479,8 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 3.2.1 — Check both **drum-panel cam latches** are engaged.
 - [ ] 3.2.2 — Switch OFF the **evaporative cooler** at its own control: it stays off for the exposure.
 - [ ] 3.2.3 — Set the timer.
-- [ ] 3.2.4 — Open the **pinhole shutter** from the exterior handle.
+- [ ] 3.2.4 — Lift the **dark slide** straight up by its hand slot, right out of its frame, and start the timer.
+- [ ] 3.2.5 — Stand the **slide** somewhere clean and dry, out of the camera's view.
 
 > **During exposure:** do not open any doors, stand in front of the pinhole wall, or let shadows cross the pinhole.
 
@@ -484,8 +488,8 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 3.3.1 — Stay outside until the **shutter** is closed: the lights, fans and cooler are all off.
 
 ### 3.4 Closing the Shutter
-- [ ] 3.4.1 — At the calculated time, close the **shutter** from the exterior handle.
-- [ ] 3.4.2 — Check the **slide** is at its closed stop and the plate covers the aperture.
+- [ ] 3.4.1 — At the calculated time, drop the **dark slide** back into its frame, hand slot up.
+- [ ] 3.4.2 — Press the **slide** down until it stands on its stop and covers the whole opening.
 - [ ] 3.4.3 — Hot weather: switch ON the **evaporative cooler** at its own control.
 
 **GO/NO-GO checkpoint:** Shutter confirmed closed. Elapsed time within ± 2 min of target.
@@ -650,6 +654,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.2.6 — Switch OFF the **white light** (circuit F).
 - [ ] 5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed so the safelight works; shore charging does not need it.
 - [ ] 5.2.8 — Leave the **shore charger** connected overnight if available.
+- [ ] 5.2.9 — From outside, check the pinhole's **dark slide** stands on its stop and put its **transport screw** back in.
 
 ### 5.3 Securing the Container Overnight
 - [ ] 5.3.1 — Lock the drum and bring the exterior equipment in: do §5.5.8 to §5.5.43 (drum locked facing the walkway; cooler, solar panels and shade canopy in; top stay on). The next session's §1.3 unlocks it (1.3.34).
@@ -918,6 +923,7 @@ Before opening the fuse box, taking the fascia off or changing the main fuse, ma
 |----------|------|
 | Each disc change | Inspect the neoprene washer for a clean, unbroken seat; replace if nicked or set |
 | Every 6 months | Check the star knobs are hand-tight and the retaining ring seats flat |
+| Every 6 months | Dark slide: brush out the frame's groove and its two drain gaps; replace the felt if worn, torn or loose; touch up bare paint |
 | When the plates are unbolted | Inspect the 3/32in neoprene adapter gasket; cut a new one from the sheet if torn or compression-set |
 | As needed | Store spare pinhole boards flat in a protective sleeve — the SS-302 shim is easily creased |
 
@@ -951,7 +957,7 @@ No tools — hand-turned star knobs ([Pinhole Disc Holder Report §7](pinhole-di
 | Image too dark / no highlight detail | Overexposure | Reduce time by 30% on next print |
 | Streaks or tide-marks | Uneven coating or drips during development | Improve roller technique; ensure even wash flow |
 | Soft or blurred image | Muslin slack at coating or during exposure | Re-tension: lift and re-seat the magnets along the slack edge; check frame is not vibrating in wind |
-| Blue haze (fogging) in shadows | Light leak or sensitizer exposed to UV before loading | Re-inspect light trap; check sensitizer storage |
+| Blue haze (fogging) in shadows | Light leak or sensitizer exposed to UV before loading | Re-inspect light trap and the dark slide's felt; check sensitizer storage |
 | Uneven color — cool/warm zones | Humidity variation across coating | Ensure even pre-misting if in dry climate |
 
 

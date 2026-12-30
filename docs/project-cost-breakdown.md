@@ -15,7 +15,7 @@
 |----------|-----|-----|------|
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
 | **2. Interior conversion** | $205 | $235 | $255 |
-| **3. Optics — pinhole wall interface** | $107 | $124 | $142 |
+| **3. Optics — pinhole wall interface** | $186 | $301 | $413 |
 | **4. Film plane mechanism (4-corner U-channel + acetal skate + rod end, incl. wall-seat saddles)** | $4,652 | $5,006 | $5,370 |
 | **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $10,155 | $10,906 | $11,695 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,984 | $5,284 | $5,584 |
@@ -28,7 +28,7 @@
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $2,120 | $2,510 | $3,690 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$40,065** | **$45,043** | **$58,431** |
+| **TOTAL (excl. own transport, lens)** | **$40,144** | **$45,220** | **$58,702** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$1,336<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -99,10 +99,11 @@ The pinhole/lens **mount** is the [pinhole disc holder](pinhole-disc-holder-repo
 <!-- BEGIN costing:optics -->
 | Item | Low | Mid | High | Notes |
 |------|-----|-----|------|-------|
-| Wall-frame adapter plate stock — A36 1/4 × 10 × 10in | $72 | $72 | $72 | 2026-12-22: Metal Supermarkets $71.76 firm (S275 6mm → A36 1/4in, imperial stock). |
-| Wall-frame adapter — cut Ø240, tap 4× M6, weld over the corrugation | $20 | $30 | $40 | flat 1/4in A36 adapter welded over the corrugation; 4× M6 @ Ø150 datum, Ø120 aperture (2026-12-22: split from the plate stock) |
-| Aperture dark slide / cap | $15 | $22 | $30 | Light-tight cover over the aperture between exposures |
-| **Wall-interface total** | **$107** | **$124** | **$142** | |
+| Wall-frame adapter plate stock — A36 1/4 × 12 × 12in | $38 | $70 | $100 | 2026-12-22: Metal Supermarkets $71.76 firm (S275 6mm → A36 1/4in, imperial stock). |
+| Wall-frame adapter — cut Ø290, tap 4× M6, weld to the wall | $20 | $30 | $40 | flat 1/4in A36 adapter welded to the wall's inner flat; 4× M6 @ Ø150 datum, Ø120 aperture (2026-12-22: split from the plate stock) |
+| Pinhole shutter — pipe, frame, dark slide, felt, transport screw and its bit | $88 | $141 | $193 | 2026-12-29: replaces the $15–30 dark slide / cap placeholder; estimates and search listings, no quotes yet. |
+| Pinhole shutter — cut, weld and paint | $40 | $60 | $80 | shop and on-site welding |
+| **Wall-interface total** | **$186** | **$301** | **$413** | |
 <!-- END costing:optics -->
 
 ### 4.2 Optional large-format lens
@@ -516,7 +517,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 |------|------|
 | Container (WWT) + delivery | $1,800 |
 | Interior conversion (minimal) | $205 |
-| Pinhole plate | $107 |
+| Pinhole plate | $186 |
 | Film plane mechanism (4-corner U-channel + rod end, incl. wall-seat saddles) | $4,652 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,155 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,984 |
@@ -529,7 +530,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Cyanotype chemistry + substrate (50 prints) | $2,120 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$39,705** |
+| **Scenario A total** | **~$39,784** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -539,7 +540,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 |------|------|
 | Container (CW) + delivery | $3,150 |
 | Interior conversion (full) | $235 |
-| Pinhole plate | $124 |
+| Pinhole plate | $301 |
 | Film plane mechanism (4-corner U-channel + rod end + wall-seat saddles) | $5,006 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $10,906 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $5,284 |
@@ -553,7 +554,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$45,843** |
+| **Scenario B total (excl. CDL)** | **~$46,020** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -561,11 +562,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $44,943 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $45,120 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$136,513–$166,513** |
+| **Scenario C total** | **~$136,690–$166,690** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

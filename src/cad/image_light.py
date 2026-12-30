@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
-"""image_light.py — how much of the picture the pinhole lights, traced through the real solids: the wall cut, adapter, gasket, plates, carrier
+"""image_light.py — how much of the picture the pinhole lights, traced through the real solids: the open shutter, adapter, gasket, plates, carrier
 countersink, shim, ring and star knobs, then every fixed part of the camera and the film frame itself.
 
     python image_light.py                       # every pose; fails if any lights less of the picture than LIT records
@@ -28,15 +28,15 @@ POSES = {"square, racked back": (0, 0, t.FP_Y), "square, Yd 1850": (0, 0, 1850),
          "tilt -40°": (-t.MAX_TILT_DEG, 0, MID), "tilt 40°, swing 17°": (t.MAX_TILT_DEG, t.MAX_SWING_AT_FULL_TILT, MID)}
 EYE = np.array([t.PH_X, t.PH_INBOARD, t.PH_H])
 FRONT = -F.LT - t.DIBOND_T - t.MAG_TAPE_T - t.MUSLIN_T       # the muslin's face, from the frame's back
-LIT = {"square, racked back": (0, 0), "square, Yd 1850": (0, 0), "square, Yd 1400": (0, 0), "square, mid-rail": (0, 6.3), "square, fully forward": (86.9, 90.5),
-       "swing 12°": (13.6, 17.1), "swing -12°": (13.6, 17.1), "swing 28°": (23.1, 25.4), "swing -28°": (23.1, 25.4), "tilt 20°": (7.1, 11.8), "tilt 40°": (13.9, 17.4), "tilt -40°": (13.9, 17.4),
-       "tilt 40°, swing 17°": (14.7, 18.9)}              # % of the picture with no light, and with less than full, as designed
+LIT = {"square, racked back": (0, 0), "square, Yd 1850": (0, 0), "square, Yd 1400": (0, 0), "square, mid-rail": (0, 6.2), "square, fully forward": (88.0, 90.6),
+       "swing 12°": (13.2, 17.1), "swing -12°": (13.2, 17.1), "swing 28°": (23.0, 25.4), "swing -28°": (23.0, 25.4), "tilt 20°": (6.7, 11.8), "tilt 40°": (13.2, 17.4), "tilt -40°": (13.2, 17.3),
+       "tilt 40°, swing 17°": (14.4, 18.9)}              # % of the picture with no light, and with less than full, as designed
 KEPT = os.path.join(os.path.dirname(t.__file__), "image_coverage.npz")
 ROLLED = [(10, 0), (20, 0), (30, 0), (t.MAX_TILT_DEG, 0), (0, 5), (0, 12), (0, 20), (0, t.MAX_SWING_DEG), (10, 10), (20, 10), (t.MAX_TILT_DEG, t.MAX_SWING_AT_FULL_TILT)]
 STOP_SHORT = 50                                                             # mm short of its rack-back stop the first skate halts (operating manual, 1.9)
 SLACK = 0.5
 NX, NZ = 133, 63
-THETA, PHI = np.arange(0, 74.1, 0.5), np.arange(0, 90.1, 5)
+THETA, PHI = np.arange(0, 74.1, 0.5), np.arange(-90, 90.1, 5)
 NOT_A_PART = re.compile(r"Cone|arrow|label", re.I)
 
 
@@ -71,6 +71,15 @@ def disc(n):
     return np.stack([r * np.cos(a), np.full(n, D.CAR1 + t.PDH_SHIM_T / 2), r * np.sin(a)], 1)
 
 
+def _reach(q, b):
+    """The slopes off the axis, lowest and highest, at which a ray in the plane at angle `b` can meet each triangle: its corners give them, unless it stands level with the pinhole."""
+    y = q[..., 1] - (D.CAR1 + t.PDH_SHIM_T / 2)
+    level = (y.min(1) * y.max(1) <= 0) | (np.abs(y).min(1) < 1)
+    y = np.where(level[:, None], 1, y)
+    slope, room = (q[..., 0] * math.cos(b) + q[..., 2] * math.sin(b)) / y, t.PH_D / np.abs(y).min(1)
+    return np.where(level, -np.inf, slope.min(1) - room), np.where(level, np.inf, slope.max(1) + room)
+
+
 def _through(job):
     """Every angle off the axis in the one plane at `phi`: only triangles within the pinhole's own width of that plane can matter."""
     phi, tri, n = job
@@ -81,15 +90,21 @@ def _through(job):
     for k, q in tri.items():
         off = q @ np.array([-math.sin(b), 0, math.cos(b)])
         q = q[(off.min(1) < t.PH_D) & (off.max(1) > -t.PH_D)]
-        blocked[k] = (struck(q, o, v) | struck(q, o, -v)).reshape(len(d), n) if len(q) else np.zeros((len(d), n), bool)
+        blocked[k] = np.zeros((len(d), n), bool)
+        lo, hi = _reach(q, b)
+        for i in range(0, len(d), 4):
+            rays, slope = slice(i * n, (i + 4) * n), np.tan(a[i:i + 4])
+            near = q[(lo < slope[-1]) & (hi > slope[0])]
+            if len(near):
+                blocked[k][i:i + 4] = (struck(near, o[rays], v[rays]) | struck(near, o[rays], -v[rays])).reshape(-1, n)
     return 1 - np.any(list(blocked.values()), axis=0).mean(1), {k: b.mean(1) for k, b in blocked.items()}
 
 
 def holder_map(csk=None, knobs=True, n=240):
-    """→ (share of the pinhole seen [theta, phi], the same shut off by each solid). Star knobs stand at 45°, so a quarter turn is enough."""
+    """→ (share of the pinhole seen [theta, phi], the same shut off by each solid). The holder is alike left and right, so the half turn from straight down to straight up is enough."""
     if csk:
         t.PDH_CARRIER_CSK, t.PDH_CARRIER_CSK_D = csk, t.PDH_CARRIER_BORE + 2 * t.PDH_DISC_T * math.tan(math.radians(csk / 2))
-    P, J = D.build()
+    P, J = D.build(lift=None)
     tri = {p.name: triangles(p.solid, 0.002 if p.key in ("shim", "carrier") else 0.05) for p in P}
     tri["Star knobs"] = np.concatenate([triangles(j.solid, 0.05) for j in J if j.name == "Star knob"])
     if not knobs:
@@ -102,8 +117,8 @@ def holder_map(csk=None, knobs=True, n=240):
 def seen(share, d):
     """`share` read off for directions d [..., 3]."""
     th = np.degrees(np.arctan2(np.hypot(d[..., 0], d[..., 2]), d[..., 1]))
-    ph = np.degrees(np.arctan2(np.abs(d[..., 2]), np.abs(d[..., 0])))
-    i, j = np.clip(th / (THETA[1] - THETA[0]), 0, len(THETA) - 1.001), np.clip(ph / (PHI[1] - PHI[0]), 0, len(PHI) - 1.001)
+    ph = np.degrees(np.arctan2(d[..., 2], np.abs(d[..., 0])))
+    i, j = np.clip(th / (THETA[1] - THETA[0]), 0, len(THETA) - 1.001), np.clip((ph - PHI[0]) / (PHI[1] - PHI[0]), 0, len(PHI) - 1.001)
     i0, j0 = i.astype(int), j.astype(int)
     a, b = i - i0, j - j0
     return np.where(th > THETA[-1], 0, (1 - a) * (1 - b) * share[i0, j0] + a * (1 - b) * share[i0 + 1, j0] + (1 - a) * b * share[i0, j0 + 1] + a * b * share[i0 + 1, j0 + 1])
@@ -200,7 +215,8 @@ def main():
     share, by = holder_map(a.csk, not a.no_knobs)
     bare = 1 - by["Pinhole shim"]                                       # what the shim's own hole passes: the part no carrier can better
     rel = share / np.maximum(bare, 1e-9)
-    edge = lambda g, x: THETA[np.argmax(g[:, 9] < x)] if (g[:, 9] < x).any() else THETA[-1]
+    diag = np.searchsorted(PHI, 45)
+    edge = lambda g, x: THETA[np.argmax(g[:, diag] < x)] if (g[:, diag] < x).any() else THETA[-1]
     print(f"holder, along a diagonal through a knob: full light to {edge(rel, .99) - .5:.1f}°, half at {edge(rel, .5):.1f}°, none past {edge(rel, .005):.1f}°")
     for k, b in sorted(by.items(), key=lambda q: -q[1].sum()):
         if (b > 0.01).any():

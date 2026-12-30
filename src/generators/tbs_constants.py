@@ -689,10 +689,10 @@ assert PDH_KNOB_RAY_DEG > PDH_CLEAR_CONE / 2, "star knobs shadow the clear cone"
 assert (PDH_MOUNT_BC - PDH_MOUNT_WASHER_OD - PDH_TS_PCD - PDH_TS_KNOB_D) / 2 >= 2, "star knobs foul the mount-screw heads"
 # Wall-frame adapter — the flat steel plate welded to the interior crests of the corrugated pinhole wall (a long side wall); the Ø180 front plate
 # bolts to it (4× M6 @ PDH_MOUNT_BC). It presents the machined flat datum; every alignment starts here.
-PDH_ADAPT_OD      = 240   # adapter plate Ø (A36 steel, welded to the wall crests)
+PDH_ADAPT_OD      = 290   # adapter plate Ø (A36 steel, welded to the wall crests): the shutter's pipe stands on it, inside its rim
 PDH_ADAPT_T       = 0.25 * 25.4   # 6.35 — 1/4in A36 hot-rolled plate (imperial stock)
 PDH_ADAPT_APT     = 120   # adapter aperture Ø — clears the clear cone (pdh_ray_r)
-PDH_WALL_APT      = 170   # aperture cut through the corrugated container wall: outside the adapter's M6 holes, so its edge crosses none of them
+PDH_WALL_APT      = 222   # aperture cut through the corrugated container wall: the shutter's pipe passes it with a welding gap
 assert (PDH_WALL_APT - PDH_MOUNT_BC - 6) / 2 >= 5, "the wall cut stands at least 5mm clear of the adapter's M6 holes"
 assert (PDH_ADAPT_OD - PDH_WALL_APT) / 2 >= 30, "at least 30mm of wall behind the adapter's rim"
 # Mount-bolt grip: thread in the tapped adapter = length − washer − plates − gasket. It must reach ≥0.8·D (4.8mm for
@@ -791,8 +791,49 @@ CONTAINER_CORRUGATION_DEPTH = 30   # mm — side-wall corrugation, conservative 
 WALL_T            = CONTAINER_CORRUGATION_DEPTH   # container wall depth (mm) drawn as a solid block in the 3D models = the side-wall corrugation the wall bolts grip
 
 
+# Pinhole shutter (pinhole disc holder Sheets 6 and 7): a pipe welded to the adapter passes the wall cut and ends level with the outer
+# skin wherever the folds fall; a frame of three flat sheets on its outer end holds a dark slide that lifts out.
+PSH_PIPE_OD, PSH_PIPE_T = 219.1, 3.76                     # 8in Schedule 10 steel pipe
+PSH_PIPE_ID  = round(PSH_PIPE_OD - 2 * PSH_PIPE_T, 2)     # 211.58
+PSH_PIPE_L   = CONTAINER_CORRUGATION_DEPTH                # cut to the fold depth measured on the container
+PSH_PIPE_WELD = 3                                         # fillet leg, inside the pipe on the adapter
+PSH_SHEET_T  = 1.52                                       # 16ga back and front sheets
+PSH_GROOVE   = 3.18                                       # 1/8in spacer between them
+PSH_SLIDE_T  = 2.03                                       # 0.080in 5052 aluminum
+PSH_FELT_T   = 1.59                                       # 1/16in felt as bought
+PSH_FELT_SET = round(PSH_GROOVE - PSH_SLIDE_T, 2)         # 1.15 — squeezed behind the slide
+PSH_PROUD    = round(2 * PSH_SHEET_T + PSH_GROOVE, 2)     # 6.22 — how far the frame stands off the outer skin
+PSH_BACK_D   = 215                                        # hole in the back sheet: a step on the pipe's end for the weld
+PSH_OPEN_D   = 238                                        # hole in the front sheet and the felt
+PSH_LAND, PSH_SPACER_W, PSH_HEAD = 15, 0.75 * 25.4, 30     # slide past the opening · 3/4in spacer bar · groove above the opening
+PSH_PULL     = 60                                         # slide above the frame
+PSH_SLIDE_W  = PSH_OPEN_D + 2 * PSH_LAND                  # 268
+PSH_SLOT_W   = PSH_SLIDE_W + 2                            # 270 — between the side spacers
+PSH_FRAME_W  = PSH_SLOT_W + 2 * PSH_SPACER_W              # 308.1
+PSH_SLIDE_Z0 = -PSH_SLIDE_W / 2                           # heights from the optical axis: the slide's lower edge
+PSH_FRAME_Z0 = PSH_SLIDE_Z0 - PSH_SPACER_W                # -153.05
+PSH_FRAME_Z1 = PSH_OPEN_D / 2 + PSH_HEAD                  # 149
+PSH_SLIDE_Z1 = PSH_FRAME_Z1 + PSH_PULL                    # 209
+PSH_FRAME_H  = PSH_FRAME_Z1 - PSH_FRAME_Z0                # 302.05
+PSH_SLIDE_H  = PSH_SLIDE_Z1 - PSH_SLIDE_Z0                # 343
+PSH_LIFT     = PSH_FRAME_Z1 - PSH_SLIDE_Z0                # 283 — the slide is out
+PSH_HAND_W, PSH_HAND_H, PSH_HAND_TOP = 90, 25, 15         # hand slot, and the metal left above it
+PSH_SLIDE_R  = 5                                          # slide's corner radius
+PSH_DRAIN    = 10                                         # gaps in the bottom spacer
+PSH_TONGUE_W = 20                                         # back sheet's tongue into the pipe, for the transport screw's nut
+PSH_SCREW_Z  = 98.8                                       # transport screw above the optical axis
+PSH_SCREW_CLR = 5.5                                       # M5 clearance hole
+PSH_SCREW_HEAD = (9.5, 2.75)                              # 31-MBI-5-12, M5 button head: diameter, height
+PSH_WELD_NUT = (10, 4)                                    # DIN 929 M5: across flats, height
+PSH_NUT_HOLE = 7                                          # hole in the tongue for the M5 weld nut's pilot (DIN 929)
+PSH_LENS_ROOM = math.floor(PSH_PIPE_L + PSH_SHEET_T + PSH_FELT_SET + PDH_ADAPT_T + PDH_GASKET_T_INST + PDH_PLATE_B_T + PDH_WASHER_T)   # 52 — a lens in front of its board, slide shut
+assert 2 <= PDH_WALL_APT - PSH_PIPE_OD <= 4, "the pipe passes the wall cut with a gap a weld can fill"
+assert PSH_PIPE_ID / 2 - PSH_PIPE_WELD - (PDH_MOUNT_BC + PDH_MOUNT_D) / 2 >= 20, "the pipe's weld stands clear of the adapter's M6 holes"
+assert PSH_PIPE_ID < PSH_BACK_D < PSH_PIPE_OD < PSH_OPEN_D, "the back sheet bears on the pipe's end; the felt and front sheet stand outside it"
+assert PSH_FELT_SET < PSH_FELT_T, "the slide squeezes the felt"
+
 # Film flat: how far back it must stand for the pinhole to light the picture (Yd, mm; traced and checked by src/cad/image_light.py).
-FP_LIT_FULL_YD, FP_LIT_CORNER_YD = 1370, 1170             # full light all over · no black corner
+FP_LIT_FULL_YD, FP_LIT_CORNER_YD = 1370, 1190             # full light all over · no black corner
 
 
 def pdh_ray_r(d):
@@ -801,12 +842,13 @@ def pdh_ray_r(d):
 
 
 # The straight bores of the waterjet holder pass the clear cone: plate B's Ø72 bore (its scene face), the gasket
-# bore, the adapter aperture and the wall cut through the corrugation, each at its far (scene) end.
+# bore, the adapter aperture and the shutter's pipe and frame, each at its far (scene) end.
 _PDH_D_B = PDH_DISC_T + PDH_WASHER_T + PDH_PLATE_B_T
 for _d, _bore, _what in ((_PDH_D_B, PDH_APERTURE, "plate B bore"),
                          (_PDH_D_B + PDH_GASKET_T, PDH_GASKET_ID, "gasket bore"),
                          (_PDH_D_B + PDH_GASKET_T + PDH_ADAPT_T, PDH_ADAPT_APT, "adapter aperture"),
-                         (_PDH_D_B + PDH_GASKET_T + PDH_ADAPT_T + CONTAINER_CORRUGATION_DEPTH, PDH_WALL_APT, "wall cut")):
+                         (_PDH_D_B + PDH_GASKET_T + PDH_ADAPT_T + PSH_PIPE_L, PSH_PIPE_ID, "shutter's pipe"),
+                         (_PDH_D_B + PDH_GASKET_T + PDH_ADAPT_T + PSH_PIPE_L + PSH_PROUD, PSH_OPEN_D, "shutter's frame")):
     assert pdh_ray_r(_d) < _bore / 2, f"the clear cone clips the {_what}"
 CONTAINER_WALL_SHEET_T = 1.6      # mm — side-wall Corten sheet; ONE sheet, folded into the corrugation
 # Container top side rail + roof sheet — ASSUMED, MEASURE ON THE CONTAINER (docs/TODO.md): a 60 × 60 × 3 RHS along the top of
@@ -816,6 +858,8 @@ CONTAINER_TOP_RAIL, CONTAINER_TOP_RAIL_T = 60, 3
 CONTAINER_ROOF_CORR_DEPTH, CONTAINER_ROOF_SHEET_T = 20, 2
 # The rest of the container: NOMINAL until the container is measured (docs/build-checkpoints.md, checkpoint 2), then set here.
 CONTAINER_EXT_L, CONTAINER_EXT_W, CONTAINER_EXT_H = 6058, 2438, 2591      # outside size, ISO 668 type 1CC (mm)
+PSH_SKIN_TO_CASTING = (CONTAINER_EXT_W - C_WID) / 2 - CONTAINER_CORRUGATION_DEPTH      # 8 — outer skin to the line of the corner castings, assumed
+assert PSH_PROUD < PSH_SKIN_TO_CASTING, "the shutter's frame stands inside the line of the corner castings"
 CONTAINER_DOOR_END_X = -110                                               # outer face of the door end (mm)
 CONTAINER_CAST_L, CONTAINER_CAST_W, CONTAINER_CAST_H = 178, 162, 118      # corner casting, ISO 1161 (mm)
 CONTAINER_CAST_WALL, CONTAINER_CAST_PROUD = 28, 6                         # casting wall · its top above the roof (mm)

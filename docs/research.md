@@ -25,6 +25,9 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [x] **Designs from the first answers built** (decisions 49 to 52): pivot corner, walkway brackets on the wall's flats with closer bolts, cooler turned.
 - [x] **SketchUp re-send for them:** done 2026-12-25, eight models, no new interferences. The Sketchfab push runs from `tidy-up` after the merge.
 - [x] **What to measure, and when:** `docs/build-checkpoints.md` holds every measuring task, from before the purchase to the first exposure.
+- [ ] **Pinhole shutter** (decision 157): designed and built into the drawings, 3D models, parts list, reports and manual on 2026-12-29. Waiting for the owner's review
+  before it merges. Still open: a full-sun test of the felt; a felt that is black, synthetic, adhesive-backed and rated for outdoors (no single listing found); quotes for the pipe offcut and
+  the sheets. When it merges, `tidy-up` can tick the shutter item in `docs/TODO.md` and correct the brochure's "still to be designed".
 - [ ] **What the solar panels stand on** (decision 104): left open to revisit, nothing built. The drawn frame runs into the panels and nothing holds them
   down in wind. The choices, wind loads and parts are in `docs/build123d-decisions.md`, section 104; error E85 stays open with it.
 - [ ] **At the merge:** point the container, tote and receipt measuring lists in `docs/TODO.md` at `docs/build-checkpoints.md`, which replaces them.

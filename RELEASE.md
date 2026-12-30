@@ -32,7 +32,7 @@ _Nothing yet._
 
 ### Research
 
-_Nothing yet._
+- **Pinhole shutter.** The camera now has the shutter its operating manual describes: a black aluminum dark slide that drops into a felt-lined steel frame on the outside of the pinhole wall and lifts right out for the exposure. A short pipe through the wall joins the frame to the pinhole's adapter and seals the wall cut, in place of two closure strips. One security screw holds the slide shut in transport. New Disc Holder Sheets 6 and 7, and the 3D model shows it working.
 
 ## [0.22] — 2026-12-29
 

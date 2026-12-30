@@ -23,7 +23,7 @@ from tbs_title_block import title_block
 MID = (FP_Y_MIN + FP_Y) / 2                                                # mid-rail: halfway along the rails
 LIGHT = LinearSegmentedColormap.from_list("light", ["#101820", "#B08020", "#FFF0C0"])
 KEPT = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "image_coverage.npz"))
-DARK = KEPT["limit"] + 0.5                                                  # no light from this angle off the axis, one for each direction from level round to upright
+DARK = KEPT["limit"] + 0.5                                                  # no light from this angle off the axis, one for each direction from straight down round to straight up
 CORNER = dict(zip([k for k in KEPT.files if KEPT[k].ndim == 2 and k != "rolled"], KEPT["corner"]))
 PANELS = [("square, racked back", f"FLAT, RACKED FULLY BACK (Yd {FP_Y}mm)"), ("square, Yd 1400", "FLAT, Yd 1400mm"), ("square, mid-rail", f"FLAT, MID-RAIL (Yd {MID:.0f}mm)"),
           ("tilt 20°", "TILT 20°, TOP FORWARD, AT MID-RAIL"), (f"tilt {MAX_TILT_DEG:g}°", f"TILT {MAX_TILT_DEG:g}°, TOP FORWARD, AT MID-RAIL"), ("square, fully forward", f"FLAT, FULLY FORWARD (Yd {FP_FLAT_MIN}mm)"),
@@ -105,8 +105,8 @@ def draw_sheet1():
     ax.set_aspect("equal")
     draw_notes_panel(fig, [0.05, 0.75 / h, 0.9, 1.25 / h], [
         "NOTES",
-        f"1. Traced through the holder as built: Ø{PH_D}mm pinhole, {PDH_CARRIER_CSK}° carrier countersink, star knobs, bores and wall cut. Other directions of tilt and swing mirror those shown.",
-        f"2. What makes the black: to the sides the edge of the cut in the container wall (from {DARK[0]:g}° off the axis), on the diagonals the star knobs (from {DARK.min():g}°), above and below the pinhole carrier (from {DARK[-1]:g}°).",
+        f"1. Traced through the holder as built: Ø{PH_D}mm pinhole, {PDH_CARRIER_CSK}° carrier countersink, star knobs, bores and the open shutter.",
+        f"2. What makes the black: to the sides and above, the shutter's pipe (from {min(DARK[len(DARK) // 2], DARK[-1]):g}° off the axis); on the diagonals, the star knobs (from {DARK.min():g}°); below, the tab for the shutter's transport screw (from {DARK[0]:g}°).",
         f"3. Shading is the holder's only. Light also falls off naturally toward the edges: the corners get {100 * CORNER['square, racked back']:.0f}% of the center's light racked back, {100 * CORNER['square, Yd 1400']:.0f}% at Yd 1400mm.",
         "4. No fixed equipment shades a lit part of the picture in these positions, except the recycled-water pipe below the pinhole, 0.1% of the picture with the film fully forward.",
     ], fs=8)

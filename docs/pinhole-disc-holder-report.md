@@ -3,7 +3,7 @@
 # Pinhole Disc Holder (Front Board)
 
 <!-- brochure:skip -->
-**Interactive 3D model** — the two-plate front plate on its gasket, neoprene washer, interchangeable carrier, retaining ring and star knobs. Drag to orbit, scroll to zoom; press **Animate**, or double-click the ring, to pull the retaining ring + star knobs out along the optical axis and reveal the interchangeable carrier and the seat plate's four tapped holes (again to re-seat).
+**Interactive 3D model** — the two-plate front plate on its gasket, neoprene washer, interchangeable carrier, retaining ring and star knobs, with the shutter outside the wall. Drag to orbit, scroll to zoom; press **Animate**, or double-click the ring, to pull the retaining ring + star knobs out along the optical axis and reveal the interchangeable carrier and the seat plate's four tapped holes (again to re-seat). In the *Shutter from outside* scene, double-click the transport screw, then the dark slide, to lift it out.
 
 <div style="position:relative;width:100%;height:clamp(420px,62vw,600px);">
   <iframe title="TBS-001 pinhole disc holder, interactive 3D model" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy" src="../models3d/viewer.html?m=pinhole-disc-holder&amp;scene=Assembled&amp;embed"></iframe>
@@ -17,7 +17,7 @@ The front board carries the pinhole in the scene-facing long side wall of the co
 
 There is **no tilt or swing**. A pinhole is a point aperture: the image is a central projection *through the pinhole point*, determined only by the pinhole's position and the film plane, and is completely independent of the orientation of the plate that holds it. Tilting a pinhole board therefore does nothing to the image (it only moves the pinhole point by the small pivot offset). All perspective and keystone control lives in the **film-plane mechanism** (the rear standard), where tilting the *film* plane genuinely changes the projection.
 
-The body of the report covers what the holder is and why; the shop drawings for the front plates, retaining ring, carrier, gasket, wall-frame adapter and lens board are in the [Fabrication Drawings](fab-pinhole-disc-holder.md).
+The body of the report covers what the holder is and why; the shop drawings for the front plates, retaining ring, carrier, gasket, wall-frame adapter, lens board and shutter are in the [Fabrication Drawings](fab-pinhole-disc-holder.md).
 
 ---
 
@@ -68,6 +68,8 @@ Board-hole diameters per [lensnotes.com](https://lensnotes.com/photography/lens-
 
 ![Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Mount](assets/pinhole-disc-holder-sheet4.png)
 
+**Room for a lens.** With the dark slide shut (§6.1), a lens can stand up to <!-- BEGIN fact:psh_lens_room_mm -->52<!-- END fact:psh_lens_room_mm -->mm outward from its board. A longer one needs the slide left out and its own cap or shutter closed.
+
 **Carrying a lens's weight.** A large-format lens is cantilevered forward of the board, so the retention is designed to react its weight and tipping moment: the board seats **6mm deep** in the Ø82 counterbore (which takes the shear and the moment against its wall — not the clamp), and the Ø120 × 6mm ring is drawn down by **four M6 star knobs** for axial clamp force. For a heavy, permanently-mounted Copal 3 lens the knobs are simply run down firm; the seat, not the knobs, carries the load.
 
 ---
@@ -86,11 +88,11 @@ The image is a central projection through the pinhole point. Tilt and swing are 
 
 The holder passes full light to about 54° off the axis on the diagonals through the star knobs and 58° or more elsewhere. The racked-back film lies well inside that, but a film rolled forward, or tilted or swung at mid-rail, reaches past it. Depths are from the pinhole wall:
 
-- **Flat:** the whole picture gets full light with the film at <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm or further back. Nearer, the edges darken; nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1170<!-- END fact:fp_lit_corner_mm -->mm the corners go black.
-- **Tilted or swung at mid-rail:** the edge toward the pinhole goes black (7% of the picture at 20° tilt, 14% at 12° swing).
+- **Flat:** the whole picture gets full light with the film at <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm or further back. Nearer, the edges darken; nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1190<!-- END fact:fp_lit_corner_mm -->mm the corners go black.
+- **Tilted or swung at mid-rail:** the edge toward the pinhole goes black (7% of the picture at 20° tilt, 13% at 12° swing).
 - **Tilted or swung, then rolled fully back:** the whole picture is lit up to 30° tilt or 12° swing alone. At 40° tilt 1% goes black, at 20° swing 8%.
 
-What makes the black areas depends on the direction. To the sides it is the edge of the cut in the container wall, from 62° off the axis. On the diagonals it is the star knobs, from 55°. Above and below it is the pinhole carrier, from about 65°; the aperture plate behind it would stop the light 1° later, so a wider countersink would gain almost nothing. Light also falls off naturally toward the edges, as it does from any pinhole.
+What makes the black areas depends on the direction. To the sides and above, it is the shutter's pipe, from 63° off the axis. On the diagonals it is the star knobs, from 55°. Below, it is the small tab that holds the shutter's transport screw, from 59°. The tab stands above the pinhole outside, and the picture is upside down. Light also falls off naturally toward the edges, as it does from any pinhole.
 
 ![Image Coverage — light on the picture by film position](assets/image-coverage.png)
 
@@ -100,15 +102,39 @@ The maps are traced through the parts as built by `src/cad/image_light.py`.
 
 ## 5. Light Sealing
 
-The neoprene washer, seated on the floor of the Ø82 seat (the aperture plate's face), seals the carrier-to-plate joint. Without it, light through the aperture could leak around the carrier's perimeter — the Ø80 carrier sits in the Ø82 seat with a ~1mm radial gap all round — into the camera. Every carrier is a **Ø80 × 5mm** disc (§3), so it fills the 6.35mm seat and stands ~0.25mm proud on the 1/16in washer; tightening the star knobs draws the retaining ring flat, pressing the carrier rim and compressing the washer against the seat floor to block the perimeter path. It is a single static compression seal. The straight Ø72 bore of the aperture plate forms the light path behind the carrier; light up to 50° off the axis, past the racked-back film's corners at 46°, passes it, the gasket bore, the adapter's Ø120 aperture and the Ø150 wall cut with margin, so no taper is needed. The carrier is the only opening. The plate-to-adapter joint is sealed by the full-face 3/32in neoprene gasket, which also blocks light along the bolt holes (Sheet 5).
+The neoprene washer, seated on the floor of the Ø82 seat (the aperture plate's face), seals the carrier-to-plate joint. Without it, light through the aperture could leak around the carrier's perimeter — the Ø80 carrier sits in the Ø82 seat with a ~1mm radial gap all round — into the camera. Every carrier is a **Ø80 × 5mm** disc (§3), so it fills the 6.35mm seat and stands ~0.25mm proud on the 1/16in washer; tightening the star knobs draws the retaining ring flat, pressing the carrier rim and compressing the washer against the seat floor to block the perimeter path. It is a single static compression seal. The straight Ø72 bore of the aperture plate forms the light path behind the carrier; light up to 50° off the axis, past the racked-back film's corners at 46°, passes it, the gasket bore, the adapter's Ø120 aperture and the open shutter with margin, so no taper is needed. The carrier is the only opening. The plate-to-adapter joint is sealed by the full-face 3/32in neoprene gasket, which also blocks light along the bolt holes (Sheet 5).
 
 ---
 
 ## 6. Wall Mounting
 
-The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø240 × 1/4in A36**, welded to the interior crests of the corrugation — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plates), a **Ø120 aperture** (wider than the light the holder passes), and sits over a **Ø<!-- BEGIN fact:pdh_wall_apt_mm -->170<!-- END fact:pdh_wall_apt_mm -->mm aperture** cut through the corrugation, whose edge stands 7mm outside the M6 holes and leaves 35mm of wall behind the adapter's rim all round. The two-plate front plate bolts to it over the gasket with **4× M6×25 zinc pan-head screws** at Ø150, each with a flat washer under the head, leaving 5.1–5.5mm of thread (gasket free to clamped) in the 1/4in adapter. The through-wall stack (weld, bolts, apertures, light path) is on **Sheet 3**; the adapter's shop drawing is Sheet 5 in the [Fabrication Drawings](fab-pinhole-disc-holder.md). The adapter goes on at the end of construction Phase 3, with a blank plate over it until the holder is fitted ([Construction Report §6](construction-report.md#6-phase-3-framing)).
+The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø<!-- BEGIN fact:pdh_adapt_od_mm -->290<!-- END fact:pdh_adapt_od_mm --> × 1/4in A36**, welded to the corrugation's inner flat at the pinhole — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plates), a **Ø120 aperture** (wider than the light the holder passes), and sits over a **Ø<!-- BEGIN fact:pdh_wall_apt_mm -->222<!-- END fact:pdh_wall_apt_mm -->mm aperture** cut through the corrugation for the shutter's pipe (§6.1). The two-plate front plate bolts to it over the gasket with **4× M6×25 zinc pan-head screws** at Ø150, each with a flat washer under the head, leaving 5.1–5.5mm of thread (gasket free to clamped) in the 1/4in adapter. The through-wall stack (weld, bolts, apertures, light path) is on **Sheet 3**; the adapter's shop drawing is Sheet 5 in the [Fabrication Drawings](fab-pinhole-disc-holder.md). The adapter goes on at the end of construction Phase 3, with the shutter outside it, whose dark slide keeps the hole closed until the holder is fitted ([Construction Report §6](construction-report.md#6-phase-3-framing)).
 
 ![Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
+
+### 6.1 Shutter
+
+The shutter is a **dark slide**: a black aluminum plate that drops into a shallow steel frame on the outside of the wall and lifts right out for the
+exposure. It covers the whole pinhole plate, so it works the same with a pinhole board or a lens board fitted.
+
+- **Pipe.** A short length of 8in Schedule 10 steel pipe runs from the back of the adapter to the outer face of the wall. The wall is corrugated, so
+  neither the adapter nor the frame could seal against it directly. The pipe gives both a flat, round end, wherever the folds fall. It is welded to
+  the adapter inside, and all round to the edge of the wall cut.
+- **Frame.** Two 16ga steel sheets with 1/8in spacers between them on three sides make a groove, open at the top. The frame is welded to the pipe's end.
+- **Dark slide.** 0.080in 5052 aluminum, with a hand slot above the frame. It drops in until it stands on the bottom spacer, and is out when raised <!-- BEGIN fact:psh_lift_mm -->283<!-- END fact:psh_lift_mm -->mm.
+- **Felt.** 1/16in black synthetic felt behind the slide, squeezed as the slide goes in, stops light at all four sides. Two gaps beside the bottom
+  spacer drain rain.
+- **Transport screw.** One M5 security screw holds the slide shut on the road and overnight. It comes out on shooting days.
+
+The frame stands <!-- BEGIN fact:psh_proud_mm -->6.22<!-- END fact:psh_proud_mm -->mm out from the wall's outer face, inside the line of the corner castings, so nothing sticks out on the truck. That line and the depth of the
+folds are measured on the container before the pipe is cut ([Build Checkpoints §3.1](build-checkpoints.md#31-side-walls)). The felt's light seal has not been tested:
+check it in full sun before the first exposure ([Operating Manual §1.8](operating-manual.md#18-light-leak-inspection)).
+
+Open, the shutter takes no light from the racked-back film. Its effect on a film rolled forward is in the coverage figures of §4.
+
+![Pinhole Disc Holder — Sheet 6: Shutter](assets/pinhole-disc-holder-sheet6.png)
+
+The shop drawing is Sheet 7 in the [Fabrication Drawings](fab-pinhole-disc-holder.md).
 
 ---
 
@@ -129,7 +155,7 @@ The holder is designed for a tool-free carrier swap. The four M6 star knobs are 
 | Retaining-ring bore Ø70 | Ø70.0 | ±0.15mm | Clamps the carrier rim without fouling the light path |
 | Mount bolts M6 PCD | Ø150.0 | ±0.15mm positional | Must match the wall-frame adapter; drill the two plates as a pair |
 
-Waterjet accuracy (±0.15mm) is ample: no fit on the holder is tighter than the carrier's 1mm radial clearance. The tolerances are carried as a **shop block on Sheets 2 and 5** ([Fabrication Drawings](fab-pinhole-disc-holder.md)): profile and bore tolerances, PCD positional tolerances, mill-flat stock plate (no facing), deburred edges, datum scheme (A = the aperture plate's camera face, the seat floor; B = Ø82 seat axis), and black anodize after deburring.
+Waterjet accuracy (±0.15mm) is ample: no fit on the holder is tighter than the carrier's 1mm radial clearance. The tolerances are carried as a **shop block on Sheets 2, 5 and 7** ([Fabrication Drawings](fab-pinhole-disc-holder.md)): profile and bore tolerances, PCD positional tolerances, mill-flat stock plate (no facing), deburred edges, datum scheme (A = the aperture plate's camera face, the seat floor; B = Ø82 seat axis), and black anodize after deburring.
 
 ---
 
@@ -141,7 +167,7 @@ See the **[Master Shopping List, filtered to the front-board system](master-shop
 
 ## 10. Service Items
 
-The neoprene washer is the holder's main wearing part: it seals only while its seat is clean and unbroken, and it is a replaceable consumable once nicked or compression-set. The plate-to-adapter gasket is static and long-lived; cut a new one from the sheet whenever the plates are unbolted and it is torn or compression-set. The light seal also depends on the star knobs holding the retaining ring flat. The SS-302 shim on a pinhole board is easily creased, so spare boards need flat, sleeved storage. The inspection schedule is an operating task ([Operating Manual — Maintenance](operating-manual.md)).
+The neoprene washer is the holder's main wearing part: it seals only while its seat is clean and unbroken, and it is a replaceable consumable once nicked or compression-set. The plate-to-adapter gasket is static and long-lived; cut a new one from the sheet whenever the plates are unbolted and it is torn or compression-set. The light seal also depends on the star knobs holding the retaining ring flat. The felt behind the dark slide wears as the slide passes over it and holds grit: replace it when it is worn, torn or loose. Keep the frame's groove and its two drain gaps clear. The SS-302 shim on a pinhole board is easily creased, so spare boards need flat, sleeved storage. The inspection schedule is an operating task ([Operating Manual — Maintenance](operating-manual.md)).
 
 ---
 

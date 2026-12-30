@@ -520,10 +520,10 @@ def build_components():
                   1746, 2340, color=C_PUMP,      # high horizontal bank (heads at ceiling, 4.5×20 sumps to Z1746)
                   calc_note="P-02 pump + 3-stage Big Blue 4.5×20 filter (dry housings + cartridges) on the "
                             "pinhole wall; ~8 kg dry est. (filled adds ~15 kg transient wash water)"),
-        Component("Pinhole disc holder", "equipment", 1.5,
-                  PH_X - 90, PH_X + 90, 0, 30,
-                  PH_H - 90, PH_H + 90, color="#CC6600",
-                  calc_note="Ø180×18mm Al front plate + retaining ring + disc + thumb screws"),
+        Component("Pinhole disc holder", "equipment", 7.0,
+                  PH_X - 155, PH_X + 155, -36, 30,
+                  PH_H - 154, PH_H + 209, color="#CC6600",
+                  calc_note="Ø180×18mm Al front plate + retaining ring + disc + thumb screws ~1.5 kg; steel wall adapter with the shutter's pipe, frame and dark slide 5.5 kg (src/cad/disc_def.py)"),
         Component("Fan A (exhaust)", "equipment", 2.0,
                   C_LEN - 50, C_LEN, FAN_A_YD - 75, FAN_A_YD + 75,
                   2125, 2275, color=C_FAN,

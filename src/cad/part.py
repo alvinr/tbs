@@ -18,7 +18,7 @@ import kernel as K                                                          # no
 import tbs_constants as t                                                   # noqa: E402
 
 IN = 25.4
-RHO = {"6061": 2700, "6063": 2700, "steel": 7850, "stainless": 7930, "HDPE": 950, "plywood": 550, "PVC": 1400, "acetal": 1410, "neoprene": 1230, "SBR": 1500, "felt": 200}     # kg/m³
+RHO = {"6061": 2700, "6063": 2700, "5052": 2680, "steel": 7850, "stainless": 7930, "HDPE": 950, "plywood": 550, "PVC": 1400, "acetal": 1410, "neoprene": 1230, "SBR": 1500, "felt": 200}     # kg/m³
 AL, ST, SS, FOAM, PLY = "#C8D8E8", "#B0B0B8", "#C9CCD2", "#3A3A3A", "#C8A060"
 
 # Fasteners not yet in tbs_constants.FASTENERS, read off the drawings in eng-specs/
@@ -49,6 +49,10 @@ CATALOG |= {
     "98965A106": dict(kind="teenut", d=8, L=17.3, flange_d=22, flange_t=1.4, body_d=9.4, drill=9.5),
     "4843T13": _EYE, f"4843T13 cut {t.SHELF_EYE_CUT_BOARD}mm": _EYE | dict(L=t.SHELF_EYE_CUT_BOARD), f"4843T13 cut {t.SHELF_EYE_CUT_WALL}mm": _EYE | dict(L=t.SHELF_EYE_CUT_WALL),
     "91070A252": dict(kind="pan", d=0.138 * IN, L=0.625 * IN, head_d=0.270 * IN, head_h=0.090 * IN),
+}
+CATALOG |= {
+    "31-MBI-5-12": dict(kind="pan", d=5, L=12, head_d=t.PSH_SCREW_HEAD[0], head_h=t.PSH_SCREW_HEAD[1]),
+    "DIN 929 M5": dict(kind="weldnut", d=5, af=t.PSH_WELD_NUT[0], h=t.PSH_WELD_NUT[1]),
 }
 PITCH = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5, 12: 1.75, 12.7: 1.95, 16: 2.0, 19: 2.54}
 TAP_DRILL = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5.0, 8: 6.8, 10: 8.5, 12: 10.2, 16: 14.0}

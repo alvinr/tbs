@@ -13,12 +13,23 @@ change). That running list is the source we curate from. **Cutting a release is 
 file** — a release must not ship without a changelog entry:
 
 1. Make sure **[Unreleased]** captures everything since the last tag.
-2. Promote it: rename `## [Unreleased]
+2. Promote it: rename `## [Unreleased]` → `## [X.Y] — YYYY-MM-DD` and start a fresh empty
+   **[Unreleased]** above it.
+3. Commit, tag, and create the GitHub release from that section's notes.
+
+**`bash scripts/release.sh X.Y`** automates steps 2–3 (promote → regenerate version-stamped diagrams →
+commit → **publish the site + brochure** → tag → `gh release create`) and **refuses to proceed if
+[Unreleased] is empty**, which is what enforces the gate. Cutting a release always deploys, so there
+is no separate publish step to run afterward.
+
+---
+
+## [Unreleased]
 
 - **One definition for every part.** Each made part, pipe, cable and purchased item is now defined once in Python (`src/cad`, on build123d), and the drawings, the 3D models and the checks are all generated from it. 165 sheets replace the old scripts' drawings, 17 of them new; seven sheets with no part geometry keep their old script. SketchUp and Sketchfab are no longer used for the site.
 - **The site runs its own 3D viewer.** All 11 models are served from `docs/models3d/` with their scenes, build steps and moving parts, and every report that has a model opens with it. Clicking a part shows its name and size. The water model also stands on Water Processing and the disc holder on the Pinhole Wall report.
 - **Fabrication Drawings and Build Checkpoints.** Eleven new pages give a shop only the sheets it needs for one system; they replace the report appendices. New shop sheets cover the main electrical panel, pivot post, apron, light-trap small parts, X-port box, fan ducts, walkway plates and corridor boards. Every hole is located, sections show threads and welds, sheets to make a part from are black and white, and assemblies are in color. Build Checkpoints lists what to measure, from before buying the container to the first exposure, and what changes if a size differs.
-- **Proposal brochure and Funding Proposal.** A new PDF edition, held under 75 pages, summarizes the project for funding applications with 17 rendered 3D pictures. The proposal now compares the camera with five other room-sized cameras, and claims the largest portable pinhole camera we have found that makes cyanotypes and the only one with a film plane that tilts and swings. The budget pays for all three planned deployments; waste-water collection is still to be confirmed.
+- **Proposal brochure and Funding Proposal.** A new PDF edition, held under 75 pages, summarizes the project for funding applications with rendered 3D pictures of each system. The proposal now compares the camera with five other room-sized cameras, and claims the largest portable pinhole camera we have found that makes cyanotypes and the only one with a film plane that tilts and swings. The budget pays for all three planned deployments; waste-water collection is still to be confirmed.
 - **Water system that can be put together and taken apart.** A hose at every pump, tank, filter and tote cap takes up the side steps, so a pump or a tote comes out with nothing cut. Pipes are laid out for real elbows and cross under the walkway inside the grating's depth. A pressure gauge before filter F-01 says when to change it, the tray strainer lifts out of a snap clip, and the totes come with an outlet valve under a dust cap. The dip tubes screw up into the tote bushings.
 - **Tray and spray bar.** The gutter and well are one folded sheet, and the end panels lie 3mm higher so water drops over each join instead of standing behind it. Forty half-circle jets replace quarter-circle ones that would have left a third of the print dry. The pole slides over the arm on a spring clip, the arm is held by a spring pin, and each wash is 6 minutes at the pump's real flow.
 - **Electrical.** An E-stop now cuts the whole 12V busbar even while the solar or shore charger is running, and the main fuse sits on the battery post. Each fan has its own 12.8V supply, fuses and switch, and the panel is rebuilt around the real bends of its cables, with a gland for each. The two 120V lines are fixed wiring with a ground and a GFCI, for an electrician to check before first use.
@@ -27,9 +38,9 @@ file** — a release must not ship without a changelog entry:
 - **Muslin in one piece.** 90in natural muslin replaces a 60in roll that was narrower than the picture is tall, so each print is one seamless cloth (about $1,030 more on a 50-print run).
 - **Light trap and hinged panel.** The housing mullions tie straight to the cage, the drum's edge channels hold the end brush holders, and the middle and end holders are riveted through both flanges. Welded plates close the pivot-edge stile, the corner skins have a fitting order and room to grow with heat, and the cargo doors fold right back past the cooler and the power panel.
 - **Walkway, tote frame and shelf.** Wall brackets stand on the flats of the corrugation with thicker outside plates, and the left walkway's posts and feet are strengthened. The totes slide in past a finished frame, held by cleats screwed on afterward, and one cage corner of each upper tote is cut to clear the container's castings. The chemistry shelf hangs from one welded bar and locks for travel with a cam latch.
-- **Build order and Operating Manual.** The film plane's top beams go in before the tray and its bottom beams after the pinhole, and the pinhole wall hole is cut at the end of Phase 3, before any electrics. The manual follows every change an operator meets, and a commit check catches a step reference that no longer points at the right step.
+- **Build order and Operating Manual.** The film plane's top beams go in before the tray and its bottom beams after the pinhole, and the pinhole wall hole is cut at the end of Phase 3, before any electrics. The manual has the new steps, and a commit check catches a step reference that no longer points at the right step.
 - **Airflow, pumps and weights corrected.** The two fans together move an estimated 150–169 CFM, 10.2–11.5 air changes per hour, to be measured before the first exposure. The pump panel weighs 52kg, not 55kg. Three prints in a cooling month use about 1,635 Wh.
-- **Costs and parts.** The Standard build total goes from $42,416 to $45,043, mostly the wider muslin, the electrical changes, the walkway and the water hoses; the first-year program is about $53,900–62,100. Bought parts added in this round are sized from their data sheets, and every purchased part in the 3D models has a data sheet or a vendor listing on record.
+- **Costs and parts.** The Standard build total goes from $42,416 to $45,043, mostly the wider muslin, the electrical changes, the walkway and the water hoses; the first-year program is about $53,900–62,100. Every purchased part in the 3D models has a data sheet or a vendor listing on record.
 - **Checks and tooling.** New checks cover solid clashes across the whole container, moving parts included, along with the fit of every bolt, pipe bend, weld, hole and moving joint, and labels on every sheet. The transport-swing check now tests pipes and cables. Work runs on parallel branches, each pinned to its own folder, and the site deploys only from a clean `main`. Set-up can no longer overwrite the site's settings or home page, and "louver" and the 2026-2027 copyright are used throughout.
 
 ## [0.21] — 2026-12-24

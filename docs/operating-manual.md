@@ -154,6 +154,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.4.24 — Folding step stool
 - [ ] 0.4.25 — Consumables restock: spare roller covers, brushes and gloves
 - [ ] 0.4.26 — Driver with the pin-in Torx bit for the dark slide's transport screw
+- [ ] 0.4.27 — 5mm hex key for the pinhole's four ring screws
 
 ### 0.5 Container Pre-Check (if accessible)
 - [ ] 0.5.1 — Check the interior for water ingress.
@@ -331,7 +332,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 **Other depths.** The table holds only with the center of the plane at mid-rail. To stand further back, tilt and swing at mid-rail, then roll all four skates back by the same amount, stopping when the first is 50mm short of its rack-back stop. Nearer than mid-rail, keep the plane flat.
 
-**Light to the corners.** Flat, the whole picture is lit with the film at <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm or further back; nearer, the edges darken, and nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1190<!-- END fact:fp_lit_corner_mm -->mm the corners go black. Tilted or swung at mid-rail, the edge toward the pinhole goes black, so roll the plane back as above: up to 30° of tilt or 12° of swing alone is then lit all over. Other positions are in the [Pinhole Disc Holder Report §4](pinhole-disc-holder-report.md#image-coverage).
+**Light to the corners.** Flat, the whole picture is lit with the film at <!-- BEGIN fact:fp_lit_full_mm -->1300<!-- END fact:fp_lit_full_mm -->mm or further back; nearer, the edges darken, and nearer than <!-- BEGIN fact:fp_lit_corner_mm -->1100<!-- END fact:fp_lit_corner_mm -->mm the corners go black. Tilted or swung at mid-rail, the edge toward the pinhole goes black, so roll the plane back as above: up to 30° of tilt or 12° of swing alone is then lit all over. Other positions are in the [Pinhole Disc Holder Report §4](pinhole-disc-holder-report.md#image-coverage).
 
 <!-- BEGIN filmpose:side-limits-manual -->
 | Tilt | Right side and top | Right side and bottom | Left side and top | Left side and bottom |
@@ -471,7 +472,7 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 | 25% of that distance: 559mm | f/260 | × 0.06 |
 <!-- END filmpose:focus-exposure -->
 
-*Nearer than <!-- BEGIN fact:fp_lit_full_mm -->1370<!-- END fact:fp_lit_full_mm -->mm from the pinhole wall the edges get less light than this ([§1.9](#19-film-plane-tilt-swing-and-focus)). Moving the film forward also softens the image ([Subject Composition §6.5](subject-composition-report.md)).*
+*Nearer than <!-- BEGIN fact:fp_lit_full_mm -->1300<!-- END fact:fp_lit_full_mm -->mm from the pinhole wall the edges get less light than this ([§1.9](#19-film-plane-tilt-swing-and-focus)). Moving the film forward also softens the image ([Subject Composition §6.5](subject-composition-report.md)).*
 
 **Test strip (critical work):** coat a 200mm × full-height strip, expose in **5-minute steps** under a card mask, develop, and compare.
 
@@ -922,19 +923,20 @@ Before opening the fuse box, taking the fascia off or changing the main fuse, ma
 | Interval | Task |
 |----------|------|
 | Each disc change | Inspect the neoprene washer for a clean, unbroken seat; replace if nicked or set |
-| Every 6 months | Check the star knobs are hand-tight and the retaining ring seats flat |
+| Every 6 months | Check the four ring screws are snug and free of rust, and the retaining ring seats flat |
 | Every 6 months | Dark slide: brush out the frame's groove and its two drain gaps; replace the felt if worn, torn or loose; touch up bare paint |
 | When the plates are unbolted | Inspect the 3/32in neoprene adapter gasket; cut a new one from the sheet if torn or compression-set |
-| As needed | Store spare pinhole boards flat in a protective sleeve — the SS-302 shim is easily creased |
+| As needed | Store spare pinhole boards flat in a protective sleeve — the 0.05mm aluminum shim is easily creased |
 
 ## 11. Changing the Front-Board Carrier (Pinhole ↔ Lens)
-No tools — hand-turned star knobs ([Pinhole Disc Holder Report §7](pinhole-disc-holder-report.md)).
+Tool: a 5mm hex key, for the four ring screws ([Pinhole Disc Holder Report §7](pinhole-disc-holder-report.md)).
 
-- [ ] FB.1 — Loosen the four **star knobs** until they are free of the plate.
-- [ ] FB.2 — Lift the **circular retaining ring** off.
-- [ ] FB.3 — Remove the **carrier** from the Ø82 seat.
-- [ ] FB.4 — Fit the new **carrier** (a pinhole board, or a lens board) into the seat, against the washer.
-- [ ] FB.5 — Replace the **retaining ring** and hand-tighten the four star knobs evenly. Swap time: about 30 seconds.
+- [ ] FB.1 — From outside, check the **dark slide** is shut and stands on its stop, so the container stays dark.
+- [ ] FB.2 — Unscrew the four **ring screws** with the 5mm hex key until they are free of the plate.
+- [ ] FB.3 — Lift the **circular retaining ring** off.
+- [ ] FB.4 — Remove the **carrier** from the Ø82 seat.
+- [ ] FB.5 — Fit the new **carrier** (a pinhole board, or a lens board) into the seat, against the washer.
+- [ ] FB.6 — Replace the **retaining ring** and tighten the four ring screws evenly with the 5mm hex key, until the ring is snug and flat.
 
 ## 12. Exposure Adjustment Table
 *Full reference table for use in Phase 3.*

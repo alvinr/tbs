@@ -45,7 +45,8 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M6 FH | M6×25 18-8 92125A242 (8 of 25) | film clevis bases 8 |
 | M6 FH | M6×12 316 93395A354 (32 of 50) | skate axles 16, Z bars 12, lift-out L brackets (tapped) 4 |
 | M6 set | M6×8 flat-tip 18-8 92605A127 (24 of 25) | film way stops 12, X-carriage gibs 8, light-trap stile-plug locks 4 |
-| M6 knob | star knob M6×16 2907T56 | pinhole retaining ring 4, film TR rail brake 1 |
+| M6 knob | star knob M6×16 2907T56 | film TR rail brake 1 |
+| M6 flanged socket head | M6×16 black-oxide class 12.9, flange Ø12.5, 92235A238 (4 of 10) | pinhole retaining ring 4 |
 | M6 tee-nut | 98965A320, one 50-pack (38 used) | SP1 16, filters 6, SV-02/DV-02 4, ACC-01/02 4, EP enclosure 4, shelf 4 |
 | M4 FH | M4×8 18-8 92125A188 (6 of 100) | brake seats 6 |
 | M4 FH + nyloc | M4×12 18-8 92010A222 + 93625A150 (28 of 100 each) | ACM → film frame, through-bolted |
@@ -177,7 +178,7 @@ screw can share one.
   the socket-vs-hex question; the tilt-swing board's socket heads are covered below).
 - **Front board — tilt-swing RETIRED, now the pinhole disc holder (2026-09-22).** The tilt-swing board was
   eliminated (a pinhole board is optically inert). Its front-board fasteners are now the disc holder's: **4× M6
-  mount bolts** (Ø150, plate → wall-frame adapter) + **4× M6 star knobs** (retaining ring, 2907T56 — `PDH_TS_*`, `fp-tr-brake-knob`).
+  mount bolts** (Ø150, plate → wall-frame adapter) + **4× M6 flanged socket head screws** (retaining ring, 92235A238 — `PDH_RS_*`, `pdh-ring-screw`).
   Firm-costed in the `parts.py` `front-board` registry system (no standalone BOM). The former M12×45 mount /
   M8×1.0 adjustment / M16 retention / dowels are gone with the mechanism.
 

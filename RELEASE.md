@@ -33,6 +33,10 @@ _Nothing yet._
 ### Research
 
 - **Pinhole shutter.** The camera now has the shutter its operating manual describes: a black aluminum dark slide that drops into a felt-lined steel frame on the outside of the pinhole wall and lifts right out for the exposure. A short pipe through the wall joins the frame to the pinhole's adapter and seals the wall cut, in place of two closure strips. One security screw holds the slide shut in transport. New Disc Holder Sheets 6 and 7, and the 3D model shows it working.
+- **More light at the picture's edges.** Low flanged socket head screws, set with a 5mm hex key, replace the star knobs on the pinhole's retaining ring, and the shutter stands on a wider 10in pipe with its transport screw above it. Only the pinhole carrier itself now limits the light: held flat, the film is fully lit from 1,300mm back in place of 1,370mm. The Image Coverage sheet names the part that makes each black edge.
+- **Electrical box out of the light.** The equipment box on the electrical panel stands 32mm nearer the cargo doors, with the main disconnect 13mm the same way and the cables rerouted. It shaded up to 1.7% of a swung picture; the whole panel now shades 0.1% at most.
+- **Pinhole foil chosen.** 0.05mm full-hard aluminum in place of an unspecified stainless shim; the Disc Holder report shows how much light a thicker sheet would lose. Who makes the holes is still open.
+- **Small holes on every sheet.** Round holes that were left off the drawings as too small are now drawn, on all systems.
 
 ## [0.22] — 2026-12-29
 

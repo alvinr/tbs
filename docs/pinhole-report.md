@@ -21,13 +21,13 @@ The pinhole wall is the scene-facing long side wall of the container — the pla
 
 ## 2. Wall Aperture
 
-The pinhole wall is corrugated ISO container steel. A **Ø<!-- BEGIN fact:pdh_wall_apt_mm -->222<!-- END fact:pdh_wall_apt_mm -->mm aperture** is cut through the corrugation on the optical axis (pinhole center: X = <!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm on the long axis). The shutter's pipe passes through it and is welded to its edge all round (§5). The front board's Ø72 bore and the adapter's Ø120 aperture are both narrower.
+The pinhole wall is corrugated ISO container steel. A **Ø<!-- BEGIN fact:pdh_wall_apt_mm -->276<!-- END fact:pdh_wall_apt_mm -->mm aperture** is cut through the corrugation on the optical axis (pinhole center: X = <!-- BEGIN fact:pinhole_x_mm -->2,442<!-- END fact:pinhole_x_mm -->mm on the long axis). The shutter's pipe passes through it and is welded to its edge all round (§5). The front board's Ø72 bore and the adapter's Ø120 aperture are both narrower.
 
 ---
 
 ## 3. Wall-Frame Adapter
 
-Corrugated steel cannot seat a machined plate, so a flat **Ø<!-- BEGIN fact:pdh_adapt_od_mm -->290<!-- END fact:pdh_adapt_od_mm --> × 1/4in A36 steel adapter** is welded to the corrugation's inner flat at the pinhole, concentric with the aperture, with the shutter's pipe welded to its back. Its machined face is the optical datum. It carries:
+Corrugated steel cannot seat a machined plate, so a flat **Ø<!-- BEGIN fact:pdh_adapt_od_mm -->340<!-- END fact:pdh_adapt_od_mm --> × 1/4in A36 steel adapter** is welded to the corrugation's inner flat at the pinhole, concentric with the aperture, with the shutter's pipe welded to its back. Its machined face is the optical datum. It carries:
 
 - **4× M6 tapped holes on a Ø150 circle** for the Ø7in front plate (the disc holder's mount pattern),
 - a **Ø120 aperture**, wider than the light the holder passes, and
@@ -45,7 +45,7 @@ The adapter is drawn with the through-wall section on Disc Holder Sheet 3:
 
 ## 4. Front Board (the mount)
 
-The interchangeable pinhole/lens mount is the **[Pinhole Disc Holder](pinhole-disc-holder-report.md)**: a Ø7in two-plate front plate (waterjet-cut 6061) that bolts to the adapter and clamps an interchangeable **Ø80 carrier** (a pinhole board, or a Copal/Compur lens board) with a retaining ring and four star knobs. A carrier swap takes about 30 seconds without tools. The mechanism, drawings, tolerances and parts are in that report.
+The interchangeable pinhole/lens mount is the **[Pinhole Disc Holder](pinhole-disc-holder-report.md)**: a Ø7in two-plate front plate (waterjet-cut 6061) that bolts to the adapter and clamps an interchangeable **Ø80 carrier** (a pinhole board, or a Copal/Compur lens board) with a retaining ring and four screws. A carrier swap needs one 5mm hex key. The mechanism, drawings, tolerances and parts are in that report.
 
 ---
 
@@ -72,7 +72,7 @@ The adapter plate and the shutter are in the **[Master Shopping List, filtered t
 
 ## 7. See Also
 
-- [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) — the interchangeable pinhole/lens mount (Ø80 carrier, retaining ring, star knobs) that bolts to the adapter.
+- [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) — the interchangeable pinhole/lens mount (Ø80 carrier, retaining ring and its screws) that bolts to the adapter.
 - [Pinhole Optics Report](pinhole-optics-report.md) — pinhole diameter, f-number, exposure.
 - [Lens Options](lens-options.md) — large-format lens choices and coverage.
 - [Film Plane Mechanism](film-plane-mechanism-report.md) — the rear standard, where focus (for a lens) and all perspective movements live.

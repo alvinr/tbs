@@ -130,7 +130,7 @@ class Sheet:
     LEAD_KEEP = {}                                      # {(sheet, start of the label): why its leader has to be this long}
     TIP_KEEP = {}                                       # {(sheet, start of the label): why its tip stands in a space}
     NEST_KEEP = {}                                      # {(sheet, inner label, outer label): why a longer dimension stands inside a shorter one}
-    SPECK = 0.3                                         # pixels: an edge piece shorter than this is left out; a small round hole is made of such pieces
+    SPECK = 0.1                                         # pixels: an edge piece shorter than this is left out; a small round hole is made of such pieces
     MONO = False                                        # True: a shop drawing, white parts and black lines
     HATCHED = False                                     # True: cut parts in color keep the black and white hatching, each unlike its neighbor's, for a black and white print
     SHORTEN = True                                      # False: labels stay where the sheet puts them, so the check shows what it finds there
@@ -1219,6 +1219,11 @@ def symbol(v, j, at, d, z=8, bare=False):
         block(0, tip, r, SCREW, zo=z + 1)
         block(-c["hub_h"], 0, c["hub_d"] / 2, "#5A5A62", zo=z + 1)
         block(-c["head_h"], -c["hub_h"], c["head_d"] / 2, "#5A5A62", zo=z + 1)
+        socket, start = 0, 0
+    elif c["kind"] == "cap":
+        block(0, tip, r, SCREW, zo=z + 1)
+        block(-c["head_h"], 0, c["head_d"] / 2, P.ST, zo=z + 1)
+        block(-c["flange_t"], 0, c["flange_d"] / 2, P.ST, zo=z + 1.1)
         socket, start = 0, 0
     elif c["kind"] == "eye":
         block(0, tip, r, SCREW, zo=z + 1)

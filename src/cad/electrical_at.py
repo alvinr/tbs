@@ -282,14 +282,14 @@ MPPT_XM_HOLES = [(MPPT_XC + MPPT_TERM_DX[k], z, PV_CABLE_HOLE / 2) for k, z in z
 GLAND_SIZE = {"1/4": (8.7, 11.0, 21.0), "3/8": (11.0, 13.9, 24.3), "3/4": (17.3, 19.0, 34.0)}
 GLAND_NUT_T, IP65_SHEET_T = 7.3, 1.2       # nut inside the box · box sheet (ASSUMED)
 EP_GLANDS = {
-    "main feed": ("floor", "3/4", 2148, 84.5), "battery -": ("floor", "3/4", 2112, 63.6),
-    "inverter +": ("floor", "1/4", 2075, 81), "inverter -": ("floor", "1/4", 2075, 54),
-    "C1": ("floor", "1/4", 1978, _TERM_YD), "C2": ("floor", "1/4", FUSE_POS["C2"][0], _TERM_YD), "pump feed in": ("floor", "3/8", 1959, 96),
-    "coil ground": ("floor", "1/4", 1936, 80), "shore -": ("floor", "1/4", 1905, 50),
-    "charge -": ("floor", "3/8", 1936, 52), "bond": ("top", "3/8", 2084, 60.8),
+    "main feed": ("floor", "3/4", BUS_AT["+"][0], 84.5), "battery -": ("floor", "3/4", BUS_AT["-"][0], 63.6),
+    "inverter +": ("floor", "1/4", 2043, 81), "inverter -": ("floor", "1/4", 2043, 54),
+    "C1": ("floor", "1/4", 1946, _TERM_YD), "C2": ("floor", "1/4", FUSE_POS["C2"][0], _TERM_YD), "pump feed in": ("floor", "3/8", 1927, 96),
+    "coil ground": ("floor", "1/4", 1904, 80), "shore -": ("floor", "1/4", 1875.5, 50),
+    "charge -": ("top", "3/8", 1942.2, 126), "bond": ("top", "3/8", BUS_AT["-"][0], 84),
     "A +": ("top", "1/4", 2046, 48), "A -": ("top", "1/4", 2046, 71), "B +": ("top", "1/4", 2018, 48), "B -": ("top", "1/4", 2018, 71),
-    "D -": ("top", "1/4", 1995, 48), "F -": ("top", "1/4", 1995, 71), "pump feed out": ("top", "3/8", 1964, 53),
-    "D relay": ("top", "1/4", 2060, 136), "F relay": ("top", "1/4", 2084, 136), "relay ground": ("top", "1/4", 2108, 136)}
+    "D -": ("top", "1/4", 1995, 48), "F -": ("top", "1/4", 1995, 71), "pump feed out": ("top", "3/8", 1950, 53),
+    "D relay": ("top", "1/4", 2052, 136), "F relay": ("top", "1/4", 2076, 136), "relay ground": ("top", "1/4", 2100, 136)}
 
 # ── Every cable on the board: {name: (label, start terminal, end terminal, radius, color)}. The turns in between are in electrical_routes.VIA.
 PUMP_FEED_R, ESTOP_LINE_R = PUMP_CABLE_OD / 2, 4
@@ -312,8 +312,8 @@ C2_JOIN = (VIA["pump feed"][0][0] + PUMP_FEED_R + WIRE_12AWG_R, SW_TERM_YD, C2_L
 
 # The ring terminals on the busbars: (cable, bar, stud from the bottom, the cable's start?, stud hole radius, height over the bar).
 BAR_LANDS = (("main feed", "+", 0, False, 3.2, 0), ("inverter +", "+", 0, True, 3.2, LUG_UP), ("5026 +", "+", 1, True, 3.2, 0),
-             ("battery -", "-", 0, False, 3.2, 0), ("inverter -", "-", 1, True, 3.2, 0), ("charge -", "-", 2, False, 3.2, 0), ("bond", "-", 3, True, 3.2, 0),
-             ("5026 -", "-", 3, False, 3.2, LUG_UP))
+             ("battery -", "-", 0, False, 3.2, 0), ("inverter -", "-", 1, True, 3.2, 0), ("charge -", "-", 2, False, 3.2, 0), ("bond", "-", 3, True, 3.2, LUG_UP),
+             ("5026 -", "-", 3, False, 3.2, 0))
 DUPLEX_JOIN_DX = 4.5                          # a ceiling circuit's − wire joins its + in the 2-core cable at the riser's foot, this far −X of it
 RELAY_FEED_YD = RM_Y0 + 16                 # relay 30 legs, behind the 87 legs
 MPPT_TERM = {k: (MPPT_XC + dx, EP_CTRL_FACE_YD + MPPT_PLATE_T + MPPT_TERM_YD, MPPT_Z) for k, dx in MPPT_TERM_DX.items()}
@@ -384,7 +384,7 @@ def _ep_wires():
         "shore +": ("Shore charger + lead (red, -> 5045 20A fuse)", (chg_x + 8, chg_y, chg_z), fuse4_screw("SC"), SHORE_LEAD_R, "#C0392B"),
         "shore -": ("Shore charger - lead (black, -> 5026 neg bus)", (chg_x - 12, chg_y, chg_z), neg_screw(*SHORE_NEG_SCREW), SHORE_LEAD_R, C_BLACK),
         "relay ground": ("Relay coil ground (relay block -> 5026 neg bus)", (RM_X0 + 6, RM_Y0 + 32, RM_Z0), neg_screw(*RELAY_GND_SCREW), RET_R, C_BLACK),
-        "5026 -": ("5026 neg stud -> (-) busbar link (6 AWG)", NEG_STUD, _on_bar("-", 3, 3.5, LUG_UP), 3.5, C_BLACK),
+        "5026 -": ("5026 neg stud -> (-) busbar link (6 AWG)", NEG_STUD, _on_bar("-", 3, 3.5), 3.5, C_BLACK),
         "5026 +": ("(+) busbar -> 5026 + stud jumper (4 AWG)", _on_bar("+", 1, 5), POS_STUD, 5, "#C0392B"),
         "charge +": ("Charge line (MPPT -> charge fuse)", MPPT_TERM["BAT+"], lug(1, 1), CHG_LINE_R, C_RED),
         "charge link": ("Charge line (charge fuse -> contactor battery stud)", lug(0, -1), CHG_LINK_LUG, CHG_LINE_R, C_RED),
@@ -392,7 +392,7 @@ def _ep_wires():
         "charge -": ("Charge line (MPPT - -> (-) busbar)", MPPT_TERM["BAT-"], _on_bar("-", 2, CHG_LINE_R), CHG_LINE_R, C_BLACK),
         "mppt ground": ("Solar charger ground wire (charger -> container bonding point)", MPPT_GND, (BOND_LUG[0], 8, BOND_LUG[2] - 8), GND_R, "#2D7A2D"),
         "inverter ground": ("Inverter ground wire (inverter case -> container bonding point)", INV_GND_AT, (BOND_LUG[0] + 8, 8, BOND_LUG[2]), GND_R, "#2D7A2D"),
-        "bond": ("Bonding wire (4 AWG, (-) busbar -> container wall)", _on_bar("-", 3, 5), BOND_FOOT, 5, "#4C8C2B"),
+        "bond": ("Bonding wire (4 AWG, (-) busbar -> container wall)", _on_bar("-", 3, 0, LUG_UP), BOND_FOOT, 5, "#4C8C2B"),
         "inverter +": ("Cct E + feed (8 AWG, (+) busbar -> 5005 40A)", _on_bar("+", 0, e, LUG_UP), inv(1), e, CCT["E"][0]),
         "inverter link": ("Cct E + link (8 AWG, 5005 -> 6006)", inv(0), sw(INV_DISC_TERM_X[0]), e, CCT["E"][0]),
         "inverter out": ("Cct E + feed (8 AWG, 6006 -> inverter +)", sw(INV_DISC_TERM_X[1]), INV_TERM_AT["+"], e, CCT["E"][0]),
@@ -426,21 +426,21 @@ def wire_points(key):
     return _dedup([a, *VIA.get(key, ()), b])
 
 
-# P-clips on the board's cables: (cable, center, axis the cable runs along there). Each stands on the surface behind it, the solar cable
-# to the charger on the shelf-side lip (the 120V line runs behind it).
+# P-clips on the board's cables: (cable, center, axis the cable runs along there). Each stands on the surface behind it, the fan switches'
+# cable on the shelf-side lip.
 EP_CLIPS = (("A out", (2068, 124.5, 1675), "z"), ("B out", (2044, 124.5, 1675), "z"), ("A fuse +", (2088, 124.5, 1715), "z"), ("B fuse +", (1995, 124.5, 1715), "z"),
-            ("fan switches", (1875, 124.6, 1643), "x"), ("fan switches", (2147, 124.6, 1643), "x"), *(("fan switches", (1840.5, 64, z), "z") for z in (1100, 1350, 1480)),
-            ("shore AC", (1839.5, 25.5, 1722), "z"), *(("shore AC", (1844.4, 212, z), "z") for z in (1540, 1200, 910)), ("120V", (2092, 29, 790), "z"), ("120V", (1975, 29, 962), "x"), ("120V", (1857, 29, 1200), "z"), ("120V", (1857, 29, 1520), "z"), ("120V", (1857, 11, 1690), "z"),
-            ("estop trip", (2020.3, 29.5, 830), "z"), ("shore +", (1955, 48, 921), "x"), ("coil ground", (2036, 39.5, 860), "z"), ("coil ground", (1990, 39.5, 1124), "x"), ("charge +", (1924, 90, 1122.5), "x"), ("estop link", (1955, 28, 940), "x"), ("estop link", (1842, 28, 1230), "z"), ("estop link", (1842, 28, 1545), "z"), ("estop link", (1678, 52, 1895), "z"),
+            ("fan switches", (1875, 124.6, 1643), "x"), ("fan switches", (2147, 124.6, 1643), "x"), *(("fan switches", (1840.5, 64, z), "z") for z in (1100, 1385, 1480)),
+            ("shore AC", (1839.5, 25.5, 1722), "z"), *(("shore AC", (1844.4, 212, z), "z") for z in (1540, 1150, 910)), ("120V", (2176, 36, 800), "z"), *(("120V", (2176, 55.5, z), "z") for z in (1180, 1560)), *(("120V", (x, 55.5, 1700), "x") for x in (2150, 1890)),
+            ("estop trip", (2020.3, 29.5, 830), "z"), ("shore +", (1955, 48, 921), "x"), ("coil ground", (2036, 39.5, 860), "z"), ("coil ground", (1990, 39.5, 1124), "x"), ("charge +", (2147, 50.5, 1165), "z"), ("charge +", (2088, 50.5, 890), "z"), ("estop link", (1955, 28, 940), "x"), ("estop link", (1842, 28, 1160), "z"), ("estop link", (1842, 28, 1545), "z"), ("estop link", (1678, 52, 1895), "z"),
             ("PV + in", (1735, 32, 1864), "x"), ("PV + in", (1900, 32, 1864), "x"), ("PV + in", (2150, 56, 1908), "x"), ("PV + in", (2210, 56, 1520), "z"), ("PV + in", (2160, 40, 1133), "x"),
-            ("PV + out", (1955, 47, 1010), "x"), ("PV + out", (1857, 47, 1290), "z"), ("PV -", (1690, 28, 1770), "x"), ("PV -", (1900, 28, 1770), "x"), ("inverter -", (2200, 24, 1045), "z"),
+            ("PV + out", (2110, 40, 1018), "x"), ("PV + out", (2160, 54, 1195), "z"), ("PV -", (1690, 28, 1770), "x"), ("PV -", (1900, 28, 1770), "x"), ("inverter -", (2200, 24, 1045), "z"),
             ("inverter -", (2200, 24, 660), "z"), ("inverter out", (2148.7, 27.5, 850), "z"), ("inverter out", (2148.7, 27.5, 672), "z"),
             *(("inverter ground", (x, 24, z), "z") for x, z in ((2211, 560), (2211, 830), (2211, 1100), (2189, 1370))))
 
 
 def on_lip(key, c, axis):
     """Whether this clip stands on the shelf-side lip's inner face."""
-    return axis == "z" and (key in ("PV + out", "fan switches") or key == "shore AC" and c[2] < EP_TOP_Z)
+    return axis == "z" and (key == "fan switches" or key == "shore AC" and c[2] < EP_TOP_Z)
 
 
 def wall_backing(c):

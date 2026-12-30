@@ -235,8 +235,8 @@ def in_cone(parts, margin=0.0):
 
 
 NOTE_1 = ("1. With the film nearer than the cone's, light falls out to the purple line. The panels cross that line in plan only: they stand\n"
-          "    above or below the light, the nearest being the main switch's knob, about 1° outside it. Only the recycled-water pipe below\n"
-          "    the pinhole reaches the light: 0.1% of the picture with the film fully forward, nothing at the other positions traced.")
+          "    above or below the light, but for the edge of the main switch's knob and of the panel's side lip: 0.1% of a tilted or swung picture\n"
+          "    at most, less with the film flat. The recycled-water pipe below the pinhole takes 0.1% with the film fully forward.")
 
 
 def light_limit():
@@ -279,7 +279,7 @@ def sight():
     v.poly([(t.PH_X, t.PH_INBOARD), (t.FP_X_L, t.FP_Y), (t.FP_X_R, t.FP_Y)], fc="#CCE4FF", ec=CONE, lw=0.7, ls=(0, (2, 3)), alpha=0.35, zorder=7)
     v.poly([(t.PH_X, t.PH_INBOARD), (t.FP_IMAGE_X_L, t.FP_Y), (t.FP_IMAGE_X_R, t.FP_Y)], fc="#A8D0FA", ec=CONE, lw=1.0, ls=(0, (6, 3)), alpha=0.45, zorder=7)
     phi, limit = light_limit()
-    wide = math.degrees(math.atan((np.tan(np.radians(limit)) * np.cos(np.radians(phi))).max()))
+    wide = math.degrees(math.atan((np.tan(np.radians(limit + 0.5)) * np.cos(np.radians(phi))).max()))
     reach = t.PH_INBOARD + t.FP_IMAGE_W / 2 / math.tan(math.radians(wide))
     for edge in (t.FP_IMAGE_X_L, t.FP_IMAGE_X_R):
         v.line([t.PH_X, edge, edge], [t.PH_INBOARD, reach, t.FP_Y], color=LIMIT, lw=1.3, ls=(0, (4, 1.5, 1, 1.5)), zorder=9)
@@ -348,7 +348,7 @@ def sight():
     s.text(ex + 1280 * k, ey + 2640 * k + 4.6, f"Cone spread in HEIGHT — Pinhole at H={fmt_num(t.PH_H)}mm", ha="center", fs=6.4, color=C_DIM)
     tx = 330
     s.text(tx, ey + 158, "CLEARANCE, tested on the parts as drawn", bold=True, fs=8)
-    low = s.table(tx, ey + 148, (0, 64, 118, 154), ("Item", "Where", "Film racked back", "Film at any depth"), [(n.replace("\n", " "), f"X={where[n][0][0]:.0f} to {fmt_mm(round(where[n][1][0]))}, Z to {fmt_mm(round(where[n][1][2]))}", "CLEAR" if not hit[n] else "IN CONE", "CLEAR" if not near[n] else "ARM LAID BY, note 2" if n.startswith("Spray bar") else "0.1%, fully forward only, note 1" if n.startswith("Recycled") else "IN LIGHT") for n in ITEMS], w=205, pitch=6.2)
+    low = s.table(tx, ey + 148, (0, 64, 118, 154), ("Item", "Where", "Film racked back", "Film at any depth"), [(n.replace("\n", " "), f"X={where[n][0][0]:.0f} to {fmt_mm(round(where[n][1][0]))}, Z to {fmt_mm(round(where[n][1][2]))}", "CLEAR" if not hit[n] else "IN CONE", "UNDER 0.1%, note 1" if n == "Electrical panel" else "CLEAR" if not near[n] else "ARM LAID BY, note 2" if n.startswith("Spray bar") else "0.1%, fully forward only, note 1" if n.startswith("Recycled") else "IN LIGHT") for n in ITEMS], w=205, pitch=6.2)
     s.text(tx, low - 6, "GREEN border = equipment clear of optical cone\nRED border = equipment inside optical cone (shadow risk)", fs=6.6, color="#1A1A1A")
     rest = in_cone([p for p in parts if not p.key.startswith(("Film Plane/", "Pinhole/", "c-"))])
     late = {p.name for p in in_light([p for p in parts if not p.key.startswith(("Film Plane/", "Pinhole/", "c-", "Spray Bar/"))])} - {"ACC-02 -> BV-05 (recycled spray)"}

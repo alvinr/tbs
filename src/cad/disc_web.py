@@ -6,7 +6,7 @@ import disc_def as D
 import tbs_constants as t
 from webmodel import Model, pick
 
-TAGS = ["Plate", "Gasket", "Washer", "Disc", "Ring", "Star knobs", "Wall", "Shutter", "Dark slide", "Labels", "Ring label", "Shutter labels"]
+TAGS = ["Plate", "Gasket", "Washer", "Disc", "Ring", "Ring screws", "Wall", "Shutter", "Dark slide", "Labels", "Ring label", "Shutter labels"]
 HOLDER, OUTSIDE = TAGS[:6], TAGS[6:9]
 LIFT = t.PSH_LIFT + 60.0                                     # how far the dark slide lifts: clear of its frame
 OUT, SCREW = 60.0, "Shutter transport screw"
@@ -42,7 +42,7 @@ def model():
     edge = t.PDH_RING_OD / 2
     m.label((edge, FACE, 0), f"DOUBLE-CLICK the ring — pulls out to reveal the Ø{t.PDH_DISC_OD} pinhole carrier, again to re-seat", (75, 45, -30), "Ring label", full=True)
     for at, text, lead in (((t.PDH_PLATE_OD / 2 - 15, 0, 0), "ICP-01 FRONT PLATE — Ø7in waterjet\nB 3/8in aperture + A 1/4in seat", (55, -20, 40)),
-                           ((edge, FACE, 0), "ICP-03 RETAINING RING\n+ 4 star knobs", (60, 30, 40)),
+                           ((edge, FACE, 0), "ICP-03 RETAINING RING\n+ 4 flanged socket head screws", (60, 30, 40)),
                            ((0, D.CAR1, t.PDH_RING_ID / 2 - 4), "ICP-02 DISC — pinhole / lens\n(quick-change)", (0, 45, 70)),
                            ((0, 0, -t.PDH_APERTURE / 2), "Ø72 LIGHT APERTURE", (-70, -20, -50)),
                            ((0, -D.GT, -(t.PDH_GASKET_ID + t.PDH_PLATE_OD) / 4), "3/32in NEOPRENE GASKET\n(seals the plate to the wall adapter)", (-60, -30, -60))):

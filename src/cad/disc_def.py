@@ -26,11 +26,13 @@ def disk(y, h, od, bore=0):
     return K.cut(body, K.rod((0, y - 1, 0), (0, 1, 0), bore / 2, h + 2)) if bore else body
 
 
-def wall(half=170, z0=-190, z1=250, hole=t.PDH_WALL_APT):
+def wall(half=205, z0=-215, z1=280, hole=t.PDH_WALL_APT):
     """The corrugated sheet around the cut: the adapter lies on the inner flats, one of them centered on the pinhole."""
-    s, d, web, out = t.CONTAINER_WALL_SHEET_T, t.CONTAINER_CORRUGATION_DEPTH, t.CONTAINER_CORR_WEB, t.CONTAINER_CORR_VALLEY
+    s, d, web = t.CONTAINER_WALL_SHEET_T, t.CONTAINER_CORRUGATION_DEPTH, t.CONTAINER_CORR_WEB
     a = t.CONTAINER_CORR_CREST / 2
-    face = [(-half, AD0 - d + s), (-a - web, AD0 - d + s), (-a, AD0), (a, AD0), (a + web, AD0 - d + s), (half, AD0 - d + s)]
+    b, y = a + web + t.CONTAINER_CORR_VALLEY, AD0 - d + s
+    rim = y + (half - b) / web * (d - s)                                # the sheet turns in again past the outer flats
+    face = [(-half, rim), (-b, y), (-a - web, y), (-a, AD0), (a, AD0), (a + web, y), (b, y), (half, rim)]
     skin = K.prism(face + [(x, y - s) for x, y in reversed(face)], z0, z1 - z0)
     return K.cut(skin, K.rod((0, AD0 - d - 5, 0), (0, 1, 0), hole / 2, d + 10)) if hole else skin
 
@@ -52,8 +54,7 @@ def welds():
     for k in range(n):
         seam.append(K.common_body(K.shift(whole, (0, -q * (k + 1) / n, 0)), disk(END, t.PSH_PIPE_L, 2 * (o + q * (1 - k / n) + 1), 2 * o)))
     seam = K.cut(K.join(*seam), sheet)
-    step = K.cut(K.rod((0, BACK, 0), (0, 1, 0), t.PSH_BACK_D / 2, t.PSH_SHEET_T), K.cone((0, BACK, 0), (0, 1, 0), t.PSH_BACK_D / 2, r, t.PSH_SHEET_T),
-                 between(-t.PSH_TONGUE_W / 2, t.PSH_TONGUE_W / 2, BACK, END, 0, t.PSH_BACK_D))
+    step = K.cut(K.rod((0, BACK, 0), (0, 1, 0), t.PSH_BACK_D / 2, t.PSH_SHEET_T), K.cone((0, BACK, 0), (0, 1, 0), t.PSH_BACK_D / 2, r, t.PSH_SHEET_T))
     h, z0, z1, b = t.PSH_FRAME_W / 2, t.PSH_FRAME_Z0, t.PSH_FRAME_Z1, 1.5
     beads = [K.bar([(s * h, END, z), (s * (h + b), END - b, z), (s * (h + b), SKIN + b, z), (s * h, SKIN, z)], (0, 0, 25)) for s in (-1, 1) for z in (z0 + 10, -12.5, z1 - 35)]
     beads += [K.bar([(x, END, z0), (x, END - b, z0 - b), (x, SKIN + b, z0 - b), (x, SKIN, z0)], (25, 0, 0)) for x in (-h + 10, -12.5, h - 35)]
@@ -69,15 +70,14 @@ def shutter(lift=0):
     w, s, z0, z1 = t.PSH_FRAME_W / 2, t.PSH_SLIDE_W / 2, t.PSH_FRAME_Z0, t.PSH_FRAME_Z1
     low, slot = t.PSH_SLIDE_Z0, t.PSH_SLOT_W / 2
     add("pipe", "Shutter pipe", disk(END, t.PSH_PIPE_L, t.PSH_PIPE_OD, t.PSH_PIPE_ID), "steel", "shutter-pipe", "#8F96A0")
-    tongue = between(-t.PSH_TONGUE_W / 2, t.PSH_TONGUE_W / 2, BACK, END, t.PSH_SCREW_Z - 7, t.PSH_BACK_D / 2 + 1)
-    back = K.join(K.cut(between(-w, w, BACK, END, z0, z1), hole(t.PSH_BACK_D)), tongue)
-    add("back", "Shutter back sheet", K.cut(back, K.rod((0, SKIN, t.PSH_SCREW_Z), (0, 1, 0), t.PSH_NUT_HOLE / 2, 20)), "steel", "shutter-sheet", "#AEB6C0")
+    screw = lambda d: K.rod((0, SKIN - 5, t.PSH_SCREW_Z), (0, 1, 0), d / 2, 60)
+    add("back", "Shutter back sheet", K.cut(between(-w, w, BACK, END, z0, z1), hole(t.PSH_BACK_D), screw(t.PSH_NUT_HOLE)), "steel", "shutter-sheet", "#AEB6C0")
     for n, x in (("left", -w), ("right", slot)):
         add("spacer-" + n, f"Shutter side spacer, {n}", between(x, x + t.PSH_SPACER_W, FRONT, BACK, z0, z1), "steel", "shutter-spacer", "#7F8794")
     foot = slot - t.PSH_DRAIN
     add("spacer-bottom", "Shutter bottom spacer", between(-foot, foot, FRONT, BACK, z0, low), "steel", "shutter-spacer", "#7F8794")
-    add("front", "Shutter front sheet", K.cut(between(-w, w, SKIN, FRONT, z0, z1), hole(t.PSH_OPEN_D)), "steel", "shutter-sheet", "#C3CAD3")
-    add("felt", "Shutter felt", K.cut(between(-s, s, BACK - t.PSH_FELT_SET, BACK, low, z1), hole(t.PSH_OPEN_D)), "felt", "shutter-felt", "#3A2A20")
+    add("front", "Shutter front sheet", K.cut(between(-w, w, SKIN, FRONT, z0, z1), hole(t.PSH_OPEN_D), screw(t.PSH_HEAD_HOLE)), "steel", "shutter-sheet", "#C3CAD3")
+    add("felt", "Shutter felt", K.cut(between(-s, s, BACK - t.PSH_FELT_SET, BACK, low, z1), hole(t.PSH_OPEN_D), screw(t.PSH_SCREW_CLR)), "felt", "shutter-felt", "#3A2A20")
     add("nut", "Shutter weld nut M5", K.hexagon((0, END, t.PSH_SCREW_Z), (0, 1, 0), CATALOG["DIN 929 M5"]["af"], CATALOG["DIN 929 M5"]["h"]), "steel", "shutter-weld-nut", "#D0D3D8", make="bought")
     if lift is not None:
         top, half = t.PSH_SLIDE_Z1 - t.PSH_HAND_TOP, (t.PSH_HAND_W - t.PSH_HAND_H) / 2
@@ -102,7 +102,7 @@ def holder(on_wall=True, lift=0):
     add("washer", "Neoprene light-seal washer", disk(PB, t.PDH_WASHER_T, t.PDH_WASHER_OD, t.PDH_WASHER_ID), "neoprene", "pdh-washer", RUBBER)
     csk = K.cone((0, CAR0, 0), (0, 1, 0), t.PDH_CARRIER_CSK_D / 2, t.PDH_CARRIER_BORE / 2, t.PDH_DISC_T)
     add("carrier", "ICP-02 Pinhole carrier", K.cut(disk(CAR0, t.PDH_DISC_T, t.PDH_DISC_OD), csk), "6061", "pdh-pinhole-discs", "#9AA0A8")
-    add("shim", "Pinhole shim", disk(CAR1, t.PDH_SHIM_T, t.PDH_SHIM_OD, t.PDH_PINHOLE_D), "stainless", "pdh-pinhole-discs", "#2A2A2A")
+    add("shim", "Pinhole shim", disk(CAR1, t.PDH_SHIM_T, t.PDH_SHIM_OD, t.PDH_PINHOLE_D), "aluminum", "pdh-shim-stock", "#D5D8DC")
     add("ring", "ICP-03 Retaining ring", disk(CAR1, t.PDH_RING_T, t.PDH_RING_OD, t.PDH_RING_ID), "6061", "pdh-ring-stock", "#BFC6D0", moves=True)
     if on_wall:
         add("adapter", "Wall-frame adapter", disk(AD0, t.PDH_ADAPT_T, t.PDH_ADAPT_OD, t.PDH_ADAPT_APT), "steel", "", ST, make="context")
@@ -134,9 +134,9 @@ def joints(turn=45, on_wall=True, shut=True):
     for k in range(4):
         a = math.radians(turn + 90 * k)
         c, s = math.cos(a), math.sin(a)
-        p, q = t.PDH_TS_PCD / 2, t.PDH_MOUNT_BC / 2
-        J.append(Joint("Star knob", "2907T56", "fp-tr-brake-knob", (p * c, CAR1 + t.PDH_RING_T, p * s), (0, -1, 0), ["ring"], t.PDH_RING_T + t.PDH_DISC_PROUD,
-                       "plate-a", hole=t.PDH_TS_D + 1, wall=t.PDH_PLATE_A_T))
+        p, q = t.PDH_RS_PCD / 2, t.PDH_MOUNT_BC / 2
+        J.append(Joint("Ring screw", "92235A238", "pdh-ring-screw", (p * c, CAR1 + t.PDH_RING_T, p * s), (0, -1, 0), ["ring"], t.PDH_RING_T + t.PDH_DISC_PROUD,
+                       "plate-a", hole=t.PDH_RS_D + 1, wall=t.PDH_PLATE_A_T))
         J.append(Joint("Mount screw", "92005A430", "panel-machine-screws", (q * c, PT, q * s), (0, -1, 0), ["plate-a", "plate-b", "gasket"], PT + GT,
                        "adapter" if on_wall else None, hole=t.PDH_MOUNT_D, under=("93475A250",), moves=False))
     if on_wall and shut:
@@ -150,11 +150,11 @@ def build(turn=45, on_wall=True, lift=0):
     dark slide is raised, its transport screw out; None = slide taken away."""
     P, J = holder(on_wall, lift), joints(turn, on_wall, lift == 0)
     b = next(p for p in P if p.key == "plate-b")              # the stud tails' clearance holes: no fastener grips here
-    b.solid = K.cut(b.solid, *(K.rod((j.at[0], -1, j.at[2]), (0, 1, 0), t.PDH_TS_B_CLR / 2, PB + 2) for j in J if j.name == "Star knob"))
+    b.solid = K.cut(b.solid, *(K.rod((j.at[0], -1, j.at[2]), (0, 1, 0), t.PDH_RS_B_CLR / 2, PB + 2) for j in J if j.name == "Ring screw"))
     return _drilled(P, J)
 
 
 # The parts of today's 3D models this definition replaces, and which old part's place each new one takes (tag, node).
 SWAP = {"old": r"ICP-0|Wall-frame adapter|M6×\d+ mount bolt|M6 mount hole|M6 tapped hole|Stud clearance hole|Adapter gasket|Neoprene light-seal|Pinhole aperture|Star knob",
         "anchor": ("ICP-01B Aperture plate (3/8in)", "plate-b"), "skip": ("wall",), "skip_in": {"pinhole-disc-holder": ("adapter",)},
-        "like": {"adapter": "Wall-frame adapter", "Mount": "M6×25 mount bolt 1", "plate-a": "ICP-01A", "gasket": "Adapter gasket", "washer": "Neoprene light-seal", "carrier": "ICP-02", "shim": "ICP-02", "ring": "ICP-03", "Star knob": "Star knob 1"}}
+        "like": {"adapter": "Wall-frame adapter", "Mount": "M6×25 mount bolt 1", "plate-a": "ICP-01A", "gasket": "Adapter gasket", "washer": "Neoprene light-seal", "carrier": "ICP-02", "shim": "ICP-02", "ring": "ICP-03", "Ring screw": "Star knob 1"}}

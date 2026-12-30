@@ -10,7 +10,7 @@ Why fitting a lens in place of the pinhole cuts the exposure from tens of minute
 from first principles: how much light each collects, and how reciprocity failure compounds the difference.
 The case is a **portrait at 3.4 m** with a lens at **f/16**. The lens fits the same mount as the
 pinhole: a Copal/Compur lens board in the [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier,
-swapped in about 30 seconds. Lens choice and image coverage are in [Lens Options](lens-options.md).
+swapped in with a 5mm hex key. Lens choice and image coverage are in [Lens Options](lens-options.md).
 
 **Camera:** Orientation B, f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->).
 
@@ -230,7 +230,7 @@ The trade-off is coverage: a lens fills only a central circle about 300–600mm 
 - **Lens mode:** a sharp central medallion (Ø 300–600mm) in seconds. For portraits and anything that
   moves; the rest of the plane stays dark.
 
-The [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier switches between them in about 30 seconds.
+The [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier switches between them: four screws and one 5mm hex key.
 
 ---
 

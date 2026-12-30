@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """image_light.py — how much of the picture the pinhole lights, traced through the real solids: the open shutter, adapter, gasket, plates, carrier
-countersink, shim, ring and star knobs, then every fixed part of the camera and the film frame itself.
+countersink, shim, ring and ring screws, then every fixed part of the camera and the film frame itself.
 
     python image_light.py                       # every pose; fails if any lights less of the picture than LIT records
-    python image_light.py --csk 120 --no-knobs  # with another countersink angle, or no star knobs in the way
+    python image_light.py --csk 120 --no-screws  # with another countersink angle, or no ring screws in the way
     python image_light.py --keep                # after a design change: also store what generate_image_coverage.py draws
 """
 import argparse
@@ -28,9 +28,9 @@ POSES = {"square, racked back": (0, 0, t.FP_Y), "square, Yd 1850": (0, 0, 1850),
          "tilt -40°": (-t.MAX_TILT_DEG, 0, MID), "tilt 40°, swing 17°": (t.MAX_TILT_DEG, t.MAX_SWING_AT_FULL_TILT, MID)}
 EYE = np.array([t.PH_X, t.PH_INBOARD, t.PH_H])
 FRONT = -F.LT - t.DIBOND_T - t.MAG_TAPE_T - t.MUSLIN_T       # the muslin's face, from the frame's back
-LIT = {"square, racked back": (0, 0), "square, Yd 1850": (0, 0), "square, Yd 1400": (0, 0), "square, mid-rail": (0, 6.2), "square, fully forward": (88.0, 90.6),
-       "swing 12°": (13.2, 17.1), "swing -12°": (13.2, 17.1), "swing 28°": (23.0, 25.4), "swing -28°": (23.0, 25.4), "tilt 20°": (6.7, 11.8), "tilt 40°": (13.2, 17.4), "tilt -40°": (13.2, 17.3),
-       "tilt 40°, swing 17°": (14.4, 18.9)}              # % of the picture with no light, and with less than full, as designed
+LIT = {"square, racked back": (0, 0, 0), "square, Yd 1850": (0, 0, 0), "square, Yd 1400": (0, 0, 0), "square, mid-rail": (0, 4.3, 0), "square, fully forward": (83.3, 88.7, 0.1),
+       "swing 12°": (8.9, 14.9, 0.1), "swing -12°": (8.9, 14.9, 0), "swing 28°": (19.5, 22.9, 0.1), "swing -28°": (19.5, 22.9, 0), "tilt 20°": (2.6, 9.5, 0), "tilt 40°": (8.7, 15.5, 0), "tilt -40°": (8.7, 15.5, 0.1),
+       "tilt 40°, swing 17°": (10.5, 16.8, 0.1)}         # as designed, % of the picture: no light past the holder, less than full past it, and lit by the holder but shaded by the camera's fixed parts
 KEPT = os.path.join(os.path.dirname(t.__file__), "image_coverage.npz")
 ROLLED = [(10, 0), (20, 0), (30, 0), (t.MAX_TILT_DEG, 0), (0, 5), (0, 12), (0, 20), (0, t.MAX_SWING_DEG), (10, 10), (20, 10), (t.MAX_TILT_DEG, t.MAX_SWING_AT_FULL_TILT)]
 STOP_SHORT = 50                                                             # mm short of its rack-back stop the first skate halts (operating manual, 1.9)
@@ -100,15 +100,15 @@ def _through(job):
     return 1 - np.any(list(blocked.values()), axis=0).mean(1), {k: b.mean(1) for k, b in blocked.items()}
 
 
-def holder_map(csk=None, knobs=True, n=240):
+def holder_map(csk=None, screws=True, n=240):
     """→ (share of the pinhole seen [theta, phi], the same shut off by each solid). The holder is alike left and right, so the half turn from straight down to straight up is enough."""
     if csk:
         t.PDH_CARRIER_CSK, t.PDH_CARRIER_CSK_D = csk, t.PDH_CARRIER_BORE + 2 * t.PDH_DISC_T * math.tan(math.radians(csk / 2))
     P, J = D.build(lift=None)
     tri = {p.name: triangles(p.solid, 0.002 if p.key in ("shim", "carrier") else 0.05) for p in P}
-    tri["Star knobs"] = np.concatenate([triangles(j.solid, 0.05) for j in J if j.name == "Star knob"])
-    if not knobs:
-        del tri["Star knobs"]
+    tri["Ring screws"] = np.concatenate([triangles(j.solid, 0.05) for j in J if j.name == "Ring screw"])
+    if not screws:
+        del tri["Ring screws"]
     with ProcessPoolExecutor(8) as ex:
         got = list(ex.map(_through, [(a, tri, n) for a in PHI]))
     return np.array([g[0] for g in got]).T, {k: np.array([g[1][k] for g in got]).T for k in tri}
@@ -141,14 +141,9 @@ def lit(share, bare, tilt, swing, yd):
 
 
 def depths(share, bare):
-    """→ (nearest square Yd with full light all over, nearest with no black corner), [(tilt, swing, center Yd rolled back, % no light, % dimmed)]."""
+    """→ (nearest square Yd with full light all over, nearest with no black corner), [(tilt, swing, center Yd rolled back)], the holder alone."""
     near = [next(y for y in range(int(MID) - 300, t.FP_Y, 5) if lit(share, bare, 0, 0, y)[k] <= 0.01) for k in (1, 0)]
-    out = []
-    for tilt, swing in ROLLED:
-        back = t.FP_Y - STOP_SHORT - max(d[1] for d in F.pose(tilt, swing)[3].values())
-        black, less = lit(share, bare, tilt, swing, back)
-        out.append((tilt, swing, back, black, less - black))
-    return near, out
+    return near, [(tilt, swing, t.FP_Y - STOP_SHORT - max(d[1] for d in F.pose(tilt, swing)[3].values())) for tilt, swing in ROLLED]
 
 
 def shaded(pts, bodies):
@@ -188,7 +183,9 @@ def _pose(job):
     P, J = F.build(muslin=False)
     F.posed(P, J, tilt, swing, yd)
     film = [(f"film: {q.name}", q.solid, K.bounds(q.solid)) for q in P if q.moves and "ACM" not in q.name]
-    dark, who = shaded(pts, REST + film)
+    on, dark = T >= 0.005 * np.maximum(T0, 1e-9), np.zeros(T.shape, bool)              # only what the holder lights can be shaded by anything else
+    dark[on], who = shaded(pts[on], REST + film)
+    who = {k: v * on.mean() for k, v in who.items()}
     return name, T, T0, fall, dark, who
 
 
@@ -209,15 +206,15 @@ def fixed():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csk", type=float)
-    ap.add_argument("--no-knobs", action="store_true", help="as if the star knobs stood clear of the light")
+    ap.add_argument("--no-screws", action="store_true", help="as if the ring screws stood clear of the light")
     ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
-    share, by = holder_map(a.csk, not a.no_knobs)
+    share, by = holder_map(a.csk, not a.no_screws)
     bare = 1 - by["Pinhole shim"]                                       # what the shim's own hole passes: the part no carrier can better
     rel = share / np.maximum(bare, 1e-9)
     diag = np.searchsorted(PHI, 45)
     edge = lambda g, x: THETA[np.argmax(g[:, diag] < x)] if (g[:, diag] < x).any() else THETA[-1]
-    print(f"holder, along a diagonal through a knob: full light to {edge(rel, .99) - .5:.1f}°, half at {edge(rel, .5):.1f}°, none past {edge(rel, .005):.1f}°")
+    print(f"holder, along a diagonal through a ring screw: full light to {edge(rel, .99) - .5:.1f}°, half at {edge(rel, .5):.1f}°, none past {edge(rel, .005):.1f}°")
     for k, b in sorted(by.items(), key=lambda q: -q[1].sum()):
         if (b > 0.01).any():
             i = np.argmax((b > 0.01).any(1))
@@ -232,14 +229,22 @@ def main():
             e = fall * T / (fall * T).max()
             maps[name] = np.stack([r, dark, e])
             lost = 100 * (dark & (r >= .005)).mean()
-            if black > LIT[name][0] + SLACK or less > LIT[name][1] + SLACK or lost > SLACK:
+            if any(got > had + SLACK for got, had in zip((black, less, lost), LIT[name])):
                 worse.append(name)
             print(f"{name:24s} {black:6.1f}%  {less:6.1f}%   {e[r >= .005].min():8.3f}   {lost:5.1f}%  " + ", ".join(f"{k} {100 * v:.1f}%" for k, v in sorted(who.items(), key=lambda q: -q[1])[:5]))
-    near, rolled = depths(share, bare)
+        near, back = depths(share, bare)
+        rolled = []
+        for pose, (_, T, T0, _, dark, who) in zip(back, ex.map(_pose, [("", v, share, bare) for v in back])):
+            r = np.where(dark, 0, T / np.maximum(T0, 1e-9))
+            rolled.append((*pose, 100 * (r < 0.005).mean(), 100 * ((r >= 0.005) & (r < 0.99)).mean()))
+        for yd in (t.FP_LIT_FULL_YD, t.FP_LIT_CORNER_YD):
+            dark, who = next(ex.map(_pose, [("", (0, 0, yd), share, bare)]))[4:]
+            if dark.any():
+                worse.append(f"square at Yd {yd}, shaded by " + ", ".join(who))
     print(f"square: full light all over from Yd {near[0]}, no black corner from Yd {near[1]}")
     for tilt, swing, back, black, dim in rolled:
         print(f"tilt {tilt:g}°, swing {swing:g}°, rolled back to Yd {back:.0f}: {black:.1f}% no light, {dim:.1f}% dimmed")
-    if not a.csk and not a.no_knobs:
+    if not a.csk and not a.no_screws:
         if near[0] > t.FP_LIT_FULL_YD or near[1] > t.FP_LIT_CORNER_YD:
             worse.append("the depths in tbs_constants (FP_LIT_FULL_YD, FP_LIT_CORNER_YD)")
         now = {k: np.round(100 * np.where(m[1] > 0, 0, m[0])).clip(0, 100).astype(np.uint8) for k, m in maps.items()}

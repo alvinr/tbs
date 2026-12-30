@@ -352,6 +352,7 @@ FP_LOCK_LEVER_HUB_H = 24.5 # hub projection proud of the face (mm) — McMaster 
 FP_LOCK_LEVER_H     = 35   # overall projection at the handle tip (the handle rises toward its tip) (mm) — 6267T43 drawing
 FP_TR_BRAKE_KNOB_D  = 32   # TR rail brake: DIN 6336 star knob (McMaster 2907T56) head Ø (mm)
 FP_TR_BRAKE_KNOB_H  = 20   # knob head + hub height (mm) — 2907T56
+FP_TR_BRAKE_HUB_D, FP_TR_BRAKE_HUB_H = 14, 10   # hub under the head: Ø, height (mm) — 2907T56
 FP_TR_BRAKE_STUD    = 16   # knob stud length, M6 (mm) — 2907T56
 FP_TR_BRAKE_LEDGE_T = 6    # TR seat ledge thickness, tapped M6 — the knob hub bottoms on it (the force stop) (mm)
 
@@ -621,7 +622,7 @@ def clevis_leg_profile(n=12):
 
 # ── Pinhole disc holder (front board) — replaces the retired tilt-swing mechanism ─────────────
 # The interchangeable Ø80 carrier is clamped against a neoprene light-seal washer by a circular
-# retaining ring held with 4 thumb screws. The SAME holder takes a pinhole board OR a large-format
+# retaining ring held with 4 flanged socket head screws. The SAME holder takes a pinhole board OR a large-format
 # LENS BOARD: the Ø80 carrier + Ø65 aperture accept a Copal/Compur 0 (34.6mm), 1 (41.6mm) or 3
 # (61.5mm) shutter board hole. Boards swap in seconds. No tilt/swing — tilting a pinhole board is
 # optically inert (the image is a central projection through the pinhole POINT); all perspective
@@ -630,7 +631,7 @@ def clevis_leg_profile(n=12):
 # The FRONT PLATE is two WATERJET-CUT 6061-T6 flat plates from imperial stock (no lathe): an aperture plate (B,
 # against the adapter) carrying the straight light bore, and a seat plate (A, camera side) whose through-hole IS the
 # carrier seat — B's face is the seat floor. A full-face neoprene gasket seals B to the adapter (no O-ring groove).
-# Remaining fab: tap A's 4 star-knob holes, deburr, anodize.
+# Remaining fab: tap A's 4 ring-screw holes, deburr, anodize.
 PDH_PLATE_OD      = 7 * 25.4         # 177.8 — Ø7in round front plates (A + B), waterjet
 PDH_PLATE_A_T     = 0.25 * 25.4      # 6.35 — seat plate (1/4in 6061-T6): its Ø82 hole is the carrier seat
 PDH_PLATE_B_T     = 0.375 * 25.4     # 9.525 — aperture plate (3/8in 6061-T6): the straight light bore
@@ -659,40 +660,41 @@ PDH_WASHER_ID     = PDH_APERTURE  # washer bore = aperture — clears the shutte
 PDH_WASHER_T      = 1 / 16 * 25.4   # 1.5875 — 1/16in neoprene washer (compresses to seal)
 PDH_DISC_T        = 5     # carrier thickness: ALL carriers (pinhole board OR lens board) are this one Ø80×5 disc —
                           # uniform seating, positive clamp
-PDH_SHIM_OD       = 20    # PLACEHOLDER: SS-302 pinhole shim Ø — replace with the size of the shim bought
-PDH_SHIM_T        = 0.1   # PLACEHOLDER: shim thickness (mm) — replace with the size of the shim bought
+PDH_SHIM_OD       = 20    # pinhole shim Ø, cut from 0.002in full-hard aluminum shim stock (McMaster 9708K52)
+PDH_SHIM_T, PDH_SHIM_T_MAX = 0.05, 0.1   # shim thickness (mm), 0.002in stock, and the most accepted: a thicker one dims the edges of the picture
 PDH_DISC_PROUD    = round(PDH_DISC_T + PDH_WASHER_T - PDH_DISC_SEAT_DEP, 2)   # 0.24 — the carrier stands proud of plate A
 assert 0.1 <= PDH_DISC_PROUD <= 0.6, "carrier must stand just proud on the washer so the ring compresses the seal"
-PDH_RING_OD       = 120   # circular retaining ring OD (6061-T6) — houses the Ø100 thumb screws with ~10mm outer edge margin
+PDH_RING_OD       = 120   # circular retaining ring OD (6061-T6) — houses the screws on Ø100 with ~10mm outer edge margin
 PDH_RING_ID       = 70    # ring bore — smaller than the carrier OD so it clamps the rim; clears the light path
 PDH_RING_T        = 0.25 * 25.4   # 6.35 — 1/4in 6061-T6 ring, waterjet (straight Ø70 bore)
-PDH_TS_N          = 4     # 4 star-knob screws hold the ring down
-PDH_TS_PCD        = 100   # star-knob bolt circle — taps 9mm clear of the Ø82 counterbore wall (≥1.5×M6 edge distance)
-PDH_TS_D          = 6     # M6 star knobs, DIN 6336 (McMaster 2907T56 — the TR rail-brake knob), 18-8 stud
-PDH_TS_L          = 16    # stud length under the hub (mm)
-PDH_TS_KNOB_D, PDH_TS_KNOB_H = 32, 20     # star head Ø · hub + head height (mm)
-PDH_TS_HUB_D, PDH_TS_HUB_H   = 14, 10     # hub Ø × height, bearing on the ring (mm)
-PDH_TS_B_CLR      = 7     # Ø clearance holes in plate B under each star-knob tap — the M6 × 16 stud runs past plate A
-PDH_TS_STUD_IN_B  = round(PDH_TS_L - PDH_RING_T - PDH_DISC_PROUD - PDH_PLATE_A_T, 2)   # 3.06 — stud tail into plate B's clearance hole
-assert 0 < PDH_TS_STUD_IN_B < PDH_PLATE_B_T and PDH_PLATE_A_T >= 0.8 * PDH_TS_D, "star-knob stud: full thread in plate A, tail inside plate B"
-# Pinhole carrier light bore: the SS-302 shim bonds over the bore on the carrier's CAMERA face; the bore is
+PDH_RS_N          = 4     # 4 screws hold the ring down
+PDH_RS_PCD        = 100   # ring-screw bolt circle — taps 9mm clear of the Ø82 counterbore wall (≥1.5×M6 edge distance)
+PDH_RS_D          = 6     # M6 flanged socket head screws, black-oxide alloy steel, class 12.9 (McMaster 92235A238)
+PDH_RS_L          = 16    # length under the head (mm)
+PDH_RS_HEAD_D, PDH_RS_HEAD_H, PDH_RS_FLANGE_D, PDH_RS_KEY = 10, 6, 12.5, 5    # head Ø · height with its flange · flange Ø · hex socket (mm), all off its drawing
+PDH_RS_FLANGE_T   = 1.2   # flange thickness (mm): scaled off the drawing, which gives it no size
+assert PDH_RS_FLANGE_D - (PDH_RS_D + 1) >= 4, "the flange bears on at least 2mm of the ring all round its hole"
+PDH_RS_B_CLR      = 7     # Ø clearance holes in plate B under each ring-screw tap — the M6 × 16 screw runs past plate A
+PDH_RS_STUD_IN_B  = round(PDH_RS_L - PDH_RING_T - PDH_DISC_PROUD - PDH_PLATE_A_T, 2)   # 3.06 — stud tail into plate B's clearance hole
+assert 0 < PDH_RS_STUD_IN_B < PDH_PLATE_B_T and PDH_PLATE_A_T >= 0.8 * PDH_RS_D, "ring screw: full thread in plate A, tail inside plate B"
+# Pinhole carrier light bore: the aluminum shim bonds over the bore on the carrier's CAMERA face; the bore is
 # a countersink opening toward the scene, so the 5mm carrier does not clip the cone of light (a straight Ø6 bore cut off
 # everything beyond ~21° off-axis). What the whole holder passes is traced by src/cad/image_light.py.
 PDH_CARRIER_BORE  = 3     # Ø bore at the shim (camera) face — > the pinhole, inside the shim footprint
 PDH_CARRIER_CSK   = 120   # countersink included angle (°), a stock cutter — wider than the holder's other parts pass, so it lights the most of a film rolled forward
-PDH_CLEAR_CONE    = 100   # cone (°) that the knobs, bores and wall cut must leave clear all round: 50° from the axis, past the 45.6° corners of the racked-back film
+PDH_CLEAR_CONE    = 100   # cone (°) that the screw heads, bores and wall cut must leave clear all round: 50° from the axis, past the 45.6° corners of the racked-back film
 PDH_CARRIER_CSK_D = round(PDH_CARRIER_BORE + 2 * PDH_DISC_T * math.tan(math.radians(PDH_CARRIER_CSK / 2)))  # = 20 at the scene face (20.3 exact; the csk is called up to a whole Ø)
-# The knobs stand inboard of the ring: the clear cone must pass their inner edge.
-PDH_KNOB_RAY_DEG  = math.degrees(math.atan((PDH_TS_PCD / 2 - PDH_TS_KNOB_D / 2) / (PDH_RING_T + PDH_TS_KNOB_H + 0.5)))   # 51.7° at the knob top
+# The ring screws stand inboard of the ring's rim: the light must pass their inner edge.
+PDH_RS_RAY_DEG    = math.degrees(math.atan((PDH_RS_PCD / 2 - PDH_RS_FLANGE_D / 2) / (PDH_RING_T + PDH_RS_HEAD_H + 0.5)))   # 73.6°, taking the flange's full Ø up to the head's top
 assert PDH_CARRIER_CSK >= PDH_CLEAR_CONE, "the carrier clips the clear cone"
-assert PDH_KNOB_RAY_DEG > PDH_CLEAR_CONE / 2, "star knobs shadow the clear cone"
-assert (PDH_MOUNT_BC - PDH_MOUNT_WASHER_OD - PDH_TS_PCD - PDH_TS_KNOB_D) / 2 >= 2, "star knobs foul the mount-screw heads"
+assert PDH_RS_RAY_DEG > 66, "the ring screws shade light that the carrier passes"
+assert (PDH_MOUNT_BC - PDH_MOUNT_WASHER_OD - PDH_RS_PCD - PDH_RS_FLANGE_D) / 2 >= 2, "the ring screws foul the mount-screw heads"
 # Wall-frame adapter — the flat steel plate welded to the interior crests of the corrugated pinhole wall (a long side wall); the Ø180 front plate
 # bolts to it (4× M6 @ PDH_MOUNT_BC). It presents the machined flat datum; every alignment starts here.
-PDH_ADAPT_OD      = 290   # adapter plate Ø (A36 steel, welded to the wall crests): the shutter's pipe stands on it, inside its rim
+PDH_ADAPT_OD      = 340   # adapter plate Ø (A36 steel, welded to the wall crests): the shutter's pipe stands on it, inside its rim
 PDH_ADAPT_T       = 0.25 * 25.4   # 6.35 — 1/4in A36 hot-rolled plate (imperial stock)
 PDH_ADAPT_APT     = 120   # adapter aperture Ø — clears the clear cone (pdh_ray_r)
-PDH_WALL_APT      = 222   # aperture cut through the corrugated container wall: the shutter's pipe passes it with a welding gap
+PDH_WALL_APT      = 276   # aperture cut through the corrugated container wall: the shutter's pipe passes it with a welding gap
 assert (PDH_WALL_APT - PDH_MOUNT_BC - 6) / 2 >= 5, "the wall cut stands at least 5mm clear of the adapter's M6 holes"
 assert (PDH_ADAPT_OD - PDH_WALL_APT) / 2 >= 30, "at least 30mm of wall behind the adapter's rim"
 # Mount-bolt grip: thread in the tapped adapter = length − washer − plates − gasket. It must reach ≥0.8·D (4.8mm for
@@ -793,8 +795,8 @@ WALL_T            = CONTAINER_CORRUGATION_DEPTH   # container wall depth (mm) dr
 
 # Pinhole shutter (pinhole disc holder Sheets 6 and 7): a pipe welded to the adapter passes the wall cut and ends level with the outer
 # skin wherever the folds fall; a frame of three flat sheets on its outer end holds a dark slide that lifts out.
-PSH_PIPE_OD, PSH_PIPE_T = 219.1, 3.76                     # 8in Schedule 10 steel pipe
-PSH_PIPE_ID  = round(PSH_PIPE_OD - 2 * PSH_PIPE_T, 2)     # 211.58
+PSH_PIPE_OD, PSH_PIPE_T = 273.1, 4.19                     # 10in Schedule 10 steel pipe
+PSH_PIPE_ID  = round(PSH_PIPE_OD - 2 * PSH_PIPE_T, 2)     # 264.72
 PSH_PIPE_L   = CONTAINER_CORRUGATION_DEPTH                # cut to the fold depth measured on the container
 PSH_PIPE_WELD = 3                                         # fillet leg, inside the pipe on the adapter
 PSH_SHEET_T  = 1.52                                       # 16ga back and front sheets
@@ -803,37 +805,39 @@ PSH_SLIDE_T  = 2.03                                       # 0.080in 5052 aluminu
 PSH_FELT_T   = 1.59                                       # 1/16in felt as bought
 PSH_FELT_SET = round(PSH_GROOVE - PSH_SLIDE_T, 2)         # 1.15 — squeezed behind the slide
 PSH_PROUD    = round(2 * PSH_SHEET_T + PSH_GROOVE, 2)     # 6.22 — how far the frame stands off the outer skin
-PSH_BACK_D   = 215                                        # hole in the back sheet: a step on the pipe's end for the weld
-PSH_OPEN_D   = 238                                        # hole in the front sheet and the felt
+PSH_BACK_D   = 269                                        # hole in the back sheet: a step on the pipe's end for the weld
+PSH_OPEN_D   = 292                                        # hole in the front sheet and the felt
 PSH_LAND, PSH_SPACER_W, PSH_HEAD = 15, 0.75 * 25.4, 30     # slide past the opening · 3/4in spacer bar · groove above the opening
 PSH_PULL     = 60                                         # slide above the frame
-PSH_SLIDE_W  = PSH_OPEN_D + 2 * PSH_LAND                  # 268
-PSH_SLOT_W   = PSH_SLIDE_W + 2                            # 270 — between the side spacers
-PSH_FRAME_W  = PSH_SLOT_W + 2 * PSH_SPACER_W              # 308.1
+PSH_SLIDE_W  = PSH_OPEN_D + 2 * PSH_LAND                  # 322
+PSH_SLOT_W   = PSH_SLIDE_W + 2                            # 324 — between the side spacers
+PSH_FRAME_W  = PSH_SLOT_W + 2 * PSH_SPACER_W              # 362.1
 PSH_SLIDE_Z0 = -PSH_SLIDE_W / 2                           # heights from the optical axis: the slide's lower edge
-PSH_FRAME_Z0 = PSH_SLIDE_Z0 - PSH_SPACER_W                # -153.05
-PSH_FRAME_Z1 = PSH_OPEN_D / 2 + PSH_HEAD                  # 149
-PSH_SLIDE_Z1 = PSH_FRAME_Z1 + PSH_PULL                    # 209
-PSH_FRAME_H  = PSH_FRAME_Z1 - PSH_FRAME_Z0                # 302.05
-PSH_SLIDE_H  = PSH_SLIDE_Z1 - PSH_SLIDE_Z0                # 343
-PSH_LIFT     = PSH_FRAME_Z1 - PSH_SLIDE_Z0                # 283 — the slide is out
+PSH_FRAME_Z0 = PSH_SLIDE_Z0 - PSH_SPACER_W                # -180.05
+PSH_FRAME_Z1 = PSH_OPEN_D / 2 + PSH_HEAD                  # 176
+PSH_SLIDE_Z1 = PSH_FRAME_Z1 + PSH_PULL                    # 236
+PSH_FRAME_H  = PSH_FRAME_Z1 - PSH_FRAME_Z0                # 356.05
+PSH_SLIDE_H  = PSH_SLIDE_Z1 - PSH_SLIDE_Z0                # 397
+PSH_LIFT     = PSH_FRAME_Z1 - PSH_SLIDE_Z0                # 337 — the slide is out
 PSH_HAND_W, PSH_HAND_H, PSH_HAND_TOP = 90, 25, 15         # hand slot, and the metal left above it
 PSH_SLIDE_R  = 5                                          # slide's corner radius
 PSH_DRAIN    = 10                                         # gaps in the bottom spacer
-PSH_TONGUE_W = 20                                         # back sheet's tongue into the pipe, for the transport screw's nut
-PSH_SCREW_Z  = 98.8                                       # transport screw above the optical axis
+PSH_SCREW_Z  = PSH_OPEN_D / 2 + PSH_HEAD / 2              # 161 — transport screw above the optical axis: in the groove above the opening, outside the light
 PSH_SCREW_CLR = 5.5                                       # M5 clearance hole
 PSH_SCREW_HEAD = (9.5, 2.75)                              # 31-MBI-5-12, M5 button head: diameter, height
+PSH_HEAD_HOLE = 11                                        # hole in the front sheet: the screw's head passes it and bears on the slide
 PSH_WELD_NUT = (10, 4)                                    # DIN 929 M5: across flats, height
-PSH_NUT_HOLE = 7                                          # hole in the tongue for the M5 weld nut's pilot (DIN 929)
+PSH_NUT_HOLE = 7                                          # hole in the back sheet for the M5 weld nut's pilot (DIN 929)
 PSH_LENS_ROOM = math.floor(PSH_PIPE_L + PSH_SHEET_T + PSH_FELT_SET + PDH_ADAPT_T + PDH_GASKET_T_INST + PDH_PLATE_B_T + PDH_WASHER_T)   # 52 — a lens in front of its board, slide shut
 assert 2 <= PDH_WALL_APT - PSH_PIPE_OD <= 4, "the pipe passes the wall cut with a gap a weld can fill"
 assert PSH_PIPE_ID / 2 - PSH_PIPE_WELD - (PDH_MOUNT_BC + PDH_MOUNT_D) / 2 >= 20, "the pipe's weld stands clear of the adapter's M6 holes"
 assert PSH_PIPE_ID < PSH_BACK_D < PSH_PIPE_OD < PSH_OPEN_D, "the back sheet bears on the pipe's end; the felt and front sheet stand outside it"
 assert PSH_FELT_SET < PSH_FELT_T, "the slide squeezes the felt"
+assert PSH_SCREW_Z - PSH_WELD_NUT[0] >= PSH_PIPE_OD / 2 + PSH_PIPE_WELD, "the weld nut stands outside the pipe and its weld"
+assert PSH_SCREW_Z - PSH_HEAD_HOLE / 2 - PSH_OPEN_D / 2 >= 5, "at least 5mm of front sheet below the transport screw's hole"
 
 # Film flat: how far back it must stand for the pinhole to light the picture (Yd, mm; traced and checked by src/cad/image_light.py).
-FP_LIT_FULL_YD, FP_LIT_CORNER_YD = 1370, 1190             # full light all over · no black corner
+FP_LIT_FULL_YD, FP_LIT_CORNER_YD = 1300, 1100             # full light all over · no black corner
 
 
 def pdh_ray_r(d):
@@ -1754,7 +1758,7 @@ SOLAR_REST_LOW_X0  = 3225    # both rails start here — right of the vertical b
 # Sizes only; positions computed in the builder. Consumed by generate_electrical_model.py.
 ENCL_SHELL_D   = 165     # ghosted IP65 enclosure depth into the container (Yd, mm)
 IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D = 290, 190, 140   # Gratury stainless IP65 box 290×190×140mm (Amazon B08282SQPT), mounted wide
-IP65_ENCL_X = 51                 # left edge, from EP_X: the 120V line, the E-stop link and the solar cable to the charger pass between it and the shelf-side lip
+IP65_ENCL_X = 19                 # edge at the shelf-side lip, from EP_X: only the E-stop link and the fan switch cable pass between (13mm); its other edge, X2138, is clear of the light from the pinhole
 IP65_ENCL_Z0 = EP_H_LO + 30      # 1180 — bottom: room over the fascia top (Z1145) for the floor glands
 IP65_WASHER_N = 3                # M6 × Ø18 washers behind each corner of the box
 IP65_WASHER_OD = 18
@@ -1816,9 +1820,9 @@ FUSEBLK_NEG_STUD = (11.1, FUSEBLK_H / 2)                   # negative stud
 FUSEBLK_POS_STUD = (152.9, FUSEBLK_H / 2)                  # the one + stud
 FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
-BUSBAR_NEG_DX, BUSBAR_POS_DX = 283, 319            # both bars stand upright at the box's main-switch end: center X from EP_X; the (+) bar lines up with the main switch's load stud
+BUSBAR_NEG_DX, BUSBAR_POS_DX = IP65_ENCL_X + 232, IP65_ENCL_X + 268   # both bars stand upright at the box's main-switch end: center X from EP_X
 BUSBAR_DZ = 63                                     # their bottom end above EP_H_LO (Z1213): clear of the floor glands' nuts
-BUSBAR_POS_SPACER = 20                             # the (+) bar stands on 20mm spacers, so the straight 2/0 main feed clears the fascia's back
+BUSBAR_POS_SPACER = 20                             # the (+) bar stands on 20mm spacers, so the 2/0 main feed clears the fascia's back
 
 BUSBAR_HOLE_PITCH = 133.35                         # the 2 mounting holes ("for #10 screws") c/c, both bars (eng-specs/2301.jpg, 2307.jpg)
 BUSBAR_HOLE_INSET = (BUSBAR_L - BUSBAR_HOLE_PITCH) / 2   # 10.8 — hole center from each end
@@ -1851,11 +1855,11 @@ M6006_STUD_DX = 22.7             # its 3/8in studs, each side of center
 WS10_D, WS10_L, WS10_HEAD_D, WS10_HEAD_H = 4.83, 25.4, 9.5, 3   # #10 × 1in Phillips pan-head wood screw (head: no wider than this)
 # EP fascia switch row (2026-12-11), one row in START-UP order read left → right facing the board (= −X): 1 main disconnect,
 # 2 PV disconnect, 3 Cct-E (cooler) disconnect, 4 Cct-C master pump switch (Blue Sea 6010 dual-circuit — the same m-Series body);
-# shut down 4 → 1. The E-stop sits alone below the row. Four 74.93mm bodies on a whole-mm pitch (≈20mm clear between
-# bodies), the row near-centered between the side lips (≈14mm lip → body each end) so the fascia cut-outs land on whole mm.
+# shut down 4 → 1. The E-stop sits alone below the row. Four 74.93mm bodies on whole mm: 2 to 4 at one pitch (≈20mm clear between
+# bodies), the main one 13mm nearer to 2 (7mm clear), so that the 2/0 feed bends no tighter than CABLE_2_0_BEND on its way to the fuse box.
 EP_SW_PITCH  = 95                                                  # switch center pitch
-EP_MAIN_DX   = 342                                                 # 1 — main disconnect center X from EP_X
-PV_DISC_DX   = EP_MAIN_DX - EP_SW_PITCH                            # 2 — PV disconnect (247)
+EP_MAIN_DX   = 329                                                 # 1 — main disconnect center X from EP_X
+PV_DISC_DX   = 247                                                 # 2 — PV disconnect
 PV_DISC_X    = EP_X + PV_DISC_DX
 CCTE_DISC_DX = PV_DISC_DX - EP_SW_PITCH                            # 3 — Cct-E disconnect (152)
 EP_ESTOP_DX  = PV_DISC_DX - 26                                     # interior E-stop, alone below the row (its trip line clear of the MRBF, its link clear of the AC line)

@@ -332,7 +332,7 @@ def far_wall():
 # ── Pinhole assembly ─────────────────────────────────────────────────────────
 
 def pinhole_assembly():
-    """Pinhole disc holder on the wall's INTERIOR face: a Ø240 × 1/4in A36 wall-frame adapter welded to the
+    """Pinhole disc holder on the wall's INTERIOR face: a Ø340 × 1/4in A36 wall-frame adapter welded to the
     interior crests, and the pinhole-disc-holder model's holder bolted to it over its full-face neoprene gasket
     (4× M6 @ Ø150)."""
     parts = []
@@ -341,7 +341,7 @@ def pinhole_assembly():
     plate_in = plate_out + PDH_PLATE_T         # plate camera face — the carrier stands PDH_DISC_PROUD proud of it
     parts.append(ruby_cylinder("Wall-frame adapter (welded)", PH_X, 0, PH_H,
                                PDH_ADAPT_OD / 2, PDH_ADAPT_T, axis="y", color=C_STEEL))
-    # The holder itself (plates A + B, gasket, light-seal washer, disc + pinhole, retaining ring, star knobs) —
+    # The holder itself (plates A + B, gasket, light-seal washer, disc + pinhole, retaining ring, ring screws) —
     # SINGLE OWNER: the pinhole-disc-holder model, placed with plate B on the clamped gasket.
     import generate_pinhole_disc_holder_model as pdh
     parts.append(pdh.holder(o=(PH_X, plate_out, PH_H), gasket_t=PDH_GASKET_T_INST))

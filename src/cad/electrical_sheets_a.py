@@ -256,7 +256,7 @@ def sheet5():
              f"· Inside the IP65 box everything mounts on its removable back plate, nothing through the box wall: each busbar by 2 zinc M5 pan heads (Detail 1) through its #10 holes ({fmt_mm(t.BUSBAR_HOLE_PITCH)} c/c) and the plate, M5 washer + nyloc behind.",
              f"· Both cross-members seat {fmt_mm(D.REBATE)} into each side lip; the fascia laps the far lip and butts against the splash wall on 4 #8 × 2in screws (Sheet 10); the interior E-stop's plate takes 4× #6 × 5/8in screws into the fascia round its window.",
              f"· Battery straps: one 1in cam-buckle strap round each pack at Z{' and '.join(fmt_num(z) for z in t.BA_STRAP_Z)}, through 2 slots in the backboard (X{fmt_num(t.BA_STRAP_SLOTS[0][0])}–{fmt_num(t.BA_STRAP_SLOTS[0][1])} and X{fmt_num(t.BA_STRAP_SLOTS[1][0])}–{fmt_num(t.BA_STRAP_SLOTS[1][1])}, {fmt_mm(t.BA_STRAP_SLOT_H)} tall); {fmt_mm(t.BA_STRAP_GROOVE)} deep grooves in the lip and across the board's back take the strap. Buckle in front.",
-             f"· 5005 fuse blocks: 2 #10 × 1in each, {fmt_mm(t.ANL_HOLE_P)} apart. 5045: 2 #8 × 1in, {fmt_mm(t.FUSE4_HOLES[1] - t.FUSE4_HOLES[0])} apart. Tie the 60A line's drop to the Cct E feed with cable ties.",
+             f"· 5005 fuse blocks: 2 #10 × 1in each, {fmt_mm(t.ANL_HOLE_P)} apart. 5045: 2 #8 × 1in, {fmt_mm(t.FUSE4_HOLES[1] - t.FUSE4_HOLES[0])} apart.",
              f"· 2/0 cables: no bend under {fmt_mm(t.CABLE_2_0_BEND)}. Bonding wire: lug on bare wall steel at X{fmt_num(em.BOND_LUG[0])}, Z{fmt_num(em.BOND_LUG[2])}. The solar charger's and the inverter's green 10 AWG ground wires end on the same screw.",
              "· Board positions are the 3D model's; the wall is left out of the section."])
     return s

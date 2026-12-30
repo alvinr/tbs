@@ -421,6 +421,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.4.30 — Folding step stool
 - [ ] A0.4.31 — Consumables restock: spare roller covers, brushes and gloves
 - [ ] A0.4.32 — Driver with the pin-in Torx bit for the dark slide's transport screw
+- [ ] A0.4.33 — 5mm hex key for the pinhole's four ring screws
 
 #### A0.5 Container Pre-Check (if accessible)
 - [ ] A0.5.1 — Check the interior for water ingress.

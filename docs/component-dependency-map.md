@@ -106,15 +106,15 @@ stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).*
 | Pinhole X (holder centers here) | <!-- BEGIN cdm:PH_X -->2,442<!-- END cdm:PH_X -->mm | `PH_X` |
 | Front plate Ø | Ø<!-- BEGIN cdm:PDH_PLATE_OD -->177.8<!-- END cdm:PDH_PLATE_OD --> | `PDH_PLATE_OD` |
 | Standard pinhole Ø | Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D --> | `PH_D` (Rayleigh optimum) |
-| Wall-frame adapter Ø | Ø<!-- BEGIN cdm:PDH_ADAPT_OD -->290<!-- END cdm:PDH_ADAPT_OD --> | `PDH_ADAPT_OD` |
-| Wall cut Ø | Ø<!-- BEGIN cdm:PDH_WALL_APT -->222<!-- END cdm:PDH_WALL_APT --> | `PDH_WALL_APT` |
-| Shutter: dark slide, frame, pipe | slide <!-- BEGIN cdm:PSH_SLIDE_W -->268<!-- END cdm:PSH_SLIDE_W -->mm wide | `PSH_*` |
+| Wall-frame adapter Ø | Ø<!-- BEGIN cdm:PDH_ADAPT_OD -->340<!-- END cdm:PDH_ADAPT_OD --> | `PDH_ADAPT_OD` |
+| Wall cut Ø | Ø<!-- BEGIN cdm:PDH_WALL_APT -->276<!-- END cdm:PDH_WALL_APT --> | `PDH_WALL_APT` |
+| Shutter: dark slide, frame, pipe | slide <!-- BEGIN cdm:PSH_SLIDE_W -->322<!-- END cdm:PSH_SLIDE_W -->mm wide | `PSH_*` |
 
 *Components: ICP-01 Ø7in front plate, two waterjet-cut 6061-T6 plates (ICP-01B 3/8in: straight Ø72 bore;
 ICP-01A 1/4in: Ø82 through-hole = the carrier seat, 4× M6 taps @ Ø100; both 4× Ø7 mount @ Ø150) on a 3/32in
 neoprene full-face gasket, neoprene light-seal washer (Ø82×Ø72×1/16in),
-interchangeable ICP-02 Ø80 carrier (SS-302 pinhole board or a Copal/Compur 0/1/3 lens board), ICP-03 circular retaining ring
-(Ø120 OD × Ø70 bore × 1/4in, waterjet), 4× M6 star knobs (Ø32, `PDH_TS_*`). No tilt/swing — the board is fixed. Outside the wall: the shutter (8in pipe, two-sheet frame, aluminum dark slide on felt, `PSH_*`), drawn from `src/cad/disc_def.py`.*
+interchangeable ICP-02 Ø80 carrier (pinhole board with a 0.05mm aluminum shim, or a Copal/Compur 0/1/3 lens board), ICP-03 circular retaining ring
+(Ø120 OD × Ø70 bore × 1/4in, waterjet), 4× M6 flanged socket head screws (flange Ø12.5, `PDH_RS_*`). No tilt/swing — the board is fixed. Outside the wall: the shutter (10in pipe, two-sheet frame, aluminum dark slide on felt, `PSH_*`), drawn from `src/cad/disc_def.py`.*
 
 *Reports: [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) §2/§3/§5/§6/§9 (mechanism overview, interchangeable discs, light sealing, wall mounting, parts list).*
 

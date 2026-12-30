@@ -115,15 +115,15 @@ plumbing, the film-plane top beams, the walkway, and the pinhole wall hole with 
 | 3.9 | Install the **walkway** (grating on all cantilevers) | 3.3, 3.4, 3.8 | ☐ |
 | 3.10 | **Cut the pinhole wall hole and weld on the wall adapter,** once the image center row of [Checkpoint 5](build-checkpoints.md#6-checkpoint-5-framing-complete) is settled and before any Phase 4 work. Weld on the **shutter** outside, paint, and close the hole with its dark slide (order of work below) | 3.6, 3.9 | ☐ |
 
-**Step 3.10, order of work.** This is hot work beside finished plumbing. The nearest pipe, the BV-05 → BV-06 riser, stands 143mm from the
-adapter's rim, the spray supply hose 165mm and the filter board 224mm. The near deck and the tray lie below.
+**Step 3.10, order of work.** This is hot work beside finished plumbing. The nearest pipe, the BV-05 → BV-06 riser, stands 118mm from the
+adapter's rim, the spray supply hose 140mm and the filter board 199mm. The near deck and the tray lie below.
 
 1. **Take out:** the spray supply hose, off BV-06, and the three filter cartridges. Everything glued or bolted stays.
 2. **Cover with welding blankets:** the BV-05 and BV-06 pipes and valves, the filter board with its pump and filters, the near deck, and the
    whole tray. Stand a sheet of steel between the adapter and the riser. Leave no gap over the open grating: sparks fall through it.
 3. Open both cargo doors and run a fan. Keep the extinguisher at hand. One person only watches for fire, and stays half an hour after the
    last weld ([OSHA 1910.252](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252)).
-4. Drill through the wall at the settled image center and mark the Ø<!-- BEGIN fact:pdh_wall_apt_mm -->222<!-- END fact:pdh_wall_apt_mm --> circle from it. Cut it with a jigsaw or nibbler, not a torch.
+4. Drill through the wall at the settled image center and mark the Ø<!-- BEGIN fact:pdh_wall_apt_mm -->276<!-- END fact:pdh_wall_apt_mm --> circle from it. Cut it with a jigsaw or nibbler, not a torch.
    Grind the paint off the wall 30mm past the adapter's rim, inside, and round the cut, outside.
 5. Bring in the adapter with the shutter's pipe already welded to its back, the pipe cut to the fold depth of
    [Checkpoint 2](build-checkpoints.md#3-checkpoint-2-after-delivery). Pass the pipe out through the hole, set two of the four M6 holes level, and tack the

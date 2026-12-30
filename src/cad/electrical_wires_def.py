@@ -29,7 +29,7 @@ STOCK = {**dict.fromkeys(("main feed", "battery +", "contactor out"), "battery-c
          **dict.fromkeys(("A in -", "B in -", "A link", "B link", "A out -", "B out -", "A -", "B -", "D -", "F -", "C -", "relay ground"), "wire-12awg-blk")}
 BEND = {**{k: 2 * em.EP_WIRES[k][3] for k in em.FAN_SUP_WIRES},
         **dict.fromkeys(("shore +", "shore -"), 3 * em.SHORE_LEAD_R), **dict.fromkeys(("D feed", "F feed"), em.CCT_BEND), **dict.fromkeys(("A -", "B -", "D -", "F -", "relay ground"), em.RET_BEND),
-        **dict.fromkeys(("charge +", "charge link", "fuse feed", "charge -"), 2.5 * em.CHG_LINE_R), "bond": 12, **dict.fromkeys(("mppt ground", "inverter ground"), 3 * em.GND_R), **dict.fromkeys(("battery +", "contactor out", "battery -"), 300)}
+        **dict.fromkeys(("charge +", "charge link", "fuse feed", "charge -"), 2.5 * em.CHG_LINE_R), "bond": 12, **dict.fromkeys(("mppt ground", "inverter ground"), 3 * em.GND_R), **dict.fromkeys(("battery +", "contactor out", "battery -", "main feed"), 300)}
 IN_CIRCUIT = ("A out", "B out", "D", "F", "pump feed")                                    # drawn as the first stretch of a circuit
 
 

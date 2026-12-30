@@ -60,9 +60,15 @@ _TWO_DEC = re.compile(r"(Ø)?(?<![\d.])(\d+\.\d{2,})\s*(mm|in\b|m\b|°|%|kg|N\b|
 _FIRST_MM = re.compile(r"^\s*~?≈?\s*(\d+(?:\.\d)?)\s*mm\b")
 
 
+# Only matplotlib's saving is blocked, so a script that draws no sheet (the brochure, its 3D pictures) would overwrite its real output.
+_DRAWS = re.compile(r"^\s*(?:import|from)\s+(?:matplotlib|tbs_drawing|generate_)", re.M)
+
+
 def scan(script: str) -> tuple[list[str], list[str]]:
     """(decimals problems, span warnings) for one generator."""
     script = os.path.abspath(script)
+    if not _DRAWS.search(open(script, encoding="utf-8").read()):
+        return [], []
     out = subprocess.run([sys.executable, "-c", _RUNNER, script], capture_output=True, text=True, cwd=_HERE, timeout=600)
     m = re.search(r"@@RECS@@(.*)$", out.stdout, re.M)
     if not m:

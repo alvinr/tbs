@@ -217,7 +217,7 @@ A rigid panel turning between four fixed rails has a problem to solve. As it tur
 
 ![The film plane tilting (left) and swinging (right) within the container.](film-plane-e3.png "full")
 
-There are no motors. The corners are moved by hand, set to a measured depth and clamped. A computer check moves the mechanism through its range and confirms that every corner stays on its rail and that nothing collides.
+There are no motors. The corners are moved by hand, set to a measured depth and clamped. A computer model was used to check moves the mechanism through its range and confirms that every corner stays on its rail and that nothing collides.
 
 ### Holding fourteen feet of cloth flat
 

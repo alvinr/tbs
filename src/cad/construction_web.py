@@ -26,6 +26,12 @@ SKATE = "(?!.*zway).*@{}R-sk-"                                # a right skate go
 
 # (step, tag, what goes in, the components it is made of). A component with a pattern gives only the parts whose "name @key" fits (a fastener's keys
 # are the parts it goes through, then what it goes into); a component without one gives all that no pattern asks for.
+EP_FRONT = (r"PV Array Disconnect|(Inverter d|Main D)isconnect|Master pump switch|Interior E-stop|EP access panel|MPPT|Fan converter cross-member|Cross-member clip|Fan [AB] |"
+            r"Fan switch plate|Relay |Light hood.*\((solar|fan|shore)|Battery \+ cable|Main feed|Cct E \+ (link|feed \(8 AWG, 6006)|Circuit [AB] supply|Circuit [DF] fuse|Charge line \(MPPT|"
+            r"Solar charger ground|Pull-switch loop|Lug: (contactor out|main feed|charge - )|5026 ring terminal \(([AB]( -)?|D|F|relay coil gnd)\)|"
+            r"(Switch|E-stop plate|Light screen|Converter|Fascia) screw|Clip screw, (cross-member|lip)")      # the electrical panel's fascia and two cross-members, what they carry, and the wires that end there
+
+
 STEPS = (
     ("1.1", "P1 IBC Frame", "IBC frame (shop-welded, both rings) + plumbing-panel backing + the four end-wall D-ring plates (the totes hide them from 1.2 on)",
      ("Corridor Frame (deep box)", ("IBC Tote Restraint", r"End-wall |Clip weld"), ("Corridor Rear Panel", r"(?!Spine (far-side|riser)|.*[@/]mouth)"))),
@@ -71,13 +77,15 @@ STEPS = (
      (("Pinhole Assembly", ".*@(adapter$|shutter-)"),)),
     ("4.1", "P4 External Panel", "External power panel (yellow box)",
      (("Electrical", r"Cooler outlet|EP (box|pan)|Hood rod|Lug: solar|MC4|NEMA|PV[+-] pigtail|Power-panel|Solar busbar|WR duplex"),)),
-    ("4.2", "P4 Electrical Panel", "Interior EP + E-stop + PV disconnect + cables + batteries + inverter",
-     ("Electrical", "EP External Wiring (PV + E-stop)")),
-    ("4.3", "P4 Corridor Wiring", "Connect the Cct-C corridor wiring and Fan A's Cct-A cable to the EP (down the riser)",
+    ("4.2", "P4 EP Back Board", "Electrical panel, back board: fuse box, fuses, contactor, inverter, shore charger + batteries; the outside E-stop",
+     ("Electrical", ("EP External Wiring (PV + E-stop)", "E-stop parallel link"))),
+    ("4.3", "P4 EP Front", "Electrical panel, front: the fascia with the switches + E-stop, and the solar charger's and fan converters' cross-members, wired up",
+     (("Electrical", EP_FRONT), "EP External Wiring (PV + E-stop)")),
+    ("4.4", "P4 Corridor Wiring", "Connect the Cct-C corridor wiring and Fan A's Cct-A cable to the EP (down the riser)",
      (("Corridor Pump Wiring (Cct C)", r"Cct C feed \(EP"), ("Fan Wiring", r"Circuit A (riser|supply)"))),
-    ("4.4", "P4 Lights", "Lights",
+    ("4.5", "P4 Lights", "Lights",
      ("Lighting & Wiring",)),
-    ("4.5", "P4 Wiring + Fit-out", "Fan B + its Cct-B wiring + shelf",
+    ("4.6", "P4 Wiring + Fit-out", "Fan B + its Cct-B wiring + shelf",
      ("Fans A & B", "Fan Wiring", "Chemistry Shelf")),
     ("5.1", "P5 Pinhole", "Pinhole mechanism on its wall adapter of 3.10 (gasket + two front plates + washer + carrier + ring)",
      ("Pinhole Assembly",)),

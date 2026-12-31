@@ -34,6 +34,7 @@ is no separate publish step to run afterward.
 - **Model menu in the 3D viewer.** A drop-down at the top of the panel opens any of the 11 models by name, on the site's full-screen page and in a local copy. The models embedded in the reports don't show it. The viewer's browser tab carries the project's icon.
 - **Tote tie-downs go in first.** The build sequence bolts the four end-wall D-ring plates on with the IBC frame, before any tote stands in front of them, and hooks each strap on before its top tote goes in. The step-by-step 3D model shows the same order.
 - **The door end goes up in three steps.** The film-plane far-left flanges (1.9), the hinge panel with its transport-stay anchors (1.10) and the fixed door frame (1.11) are now separate, each with its own check.
+- **The electrical panel goes up in two steps.** The back board with the fuse box, inverter and batteries comes first (4.2), then the front with the switches, inside E-stop, solar charger and fan converters (4.3).
 
 ### Research
 

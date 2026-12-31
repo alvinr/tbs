@@ -186,7 +186,9 @@ as the Overview 3D model, staged by install order:
   (re-measure) adds no geometry, so it has no scene; its state is the Phase-1 scene (what you measure).
 - **Step by step within a scene** — **Next step** adds each step's parts in
   install order, so the assembly can be watched building up and the sequence checked for
-  trapped work / access conflicts before the real build.
+  trapped work / access conflicts before the real build. Steps 1.8 and 1.9 come in on one click. Step 1.10 takes two, the pivot
+  post and then the panel, to show the post by itself; on site they are stood as one unit
+  ([Hinged Panel §5.5](hinged-panel-report.md#55-pivot-post-assembly)).
 
 The model is at the top of this page. It opens on Phase 5 with every step in place; the other phases open on their first step.
 **Next step** or the slider brings in the next in install order (drag to orbit, scroll to zoom). Model-generation internals are documented in

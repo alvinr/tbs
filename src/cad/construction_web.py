@@ -41,11 +41,11 @@ STEPS = (
      (("IBC Stack", "IBC Waste"), ("IBC Top Caps", "IBC Waste"), *at_tote(4))),
     ("1.7", "P1 Blue IBC-2", "Blue IBC-2 stacked on IBC-4 + what goes on its cap (dip tube, bushings, two threaded elbows) and its two hoses, then the restraint bars and the straps",
      (("IBC Stack", "IBC Blue #2"), ("IBC Top Caps", "IBC Blue #2"), *at_tote(2), "IBC Tote Restraint")),
-    ("1.8", "P1 Floor Sub-Plate", "Left-walkway floor-anchor sub-plate (strongback) — survey the cross-members, then lay + self-tap it before the pivot and framing bolt to it",
-     (("Walkways", ".*@sub-left"),)),
-    ("1.9", "P1 Far-Left Flanges", "Film-plane far-left flanges (the pivot post blocks their bolts later)",
-     (("Film Plane Mechanism", ".*@[BT]L-rl-far-"),)),
-    ("1.10", "P1 Hinge Panel", "Hinge panel (excl. light-trap drum) — post, hub + leaf frame stood as one unit, then the pivot roof bracket and the transport-stay anchors",
+    ("1.8 + 1.9", "P1 Sub-Plate + Flanges", "Left-walkway floor-anchor sub-plate (strongback), laid + self-tapped on the surveyed cross-members, and the film-plane far-left flanges (the pivot post blocks their bolts later)",
+     (("Walkways", ".*@sub-left"), ("Film Plane Mechanism", ".*@[BT]L-rl-far-"))),
+    ("1.10 (post)", "P1 Pivot Post", "Pivot post on its floor plate (shown alone; on site the post, hub + leaf frame are stood as one unit)",
+     (("Panel & Pivot Axle", r"Pivot floor bolt|.*@(pv-(post|plug|floor|collar)|w-(post|collar))$"),)),
+    ("1.10 (panel)", "P1 Hinge Panel", "Hub + leaf frame of the hinge panel (excl. light-trap drum), then the pivot roof bracket and the transport-stay anchors",
      ("Panel & Pivot Axle",)),
     ("1.11", "P1 Door Frame", "Fixed door frame from outside, then its two fixed boxes and their wall tabs",
      ("Light-Trap Door Frame", ("Panel & Pivot Axle", r"Wall-tab bolt|.*[@/]((w-)?b[fn]-|w-tab-\d|se-(cut|fix|fold)|ap-lip-fixed|al-keep-ex-near0$)"))),
@@ -143,7 +143,7 @@ def model():
         m.hinge(f"Phase {phase} Build", (0, 0, 0), {"_name": f"Phase{phase}Build", "step": 1.0, "onclick": f'ANIMATE("step",{",".join(str(k + 1) for k in range(len(steps)))})'})
         for k, (step, tag, label, _) in enumerate(steps, 1):
             node = f"Step {step} — {label}"
-            m.hinge(node, (0, 0, 0), {"_name": f"P{phase}Step{step.replace('.', '_')}", "hidden": float(k > 1), "_hidden_formula": f"Phase{phase}Build!step<{k}"}, f"Phase {phase} Build")
+            m.hinge(node, (0, 0, 0), {"_name": f"P{phase}Step{re.sub(r'[^0-9a-z]+', '_', step).strip('_')}", "hidden": float(k > 1), "_hidden_formula": f"Phase{phase}Build!step<{k}"}, f"Phase {phase} Build")
             put(node, tag, step, BOARD if step == "3.1" else None, f"Phase {phase} Build")
     eye, at = m.iso((-0.72, 0.7, 0.5), 1.5)
     for phase, name in PHASES.items():

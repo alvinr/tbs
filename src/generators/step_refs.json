@@ -50,7 +50,7 @@
   "TU.16": "Waste (X4): open BV-07.",
   "TU.17": "Waste (X4): open BV-15 (IBC-4 draw, at the corridor mouth, beside BV-07).",
   "TU.20": "Close BV-02 / BV-07.",
-  "TU.22": "Disconnect and re-cap the port, cam levers vertical."
+  "TU.24": "Pour what the container caught into the hauler's hose or a waste container."
  },
  "docs/research.md": {
   "5.5.50": "Tighten both jam nuts on the bottom turnbuckle.",

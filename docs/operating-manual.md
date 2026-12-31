@@ -626,9 +626,11 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] TU.19 — When the pump draws air (the dip tube leaves about 36 L in the tote), switch it OFF.
 - [ ] TU.20 — Close **BV-02** / **BV-07**.
 - [ ] TU.21 — Waste: close **BV-15**.
-- [ ] TU.22 — Disconnect and re-cap the port, cam levers vertical.
-- [ ] TU.23 — File the hauler's paperwork.
-- [ ] TU.24 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
+- [ ] TU.22 — Hold a **container** under the port to catch the water left in the pipe.
+- [ ] TU.23 — Disconnect and re-cap the port, cam levers vertical.
+- [ ] TU.24 — Pour what the container caught into the hauler's hose or a waste container.
+- [ ] TU.25 — File the hauler's paperwork.
+- [ ] TU.26 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
 
 > **Before transport:** return the totes to their transport fill states — Blue drained, Waste within its return-haul limit ([§5.5](#55-transport-mode-conversion-packing-up)).
 
@@ -674,7 +676,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.4.4 — Switch ON **S-03** and run off about 1 L into the waste container.
 - [ ] 5.4.5 — Fill a clean polyethylene container from the hose.
 - [ ] 5.4.6 — Switch OFF **S-03**.
-- [ ] 5.4.7 — Close, disconnect and re-cap (TU.20 to TU.22).
+- [ ] 5.4.7 — Close, disconnect and re-cap (TU.20 to TU.24).
 - [ ] 5.4.8 — If IBC-3 will be pumped out, repeat at **X3** with **BV-02** and **S-05**.
 - [ ] 5.4.9 — Fill, label, pack and ship the lab's bottles (Sensitizer Trials §4.5.2, steps 4–6).
 - [ ] 5.4.10 — Wait for the lab report to pass (Sensitizer Trials §4.5.3) before the first deployment.

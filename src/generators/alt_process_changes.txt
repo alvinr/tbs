@@ -107,7 +107,7 @@
 >> delete: - [ ] Switch ON **S-03** and run off about 1 L into the waste container.
 >> delete: - [ ] Fill a clean polyethylene container from the hose.
 >> delete: - [ ] Switch OFF **S-03**.
->> delete: - [ ] Close, disconnect and re-cap (TU.20 to TU.22).
+>> delete: - [ ] Close, disconnect and re-cap (TU.20 to TU.24).
 >> delete: - [ ] If IBC-3 will be pumped out, repeat at **X3** with **BV-02** and **S-05**.
 >> delete: - [ ] Fill, label, pack and ship the lab's bottles (Sensitizer Trials §4.5.2, steps 4–6).
 >> delete: - [ ] Wait for the lab report to pass (Sensitizer Trials §4.5.3) before the first deployment.

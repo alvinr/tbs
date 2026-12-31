@@ -679,9 +679,11 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] ATU.19 — When the pump draws air (the dip tube leaves about 36 L in the tote), switch it OFF.
 - [ ] ATU.20 — Close **BV-02** / **BV-07**.
 - [ ] ATU.21 — Waste: close **BV-15**.
-- [ ] ATU.22 — Disconnect and re-cap the port, cam levers vertical.
-- [ ] ATU.23 — Sign the manifest and keep a copy. ◆
-- [ ] ATU.24 — Resume from Phase 2 (§7.4). ◆
+- [ ] ATU.22 — Hold a **container** under the port to catch the water left in the pipe.
+- [ ] ATU.23 — Disconnect and re-cap the port, cam levers vertical.
+- [ ] ATU.24 — Pour what the container caught into the hauler's hose or a waste container.
+- [ ] ATU.25 — Sign the manifest and keep a copy. ◆
+- [ ] ATU.26 — Resume from Phase 2 (§7.4). ◆
 
 > **Before transport:** return the totes to their transport fill states — Blue drained, Waste within its return-haul limit (A5.5).
 <!-- END altproc:topup -->

@@ -33,6 +33,7 @@ is no separate publish step to run afterward.
 - **Alternative processes costed on one basis.** Three reports gave different prices for the processes the camera doesn't use. They now share one set of totals, which follow the muslin price: gum bichromate, which takes three to four coats to build a full range of tones, is about $91 a print at three against about $50 for cyanotype.
 - **Model menu in the 3D viewer.** A drop-down at the top of the panel opens any of the 11 models by name, on the site's full-screen page and in a local copy. The models embedded in the reports don't show it. The viewer's browser tab carries the project's icon.
 - **Tote tie-downs go in first.** The build sequence bolts the four end-wall D-ring plates on with the IBC frame, before any tote stands in front of them, and hooks each strap on before its top tote goes in. The step-by-step 3D model shows the same order.
+- **The door end goes up in three steps.** The film-plane far-left flanges (1.9), the hinge panel with its transport-stay anchors (1.10) and the fixed door frame (1.11) are now separate, each with its own check.
 
 ### Research
 

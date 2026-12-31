@@ -83,6 +83,17 @@ def muslin_cost() -> float:
     return MUSLIN_ROLLS * MUSLIN_ROLL_PRICE
 
 
+# The processes TBS-001 doesn't use, priced in process-comparison.md §3-§8 (50 prints):
+# everything but the muslin, and whether the print is on muslin. gum4 = four coats of gum, the least that reaches full density.
+_ALT_PROCESSES = {"gum": (1250, True), "gum4": (4 * 1250, True), "vandyke": (5890, True), "salt": (16472, True),
+                  "liquid": (880 + 12340, True), "rc": (1141 + 13500, False)}
+
+
+def alt_process_run(key: str) -> float:
+    materials, on_muslin = _ALT_PROCESSES[key]
+    return materials + (muslin_cost() if on_muslin else 0)
+
+
 def tier_costs(t: Tier) -> dict:
     amfe = t.amfe_kg * PRICE_AMFE_PER_KG
     ferri = t.ferri_kg * PRICE_FERRI_PER_KG
@@ -993,13 +1004,17 @@ def _inline_pat(key: str) -> "re.Pattern":
 
 
 _FUND = "funding-proposal.md"
+_PC = "process-comparison.md"
 
 
 def _inline_blocks() -> dict:
     """key -> (file, fn) where fn() returns the exact inline string (the generated cost figure)."""
     lo, _mid, hi = grand_total()
     cl, ch = funding_combined()
+    alt_docs = {"gum": [_PC, _F, _FUND], "gum4": [_PC, _F, _FUND]}
     return {
+        **{f"alt-{k}-run": ([_PC, _F] if k != "gum4" else _PC, lambda k=k: f"${_r(alt_process_run(k), 10):,}") for k in _ALT_PROCESSES},
+        **{f"alt-{k}-pp": (alt_docs.get(k, [_PC, _F]), lambda k=k: f"${_r(alt_process_run(k) / PRINTS, 1)}") for k in _ALT_PROCESSES},
         "fund-l1-total": (_FUND, lambda: f"${funding_level1_total():,}"),
         "fund-scenario-span": (_FUND, lambda: f"${round(lo, -3):,}–${round(hi, -3):,}"),
         "fund-perprint": (_FUND, lambda: f"${_r(by_key('standard')['per_print'], 1):,}"),

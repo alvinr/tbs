@@ -1405,11 +1405,11 @@ _RAW_MONEY = re.compile(r"\$(\d[\d,]*)(?:\.\d+)?")
 _MONEY_RAW_BASELINE = {
     "alternative-process.md": 1, "chemistry-shopping-list.md": 4, "component-dimension-audit.md": 22, "container-report.md": 29,
     "container-transport-options.md": 120, "cost-analysis-report.md": 0, "electrical-report.md": 0,
-    "film-plane-mechanism-report.md": 0, "funding-proposal.md": 10, 
+    "film-plane-mechanism-report.md": 0, "funding-proposal.md": 9, 
     "lens-options.md": 25, "light-trap-selection.md": 0, "master-shopping-list.md": 4,
     "mini-tbs/mini-tbs.md": 6, "mini-tbs/mini-tbs-shopping-list.md": 75,
-    "photosensitive-plane-options.md": 0, "process-comparison.md": 103,
-    "project-cost-breakdown.md": 60, "tray-research.md": 12, "ventilation-report.md": 3,
+    "photosensitive-plane-options.md": 0, "process-comparison.md": 74,
+    "project-cost-breakdown.md": 48, "tray-research.md": 12, "ventilation-report.md": 3,
     "weight-distribution-report.md": 0,
 }
 

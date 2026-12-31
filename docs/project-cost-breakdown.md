@@ -375,18 +375,20 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 
 ### 10.3 Alternative process cost comparison
 
+The alternatives are materials only; the quantities and shopping lists behind them are in the [Process Comparison](process-comparison.md).
+
 | Process | 50-print total† | Per print | Key constraint |
 |---------|----------------|-----------|----------------|
 | **Cyanotype** | **~<!-- BEGIN costing:s73-50run-range -->$2,250–3,850<!-- END costing:s73-50run-range -->** (Std ~<!-- BEGIN costing:s73-50run-std -->$2,650<!-- END costing:s73-50run-std -->)‡ | **~<!-- BEGIN costing:s73-pp-range -->$45–77<!-- END costing:s73-pp-range -->** (Std ~<!-- BEGIN costing:s73-pp-std -->$53<!-- END costing:s73-pp-std -->)‡ | None — easiest |
-| Gum bichromate | ~$5,150 | ~$103 | Hazmat shipping (dichromate) |
-| Van Dyke Brown | ~$11,000 | ~$220 | DEA form; silver nitrate price volatility |
-| Ilford RC paper | ~$20,500 | ~$410 | Paper rolls very expensive at this size |
-| Liquid Light on muslin | ~$21,800 | ~$436 | Contact Rockland for bulk pricing |
-| Salt print | ~$26,900 | ~$538 | 3× more silver than Van Dyke — not recommended |
+| Gum bichromate, single coat | ~<!-- BEGIN costing:alt-gum-run -->$2,590<!-- END costing:alt-gum-run --> | ~<!-- BEGIN costing:alt-gum-pp -->$52<!-- END costing:alt-gum-pp --> | Hazmat shipping (dichromate); full density takes 4–8 coats, ~<!-- BEGIN costing:alt-gum4-pp -->$127<!-- END costing:alt-gum4-pp --> per print at four |
+| Van Dyke Brown | ~<!-- BEGIN costing:alt-vandyke-run -->$7,230<!-- END costing:alt-vandyke-run --> | ~<!-- BEGIN costing:alt-vandyke-pp -->$145<!-- END costing:alt-vandyke-pp --> | DEA form; silver nitrate price volatility |
+| Ilford RC paper | ~<!-- BEGIN costing:alt-rc-run -->$14,640<!-- END costing:alt-rc-run --> | ~<!-- BEGIN costing:alt-rc-pp -->$293<!-- END costing:alt-rc-pp --> | Paper rolls very expensive at this size |
+| Liquid Light on muslin | ~<!-- BEGIN costing:alt-liquid-run -->$14,560<!-- END costing:alt-liquid-run --> | ~<!-- BEGIN costing:alt-liquid-pp -->$291<!-- END costing:alt-liquid-pp --> | Contact Rockland for bulk pricing |
+| Salt print | ~<!-- BEGIN costing:alt-salt-run -->$17,810<!-- END costing:alt-salt-run --> | ~<!-- BEGIN costing:alt-salt-pp -->$356<!-- END costing:alt-salt-pp --> | 3× more silver than Van Dyke — not recommended |
 
-*Silver nitrate is the cost driver for Van Dyke, salt print, and Liquid Light. Cyanotype and gum bichromate are the only processes under $5,000 for a 50-print run.*
+*Silver nitrate is the cost driver for Van Dyke, salt print, and Liquid Light. Cyanotype and single-coat gum bichromate are the only processes under $5,000 for a 50-print run.*
 
-*‡ Cyanotype chemistry is a **range** pending [Sensitizer Trials](sensitizer-trials.md) — the per-print ferric ammonium oxalate (and the 50-print chemistry cost) spans the concentration tier (Lean → Rich, <!-- BEGIN costing:pcb-tier-x -->3<!-- END costing:pcb-tier-x -->×) times the unmeasured muslin coverage (<!-- BEGIN costing:pcb-cov-range -->100–180<!-- END costing:pcb-cov-range --> ml/m²/coat, <!-- BEGIN costing:pcb-cov-x -->1.8<!-- END costing:pcb-cov-x -->×): up to ~<!-- BEGIN costing:pcb-chem-x -->5.4<!-- END costing:pcb-chem-x -->× end to end. Muslin is ~$300 / ~$6 per print (§10.1). The Standard (½-Ware) tier is the working default.*
+*‡ Cyanotype chemistry is a **range** pending [Sensitizer Trials](sensitizer-trials.md) — the per-print ferric ammonium oxalate (and the 50-print chemistry cost) spans the concentration tier (Lean → Rich, <!-- BEGIN costing:pcb-tier-x -->3<!-- END costing:pcb-tier-x -->×) times the unmeasured muslin coverage (<!-- BEGIN costing:pcb-cov-range -->100–180<!-- END costing:pcb-cov-range --> ml/m²/coat, <!-- BEGIN costing:pcb-cov-x -->1.8<!-- END costing:pcb-cov-x -->×): up to ~<!-- BEGIN costing:pcb-chem-x -->5.4<!-- END costing:pcb-chem-x -->× end to end. Muslin is ~<!-- BEGIN costing:pcb-muslin-run -->$1,336<!-- END costing:pcb-muslin-run --> a run, ~<!-- BEGIN costing:pcb-pp-muslin -->$27<!-- END costing:pcb-pp-muslin --> per print (§10.1). The Standard (½-Ware) tier is the working default.*
 
 ---
 

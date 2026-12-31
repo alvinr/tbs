@@ -418,7 +418,7 @@ SHEETS = {
     "2-lengthwise-section": (2, ("lengthwise",), "Camera Interior", "Cut facing the pinhole"),
     "3-swing-and-tilt": (3, ("swing", "tilt", "combo"), "Film Plane", "Cut to show movement"),
 }
-# A3 sheets that go into the brochure as a plain picture: no sheet number and no title block.
+# A3 sheets that go into the brochure as a plain picture, with no title block.
 PLAIN = {"1-whole-camera", "2-lengthwise-section"}
 PICTURES = {**{k: s[1] for k, s in SHEETS.items()}, **{k: (k,) for k in VIEWS if k.startswith(("view-", "build-"))}}
 DRAFTS = {"systems": tuple(k for k in VIEWS if k.startswith("system-"))}
@@ -688,7 +688,7 @@ def a3_sheet(name, models, work):
             left, top = mid - p.width // 2, 2460
             o.paste(p, (left, top))
             d.rectangle([left - 3, top - 3, left + p.width + 2, top + p.height + 2], outline="#777777", width=3)
-    sheet_title(d, f"{n}  {title} - {sub}")
+    sheet_title(d, f"{title} - {sub}")
     title_block(d, n, title, sub.upper())
     return o
 

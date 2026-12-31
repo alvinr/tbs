@@ -79,7 +79,9 @@ The pinhole camera's defining property is infinite depth of field: near and far 
 
 The film-plane movements add a second layer. They allow the photographer to place the image precisely on the print surface, to compress or expand perspective, to make the geometry of the scene converge or diverge. But unlike a view camera's Scheimpflug movements, which are used to adjust focus, these movements have no focus to adjust. They are purely compositional.
 
-**The result:** a camera with infinite depth of field and view-camera-level geometric control, operating at a scale where the print becomes an environment. Viewers do not stand in front of the image. They enter it. A cyanotype print <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide on fabric can be stretched across a gallery wall, suspended from a ceiling, or laid on the ground. The scale changes the relationship between image and the viewer.
+The third layer is time. Exposure times will be between 30-45 minutes. Anything that will be captured needs to be still, any movement will be rendered as a blur or simply not register.
+
+**The result:** a camera with infinite depth of field and view-camera-level geometric control, which modifies time and operates at a scale where the print becomes an environment. Viewers do not stand in front of the image. They enter it. A cyanotype print <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide on fabric can be stretched across a gallery wall, suspended from a ceiling, or laid on the ground. The scale changes the relationship between image and the viewer.
 
 The cyanotype process connects the work to the deepest history of photography. Anna Atkins made the first photographic book in 1843 using the cyanotype process — iron salts exposed to UV, developed in plain water. The blue-white palette of cyanotype — Prussian blue base, white highlights — is one of the most immediately recognizable photographic aesthetics. Working at this scale in this process is a deliberate claim about what photography was before the silver-gelatin era standardized it.
 

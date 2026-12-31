@@ -10,7 +10,7 @@
 
 A standard shipping container sits in a field. Inside, an <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft -->-square-foot cyanotype image is forming. The people who made it will wade into the image to develop it.
 
-The container is a camera.
+The container is the camera.
 
 The Big Shoebox is a pinhole camera built inside a standard 20-foot shipping container. Light enters through a hole <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm across in one long wall, crosses the width of the container, and forms an image on cotton muslin stretched along the opposite wall. The image is <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> wide and <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> tall: about <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> square feet of fabric, exposed in one piece.
 

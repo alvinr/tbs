@@ -38,6 +38,7 @@ is no separate publish step to run afterward.
 - **Electrical box out of the light.** The equipment box on the electrical panel stands 32mm nearer the cargo doors, with the main disconnect 13mm the same way and the cables rerouted. It shaded up to 1.7% of a swung picture; the whole panel now shades 0.1% at most.
 - **Pinhole foil chosen.** 0.05mm full-hard aluminum in place of an unspecified stainless shim; the Disc Holder report shows how much light a thicker sheet would lose. Who makes the holes is still open.
 - **Small holes on every sheet.** Round holes that were left off the drawings as too small are now drawn, on all systems.
+- **Drips caught at the drain ports.** The manual's pump-out now has a container held under X3 or X4 before the hauler's hose comes off, as a little used or waste water stays in the pipe.
 
 ## [0.22] — 2026-12-29
 

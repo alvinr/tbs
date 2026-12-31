@@ -26,8 +26,8 @@ thread merges to `main`, move any follow-up actions into `docs/TODO.md` and dele
 - [x] **SketchUp re-send for them:** done 2026-12-25, eight models, no new interferences. The Sketchfab push runs from `tidy-up` after the merge.
 - [x] **What to measure, and when:** `docs/build-checkpoints.md` holds every measuring task, from before the purchase to the first exposure.
 - [ ] **Pinhole shutter** and the electrical box moved out of its light (decisions 157 to 159): designed and built into the drawings, 3D models, parts list, reports and manual on 2026-12-29 and 30. The owner approved
-  every changed sheet and 3D model on 2026-12-30; it waits only for the merge. Still open: a full-sun test of the felt; a felt that is black, synthetic, adhesive-backed and rated for outdoors (no single listing found); quotes for the pipe offcut and
-  the sheets; who makes the holes in the 0.05mm aluminum foil. When it merges, `tidy-up` can tick the shutter item in `docs/TODO.md` and correct the brochure's "still to be designed".
+  every changed sheet and 3D model on 2026-12-30, and it is merged into `main`. Still open: a full-sun test of the felt; a felt that is black, synthetic, adhesive-backed and rated for outdoors (no single listing found); quotes for the pipe offcut and
+  the sheets; who makes the holes in the 0.05mm aluminum foil.
 - [ ] **Make the drawings and checks fast again: write an improvement plan.** Requested 2026-12-30. The build123d drawings are clearer and more consistent,
   but making them is slow enough to hold up design changes. The goal is to change a part and see it in seconds, not minutes. To come back to; no plan or work yet.
   - **Measured 2026-12-30** (10-core Mac, 32GB, several jobs at once, so one sheet alone will be quicker): all 14 drawing sets took about 15 minutes, which is 2.2 hours of drawing time

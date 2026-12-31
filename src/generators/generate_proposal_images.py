@@ -418,8 +418,8 @@ SHEETS = {
     "2-lengthwise-section": (2, ("lengthwise",), "Camera Interior", "Cut facing the pinhole"),
     "3-swing-and-tilt": (3, ("swing", "tilt", "combo"), "Film Plane", "Cut to show movement"),
 }
-# A3 sheets that go into the brochure as a plain picture: no title block, under this title.
-PLAIN = {"1-whole-camera": "Camera Overview", "2-lengthwise-section": "Sectional View"}
+# A3 sheets that go into the brochure as a plain picture: no sheet number and no title block.
+PLAIN = {"1-whole-camera", "2-lengthwise-section"}
 PICTURES = {**{k: s[1] for k, s in SHEETS.items()}, **{k: (k,) for k in VIEWS if k.startswith(("view-", "build-"))}}
 DRAFTS = {"systems": tuple(k for k in VIEWS if k.startswith("system-"))}
 
@@ -656,8 +656,9 @@ def sheet_title(d, text):
 
 
 def plain_picture(name, work):
-    o = Image.open(os.path.join(work, SHEETS[name][1][0] + ".png")).convert("RGB")
-    sheet_title(ImageDraw.Draw(o), PLAIN[name])
+    _, views, title, sub = SHEETS[name]
+    o = Image.open(os.path.join(work, views[0] + ".png")).convert("RGB")
+    sheet_title(ImageDraw.Draw(o), f"{title} - {sub}")
     return o
 
 

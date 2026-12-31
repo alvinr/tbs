@@ -3556,13 +3556,28 @@ stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).<
 <td>Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D --></td>
 <td><code>PH_D</code> (Rayleigh optimum)</td>
 </tr>
+<tr>
+<td>Wall-frame adapter Ø</td>
+<td>Ø<!-- BEGIN cdm:PDH_ADAPT_OD -->340<!-- END cdm:PDH_ADAPT_OD --></td>
+<td><code>PDH_ADAPT_OD</code></td>
+</tr>
+<tr>
+<td>Wall cut Ø</td>
+<td>Ø<!-- BEGIN cdm:PDH_WALL_APT -->276<!-- END cdm:PDH_WALL_APT --></td>
+<td><code>PDH_WALL_APT</code></td>
+</tr>
+<tr>
+<td>Shutter: dark slide, frame, pipe</td>
+<td>slide <!-- BEGIN cdm:PSH_SLIDE_W -->322<!-- END cdm:PSH_SLIDE_W -->mm wide</td>
+<td><code>PSH_*</code></td>
+</tr>
 </tbody>
 </table>
 <p><em>Components: ICP-01 Ø7in front plate, two waterjet-cut 6061-T6 plates (ICP-01B 3/8in: straight Ø72 bore;
 ICP-01A 1/4in: Ø82 through-hole = the carrier seat, 4× M6 taps @ Ø100; both 4× Ø7 mount @ Ø150) on a 3/32in
 neoprene full-face gasket, neoprene light-seal washer (Ø82×Ø72×1/16in),
-interchangeable ICP-02 Ø80 carrier (SS-302 pinhole board or a Copal/Compur 0/1/3 lens board), ICP-03 circular retaining ring
-(Ø120 OD × Ø70 bore × 1/4in, waterjet), 4× M6 star knobs (Ø32, <code>PDH_TS_*</code>). No tilt/swing — the board is fixed.</em></p>
+interchangeable ICP-02 Ø80 carrier (pinhole board with a 0.05mm aluminum shim, or a Copal/Compur 0/1/3 lens board), ICP-03 circular retaining ring
+(Ø120 OD × Ø70 bore × 1/4in, waterjet), 4× M6 flanged socket head screws (flange Ø12.5, <code>PDH_RS_*</code>). No tilt/swing — the board is fixed. Outside the wall: the shutter (10in pipe, two-sheet frame, aluminum dark slide on felt, <code>PSH_*</code>), drawn from <code>src/cad/disc_def.py</code>.</em></p>
 <p><em>Reports: <a href="../pinhole-disc-holder-report/">Pinhole Disc Holder (Front Board)</a> §2/§3/§5/§6/§9 (mechanism overview, interchangeable discs, light sealing, wall mounting, parts list).</em></p>
 <p><em>Diagrams: pinhole disc holder (PDH).</em></p>
 <h3 id="15-housed-revolving-door-light-lock-rev-8">1.5 Housed Revolving-Door Light Lock (rev 8)<a class="headerlink" href="#15-housed-revolving-door-light-lock-rev-8" title="Permanent link">&para;</a></h3>
@@ -4387,7 +4402,7 @@ bolted to the floor outside the tray. 4 removable sections.*</p>
 <tr>
 <td><strong>PDH</strong></td>
 <td><code>generate_pinhole_disc_holder.py</code></td>
-<td><code>diagrams/pinhole-disc-holder-sheet1.png</code> … <code>sheet5.png</code></td>
+<td><code>diagrams/pinhole-disc-holder-sheet1.png</code> … <code>sheet7.png</code></td>
 <td>2, 4</td>
 </tr>
 <tr>

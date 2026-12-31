@@ -1465,6 +1465,8 @@ _MONEY_COINCIDENCE = {
     ("project-cost-breakdown.md", 1175): "chassis + semi weekly rental low ($175 + $1,000), not the ventilation low",
     ("project-cost-breakdown.md", 250): "LA County parks filming permit, $250–$500 a day, not the optics low",
     ("process-comparison.md", 285): "gum pigment order, 6 × $47.50 (alternative process)",
+    ("process-comparison.md", 110): "B&H silver nitrate estimate (alternative process), not the four-coat gum price",
+    ("tray-research.md", 110): "tray material estimate, not the four-coat gum price",
     ("process-comparison.md", 142): "Chem-Impex ammonium dichromate unit quote $142.41 (alternative process)",
 }
 

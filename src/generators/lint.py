@@ -509,6 +509,9 @@ def warn_web_models() -> tuple[bool, list[str]]:
             else:
                 shown.add(got[1])
     issues += [f"docs/models3d/{name}.bin is on no page" for name in sorted(set(scenes) - shown)]
+    page = open(os.path.join(ROOT, "docs", "models3d", "viewer.html"), encoding="utf-8").read()
+    menu = set(re.findall(r'<option value="([\w-]+)"', page.split('id="model"')[-1].split("</select>")[0]))
+    issues += [f"docs/models3d/viewer.html: the model menu and the .bin files differ on {name}" for name in sorted(menu ^ set(scenes))]
     return (not issues), (issues or [f"{n} web model(s) match their definitions, each on a page"])
 
 

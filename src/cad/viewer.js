@@ -4,8 +4,8 @@
 const {THREE,OrbitControls}=T3, $=q=>document.getElementById(q), Q=new URLSearchParams(location.search);
 if(Q.has('embed')) document.body.className='embed';
 let zip;
-if($('blob')) zip=new Blob([Uint8Array.from(atob($('blob').textContent),c=>c.charCodeAt(0))]);
-else { const m=Q.get('m')||''; if(!/^[a-z0-9-]+$/.test(m)) throw Error('no model named'); const r=await fetch(m+'.bin',{cache:'no-cache'}); if(!r.ok) throw Error(m+'.bin: HTTP '+r.status); zip=await r.blob(); }
+if($('blob')){ $('model').hidden=true; zip=new Blob([Uint8Array.from(atob($('blob').textContent),c=>c.charCodeAt(0))]); }
+else { const m=Q.get('m')||'overview'; $('model').value=m; $('model').onchange=e=>location.search='?m='+e.target.value; if(!/^[a-z0-9-]+$/.test(m)) throw Error('no model named'); const r=await fetch(m+'.bin',{cache:'no-cache'}); if(!r.ok) throw Error(m+'.bin: HTTP '+r.status); zip=await r.blob(); }
 const raw=await new Response(zip.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 const hl=new DataView(raw).getUint32(0,true), H=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,hl)));
 const V=new Float32Array(raw,4+hl,H.nv*3), I=new Uint32Array(raw,4+hl+H.nv*12);

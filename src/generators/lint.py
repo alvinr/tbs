@@ -1411,7 +1411,7 @@ _MONEY_RAW_BASELINE = {
     "film-plane-mechanism-report.md": 0, "funding-proposal.md": 9, 
     "lens-options.md": 25, "light-trap-selection.md": 0, "master-shopping-list.md": 4,
     "mini-tbs/mini-tbs.md": 6, "mini-tbs/mini-tbs-shopping-list.md": 75,
-    "photosensitive-plane-options.md": 0, "process-comparison.md": 74,
+    "photosensitive-plane-options.md": 0, "process-comparison.md": 70,
     "project-cost-breakdown.md": 48, "tray-research.md": 12, "ventilation-report.md": 3,
     "weight-distribution-report.md": 0,
 }
@@ -1457,16 +1457,14 @@ _MONEY_COINCIDENCE = {
     ("mini-tbs/mini-tbs-shopping-list.md", 165): "TBS-002 classroom kit total, not TBS-001",
     ("photosensitive-plane-options.md", 242): "alternative-process chemistry range",
     ("photosensitive-plane-options.md", 165): "alternative-process chemistry range",
-    ("process-comparison.md", 1282): "Chem-Impex dichromate quote (alternative process)",
     ("process-comparison.md", 280): "Kodak Dektol quote (silver-gelatin alternative)",
     ("chemistry-shopping-list.md", 930): "ferric ammonium citrate, 31 lb (traditional-formula reference)",
     ("process-comparison.md", 540): "Ilford Rapid Fixer run cost, 30 × 5L (silver-gelatin alternative)",
-    ("process-comparison.md", 1250): "gum bichromate setup estimate (alternative process), not the 50-run range",
     ("component-dimension-audit.md", 830): "historical cost-breakdown 5b mid ($769→$830) in an audit note, not the GRP grating low",
     ("mini-tbs/mini-tbs-shopping-list.md", 124): "TBS-002 classroom kit total (low), not TBS-001 (= the reinforcing-plates low by chance)",
-    ("process-comparison.md", 124): "Van Dyke brown per-print cost (alternative process), not TBS-001",
     ("project-cost-breakdown.md", 1175): "chassis + semi weekly rental low ($175 + $1,000), not the ventilation low",
     ("project-cost-breakdown.md", 250): "LA County parks filming permit, $250–$500 a day, not the optics low",
+    ("process-comparison.md", 285): "gum pigment order, 6 × $47.50 (alternative process)",
     ("process-comparison.md", 142): "Chem-Impex ammonium dichromate unit quote $142.41 (alternative process)",
 }
 

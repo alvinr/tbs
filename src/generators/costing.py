@@ -20,6 +20,7 @@ USAGE: python3 src/generators/costing.py # print the tables + run the self-check
 """
 from __future__ import annotations
 
+import math
 import os
 import re
 import sys
@@ -84,8 +85,18 @@ def muslin_cost() -> float:
 
 
 # The processes TBS-001 doesn't use, priced in process-comparison.md §3-§8 (50 prints):
-# everything but the muslin, and whether the print is on muslin. gum4 = four coats of gum, the least that reaches full density.
-_ALT_PROCESSES = {"gum": (1250, True), "gum4": (4 * 1250, True), "vandyke": (5890, True), "salt": (16472, True),
+# everything but the muslin, and whether the print is on muslin.
+GUM_COATS = 3   # working basis: published examples build the tones in two or three coats (process-comparison.md §3)
+_GUM_DICHROMATE_G, _GUM_ARABIC_G, _GUM_PIGMENT_G = 167, 525, 40   # per print, per coat
+
+
+def gum_materials(coats: int) -> float:
+    """Whole packs for the run: dichromate 1 kg, gum arabic 25 kg, pigment 1 kg."""
+    return sum(math.ceil(g * PRINTS * coats / pack_g) * price for g, pack_g, price in (
+        (_GUM_DICHROMATE_G, 1000, 79.95), (_GUM_ARABIC_G, 25000, 217.50), (_GUM_PIGMENT_G, 1000, 47.50)))
+
+
+_ALT_PROCESSES = {"gum": (gum_materials(GUM_COATS), True), "gum1": (gum_materials(1), True), "vandyke": (5890, True), "salt": (16472, True),
                   "liquid": (880 + 12340, True), "rc": (1141 + 13500, False)}
 
 
@@ -1011,9 +1022,9 @@ def _inline_blocks() -> dict:
     """key -> (file, fn) where fn() returns the exact inline string (the generated cost figure)."""
     lo, _mid, hi = grand_total()
     cl, ch = funding_combined()
-    alt_docs = {"gum": [_PC, _F, _FUND], "gum4": [_PC, _F, _FUND]}
+    alt_docs = {"gum": [_PC, _F, _FUND], "gum1": _PC}
     return {
-        **{f"alt-{k}-run": ([_PC, _F] if k != "gum4" else _PC, lambda k=k: f"${_r(alt_process_run(k), 10):,}") for k in _ALT_PROCESSES},
+        **{f"alt-{k}-run": ([_PC, _F], lambda k=k: f"${_r(alt_process_run(k), 10):,}") for k in _ALT_PROCESSES if k != "gum1"},
         **{f"alt-{k}-pp": (alt_docs.get(k, [_PC, _F]), lambda k=k: f"${_r(alt_process_run(k) / PRINTS, 1)}") for k in _ALT_PROCESSES},
         "fund-l1-total": (_FUND, lambda: f"${funding_level1_total():,}"),
         "fund-scenario-span": (_FUND, lambda: f"${round(lo, -3):,}–${round(hi, -3):,}"),
@@ -1022,6 +1033,9 @@ def _inline_blocks() -> dict:
         "fund-50run": (_FUND, lambda: f"${_r(by_key('standard')['section_total'], 10):,}"),
         "fund-combined": (_FUND, lambda: f"${cl:,}–{ch:,}"),
         "fund-l2-total": (_FUND, lambda: f"${FUNDING_L2[0]:,}–{FUNDING_L2[1]:,}"),
+        "alt-gum-chem": (_PC, lambda: f"${_r(gum_materials(GUM_COATS), 10):,}"),
+        "alt-gum-dichromate-kg": (_PC, lambda: f"{_GUM_DICHROMATE_G * PRINTS * GUM_COATS / 1000:.1f}"),
+        "alt-gum-arabic-kg": (_PC, lambda: f"{_GUM_ARABIC_G * PRINTS * GUM_COATS / 1000:.1f}"),
         # project-summary.md (the home page) spec table — was a stale $38 / $1,900 pair.
         "summary-perprint": ("project-summary.md", lambda: f"${_r(by_key('standard')['per_print'], 1):,}"),
         "summary-50run": ("project-summary.md", lambda: f"${_r(by_key('standard')['section_total'], 10):,}"),

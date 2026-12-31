@@ -30,8 +30,8 @@ is no separate publish step to run afterward.
 
 - **Quicker redraw of the sheets:** all 14 systems share one queue, with as many sheets drawn at once as the machine's cores and memory allow, and each sheet takes about a fifth less work. Every sheet comes out identical. A sheet that fails is named, and a release still stops on it.
 - **Short project brochure on the site.** The proposal brochure is a download on the home page and the Funding Proposal, a short companion to the full brochure. Every publish and release rebuilds it, and a release stops before it changes anything if the brochure doesn't build or passes its page or size limit. Its two whole-camera pictures are now plain ones, "Camera Overview" and "Camera Interior", with no title block, and it names funding as still to be secured. The Funding Proposal has a new section on where the money will come from, and the brochure's text and pictures show the new pinhole mount and shutter.
-- **Alternative processes costed on one basis.** Three reports gave different prices for the processes the camera doesn't use. They now share one set of totals, which follow the muslin price: gum bichromate is about $52 a print for a single coat and $127 for the four that full density needs, against about $50 for cyanotype.
-- **Model menu in the 3D viewer.** A drop-down at the top of the panel opens any of the 11 models by name, on the site's full-screen page and in a local copy. The models embedded in the reports don't show it.
+- **Alternative processes costed on one basis.** Three reports gave different prices for the processes the camera doesn't use. They now share one set of totals, which follow the muslin price: gum bichromate, at the three coats it takes to build a full range of tones, is about $91 a print against about $50 for cyanotype.
+- **Model menu in the 3D viewer.** A drop-down at the top of the panel opens any of the 11 models by name, on the site's full-screen page and in a local copy. The models embedded in the reports don't show it. The viewer's browser tab carries the project's icon.
 
 ### Research
 

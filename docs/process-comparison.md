@@ -43,7 +43,7 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 
 ### Chemistry quantities
 
-One coat of gum gives a short range of tones, so a print is built up in layers: further coats improve its tonal range and density ([Alternative Photography, gum bichromate](https://www.alternativephotography.com/an-introduction-to-the-gum-bichromate-process/)), and repeated coats of one dark color give a long range ([Non-Silver Manual](https://www.alternativephotography.com/a-non-silver-manual-gum-bichromate/)). The published examples use two or three. This comparison takes three; no trial on muslin at this size has been made.
+One coat of gum gives a short range of tones, so a print is built up in layers: further coats improve its tonal range and density ([Alternative Photography, gum bichromate](https://www.alternativephotography.com/an-introduction-to-the-gum-bichromate-process/)), and repeated coats of one dark color give a long range ([Non-Silver Manual](https://www.alternativephotography.com/a-non-silver-manual-gum-bichromate/)). The published examples use two or three; on muslin at this size, allow three to four, to be settled by trial. This comparison is priced at three.
 
 | Reagent | Per print, each coat | Per print, three coats | × 50 prints | Order qty |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ One coat of gum gives a short range of tones, so a print is built up in layers: 
 
 **Hazard:** ammonium dichromate is an **oxidizer (UN Class 5.1)** and a carcinogen: chromium(VI) compounds are IARC Group 1 ([IARC Monograph 100C](https://publications.iarc.fr/120)). It ships by ground only, and Chem-Impex requires a hazmat shipping agreement.
 
-*A single coat would cost ~<!-- BEGIN costing:alt-gum1-pp -->$52<!-- END costing:alt-gum1-pp --> per print, with a shorter range of tones.*
+*A fourth coat brings it to ~<!-- BEGIN costing:alt-gum4-pp -->$110<!-- END costing:alt-gum4-pp --> per print. A single coat would cost ~<!-- BEGIN costing:alt-gum1-pp -->$52<!-- END costing:alt-gum1-pp --> per print, with a shorter range of tones.*
 
 ---
 

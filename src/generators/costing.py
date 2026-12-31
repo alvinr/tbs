@@ -86,7 +86,7 @@ def muslin_cost() -> float:
 
 # The processes TBS-001 doesn't use, priced in process-comparison.md §3-§8 (50 prints):
 # everything but the muslin, and whether the print is on muslin.
-GUM_COATS = 3   # working basis: published examples build the tones in two or three coats (process-comparison.md §3)
+GUM_COATS = 3   # priced basis; allow three to four on muslin (process-comparison.md §3)
 _GUM_DICHROMATE_G, _GUM_ARABIC_G, _GUM_PIGMENT_G = 167, 525, 40   # per print, per coat
 
 
@@ -96,7 +96,7 @@ def gum_materials(coats: int) -> float:
         (_GUM_DICHROMATE_G, 1000, 79.95), (_GUM_ARABIC_G, 25000, 217.50), (_GUM_PIGMENT_G, 1000, 47.50)))
 
 
-_ALT_PROCESSES = {"gum": (gum_materials(GUM_COATS), True), "gum1": (gum_materials(1), True), "vandyke": (5890, True), "salt": (16472, True),
+_ALT_PROCESSES = {"gum": (gum_materials(GUM_COATS), True), "gum1": (gum_materials(1), True), "gum4": (gum_materials(4), True), "vandyke": (5890, True), "salt": (16472, True),
                   "liquid": (880 + 12340, True), "rc": (1141 + 13500, False)}
 
 
@@ -1022,9 +1022,9 @@ def _inline_blocks() -> dict:
     """key -> (file, fn) where fn() returns the exact inline string (the generated cost figure)."""
     lo, _mid, hi = grand_total()
     cl, ch = funding_combined()
-    alt_docs = {"gum": [_PC, _F, _FUND], "gum1": _PC}
+    alt_docs = {"gum": [_PC, _F, _FUND], "gum1": _PC, "gum4": _PC}
     return {
-        **{f"alt-{k}-run": ([_PC, _F], lambda k=k: f"${_r(alt_process_run(k), 10):,}") for k in _ALT_PROCESSES if k != "gum1"},
+        **{f"alt-{k}-run": ([_PC, _F], lambda k=k: f"${_r(alt_process_run(k), 10):,}") for k in _ALT_PROCESSES if k not in ("gum1", "gum4")},
         **{f"alt-{k}-pp": (alt_docs.get(k, [_PC, _F]), lambda k=k: f"${_r(alt_process_run(k) / PRINTS, 1)}") for k in _ALT_PROCESSES},
         "fund-l1-total": (_FUND, lambda: f"${funding_level1_total():,}"),
         "fund-scenario-span": (_FUND, lambda: f"${round(lo, -3):,}–${round(hi, -3):,}"),

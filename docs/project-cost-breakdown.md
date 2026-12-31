@@ -380,7 +380,7 @@ The alternatives are materials only; the quantities and shopping lists behind th
 | Process | 50-print total† | Per print | Key constraint |
 |---------|----------------|-----------|----------------|
 | **Cyanotype** | **~<!-- BEGIN costing:s73-50run-range -->$2,250–3,850<!-- END costing:s73-50run-range -->** (Std ~<!-- BEGIN costing:s73-50run-std -->$2,650<!-- END costing:s73-50run-std -->)‡ | **~<!-- BEGIN costing:s73-pp-range -->$45–77<!-- END costing:s73-pp-range -->** (Std ~<!-- BEGIN costing:s73-pp-std -->$53<!-- END costing:s73-pp-std -->)‡ | None — easiest |
-| Gum bichromate, three coats | ~<!-- BEGIN costing:alt-gum-run -->$4,570<!-- END costing:alt-gum-run --> | ~<!-- BEGIN costing:alt-gum-pp -->$91<!-- END costing:alt-gum-pp --> | Hazmat shipping (dichromate); coated, exposed and washed three times |
+| Gum bichromate (3–4 coats, priced at three) | ~<!-- BEGIN costing:alt-gum-run -->$4,570<!-- END costing:alt-gum-run --> | ~<!-- BEGIN costing:alt-gum-pp -->$91<!-- END costing:alt-gum-pp --> | Hazmat shipping (dichromate); coated, exposed and washed for every coat |
 | Van Dyke Brown | ~<!-- BEGIN costing:alt-vandyke-run -->$7,230<!-- END costing:alt-vandyke-run --> | ~<!-- BEGIN costing:alt-vandyke-pp -->$145<!-- END costing:alt-vandyke-pp --> | DEA form; silver nitrate price volatility |
 | Ilford RC paper | ~<!-- BEGIN costing:alt-rc-run -->$14,640<!-- END costing:alt-rc-run --> | ~<!-- BEGIN costing:alt-rc-pp -->$293<!-- END costing:alt-rc-pp --> | Paper rolls very expensive at this size |
 | Liquid Light on muslin | ~<!-- BEGIN costing:alt-liquid-run -->$14,560<!-- END costing:alt-liquid-run --> | ~<!-- BEGIN costing:alt-liquid-pp -->$291<!-- END costing:alt-liquid-pp --> | Contact Rockland for bulk pricing |

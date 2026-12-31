@@ -27,8 +27,8 @@ SKATE = "(?!.*zway).*@{}R-sk-"                                # a right skate go
 # (step, tag, what goes in, the components it is made of). A component with a pattern gives only the parts whose "name @key" fits (a fastener's keys
 # are the parts it goes through, then what it goes into); a component without one gives all that no pattern asks for.
 STEPS = (
-    ("1.1", "P1 IBC Frame", "IBC frame (shop-welded, both rings) + plumbing-panel backing",
-     ("Corridor Frame (deep box)", ("Corridor Rear Panel", r"(?!Spine (far-side|riser)|.*[@/]mouth)"))),
+    ("1.1", "P1 IBC Frame", "IBC frame (shop-welded, both rings) + plumbing-panel backing + the four end-wall D-ring plates (the totes hide them from 1.2 on)",
+     ("Corridor Frame (deep box)", ("IBC Tote Restraint", r"End-wall |Clip weld"), ("Corridor Rear Panel", r"(?!Spine (far-side|riser)|.*[@/]mouth)"))),
     ("1.2", "P1 IBC-3", "IBC-3 (Brown, near column bottom) + what goes on its cap — dip tube, bushings, two threaded elbows, the citric-acid dosing plug — and its two hoses",
      (("IBC Stack", "IBC Brown"), ("IBC Top Caps", "IBC Brown|IBC-3 citric"), *at_tote(3))),
     ("1.3", "P1 Blue IBC-1", "Blue IBC-1 stacked on IBC-3 + what goes on its cap — dip tube, bushings, two threaded elbows — and its two hoses",
@@ -39,7 +39,7 @@ STEPS = (
      (("Fans A & B", r".*[@/]a-"), ("Fan Wiring", r"Circuit A (\(|P-clip)"), ("Corridor Equipment", r"Riser P-clip \(far\)|Station riser|.*(\(far|[@/](brk|board)-far)"))),
     ("1.6", "P1 IBC-4", "IBC-4 (Waste, far column bottom) + what goes on its cap — dip tube, bushings, two threaded elbows — and its two hoses",
      (("IBC Stack", "IBC Waste"), ("IBC Top Caps", "IBC Waste"), *at_tote(4))),
-    ("1.7", "P1 Blue IBC-2", "Blue IBC-2 stacked on IBC-4 + what goes on its cap (dip tube, bushings, two threaded elbows) and its two hoses, then the restraint bars",
+    ("1.7", "P1 Blue IBC-2", "Blue IBC-2 stacked on IBC-4 + what goes on its cap (dip tube, bushings, two threaded elbows) and its two hoses, then the restraint bars and the straps",
      (("IBC Stack", "IBC Blue #2"), ("IBC Top Caps", "IBC Blue #2"), *at_tote(2), "IBC Tote Restraint")),
     ("1.8", "P1 Floor Sub-Plate", "Left-walkway floor-anchor sub-plate (strongback) — survey the cross-members, then lay + self-tap it before the pivot and framing bolt to it",
      (("Walkways", ".*@sub-left"),)),

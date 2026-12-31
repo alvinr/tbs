@@ -335,7 +335,7 @@ PHASES = {1: {"IBC Rack", "IBC Stack", "Light Trap", "Pivot Axle", "Light Seal"}
 
 VIEWS = {
     "whole": dict(
-        sheet_title="1  The whole camera, opened up", pick=pick_whole, pose=("Tilt", 0), film=(), light=(),
+        pick=pick_whole, pose=("Tilt", 0), film=(), light=(),
         people=[(-700, 150, 0, 30)], cam=((-2600, -9200, 6900), (1980, 60, 930), UP, 32), fs=1.85, top=105, bot=30,
         marks=[("Revolving light-trap\ndoor", (-420, 1181, 2200), "T"),
                (f"Image on {feet_inches(FP_IMAGE_W)} × {feet_inches(FP_IMAGE_H)}\nof cotton muslin", (-900, 600), "T"),
@@ -343,7 +343,7 @@ VIEWS = {
                ("600W solar array", (1174, -1439, 423), "B"), ("Evaporative cooler", (1330, -384, 500), "B"),
                (f"Pinhole, Ø{PH_D}mm", (2442, 0, 1253), "B")]),
     "lengthwise": dict(
-        sheet_title="2  Cut lengthwise, looking at the pinhole wall", pick=pick_lengthwise, lights=INDOOR,
+        pick=pick_lengthwise, lights=INDOOR,
         people=[(820, 420, 140, 180)], cam=((2560, 9200, 2700), (2560, 600, 1130), UP, 32.6), fs=1.85, top=215, bot=205,
         marks=[("Processing tanks\nand pump corridor", (5300, 546, 1900), "T"),
                ("Three-stage\nwater recycling", (3638, 200, 2100), "T"),
@@ -412,15 +412,14 @@ VIEWS = {
         {"Walkways", "Combined Plate", "IBC Rack", "Evap Cooler", "Fans", "Shelf"})),
 }
 
-# Output name -> the views it is made of. The A3 sheets are (sheet, view, title-block title, subtitle).
+# Output name -> the views it is made of. The A3 sheets are (sheet, views, title, subtitle), used in the heading and the title block.
 SHEETS = {
-    "1-whole-camera": (1, ("whole",), "The whole camera, opened up", "3D CUTAWAY FROM THE PINHOLE SIDE"),
-    "2-lengthwise-section": (2, ("lengthwise",), "Cut lengthwise", "3D SECTION, LOOKING AT THE PINHOLE WALL"),
-    "3-swing-and-tilt": (3, ("swing", "tilt", "combo"), "Film swing and tilt",
-                         "3D SECTION THROUGH THE PINHOLE, WITH SIMULATED PICTURES"),
+    "1-whole-camera": (1, ("whole",), "Camera Overview", "Cut facing the film plane"),
+    "2-lengthwise-section": (2, ("lengthwise",), "Camera Interior", "Cut facing the pinhole"),
+    "3-swing-and-tilt": (3, ("swing", "tilt", "combo"), "Film Plane", "Cut to show movement"),
 }
-# A3 sheets that go into the brochure as a plain picture: no title block, under this title.
-PLAIN = {"1-whole-camera": "Camera Overview", "2-lengthwise-section": "Sectional View"}
+# A3 sheets that go into the brochure as a plain picture, with no title block.
+PLAIN = {"1-whole-camera", "2-lengthwise-section"}
 PICTURES = {**{k: s[1] for k, s in SHEETS.items()}, **{k: (k,) for k in VIEWS if k.startswith(("view-", "build-"))}}
 DRAFTS = {"systems": tuple(k for k in VIEWS if k.startswith("system-"))}
 
@@ -657,8 +656,9 @@ def sheet_title(d, text):
 
 
 def plain_picture(name, work):
-    o = Image.open(os.path.join(work, SHEETS[name][1][0] + ".png")).convert("RGB")
-    sheet_title(ImageDraw.Draw(o), PLAIN[name])
+    _, views, title, sub = SHEETS[name]
+    o = Image.open(os.path.join(work, views[0] + ".png")).convert("RGB")
+    sheet_title(ImageDraw.Draw(o), f"{title} - {sub}")
     return o
 
 
@@ -668,11 +668,8 @@ def a3_sheet(name, models, work):
     d = ImageDraw.Draw(o)
     if len(views) == 1:
         o.paste(Image.open(os.path.join(work, views[0] + ".png")), (0, 0))
-        if "sheet_title" in VIEWS[views[0]]:
-            sheet_title(d, VIEWS[views[0]]["sheet_title"])
     else:
         scene, film_plane = np.asarray(Image.open(os.path.join(work, "scene.png"))).astype(float), FilmPlane(models)
-        sheet_title(d, f"{n}  Cut through the pinhole: the film swings and tilts to shape the picture")
         col = A3_W // len(views)
         for x, v in zip((0, col, 2 * col), views):
             M = film_plane.posed(*VIEWS[v]["pose"])[1]
@@ -691,7 +688,8 @@ def a3_sheet(name, models, work):
             left, top = mid - p.width // 2, 2460
             o.paste(p, (left, top))
             d.rectangle([left - 3, top - 3, left + p.width + 2, top + p.height + 2], outline="#777777", width=3)
-    title_block(d, n, title, sub)
+    sheet_title(d, f"{title} - {sub}")
+    title_block(d, n, title, sub.upper())
     return o
 
 

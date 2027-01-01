@@ -184,7 +184,7 @@ def warn_gallery_coverage() -> tuple[bool, list[str]]:
     # that excludes the static images for free and can't drift from what the generators write.
     deps = _deps()
     generated = {os.path.basename(o) for e in deps.ENTRIES.values()
-                 for o in e["outputs"] if o.endswith(".png")}
+                 for o in e["outputs"] if o.endswith(".png") and "/proposal/" not in o}   # the brochure's own copies
     gallery = open(os.path.join(ROOT, "docs", "all-diagrams.md"), encoding="utf-8").read()
     referenced = {os.path.basename(p) for p in re.findall(r"assets/([^)\s]+\.png)", gallery)}
     missing = sorted(generated - referenced)

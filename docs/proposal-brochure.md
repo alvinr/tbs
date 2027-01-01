@@ -513,7 +513,7 @@ The design is recorded in more than 150 drawing sheets, enough for a shop to mak
 
 ![Water system: every tank, pump, valve and filter, in its circuit color.](water-system-sheet1.png "full")
 
-![Electrical schematic: from the solar array and battery, through the fuses and emergency stops, to every fan, pump and light.](electrical-sheet7.png "full")
+![Electrical schematic: from the solar array and battery, through the fuses and emergency stops, to every fan, pump and light.](proposal-electrical-schematic.png "full")
 
 ![Washing tray: the three stainless-steel panels, their slope and the gutter.](spray-bar-sheet11.png "full")
 

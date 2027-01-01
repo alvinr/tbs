@@ -29,7 +29,7 @@ All loads run at **12V DC** - the one exception is the dedicated Circuit-E coole
 ---
 
 **Sheet 7 — System Schematic (Symbol Diagram)**
-The whole 12V DC system as a traditional symbol-based electrical schematic — every conductor traced from the PV array through the MPPT, battery, 200A MRBF, contactor K1, and main disconnect to the Blue Sea 5026 bus and the six load circuits (A–F), with the NC E-stop loop and shore charger shown explicitly.
+The whole 12V DC system as a traditional symbol-based electrical schematic — every conductor traced from the PV array through the MPPT, battery, 200A MRBF, contactor K1, and main disconnect to the Blue Sea 5026 bus and the seven load circuits (A, B, C1, C2, D, E and F). The two E-stops are drawn as push-to-make contacts side by side, so a press of either one opens K1. The shore charger joins on the battery side of K1.
 
 ![TBS-ELEC Sheet 7 — System Schematic (Symbol Diagram)](assets/electrical-sheet7.png)
 

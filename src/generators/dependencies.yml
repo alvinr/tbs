@@ -11,7 +11,7 @@
 
 # 2D diagram generators -> the PNG(s) each writes (under docs/assets/).
 generators:
-  electrical_diagram: {script: src/generators/generate_electrical_diagram.py, outputs: [docs/assets/electrical-sheet1.png, docs/assets/electrical-sheet7.png]}
+  electrical_diagram: {script: src/generators/generate_electrical_diagram.py, outputs: [docs/assets/electrical-sheet1.png, docs/assets/electrical-sheet7.png, docs/assets/proposal/proposal-electrical-schematic.png]}
   film_plane_distortion: {script: src/generators/generate_film_plane_distortion.py, outputs: [docs/assets/film-plane-distortion-summary.png]}
   film_plane_mechanism: {script: src/generators/generate_film_plane_mechanism.py, outputs: [docs/assets/film-plane-e4.png, docs/assets/film-plane-f1.png]}
   fp_corner_load: {script: src/generators/fp_corner_load.py, outputs: [docs/assets/film-plane-e10.png]}

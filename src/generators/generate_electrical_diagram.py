@@ -4,7 +4,8 @@
 """generate_electrical_diagram.py — the two electrical sheets without part geometry.
 
 Sheet 1: System one-line diagram (power flow, components, fuse ratings)
-Sheet 7: Full-system symbol schematic (protection, E-stops, load circuits)
+Sheet 7: Full-system symbol schematic (protection, E-stops, load circuits), and the same drawing with larger text for
+         the proposal brochure's A4 page (docs/assets/proposal/)
 
 Every other electrical sheet is cut from the part definitions: src/cad/electrical_sheets.py.
 """
@@ -444,22 +445,34 @@ def draw_sheet1():
 # ─────────────────────────────────────────────────────────────────────────────
 
 
-def draw_sheet7():
+BROCHURE_MIN_FS = 7        # the brochure prints its sheet near 1:1, so this is the smallest type on the page, in points
+
+
+def draw_sheet7(brochure=False):
     """SHEET 7 — Symbol-based system schematic (traditional EE wiring diagram).
 
     Complements the Sheet-1 block one-line with a standard-symbol schematic of the
     whole 12V DC system: PV → disconnect → MPPT → 60A fuse → contactor's battery stud;
-    battery → 200A MRBF → contactor → main disconnect → fuse block → the six load circuits (A–F, each a
+    battery → 200A MRBF → contactor → main disconnect → fuse block → the seven load circuits (A–F, C in two; each a
     fuse + load symbol) → negative bus → battery. The contactor (K1) latches; either
     E-stop (two push-to-make contacts side by side, 2A fuse) opens it; a shore charger joins on the battery side; the negative
     bus is bonded to chassis earth. Not to scale — a connection schematic.
+
+    brochure=True draws the same circuit for an A4 page: no type under BROCHURE_MIN_FS, the title and the symbol key
+    moved into the empty area beside the solar chain so the drawing fills the sheet, and a shorter E-stop note.
     """
     from tbs_constants import DIAGRAMS_DIR
     FT = {"fontfamily": "monospace"}
     LN, RED, BLU, GRN = "#1A1A1A", "#C0392B", "#2471A3", "#2E7D32"
-    fig, ax = plt.subplots(figsize=(18, 11))
+    if brochure:
+        (x0, x1), (y0, y1), pt = (88, 1888), (180, 1200), 0.436          # pt: points of paper per drawing unit, as on Sheet 7
+        fig = plt.figure(figsize=((x1 - x0) * pt / 72, (y1 - y0) * pt / 72))
+        ax = fig.add_axes([0, 0, 1, 1])
+    else:
+        (x0, x1), (y0, y1) = (0, 2060), (-60, 1340)
+        fig, ax = plt.subplots(figsize=(18, 11))
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(0, 2060); ax.set_ylim(-60, 1340)
+    ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
     R = mpatches.Rectangle
 
     def wire(pts, c=LN, lw=1.7, z=3):
@@ -469,7 +482,7 @@ def draw_sheet7():
         ax.add_patch(mpatches.Circle((x, y), 6.5, fc=c, ec=c, zorder=6))
     def txt(x, y, t, fs=7, ha="center", va="center", c=LN, w="normal", lbl_bg=False):
         extra = {"bbox": LBL_BG} if lbl_bg else {}
-        ax.text(x, y, t, ha=ha, va=va, fontsize=fs, color=c, zorder=8, fontweight=w, **extra, **FT)
+        ax.text(x, y, t, ha=ha, va=va, fontsize=max(fs, BROCHURE_MIN_FS) if brochure else fs, color=c, zorder=8, fontweight=w, **extra, **FT)
     def box(x, y, w, h, label, sub="", fc="white", fs=7.5):
         ax.add_patch(mpatches.FancyBboxPatch((x - w / 2, y - h / 2), w, h,
                      boxstyle="round,pad=0,rounding_size=7", fc=fc, ec=LN, lw=1.6, zorder=4))
@@ -531,15 +544,19 @@ def draw_sheet7():
             ax.plot([x - w / 2, x + w / 2], [y - 20 - i * 7, y - 20 - i * 7], color=LN, lw=2.0, zorder=5)
 
     # ── title ──────────────────────────────────────────────────────────────
-    txt(1030, 1305, "SYSTEM SCHEMATIC — 12V DC OFF-GRID (SYMBOL DIAGRAM)", fs=13, w="bold", c=BLU)
-    txt(1030, 1275, "TBS-001 · negative-grounded · one battery bank shown · all loads 12V DC (Circuit E via inverter)", fs=7, c="#444")
+    if brochure:
+        txt(650, 1150, "SYSTEM SCHEMATIC\n12V DC OFF-GRID", fs=13, w="bold", c=BLU)
+        txt(650, 1082, "negative-grounded · one battery bank shown\nall loads 12V DC (Circuit E via inverter)", fs=7, c="#444")
+    else:
+        txt(1030, 1305, "SYSTEM SCHEMATIC — 12V DC OFF-GRID (SYMBOL DIAGRAM)", fs=13, w="bold", c=BLU)
+        txt(1030, 1275, "TBS-001 · negative-grounded · one battery bank shown · all loads 12V DC (Circuit E via inverter)", fs=7, c="#444")
 
     # ═══ GENERATION + CHARGE CHAIN (left, vertical) ═══
     GX = 210
-    box(GX, 1150, 150, 74, "PV ARRAY", f"{SOLAR_N}×200W · {SOLAR_ARRAY_ISC_TXT}", fc="#DFF0D8")
+    box(GX, 1150, 190 if brochure else 150, 74, "PV ARRAY", f"{SOLAR_N}×200W · {SOLAR_ARRAY_ISC_TXT}", fc="#DFF0D8")
     wire([(GX, 1113), (GX, 1076)]); disconnect(GX, 1054, "PV\nDISC")
     txt(GX + 26, 1054, "300A", fs=6, ha="left", c=RED)
-    wire([(GX, 1032), (GX, 992)]); box(GX, 950, 150, 66, "MPPT", "Victron 100/50", fc="#FCF3CF")
+    wire([(GX, 1032), (GX, 983)]); box(GX, 950, 150, 66, "MPPT", "Victron 100/50", fc="#FCF3CF")
 
     # ═══ BATTERY + PROTECTION (center) ═══
     BX, BY = 470, 640
@@ -582,12 +599,16 @@ def draw_sheet7():
     txt(OPEN_X + 8, KY + 42, "orange", fs=5.2, ha="left", c="#666"); txt(SUPPLY_X + 8, KY + 42, "red", fs=5.2, ha="left", c="#666")
     wire([((OPEN_X + SUPPLY_X) / 2, KY - 30), ((OPEN_X + SUPPLY_X) / 2, 250)]); dot((OPEN_X + SUPPLY_X) / 2, 250)
     txt((OPEN_X + SUPPLY_X) / 2 + 8, 300, "black", fs=5.2, ha="left", c="#666")
-    txt(490, 412, "E-STOPS: TWO PUSH-TO-MAKE CONTACTS\nSIDE BY SIDE. A press puts 12V on K1's\nopen wire; K1 opens and stays open.\nPush-to-break contacts, brown and\nyellow wires: not used.\nSTILL LIVE AFTER A PRESS: K1's battery\nside and both charge lines.\nRESET: release the button, then push\nK1's knob in.",
-        fs=5.6, c=RED, w="bold", ha="left", va="top")
+    if brochure:
+        txt(490, 396, "EITHER E-STOP OPENS K1 AND CUTS\nEVERY CIRCUIT. K1 stays open until\nits knob is pushed back in.\nSTILL LIVE: K1's battery side and\nboth charge lines.",
+            c=RED, w="bold", ha="left", va="top")
+    else:
+        txt(490, 412, "E-STOPS: TWO PUSH-TO-MAKE CONTACTS\nSIDE BY SIDE. A press puts 12V on K1's\nopen wire; K1 opens and stays open.\nPush-to-break contacts, brown and\nyellow wires: not used.\nSTILL LIVE AFTER A PRESS: K1's battery\nside and both charge lines.\nRESET: release the button, then push\nK1's knob in.",
+            fs=5.6, c=RED, w="bold", ha="left", va="top")
 
     # ═══ POSITIVE BUS + FUSE BLOCK + 7 LOAD CIRCUITS (right) ═══
     BUS_Y, NEG_Y = 1150, 250
-    BUS_X0, BUS_X1 = 1000, 1980
+    BUS_X0, BUS_X1 = 1000, 1880 if brochure else 1980
     wire([(BUS_X0, BUS_Y), (BUS_X1, BUS_Y)], lw=2.4)        # positive bus
     wire([(BX + 130, NEG_Y), (BUS_X1, NEG_Y)], lw=2.4)      # negative bus
     txt(BUS_X0 + 6, BUS_Y + 20, "BLUE SEA 5026 FUSE BLOCK  (+ bus)", fs=6.4, ha="left", w="bold")
@@ -595,7 +616,7 @@ def draw_sheet7():
     circuits = [
         ("A", "10A", "12", "EXHAUST\nFAN", "FAN"),
         ("B", "10A", "12", "INTAKE\nFAN", "FAN"),
-        ("C1", "15A", "14", "CORRIDOR\nPUMPS\n(S-03/05 on\ndrain pumps)", "M"),
+        ("C1", "15A", "14", "CORRIDOR\nPUMPS" if brochure else "CORRIDOR\nPUMPS\n(S-03/05 on\ndrain pumps)", "M"),
         ("C2", "10A", "14", "TRAY\nDRAIN\nP-04", "M"),
         ("D", "5A", "12", "SAFELIGHT", "L"),
         ("E", "40A", "8", "EVAP\nCOOLER", "INV"),
@@ -605,13 +626,13 @@ def draw_sheet7():
     for (c, fu, awg, name, kind), x in zip(circuits, xs):
         dot(x, BUS_Y)
         wire([(x, BUS_Y), (x, 1090)]); fuse(x, 1064, fu)
-        txt(x+15, 1112, c, fs=9, w="bold", c=BLU)
+        txt(x + 15 + 8 * (len(c) - 1), 1112, c, fs=9, w="bold", c=BLU)
         if kind == "L":                                     # lighting: relay-switched — the pull switch drives the relay coil
             wire([(x, 1038), (x, 892)]); contactor(x, 870, label=f"K{c}"); wire([(x, 848), (x, 640)])
             txt(x + 8, 826, "relay —\npull sw\n→ coil", fs=4.6, ha="left", va="top", c="#666")
         elif kind == "FAN":                                 # its own converter, switched on its on/off terminals, then its output fuse
             wire([(x, 1038), (x, 930)]); wire([(x, 890), (x, 860)]); fuse(x, 834, "10A"); wire([(x, 808), (x, 640)])
-            box(x, 910, 84, 40, "DC-DC", f"{FAN_SUPPLY_V}V", fc="#EBF5FB", fs=5.6)
+            box(x, 910, 84, 50 if brochure else 40, "DC-DC", f"{FAN_SUPPLY_V}V", fc="#EBF5FB", fs=5.6)
             wire([(x + 6, 930), (x + 6, 962)], lw=0.9); wire([(x + 30, 930), (x + 30, 962)], lw=0.9)      # the on/off terminals' own switch
             dot(x + 6, 962); dot(x + 30, 962); wire([(x + 6, 962), (x + 24, 978)], lw=1.4)
             txt(x + 38, 970, "switch", fs=4.6, ha="left", c="#666")
@@ -627,11 +648,11 @@ def draw_sheet7():
             wire([(x, 678), (x, 617)])
         wire([(x, 640 if kind != "INV" else 590), (x, 640 if kind != "INV" else 590)])
         wire([(x, nb), (x, NEG_Y)]); dot(x, NEG_Y)
-        txt(x, 740, name, fs=5.4, va="bottom", lbl_bg=True)
+        txt(x, 700 if brochure and kind != "INV" else 740, name, fs=5.4, va="bottom", lbl_bg=True)
 
     # ── legend of symbols ──
-    lx, ly = 70, 150
-    ax.add_patch(R((lx - 20, ly - 130), 500, 150, fc="#FBFBFB", ec="#BBB", lw=1.0, zorder=2))
+    lx, ly = (410, 1010) if brochure else (70, 150)
+    ax.add_patch(R((lx - 20, ly - 130), 520 if brochure else 500, 150, fc="#FBFBFB", ec="#BBB", lw=1.0, zorder=2))
     txt(lx - 10, ly + 2, "SYMBOLS:", fs=6.6, ha="left", w="bold")
     fuse(lx + 20, ly - 34, "", vert=True); txt(lx + 44, ly - 34, "fuse", fs=6, ha="left")
     disconnect(lx + 150, ly - 34); txt(lx + 172, ly - 34, "isolator", fs=6, ha="left")
@@ -640,19 +661,21 @@ def draw_sheet7():
     lamp(lx + 260, ly - 96); txt(lx + 296, ly - 96, "lamp (LED/safelight)", fs=6, ha="left")
 
     # title block
-    ax_tb = fig.add_axes([0.05, -0.02, 0.9, 0.06])
+    ax_tb = fig.add_axes([0, -0.11, 1, 0.1] if brochure else [0.05, -0.02, 0.9, 0.06])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET 7 OF 14", drawing_title="SYSTEM SCHEMATIC (SYMBOL DIAGRAM)",
                 subtitle="Full-system EE schematic · protection · E-stops · 7 load circuits",
                 scale_note="Not to scale", height=0.85)
-    fig.savefig(f"{DIAGRAMS_DIR}/electrical-sheet7.png", dpi=DIAGRAM_DPI, bbox_inches="tight",
+    name = "proposal/proposal-electrical-schematic.png" if brochure else "electrical-sheet7.png"
+    fig.savefig(f"{DIAGRAMS_DIR}/{name}", dpi=DIAGRAM_DPI, bbox_inches="tight",
                 pad_inches=0.12, facecolor="white")
     plt.close(fig)
-    print("  → electrical-sheet7.png  Done.")
+    print(f"  → {name}  Done.")
 
 
 if __name__ == "__main__":
     print("Generating TBS-001 Electrical & Systems diagrams...")
     draw_sheet1()
     draw_sheet7()
+    draw_sheet7(brochure=True)
     print("Done.")

@@ -484,7 +484,7 @@ The largest cost is the instrument itself, which stays useful long after the fun
 
 # Engineering Drawings
 
-The design is recorded in more than 150 drawing sheets, enough for a shop to make each part. The nine that follow show how the main systems fit together. All are on the site, in [All Diagrams](all-diagrams.md).
+The design is recorded in more than 150 drawing sheets, enough for a shop to make each part. The ten that follow show how the main systems fit together. All are on the site, in [All Diagrams](all-diagrams.md).
 
 | Drawing | What it shows |
 |---|---|
@@ -495,6 +495,7 @@ The design is recorded in more than 150 drawing sheets, enough for a shop to mak
 | Light-trap door, front | The panel that closes the end of the container |
 | Light trap, section | The drum, its housing and its bearings |
 | Water system | Every tank, pump, valve and filter |
+| Electrical schematic | Solar array, battery, fuses, emergency stops and every circuit |
 | Washing tray | The three-piece stainless-steel tray and its slope |
 | Walkway bracket | How the deck is carried by the container's walls |
 
@@ -511,6 +512,8 @@ The design is recorded in more than 150 drawing sheets, enough for a shop to mak
 ![Light trap: vertical section through the drum and housing.](lighttrap-sheet1.png "full")
 
 ![Water system: every tank, pump, valve and filter, in its circuit color.](water-system-sheet1.png "full")
+
+![Electrical schematic: from the solar array and battery, through the fuses and emergency stops, to every fan, pump and light.](electrical-sheet7.png "full")
 
 ![Washing tray: the three stainless-steel panels, their slope and the gutter.](spray-bar-sheet11.png "full")
 

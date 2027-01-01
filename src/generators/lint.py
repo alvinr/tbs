@@ -586,7 +586,7 @@ def _regen_diff(scr: str, pngs: list[str]) -> list[str]:
             return pngs
         stale = []
         for o in pngs:
-            fresh, cur = os.path.join(td, os.path.basename(o)), os.path.join(ROOT, o)
+            fresh, cur = os.path.join(td, os.path.relpath(o, "docs/assets")), os.path.join(ROOT, o)
             if not (os.path.exists(fresh) and os.path.exists(cur) and filecmp.cmp(fresh, cur, shallow=False)):
                 stale.append(o)
     return stale

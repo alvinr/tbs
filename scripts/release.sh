@@ -91,7 +91,7 @@ awk -v ver="$VERSION" -v d="$DATE" '
 echo "Regenerating diagrams at v$VERSION ..."
 bash "$SCRIPT_DIR/scripts/regenerate_diagrams.sh"
 
-git add "$RL" docs/assets/*.png
+git add "$RL" docs/assets/*.png docs/assets/proposal/*.png
 git commit -q -m "release $VERSION"
 
 # Publish the new-version site + brochures (full, short and classroom). The version is DERIVED from the just-promoted

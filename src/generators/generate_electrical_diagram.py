@@ -667,6 +667,7 @@ def draw_sheet7(brochure=False):
                 subtitle="Full-system EE schematic · protection · E-stops · 7 load circuits",
                 scale_note="Not to scale", height=0.85)
     name = "proposal/proposal-electrical-schematic.png" if brochure else "electrical-sheet7.png"
+    os.makedirs(os.path.dirname(f"{DIAGRAMS_DIR}/{name}"), exist_ok=True)
     fig.savefig(f"{DIAGRAMS_DIR}/{name}", dpi=DIAGRAM_DPI, bbox_inches="tight",
                 pad_inches=0.12, facecolor="white")
     plt.close(fig)
